@@ -1,0 +1,123 @@
+{
+  "roofline": {
+    "bf16_decoder_projection_count": 224,
+    "payload_bytes_by_type": {
+      "down_proj": 3758096384,
+      "gate_proj": 3758096384,
+      "up_proj": 3758096384,
+      "k_proj": 268435456,
+      "o_proj": 1073741824,
+      "q_proj": 1073741824,
+      "v_proj": 268435456
+    },
+    "bytes": 13958643712,
+    "cross_token_resident_bytes_assumed": 1073741824,
+    "reference_peak_dram_bytes_per_second": 1008000000000.0,
+    "bytes_to_read_per_step_under_assumptions": 12884901888,
+    "ideal_seconds_per_decode_step": 0.012782640761904761,
+    "source_url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf#page=30",
+    "assumptions": "Single serial sequence, unchanged ordinary dense BF16 projections and independent launches, no weight compression or speculative/multitoken forward. No parallel sequences, no DRAM compression speedup. Other traffic and kernels cost zero in this optimistic model."
+  },
+  "paper_fig4": {
+    "runs-8b/fig4-4096-32-b1/01-kvflow": {
+      "requests": 100,
+      "total_workflow_seconds": 64.84587118301715,
+      "decode_steps_after_first": 3100,
+      "target_seconds": 6.484587118301715,
+      "target_ms_per_step_if_other_work_is_free": 2.09180229622636,
+      "required_dram_TBps_in_roofline_model": 6.159713043266346,
+      "projected_decode_only_seconds_in_roofline_model": 39.62618636190476
+    },
+    "runs-8b/fig4-4096-32-b2/01-kvflow": {
+      "requests": 100,
+      "total_workflow_seconds": 66.29025224597717,
+      "decode_steps_after_first": 3100,
+      "target_seconds": 6.629025224597717,
+      "target_ms_per_step_if_other_work_is_free": 2.138395233741199,
+      "required_dram_TBps_in_roofline_model": 6.025500658013254,
+      "projected_decode_only_seconds_in_roofline_model": 39.62618636190476
+    },
+    "runs-8b/fig4-8192-32-b1/01-kvflow": {
+      "requests": 100,
+      "total_workflow_seconds": 69.74326592498983,
+      "decode_steps_after_first": 3100,
+      "target_seconds": 6.974326592498983,
+      "target_ms_per_step_if_other_work_is_free": 2.2497827717738654,
+      "required_dram_TBps_in_roofline_model": 5.727175996569998,
+      "projected_decode_only_seconds_in_roofline_model": 39.62618636190476
+    },
+    "runs-8b/fig4-8192-32-b1/06-kvflow": {
+      "requests": 100,
+      "total_workflow_seconds": 68.80930586301838,
+      "decode_steps_after_first": 3100,
+      "target_seconds": 6.880930586301838,
+      "target_ms_per_step_if_other_work_is_free": 2.219655027839303,
+      "required_dram_TBps_in_roofline_model": 5.804911901351922,
+      "projected_decode_only_seconds_in_roofline_model": 39.62618636190476
+    }
+  },
+  "reconstructed_b2_8GB_http": {
+    "01-kvflow": {
+      "step_seconds": 55.81101878803747,
+      "graph_seconds": 0.32741534704109654,
+      "aggregate_request_ttft_seconds": 11.598830573959276,
+      "aggregate_first_to_http_completion_seconds": 43.881056321028154,
+      "token_steps_after_first": 2480,
+      "observed_ms_per_late_token_including_http_tail": 17.693974322995224,
+      "target_ms_per_late_token_if_everything_else_free": 2.250444305969253
+    },
+    "02-hmm": {
+      "step_seconds": 51.06680723388854,
+      "graph_seconds": 0.0,
+      "aggregate_request_ttft_seconds": 6.767800185043598,
+      "aggregate_first_to_http_completion_seconds": 44.296382431013626,
+      "token_steps_after_first": 2480,
+      "observed_ms_per_late_token_including_http_tail": 17.861444528634525,
+      "target_ms_per_late_token_if_everything_else_free": 2.0591454529793767
+    },
+    "03-hmm": {
+      "step_seconds": 51.600649862972205,
+      "graph_seconds": 0.0,
+      "aggregate_request_ttft_seconds": 6.841263619993697,
+      "aggregate_first_to_http_completion_seconds": 44.75668739590037,
+      "token_steps_after_first": 2480,
+      "observed_ms_per_late_token_including_http_tail": 18.047051369314666,
+      "target_ms_per_late_token_if_everything_else_free": 2.0806713654424276
+    },
+    "04-kvflow": {
+      "step_seconds": 55.506693543939036,
+      "graph_seconds": 0.30194139502418693,
+      "aggregate_request_ttft_seconds": 11.327379785099765,
+      "aggregate_first_to_http_completion_seconds": 43.874713173965574,
+      "token_steps_after_first": 2480,
+      "observed_ms_per_late_token_including_http_tail": 17.691416602405475,
+      "target_ms_per_late_token_if_everything_else_free": 2.2381731267717355
+    }
+  },
+  "peer_graph_baseline_actual_single_token_events": {
+    "fresh-015-020/01-kvflow": {
+      "stage_seconds": 25.18318174898741,
+      "first_to_last_token_s": 23.686142079983256,
+      "n_intervals": 1391,
+      "mean_intertoken_ms": 17.028139525509168
+    },
+    "fresh-015-020/04-kvflow": {
+      "stage_seconds": 25.151529980052146,
+      "first_to_last_token_s": 23.693573650030885,
+      "n_intervals": 1391,
+      "mean_intertoken_ms": 17.03348213517677
+    },
+    "replicate-009-014/01-kvflow": {
+      "stage_seconds": 26.214881227031583,
+      "first_to_last_token_s": 24.768366165983025,
+      "n_intervals": 1451,
+      "mean_intertoken_ms": 17.069859521697467
+    },
+    "replicate-009-014/04-kvflow": {
+      "stage_seconds": 26.80219289600791,
+      "first_to_last_token_s": 25.295014247953077,
+      "n_intervals": 1451,
+      "mean_intertoken_ms": 17.432814781497644
+    }
+  }
+}

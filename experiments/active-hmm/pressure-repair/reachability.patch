@@ -1,0 +1,29 @@
+diff --git a/python/sglang/srt/mem_cache/hiradix_cache.py b/python/sglang/srt/mem_cache/hiradix_cache.py
+index f94361b..a8a9988 100644
+--- a/python/sglang/srt/mem_cache/hiradix_cache.py
++++ b/python/sglang/srt/mem_cache/hiradix_cache.py
+@@ -369,6 +369,10 @@ class HiRadixCache(RadixCache):
+                 if v == x:
+                     break
+             del x.parent.children[k]
++            x.host_value = None
++            if self.agent_manager is not None:
++                for remembered in self.agent_manager.agent_to_last_nodes.values():
++                    remembered.discard(x)
+ 
+             if len(x.parent.children) == 0 and x.parent.evicted:
+                 heapq.heappush(leaves, x.parent)
+@@ -384,6 +388,13 @@ class HiRadixCache(RadixCache):
+         ancester_node = None
+ 
+         while node != self.root_node:
++            parent = node.parent
++            # Agent hints can outlive a removed host leaf. Its indices may
++            # already belong to unrelated content, so verify each edge before
++            # allocating GPU slots or using any recorded host indices.
++            if parent is None or parent.children.get(self.get_child_key_fn(node.key)) is not node:
++                logger.debug("Skipping detached prefetch target node=%d", last_hit_node.id)
++                return None
+             if node.evicted:
+                 assert (
+                     node.backuped

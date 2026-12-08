@@ -1,0 +1,15 @@
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Traceback (most recent call last):
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/fig7-128/run.py", line 131, in <module>
+    for mode in a.order:run(a,mode)
+                        ^^^^^^^^^^^
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/fig7-128/run.py", line 95, in run
+    with service(args.device,arm,folder,model) as url:
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/environment/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/fig7-128/run.py", line 40, in service
+    if proc.poll() is not None: raise RuntimeError(f'Server exited {proc.returncode}')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Server exited -9

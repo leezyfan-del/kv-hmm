@@ -1,0 +1,19 @@
+[
+  {
+    "tile": [
+      128,
+      128,
+      64,
+      8,
+      3,
+      8
+    ],
+    "sm": 89,
+    "triton_version": "3.4.0",
+    "shared_bytes": 32768,
+    "fits": true,
+    "cubin_bytes": 133472,
+    "cubin_sha256": "cf1bb57f0ad975d886cd01cb573be3564aa944918cd5847d372841ce1bfddcd4",
+    "has_bf16_tensorcore": true
+  }
+]

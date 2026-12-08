@@ -1,0 +1,160 @@
+{
+  "device": 1,
+  "candidate": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+  "width": 63,
+  "baseline": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+  "finqa": [
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+  ],
+  "summary": {
+    "kvflow": {
+      "arm": "kvflow",
+      "finqa_lines": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "elapsed_s": 28.13208630400186,
+      "finish_counts": {
+        "length": 23,
+        "stop": 1
+      },
+      "stop_details": {
+        "{'type': 'stop', 'matched': 128001}": 1
+      },
+      "graph_updates": 24,
+      "graph_seconds": 0.06266159696679097,
+      "prompt_tokens": 8889,
+      "output_tokens": 1523,
+      "requests": 24,
+      "cached_tokens": 5685,
+      "hmm_cache_stats": {},
+      "verified_decode_stats": {},
+      "client_protocol_label": "kvflow"
+    },
+    "hmm-adaptive-refresh": {
+      "arm": "hmm-adaptive-refresh",
+      "finqa_lines": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "elapsed_s": 21.64275588399323,
+      "finish_counts": {
+        "length": 23,
+        "stop": 1
+      },
+      "stop_details": {
+        "{'type': 'stop', 'matched': 128001}": 1
+      },
+      "graph_updates": 0,
+      "graph_seconds": 0,
+      "prompt_tokens": 8889,
+      "output_tokens": 1523,
+      "requests": 24,
+      "cached_tokens": 5685,
+      "hmm_cache_stats": {
+        "observations": 24,
+        "confident": 18,
+        "prefetches": 9,
+        "prefetch_tokens": 2024,
+        "bounded_admissions": 9
+      },
+      "verified_decode_stats": {
+        "reference_proposals": 126,
+        "verified_batches": 88,
+        "proposed_tokens": 3134,
+        "extra_tokens": 852,
+        "serial_refreshes": 33,
+        "refreshed_positions": 435,
+        "serial_rechecks": 26,
+        "lag_proposals": 1,
+        "no_free_slots": 39
+      },
+      "client_protocol_label": "hmm-adaptive-refresh"
+    },
+    "kvflow-adaptive-refresh": {
+      "arm": "kvflow-adaptive-refresh",
+      "finqa_lines": [
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "elapsed_s": 33.181394888000796,
+      "finish_counts": {
+        "length": 23,
+        "stop": 1
+      },
+      "stop_details": {
+        "{'type': 'stop', 'matched': 128001}": 1
+      },
+      "graph_updates": 24,
+      "graph_seconds": 0.07595635401958134,
+      "prompt_tokens": 8889,
+      "output_tokens": 1523,
+      "requests": 24,
+      "cached_tokens": 5685,
+      "hmm_cache_stats": {},
+      "verified_decode_stats": {
+        "reference_proposals": 289,
+        "verified_batches": 87,
+        "proposed_tokens": 2926,
+        "extra_tokens": 689,
+        "serial_refreshes": 30,
+        "refreshed_positions": 315,
+        "serial_rechecks": 28,
+        "lag_proposals": 1,
+        "no_free_slots": 203
+      },
+      "client_protocol_label": "kvflow-adaptive-refresh"
+    }
+  },
+  "pairs": {
+    "kvflow/hmm-adaptive-refresh": {
+      "identical_prompt_and_ids": 24,
+      "identical_output_sequences": 24,
+      "identical_finish": 24,
+      "matching_positions": 1523,
+      "compared_positions": 1523,
+      "total": 24,
+      "differing_requests": [],
+      "difference_counts": {}
+    },
+    "kvflow/kvflow-adaptive-refresh": {
+      "identical_prompt_and_ids": 24,
+      "identical_output_sequences": 24,
+      "identical_finish": 24,
+      "matching_positions": 1523,
+      "compared_positions": 1523,
+      "total": 24,
+      "differing_requests": [],
+      "difference_counts": {}
+    },
+    "hmm-adaptive-refresh/kvflow-adaptive-refresh": {
+      "identical_prompt_and_ids": 24,
+      "identical_output_sequences": 24,
+      "identical_finish": 24,
+      "matching_positions": 1523,
+      "compared_positions": 1523,
+      "total": 24,
+      "differing_requests": [],
+      "difference_counts": {}
+    }
+  },
+  "original_over_hmm": 1.299838451941699,
+  "graph_adaptive_over_hmm": 1.5331409301964833
+}

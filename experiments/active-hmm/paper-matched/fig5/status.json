@@ -1,0 +1,6 @@
+{
+  "01-gpu": true,
+  "02-kvflow": true,
+  "03-hmm": true,
+  "04-offered64-gpu": true
+}

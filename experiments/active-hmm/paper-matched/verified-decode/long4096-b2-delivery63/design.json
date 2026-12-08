@@ -1,0 +1,34 @@
+{
+  "profile": {
+    "profile": "fig4-4096-256-b2",
+    "file": "fig4-4096-256-b2.jsonl.gz",
+    "seed": 2025,
+    "workflows": 1,
+    "stages": 10,
+    "branches": 2,
+    "fixed_tokens": 4096,
+    "dynamic_tokens": 256,
+    "new_tokens": 256,
+    "rounds": 10,
+    "requests": 100,
+    "sha256": "fe4d659716d945b810ca26d82d0b131e0f4b2dae9776f11fe9d72bdf074b3311"
+  },
+  "order": [
+    "kvflow",
+    "hmm-adaptive-refresh",
+    "kvflow-adaptive-refresh",
+    "gpu"
+  ],
+  "device": 1,
+  "model": "Meta-Llama-3.1-8B BF16",
+  "candidate_commit": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+  "original_commit": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+  "host_gb": 15,
+  "gpu_slots": 13920,
+  "context": 4640,
+  "admission": 32,
+  "width": 63,
+  "expected_sample": "one complete process per cell; 2 prewarm requests per role plus 100 timed requests per arm",
+  "main_metric": "sum of all ten serial ten-stage workflows including per-stage graph HTTP on graph arms; no server startup or prewarm",
+  "gates": "always attempt all independent arms, report all errors; validate each actual original token array, stop reason and all 25,600 output positions before interpreting speeds"
+}

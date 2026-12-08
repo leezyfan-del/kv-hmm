@@ -1,0 +1,40 @@
+{
+  "mock_transport": true,
+  "generated_templates_used": false,
+  "generator_reads_questions": false,
+  "generator_choices": 512,
+  "unique_role_instruction_pairs": 167,
+  "menu_counts": {
+    "planning": 5,
+    "executing": 8,
+    "expressing": 7,
+    "reviewing": 2
+  },
+  "generator_input_tokens": {
+    "min": 126,
+    "max": 199
+  },
+  "selection_sha256": "06d7ac4032ad17dc0da928b26c5774bf318a47918aa832ed6aee02bd4b89968f",
+  "checks": [
+    {
+      "lanes": 128,
+      "model_tokenizer": "Meta-Llama-3.1-8B",
+      "requests": 512,
+      "http_peak": 128,
+      "distinct_agents": 512,
+      "graph_updates": 513,
+      "natural_vs_frozen_exact": true,
+      "corrupt_input_rejected": true
+    },
+    {
+      "lanes": 16,
+      "model_tokenizer": "Qwen2.5-32B",
+      "requests": 64,
+      "http_peak": 16,
+      "distinct_agents": 64,
+      "graph_updates": 65,
+      "natural_vs_frozen_exact": true,
+      "corrupt_input_rejected": true
+    }
+  ]
+}

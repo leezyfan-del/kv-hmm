@@ -1,0 +1,19 @@
+{
+  "source_commit": "d258e33a5e3046f9d8d005b4cc2b613c5c76486c",
+  "workload": "branch",
+  "cohort": "confirmation",
+  "instances": 8,
+  "gpu_tokens": 3072,
+  "hicache_size": 2,
+  "confidence": 0.6,
+  "uniform_mass": 0.05,
+  "all_uniform_decisions_abstained": true,
+  "uniform_future_distances": 0,
+  "training_log_sha256": "8e27221451db325a9557a11c5662e82dc46646c1af3319fef7fa2daef6ed183e",
+  "model_sha256": {
+    "hmm": "08dd962bade8e794ef108f5c85fb253f73e672b035bec221d6fbb67f2c2774e1",
+    "markov": "68251dbc8071f1adadba182161e09b4e3803947a7233d1f0f4e228395b5841de",
+    "uniform": "6b50b68c16640b2dcf0cbb8409ae42b3e644b88d377f8f2df646e08340073a6c"
+  },
+  "uniform_distance_semantics": "The planner reports only the current observed agent at distance zero; it supplies no future-role distance."
+}

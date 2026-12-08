@@ -1,0 +1,4 @@
+fp16-static kvflow 6.778768326010322 16 {}
+fp16-static hmm 6.488286497013178 16 {'01-kvflow/02-hmm': 63}
+fp16-default kvflow 6.322452129999874 16 {}
+fp16-default hmm 5.917719069999293 16 {'01-kvflow/02-hmm': 63}

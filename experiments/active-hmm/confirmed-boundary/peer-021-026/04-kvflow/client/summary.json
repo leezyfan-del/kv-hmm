@@ -1,0 +1,27 @@
+{
+  "cohort": "test",
+  "workflow_count": 6,
+  "requests": 24,
+  "graph_updates": 24,
+  "elapsed_s": 28.1685195369937,
+  "req_s": 0.8520149583467038,
+  "output_tokens_s": 53.96094736195791,
+  "cached_tokens": 5681,
+  "prompt_tokens": 8865,
+  "generated_tokens": 1520,
+  "finish_types": {
+    "length": 22,
+    "stop": 2
+  },
+  "min_prompt": 290,
+  "max_prompt": 475,
+  "graph_mean_ms": 3.4417557071719784,
+  "ttft_p50_ms": 53.24930450296961,
+  "ttft_p95_ms": 75.22891600092407,
+  "e2e_p50_ms": 1162.9520244969171,
+  "e2e_p95_ms": 1269.2306870012544,
+  "step_p50_ms": 1166.8980309987091,
+  "step_p95_ms": 1272.325183992507,
+  "step_ttft_p50_ms": 56.608962499012705,
+  "step_ttft_p95_ms": 78.25647100980859
+}

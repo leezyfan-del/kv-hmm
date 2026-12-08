@@ -1,0 +1,35 @@
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1208 16:29:08.736000 57203 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1208 16:29:08.736000 57203 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+`torch_dtype` is deprecated! Use `dtype` instead!
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1208 16:29:16.461000 57364 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1208 16:29:16.461000 57364 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+W1208 16:29:16.521000 57365 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1208 16:29:16.521000 57365 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+`torch_dtype` is deprecated! Use `dtype` instead!
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[2026-12-08 16:29:17] WARNING MOE_RUNNER_BACKEND is not initialized, using triton backend
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:01<00:04,  1.48s/it]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:01<00:01,  1.13it/s]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:03<00:01,  1.18s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.35s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.27s/it]
+
+[2026-12-08 16:29:24] WARNING Warning: Attention backend specified by --attention-backend or default backend might be overridden.The feature of hybrid attention backend is experimental and unstable. Please raise an issue if you encounter any problem.
+  0%|          | 0/4 [00:00<?, ?it/s]Capturing batches (bs=8 avail_mem=7.10 GB):   0%|          | 0/4 [00:00<?, ?it/s][2026-12-08 16:29:24] WARNING IS_TBO_ENABLED is not initialized, using False
+Capturing batches (bs=8 avail_mem=7.10 GB):  25%|██▌       | 1/4 [00:01<00:04,  1.42s/it]Capturing batches (bs=4 avail_mem=7.04 GB):  25%|██▌       | 1/4 [00:01<00:04,  1.42s/it]Capturing batches (bs=2 avail_mem=7.02 GB):  25%|██▌       | 1/4 [00:01<00:04,  1.42s/it]Capturing batches (bs=2 avail_mem=7.02 GB):  75%|███████▌  | 3/4 [00:01<00:00,  2.41it/s]Capturing batches (bs=1 avail_mem=7.02 GB):  75%|███████▌  | 3/4 [00:01<00:00,  2.41it/s]Capturing batches (bs=1 avail_mem=7.02 GB): 100%|██████████| 4/4 [00:01<00:00,  2.48it/s]
+[2026-12-08 16:29:26] WARNING device size: 3072, host size: 15258
+[2026-12-08 16:29:28] WARNING tree cache: <sglang.srt.mem_cache.hiradix_cache.HiRadixCache object at 0x73f3a76bd640>
+[2026-12-08 16:29:28] CRITICAL The server is fired up and ready to roll!
+[2026-12-08 16:29:43] WARNING SIGTERM received. signum=None frame=None. Draining requests and shutting down...

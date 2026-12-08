@@ -1,0 +1,218 @@
+{
+  "device": 0,
+  "host_decimal_gb": 15,
+  "gpu_slots": 24864,
+  "file_sha256": "2b9f844f3d444cf12887e2d1001a864663a8d518e5b1e971b10efdd1869b30e6",
+  "content_sha256": "d290b03a815629edca48b67511b0d4234534453432a0d3c06cf8a705a576a3db",
+  "requests": 100,
+  "output_count": 3200,
+  "arms": {
+    "gpu": {
+      "seconds": 168.9045831170224,
+      "raw_sha256": "5ff92fc94d1552a38f34ab6edf6643ba94dfa8ec04ff671bdf1a478fa65a3e13",
+      "source_dir": "short8192-b1-delivery63/gpu",
+      "round_s": [
+        16.77975982800126,
+        16.84974097200029,
+        16.803089793000254,
+        17.01030632700713,
+        16.96804035700916,
+        16.911942342005204,
+        16.87756970099872,
+        16.907770406993222,
+        16.88889291700616,
+        16.907470473001013
+      ]
+    },
+    "kvflow": {
+      "seconds": 69.17447853200429,
+      "raw_sha256": "cefdf0be3224695a90275b28c3b3cef8d88c5876c56b84faebd332214f9cd47f",
+      "source_dir": "short8192-b1-delivery63/kvflow",
+      "round_s": [
+        7.744559002996539,
+        6.901651217005565,
+        6.852758414999698,
+        6.857655990999774,
+        6.851881159003824,
+        6.82813859199814,
+        6.847873213002458,
+        6.8020295269961935,
+        6.759865337997326,
+        6.728066077004769
+      ]
+    },
+    "hmm": {
+      "seconds": 28.314387338017696,
+      "raw_sha256": "3d5b8c8bdd5c049c0b0eec1fbfbcc2e0ba984b85193ecbfeb405f391825841b9",
+      "source_dir": "short8192-b1-delivery63/hmm-adaptive-refresh",
+      "round_s": [
+        2.9432155990070896,
+        3.094768593000481,
+        2.618309698009398,
+        2.8030126960074995,
+        2.8415271319972817,
+        3.1601247639919166,
+        2.6337652299989713,
+        2.4137789480009815,
+        2.837640737008769,
+        2.9682439409953076
+      ],
+      "verified_decode_stats": {
+        "reference_proposals": 55,
+        "verified_batches": 110,
+        "proposed_tokens": 2460,
+        "extra_tokens": 2277,
+        "lag_proposals": 55,
+        "serial_rechecks": 7,
+        "serial_refreshes": 2,
+        "refreshed_positions": 8
+      },
+      "hmm_cache_stats": {
+        "observations": 100,
+        "confident": 90,
+        "bounded_admissions": 100,
+        "prefetches": 80,
+        "prefetch_tokens": 655360
+      },
+      "training": {
+        "training_sha256": "ccedcd9f14a250dd30c64ef46baecd3fb253ec4d1fbe0e883b9304d8033d98d6",
+        "training_seeds": [
+          380000,
+          380031
+        ],
+        "observations": 3200,
+        "sequences": 320,
+        "clones": 2,
+        "iterations": 20,
+        "generator": "scripts/make_traces.py:workflow",
+        "test_files_read": false,
+        "model_sha256": "cc43628969cdb13bca5f5fab35d6ee663e724a307ab56dff58e971df1a934cd4"
+      }
+    },
+    "graph": {
+      "seconds": 27.85208550200332,
+      "raw_sha256": "4f950602580b50dbb05ee28781d150a7e86aa461b1c7337e5b75d74810ffc568",
+      "source_dir": "short8192-b1-delivery63/kvflow-adaptive-refresh",
+      "round_s": [
+        3.5570843530003913,
+        2.9686142319987994,
+        2.5110843290021876,
+        2.696964811999351,
+        2.713486484004534,
+        2.9504224710108247,
+        2.549426087003667,
+        2.292017339990707,
+        2.7359009979991242,
+        2.877084395993734
+      ],
+      "verified_decode_stats": {
+        "reference_proposals": 55,
+        "verified_batches": 110,
+        "proposed_tokens": 2460,
+        "extra_tokens": 2277,
+        "lag_proposals": 55,
+        "serial_rechecks": 7,
+        "serial_refreshes": 2,
+        "refreshed_positions": 8
+      }
+    }
+  },
+  "pairs": {
+    "gpu/kvflow": {
+      "identical": 100,
+      "positions": 3200,
+      "first_differences": []
+    },
+    "gpu/hmm": {
+      "identical": 100,
+      "positions": 3200,
+      "first_differences": []
+    },
+    "gpu/graph": {
+      "identical": 100,
+      "positions": 3200,
+      "first_differences": []
+    },
+    "kvflow/hmm": {
+      "identical": 100,
+      "positions": 3200,
+      "first_differences": []
+    },
+    "kvflow/graph": {
+      "identical": 100,
+      "positions": 3200,
+      "first_differences": []
+    },
+    "hmm/graph": {
+      "identical": 100,
+      "positions": 3200,
+      "first_differences": []
+    }
+  },
+  "pending": [],
+  "failed": {},
+  "role_hmm": {
+    "sha256": "cc43628969cdb13bca5f5fab35d6ee663e724a307ab56dff58e971df1a934cd4",
+    "training": {
+      "training_sha256": "ccedcd9f14a250dd30c64ef46baecd3fb253ec4d1fbe0e883b9304d8033d98d6",
+      "training_seeds": [
+        380000,
+        380031
+      ],
+      "observations": 3200,
+      "sequences": 320,
+      "clones": 2,
+      "iterations": 20,
+      "generator": "scripts/make_traces.py:workflow",
+      "test_files_read": false
+    }
+  },
+  "verified_configuration": {
+    "kvflow": {
+      "physical_gpu": "0",
+      "cuda_admission": 32,
+      "gpu_kv_slots": 24864,
+      "host_kv_slots": 114440,
+      "verification": null
+    },
+    "hmm-adaptive-refresh": {
+      "physical_gpu": "0",
+      "cuda_admission": 32,
+      "gpu_kv_slots": 24864,
+      "host_kv_slots": 114440,
+      "verification": {
+        "reference_proposals": 55,
+        "verified_batches": 110,
+        "proposed_tokens": 2460,
+        "extra_tokens": 2277,
+        "lag_proposals": 55,
+        "serial_rechecks": 7,
+        "serial_refreshes": 2,
+        "refreshed_positions": 8
+      }
+    },
+    "kvflow-adaptive-refresh": {
+      "physical_gpu": "0",
+      "cuda_admission": 32,
+      "gpu_kv_slots": 24864,
+      "host_kv_slots": 114440,
+      "verification": {
+        "reference_proposals": 55,
+        "verified_batches": 110,
+        "proposed_tokens": 2460,
+        "extra_tokens": 2277,
+        "lag_proposals": 55,
+        "serial_rechecks": 7,
+        "serial_refreshes": 2,
+        "refreshed_positions": 8
+      }
+    },
+    "gpu": {
+      "physical_gpu": "0",
+      "cuda_admission": 32,
+      "gpu_kv_slots": 24864,
+      "host_kv_slots": 0,
+      "verification": null
+    }
+  }
+}

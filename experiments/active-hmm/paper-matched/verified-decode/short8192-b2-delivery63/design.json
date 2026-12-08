@@ -1,0 +1,37 @@
+{
+  "profile": {
+    "profile": "fig4-8192-32-b2",
+    "file": "fig4-8192-32-b2.jsonl.gz",
+    "seed": 2025,
+    "workflows": 1,
+    "stages": 10,
+    "branches": 2,
+    "fixed_tokens": 8192,
+    "dynamic_tokens": 32,
+    "new_tokens": 32,
+    "rounds": 10,
+    "requests": 100,
+    "sha256": "ac2e3ba4d9b06a6603d56466fd760197fa62738570728a3a746363b8c6ef49cd"
+  },
+  "decompressed_source_sha256": "563cea902cc1f9d6ed1128a249942996b3ca766a590e8f52321e90e006f2c80d",
+  "physical_device": 0,
+  "series_rounds": 10,
+  "real_sequential_requests_per_round": 10,
+  "output_tokens_per_arm": 3200,
+  "ordinary_sha": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+  "candidate_sha": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+  "arm_order": [
+    "gpu",
+    "kvflow",
+    "hmm-adaptive-refresh",
+    "kvflow-adaptive-refresh"
+  ],
+  "candidate_width": 63,
+  "host_decimal_gb": 30,
+  "device_kv_slots": 24864,
+  "admission_cap": 32,
+  "stop": "greedy 32 output tokens, ignore EOS",
+  "warmups_per_role": 2,
+  "data_provenance": "local immutable synthetic reconstruction; reference Figure 4 was Qwen2.5-32B on H100",
+  "replicates": 1
+}

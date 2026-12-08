@@ -1,0 +1,28 @@
+{
+  "commit": "40cec2cf151e19602d7f21e0d4971ca31e572be1",
+  "graph": true,
+  "command": [
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/serve.sh",
+    "Meta-Llama-3.1-8B",
+    "kvflow",
+    "--max-running-requests",
+    "32",
+    "--disable-overlap-schedule",
+    "--page-size",
+    "1",
+    "--verified-repeat-tokens",
+    "31",
+    "--verified-repeat-gate",
+    "adaptive",
+    "--verified-repeat-refresh"
+  ],
+  "finqa": [
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "device": 0
+}

@@ -1,0 +1,33 @@
+{
+  "arm": "kvflow-reference",
+  "finqa_lines": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+  ],
+  "elapsed_s": 13.606342696992215,
+  "finish_counts": {
+    "length": 22,
+    "stop": 2
+  },
+  "stop_details": {
+    "{'type': 'stop', 'matched': 128001}": 2
+  },
+  "graph_updates": 24,
+  "graph_seconds": 0.08338236597774085,
+  "prompt_tokens": 8954,
+  "output_tokens": 1465,
+  "requests": 24,
+  "cached_tokens": 5678,
+  "hmm_cache_stats": {},
+  "verified_decode_stats": {
+    "verified_batches": 64,
+    "proposed_tokens": 1603,
+    "extra_tokens": 794,
+    "serial_rechecks": 12,
+    "no_free_slots": 68
+  }
+}

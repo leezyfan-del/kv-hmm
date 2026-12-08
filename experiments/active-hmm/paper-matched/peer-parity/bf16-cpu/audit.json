@@ -1,0 +1,4405 @@
+{
+  "probe_conditions": 18,
+  "probe_sequences": 108,
+  "natural": {
+    "bf16-natural": {
+      "processes": [
+        "01-gpu",
+        "02-kvflow",
+        "03-hmm",
+        "04-hicache"
+      ],
+      "pairs": [
+        {
+          "pair": [
+            "01-gpu",
+            "02-kvflow"
+          ],
+          "counts": {
+            "different_boundary": 28,
+            "differ_at_different_boundary": 6,
+            "same_boundary": 36,
+            "differ_at_same_boundary": 1
+          },
+          "differences": [
+            {
+              "rid": "peer-test-009-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                345
+              ],
+              "first_0based": 23,
+              "tokens": [
+                527,
+                9547
+              ],
+              "common_before": [
+                1432,
+                26955,
+                228,
+                50338,
+                87219,
+                9554,
+                125456,
+                112696,
+                21043,
+                1473,
+                16,
+                13,
+                3639,
+                9547,
+                10383,
+                7362,
+                6864,
+                4704,
+                4336,
+                5380,
+                17,
+                13,
+                3639
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-013-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                345
+              ],
+              "first_0based": 51,
+              "tokens": [
+                32018,
+                59462
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                19000,
+                108320,
+                105310,
+                35330,
+                13646,
+                3922,
+                99941,
+                104133,
+                120987,
+                98580,
+                118911,
+                9554,
+                108900,
+                74770,
+                124116,
+                106189,
+                98184,
+                36818,
+                262,
+                330,
+                3879,
+                794,
+                2330,
+                286,
+                330,
+                105310,
+                35330,
+                98580,
+                9554,
+                113691,
+                50266,
+                233,
+                106078,
+                761,
+                286,
+                330,
+                105310,
+                35330,
+                108305,
+                9554,
+                84844
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-016-reviewing",
+              "role": "reviewing",
+              "cached": [
+                214,
+                214
+              ],
+              "first_0based": 33,
+              "tokens": [
+                102924,
+                107740
+              ],
+              "common_before": [
+                1432,
+                16,
+                13,
+                220,
+                56906,
+                105677,
+                21043,
+                46961,
+                23538,
+                117621,
+                3922,
+                86206,
+                120248,
+                105986,
+                109703,
+                34208,
+                115257,
+                105623,
+                226,
+                9174,
+                17,
+                13,
+                101377,
+                106196,
+                17792,
+                107585,
+                107542,
+                103856,
+                56386,
+                115257,
+                105623,
+                226,
+                105610
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-019-expressing",
+              "role": "expressing",
+              "cached": [
+                353,
+                344
+              ],
+              "first_0based": 1,
+              "tokens": [
+                74694,
+                14196
+              ],
+              "common_before": [
+                1432
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "stop",
+                  "matched": 128001
+                }
+              ],
+              "separate_probe_matches": [
+                [
+                  {
+                    "mode": "one19",
+                    "prime": 353,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        74694,
+                        -2.0744760036468506
+                      ],
+                      [
+                        14196,
+                        -2.1369760036468506
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        74694,
+                        -2.02557373046875
+                      ],
+                      [
+                        14196,
+                        -2.08807373046875
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "one19",
+                    "prime": 353,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        74694,
+                        -2.0744760036468506
+                      ],
+                      [
+                        14196,
+                        -2.1369760036468506
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        74694,
+                        -2.0683393478393555
+                      ],
+                      [
+                        14196,
+                        -2.1308393478393555
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        74694,
+                        -2.0178868770599365
+                      ],
+                      [
+                        14196,
+                        -2.1428868770599365
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  }
+                ],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-022-expressing",
+              "role": "expressing",
+              "cached": [
+                2,
+                344
+              ],
+              "first_0based": 48,
+              "tokens": [
+                927,
+                264
+              ],
+              "common_before": [
+                7300,
+                35,
+                685,
+                596,
+                5652,
+                51534,
+                6020,
+                1934,
+                5039,
+                430,
+                279,
+                2883,
+                596,
+                13254,
+                14264,
+                555,
+                220,
+                508,
+                4,
+                1060,
+                29352,
+                4771,
+                11,
+                16625,
+                555,
+                3831,
+                6650,
+                304,
+                1202,
+                6332,
+                2626,
+                315,
+                2875,
+                8627,
+                2835,
+                2262,
+                13,
+                578,
+                2883,
+                596,
+                1217,
+                2385,
+                1101,
+                8738,
+                311,
+                3139,
+                11,
+                449
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-023-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                345
+              ],
+              "first_0based": 17,
+              "tokens": [
+                125328,
+                102478
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                61075,
+                61826,
+                109806,
+                86206,
+                114706,
+                90541,
+                9554
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-024-planning",
+              "role": "planning",
+              "cached": [
+                345,
+                344
+              ],
+              "first_0based": 40,
+              "tokens": [
+                105226,
+                102778
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                15225,
+                106596,
+                101630,
+                102283,
+                11589,
+                232,
+                5486,
+                104858,
+                104261,
+                34208,
+                127392,
+                60358,
+                23538,
+                9554,
+                122705,
+                50266,
+                233,
+                106078,
+                91495,
+                33764,
+                42246,
+                19000,
+                104696,
+                106246,
+                34208,
+                101772,
+                29391,
+                108320,
+                108900,
+                9554
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            }
+          ]
+        },
+        {
+          "pair": [
+            "01-gpu",
+            "03-hmm"
+          ],
+          "counts": {
+            "different_boundary": 26,
+            "differ_at_different_boundary": 8,
+            "same_boundary": 38,
+            "differ_at_same_boundary": 1
+          },
+          "differences": [
+            {
+              "rid": "peer-test-009-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                345
+              ],
+              "first_0based": 23,
+              "tokens": [
+                527,
+                9547
+              ],
+              "common_before": [
+                1432,
+                26955,
+                228,
+                50338,
+                87219,
+                9554,
+                125456,
+                112696,
+                21043,
+                1473,
+                16,
+                13,
+                3639,
+                9547,
+                10383,
+                7362,
+                6864,
+                4704,
+                4336,
+                5380,
+                17,
+                13,
+                3639
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-013-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                345
+              ],
+              "first_0based": 51,
+              "tokens": [
+                32018,
+                59462
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                19000,
+                108320,
+                105310,
+                35330,
+                13646,
+                3922,
+                99941,
+                104133,
+                120987,
+                98580,
+                118911,
+                9554,
+                108900,
+                74770,
+                124116,
+                106189,
+                98184,
+                36818,
+                262,
+                330,
+                3879,
+                794,
+                2330,
+                286,
+                330,
+                105310,
+                35330,
+                98580,
+                9554,
+                113691,
+                50266,
+                233,
+                106078,
+                761,
+                286,
+                330,
+                105310,
+                35330,
+                108305,
+                9554,
+                84844
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-015-expressing",
+              "role": "expressing",
+              "cached": [
+                344,
+                353
+              ],
+              "first_0based": 2,
+              "tokens": [
+                1432,
+                128001
+              ],
+              "common_before": [
+                1432,
+                74694
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "stop",
+                  "matched": 128001
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                [
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        128001,
+                        -1.1812201738357544
+                      ],
+                      [
+                        1432,
+                        -1.3062201738357544
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        128001,
+                        -1.1898767948150635
+                      ],
+                      [
+                        1432,
+                        -1.3148767948150635
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        128001,
+                        -1.2065688371658325
+                      ],
+                      [
+                        1432,
+                        -1.3315688371658325
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  }
+                ]
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-016-reviewing",
+              "role": "reviewing",
+              "cached": [
+                214,
+                214
+              ],
+              "first_0based": 33,
+              "tokens": [
+                102924,
+                107740
+              ],
+              "common_before": [
+                1432,
+                16,
+                13,
+                220,
+                56906,
+                105677,
+                21043,
+                46961,
+                23538,
+                117621,
+                3922,
+                86206,
+                120248,
+                105986,
+                109703,
+                34208,
+                115257,
+                105623,
+                226,
+                9174,
+                17,
+                13,
+                101377,
+                106196,
+                17792,
+                107585,
+                107542,
+                103856,
+                56386,
+                115257,
+                105623,
+                226,
+                105610
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-018-expressing",
+              "role": "expressing",
+              "cached": [
+                344,
+                353
+              ],
+              "first_0based": 2,
+              "tokens": [
+                19884,
+                4077
+              ],
+              "common_before": [
+                1432,
+                14196
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "stop",
+                  "matched": 128001
+                }
+              ],
+              "separate_probe_matches": [
+                [
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        19884,
+                        -0.6347119808197021
+                      ],
+                      [
+                        4077,
+                        -0.7597119808197021
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        19884,
+                        -0.6349334716796875
+                      ],
+                      [
+                        4077,
+                        -0.7599334716796875
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        19884,
+                        -0.6349340677261353
+                      ],
+                      [
+                        4077,
+                        -0.7599340677261353
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  }
+                ],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-020-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                0
+              ],
+              "first_0based": 38,
+              "tokens": [
+                304,
+                323
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                791,
+                7100,
+                6650,
+                1934,
+                6004,
+                555,
+                279,
+                5165,
+                11050,
+                323,
+                40365,
+                9849,
+                304,
+                279,
+                11999,
+                8502,
+                315,
+                220,
+                2366,
+                18,
+                374,
+                264,
+                16195,
+                6492,
+                315,
+                279,
+                7100,
+                6671
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-022-expressing",
+              "role": "expressing",
+              "cached": [
+                2,
+                344
+              ],
+              "first_0based": 3,
+              "tokens": [
+                596,
+                374
+              ],
+              "common_before": [
+                7300,
+                35,
+                685
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                [
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        374,
+                        -1.393612027168274
+                      ],
+                      [
+                        596,
+                        -1.393612027168274
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        374,
+                        -1.3682749271392822
+                      ],
+                      [
+                        596,
+                        -1.4307749271392822
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        374,
+                        -1.3939412832260132
+                      ],
+                      [
+                        596,
+                        -1.3939412832260132
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        374,
+                        -1.391641616821289
+                      ],
+                      [
+                        596,
+                        -1.391641616821289
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        374,
+                        -1.3942152261734009
+                      ],
+                      [
+                        596,
+                        -1.3942152261734009
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        374,
+                        -1.3837286233901978
+                      ],
+                      [
+                        596,
+                        -1.3837286233901978
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  }
+                ]
+              ]
+            },
+            {
+              "rid": "peer-test-023-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                345
+              ],
+              "first_0based": 17,
+              "tokens": [
+                125328,
+                102478
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                61075,
+                61826,
+                109806,
+                86206,
+                114706,
+                90541,
+                9554
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-024-planning",
+              "role": "planning",
+              "cached": [
+                345,
+                344
+              ],
+              "first_0based": 40,
+              "tokens": [
+                105226,
+                102778
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                15225,
+                106596,
+                101630,
+                102283,
+                11589,
+                232,
+                5486,
+                104858,
+                104261,
+                34208,
+                127392,
+                60358,
+                23538,
+                9554,
+                122705,
+                50266,
+                233,
+                106078,
+                91495,
+                33764,
+                42246,
+                19000,
+                104696,
+                106246,
+                34208,
+                101772,
+                29391,
+                108320,
+                108900,
+                9554
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            }
+          ]
+        },
+        {
+          "pair": [
+            "01-gpu",
+            "04-hicache"
+          ],
+          "counts": {
+            "same_boundary": 33,
+            "different_boundary": 31,
+            "differ_at_different_boundary": 10,
+            "differ_at_same_boundary": 1
+          },
+          "differences": [
+            {
+              "rid": "peer-test-011-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                345
+              ],
+              "first_0based": 10,
+              "tokens": [
+                7979,
+                4438
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-015-expressing",
+              "role": "expressing",
+              "cached": [
+                344,
+                353
+              ],
+              "first_0based": 2,
+              "tokens": [
+                1432,
+                128001
+              ],
+              "common_before": [
+                1432,
+                74694
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "stop",
+                  "matched": 128001
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                [
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        128001,
+                        -1.1812201738357544
+                      ],
+                      [
+                        1432,
+                        -1.3062201738357544
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        128001,
+                        -1.1898767948150635
+                      ],
+                      [
+                        1432,
+                        -1.3148767948150635
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        128001,
+                        -1.2065688371658325
+                      ],
+                      [
+                        1432,
+                        -1.3315688371658325
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  }
+                ]
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-016-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                0
+              ],
+              "first_0based": 13,
+              "tokens": [
+                9293,
+                374
+              ],
+              "common_before": [
+                1432,
+                26955,
+                228,
+                50338,
+                87219,
+                9554,
+                125456,
+                112696,
+                21043,
+                1473,
+                16,
+                13,
+                70289
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-016-reviewing",
+              "role": "reviewing",
+              "cached": [
+                214,
+                214
+              ],
+              "first_0based": 33,
+              "tokens": [
+                102924,
+                107740
+              ],
+              "common_before": [
+                1432,
+                16,
+                13,
+                220,
+                56906,
+                105677,
+                21043,
+                46961,
+                23538,
+                117621,
+                3922,
+                86206,
+                120248,
+                105986,
+                109703,
+                34208,
+                115257,
+                105623,
+                226,
+                9174,
+                17,
+                13,
+                101377,
+                106196,
+                17792,
+                107585,
+                107542,
+                103856,
+                56386,
+                115257,
+                105623,
+                226,
+                105610
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-018-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                345
+              ],
+              "first_0based": 28,
+              "tokens": [
+                106929,
+                127392
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                61075,
+                61826,
+                98739,
+                86206,
+                114706,
+                127392,
+                74318,
+                9554,
+                106929,
+                33052,
+                110553,
+                21043,
+                109425,
+                31968,
+                44416,
+                9554,
+                3922,
+                114706
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-018-expressing",
+              "role": "expressing",
+              "cached": [
+                344,
+                355
+              ],
+              "first_0based": 2,
+              "tokens": [
+                19884,
+                4077
+              ],
+              "common_before": [
+                1432,
+                14196
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "stop",
+                  "matched": 128001
+                }
+              ],
+              "separate_probe_matches": [
+                [
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        19884,
+                        -0.6347119808197021
+                      ],
+                      [
+                        4077,
+                        -0.7597119808197021
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        19884,
+                        -0.6349334716796875
+                      ],
+                      [
+                        4077,
+                        -0.7599334716796875
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        19884,
+                        -0.6349340677261353
+                      ],
+                      [
+                        4077,
+                        -0.7599340677261353
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  }
+                ],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-020-expressing",
+              "role": "expressing",
+              "cached": [
+                344,
+                353
+              ],
+              "first_0based": 1,
+              "tokens": [
+                74694,
+                14196
+              ],
+              "common_before": [
+                1432
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        74694,
+                        -2.2458503246307373
+                      ],
+                      [
+                        14196,
+                        -2.3083503246307373
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        74694,
+                        -2.2394185066223145
+                      ],
+                      [
+                        14196,
+                        -2.3019185066223145
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  }
+                ],
+                [
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        14196,
+                        -2.2523202896118164
+                      ],
+                      [
+                        74694,
+                        -2.2523202896118164
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        14196,
+                        -2.3014168739318848
+                      ],
+                      [
+                        74694,
+                        -2.3014168739318848
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        14196,
+                        -2.2559263706207275
+                      ],
+                      [
+                        74694,
+                        -2.2559263706207275
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  }
+                ]
+              ]
+            },
+            {
+              "rid": "peer-test-021-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                346
+              ],
+              "first_0based": 21,
+              "tokens": [
+                91547,
+                9554
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                61075,
+                61826,
+                109806,
+                86206,
+                114706,
+                26948,
+                9554,
+                110770,
+                105343,
+                27479,
+                110553
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-022-expressing",
+              "role": "expressing",
+              "cached": [
+                2,
+                344
+              ],
+              "first_0based": 3,
+              "tokens": [
+                596,
+                374
+              ],
+              "common_before": [
+                7300,
+                35,
+                685
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                [
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        374,
+                        -1.393612027168274
+                      ],
+                      [
+                        596,
+                        -1.393612027168274
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        374,
+                        -1.3682749271392822
+                      ],
+                      [
+                        596,
+                        -1.4307749271392822
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        374,
+                        -1.3939412832260132
+                      ],
+                      [
+                        596,
+                        -1.3939412832260132
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        374,
+                        -1.391641616821289
+                      ],
+                      [
+                        596,
+                        -1.391641616821289
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        374,
+                        -1.3942152261734009
+                      ],
+                      [
+                        596,
+                        -1.3942152261734009
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        374,
+                        -1.3837286233901978
+                      ],
+                      [
+                        596,
+                        -1.3837286233901978
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  }
+                ]
+              ]
+            },
+            {
+              "rid": "peer-test-024-planning",
+              "role": "planning",
+              "cached": [
+                345,
+                344
+              ],
+              "first_0based": 40,
+              "tokens": [
+                105226,
+                102778
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                15225,
+                106596,
+                101630,
+                102283,
+                11589,
+                232,
+                5486,
+                104858,
+                104261,
+                34208,
+                127392,
+                60358,
+                23538,
+                9554,
+                122705,
+                50266,
+                233,
+                106078,
+                91495,
+                33764,
+                42246,
+                19000,
+                104696,
+                106246,
+                34208,
+                101772,
+                29391,
+                108320,
+                108900,
+                9554
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-024-executing",
+              "role": "executing",
+              "cached": [
+                223,
+                214
+              ],
+              "first_0based": 7,
+              "tokens": [
+                101630,
+                98711
+              ],
+              "common_before": [
+                1432,
+                9411,
+                46055,
+                37046,
+                86206,
+                57668,
+                33764
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            }
+          ]
+        },
+        {
+          "pair": [
+            "02-kvflow",
+            "03-hmm"
+          ],
+          "counts": {
+            "same_boundary": 39,
+            "different_boundary": 25,
+            "differ_at_different_boundary": 4,
+            "differ_at_same_boundary": 1
+          },
+          "differences": [
+            {
+              "rid": "peer-fresh-015-020-015-expressing",
+              "role": "expressing",
+              "cached": [
+                344,
+                353
+              ],
+              "first_0based": 2,
+              "tokens": [
+                1432,
+                128001
+              ],
+              "common_before": [
+                1432,
+                74694
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "stop",
+                  "matched": 128001
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                [
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        128001,
+                        -1.1812201738357544
+                      ],
+                      [
+                        1432,
+                        -1.3062201738357544
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        128001,
+                        -1.1898767948150635
+                      ],
+                      [
+                        1432,
+                        -1.3148767948150635
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        128001,
+                        -1.2065688371658325
+                      ],
+                      [
+                        1432,
+                        -1.3315688371658325
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  }
+                ]
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-018-expressing",
+              "role": "expressing",
+              "cached": [
+                345,
+                353
+              ],
+              "first_0based": 2,
+              "tokens": [
+                19884,
+                4077
+              ],
+              "common_before": [
+                1432,
+                14196
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "stop",
+                  "matched": 128001
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-019-expressing",
+              "role": "expressing",
+              "cached": [
+                344,
+                353
+              ],
+              "first_0based": 1,
+              "tokens": [
+                14196,
+                74694
+              ],
+              "common_before": [
+                1432
+              ],
+              "stop": [
+                {
+                  "type": "stop",
+                  "matched": 128001
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                [
+                  {
+                    "mode": "one19",
+                    "prime": 353,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        74694,
+                        -2.0744760036468506
+                      ],
+                      [
+                        14196,
+                        -2.1369760036468506
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        74694,
+                        -2.02557373046875
+                      ],
+                      [
+                        14196,
+                        -2.08807373046875
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "one19",
+                    "prime": 353,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        74694,
+                        -2.0744760036468506
+                      ],
+                      [
+                        14196,
+                        -2.1369760036468506
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        74694,
+                        -2.0683393478393555
+                      ],
+                      [
+                        14196,
+                        -2.1308393478393555
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        74694,
+                        -2.0178868770599365
+                      ],
+                      [
+                        14196,
+                        -2.1428868770599365
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  }
+                ]
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-020-planning",
+              "role": "planning",
+              "cached": [
+                347,
+                0
+              ],
+              "first_0based": 38,
+              "tokens": [
+                304,
+                323
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                791,
+                7100,
+                6650,
+                1934,
+                6004,
+                555,
+                279,
+                5165,
+                11050,
+                323,
+                40365,
+                9849,
+                304,
+                279,
+                11999,
+                8502,
+                315,
+                220,
+                2366,
+                18,
+                374,
+                264,
+                16195,
+                6492,
+                315,
+                279,
+                7100,
+                6671
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-022-expressing",
+              "role": "expressing",
+              "cached": [
+                344,
+                344
+              ],
+              "first_0based": 3,
+              "tokens": [
+                596,
+                374
+              ],
+              "common_before": [
+                7300,
+                35,
+                685
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                [
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        374,
+                        -1.393612027168274
+                      ],
+                      [
+                        596,
+                        -1.393612027168274
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        374,
+                        -1.3682749271392822
+                      ],
+                      [
+                        596,
+                        -1.4307749271392822
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        374,
+                        -1.3939412832260132
+                      ],
+                      [
+                        596,
+                        -1.3939412832260132
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        374,
+                        -1.391641616821289
+                      ],
+                      [
+                        596,
+                        -1.391641616821289
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        374,
+                        -1.3942152261734009
+                      ],
+                      [
+                        596,
+                        -1.3942152261734009
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        374,
+                        -1.3837286233901978
+                      ],
+                      [
+                        596,
+                        -1.3837286233901978
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "pair": [
+            "02-kvflow",
+            "04-hicache"
+          ],
+          "counts": {
+            "different_boundary": 41,
+            "differ_at_different_boundary": 11,
+            "same_boundary": 23,
+            "differ_at_same_boundary": 2
+          },
+          "differences": [
+            {
+              "rid": "peer-test-009-planning",
+              "role": "planning",
+              "cached": [
+                345,
+                344
+              ],
+              "first_0based": 23,
+              "tokens": [
+                9547,
+                527
+              ],
+              "common_before": [
+                1432,
+                26955,
+                228,
+                50338,
+                87219,
+                9554,
+                125456,
+                112696,
+                21043,
+                1473,
+                16,
+                13,
+                3639,
+                9547,
+                10383,
+                7362,
+                6864,
+                4704,
+                4336,
+                5380,
+                17,
+                13,
+                3639
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-011-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                345
+              ],
+              "first_0based": 10,
+              "tokens": [
+                7979,
+                4438
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-013-planning",
+              "role": "planning",
+              "cached": [
+                345,
+                344
+              ],
+              "first_0based": 51,
+              "tokens": [
+                59462,
+                32018
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                19000,
+                108320,
+                105310,
+                35330,
+                13646,
+                3922,
+                99941,
+                104133,
+                120987,
+                98580,
+                118911,
+                9554,
+                108900,
+                74770,
+                124116,
+                106189,
+                98184,
+                36818,
+                262,
+                330,
+                3879,
+                794,
+                2330,
+                286,
+                330,
+                105310,
+                35330,
+                98580,
+                9554,
+                113691,
+                50266,
+                233,
+                106078,
+                761,
+                286,
+                330,
+                105310,
+                35330,
+                108305,
+                9554,
+                84844
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-015-expressing",
+              "role": "expressing",
+              "cached": [
+                344,
+                353
+              ],
+              "first_0based": 2,
+              "tokens": [
+                1432,
+                128001
+              ],
+              "common_before": [
+                1432,
+                74694
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "stop",
+                  "matched": 128001
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                [
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        128001,
+                        -1.1812201738357544
+                      ],
+                      [
+                        1432,
+                        -1.3062201738357544
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        128001,
+                        -1.1898767948150635
+                      ],
+                      [
+                        1432,
+                        -1.3148767948150635
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        128001,
+                        -1.2065688371658325
+                      ],
+                      [
+                        1432,
+                        -1.3315688371658325
+                      ]
+                    ],
+                    "margin": 0.125,
+                    "chosen_minus_other": 0.125
+                  }
+                ]
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-016-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                0
+              ],
+              "first_0based": 13,
+              "tokens": [
+                9293,
+                374
+              ],
+              "common_before": [
+                1432,
+                26955,
+                228,
+                50338,
+                87219,
+                9554,
+                125456,
+                112696,
+                21043,
+                1473,
+                16,
+                13,
+                70289
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-018-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                345
+              ],
+              "first_0based": 28,
+              "tokens": [
+                106929,
+                127392
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                61075,
+                61826,
+                98739,
+                86206,
+                114706,
+                127392,
+                74318,
+                9554,
+                106929,
+                33052,
+                110553,
+                21043,
+                109425,
+                31968,
+                44416,
+                9554,
+                3922,
+                114706
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-018-expressing",
+              "role": "expressing",
+              "cached": [
+                345,
+                355
+              ],
+              "first_0based": 2,
+              "tokens": [
+                19884,
+                4077
+              ],
+              "common_before": [
+                1432,
+                14196
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "stop",
+                  "matched": 128001
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-019-expressing",
+              "role": "expressing",
+              "cached": [
+                344,
+                344
+              ],
+              "first_0based": 1,
+              "tokens": [
+                14196,
+                74694
+              ],
+              "common_before": [
+                1432
+              ],
+              "stop": [
+                {
+                  "type": "stop",
+                  "matched": 128001
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                [
+                  {
+                    "mode": "one19",
+                    "prime": 344,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        74694,
+                        -2.0340051651000977
+                      ],
+                      [
+                        14196,
+                        -2.0965051651000977
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        74694,
+                        -2.075448751449585
+                      ],
+                      [
+                        14196,
+                        -2.137948751449585
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "one19",
+                    "prime": 344,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        74694,
+                        -2.0340051651000977
+                      ],
+                      [
+                        14196,
+                        -2.0965051651000977
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        74694,
+                        -2.075998306274414
+                      ],
+                      [
+                        14196,
+                        -2.138498306274414
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  }
+                ]
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-020-expressing",
+              "role": "expressing",
+              "cached": [
+                344,
+                353
+              ],
+              "first_0based": 1,
+              "tokens": [
+                74694,
+                14196
+              ],
+              "common_before": [
+                1432
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        74694,
+                        -2.2458503246307373
+                      ],
+                      [
+                        14196,
+                        -2.3083503246307373
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        74694,
+                        -2.2394185066223145
+                      ],
+                      [
+                        14196,
+                        -2.3019185066223145
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  }
+                ],
+                [
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        14196,
+                        -2.2523202896118164
+                      ],
+                      [
+                        74694,
+                        -2.2523202896118164
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        14196,
+                        -2.3014168739318848
+                      ],
+                      [
+                        74694,
+                        -2.3014168739318848
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        14196,
+                        -2.2559263706207275
+                      ],
+                      [
+                        74694,
+                        -2.2559263706207275
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  }
+                ]
+              ]
+            },
+            {
+              "rid": "peer-test-021-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                346
+              ],
+              "first_0based": 21,
+              "tokens": [
+                91547,
+                9554
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                61075,
+                61826,
+                109806,
+                86206,
+                114706,
+                26948,
+                9554,
+                110770,
+                105343,
+                27479,
+                110553
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-022-expressing",
+              "role": "expressing",
+              "cached": [
+                344,
+                344
+              ],
+              "first_0based": 3,
+              "tokens": [
+                596,
+                374
+              ],
+              "common_before": [
+                7300,
+                35,
+                685
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                [
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        374,
+                        -1.393612027168274
+                      ],
+                      [
+                        596,
+                        -1.393612027168274
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        374,
+                        -1.3682749271392822
+                      ],
+                      [
+                        596,
+                        -1.4307749271392822
+                      ]
+                    ],
+                    "margin": 0.0625,
+                    "chosen_minus_other": 0.0625
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        374,
+                        -1.3939412832260132
+                      ],
+                      [
+                        596,
+                        -1.3939412832260132
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        374,
+                        -1.391641616821289
+                      ],
+                      [
+                        596,
+                        -1.391641616821289
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 344,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        374,
+                        -1.3942152261734009
+                      ],
+                      [
+                        596,
+                        -1.3942152261734009
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        374,
+                        -1.3837286233901978
+                      ],
+                      [
+                        596,
+                        -1.3837286233901978
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  }
+                ]
+              ]
+            },
+            {
+              "rid": "peer-test-023-planning",
+              "role": "planning",
+              "cached": [
+                345,
+                344
+              ],
+              "first_0based": 17,
+              "tokens": [
+                102478,
+                125328
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                61075,
+                61826,
+                109806,
+                86206,
+                114706,
+                90541,
+                9554
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-024-executing",
+              "role": "executing",
+              "cached": [
+                223,
+                214
+              ],
+              "first_0based": 7,
+              "tokens": [
+                101630,
+                98711
+              ],
+              "common_before": [
+                1432,
+                9411,
+                46055,
+                37046,
+                86206,
+                57668,
+                33764
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            }
+          ]
+        },
+        {
+          "pair": [
+            "03-hmm",
+            "04-hicache"
+          ],
+          "counts": {
+            "different_boundary": 36,
+            "differ_at_different_boundary": 10,
+            "same_boundary": 28
+          },
+          "differences": [
+            {
+              "rid": "peer-test-009-planning",
+              "role": "planning",
+              "cached": [
+                345,
+                344
+              ],
+              "first_0based": 23,
+              "tokens": [
+                9547,
+                527
+              ],
+              "common_before": [
+                1432,
+                26955,
+                228,
+                50338,
+                87219,
+                9554,
+                125456,
+                112696,
+                21043,
+                1473,
+                16,
+                13,
+                3639,
+                9547,
+                10383,
+                7362,
+                6864,
+                4704,
+                4336,
+                5380,
+                17,
+                13,
+                3639
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-011-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                345
+              ],
+              "first_0based": 10,
+              "tokens": [
+                7979,
+                4438
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-013-planning",
+              "role": "planning",
+              "cached": [
+                345,
+                344
+              ],
+              "first_0based": 51,
+              "tokens": [
+                59462,
+                32018
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                19000,
+                108320,
+                105310,
+                35330,
+                13646,
+                3922,
+                99941,
+                104133,
+                120987,
+                98580,
+                118911,
+                9554,
+                108900,
+                74770,
+                124116,
+                106189,
+                98184,
+                36818,
+                262,
+                330,
+                3879,
+                794,
+                2330,
+                286,
+                330,
+                105310,
+                35330,
+                98580,
+                9554,
+                113691,
+                50266,
+                233,
+                106078,
+                761,
+                286,
+                330,
+                105310,
+                35330,
+                108305,
+                9554,
+                84844
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-016-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                0
+              ],
+              "first_0based": 13,
+              "tokens": [
+                9293,
+                374
+              ],
+              "common_before": [
+                1432,
+                26955,
+                228,
+                50338,
+                87219,
+                9554,
+                125456,
+                112696,
+                21043,
+                1473,
+                16,
+                13,
+                70289
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-018-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                345
+              ],
+              "first_0based": 28,
+              "tokens": [
+                106929,
+                127392
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                61075,
+                61826,
+                98739,
+                86206,
+                114706,
+                127392,
+                74318,
+                9554,
+                106929,
+                33052,
+                110553,
+                21043,
+                109425,
+                31968,
+                44416,
+                9554,
+                3922,
+                114706
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-020-planning",
+              "role": "planning",
+              "cached": [
+                0,
+                344
+              ],
+              "first_0based": 38,
+              "tokens": [
+                323,
+                304
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                791,
+                7100,
+                6650,
+                1934,
+                6004,
+                555,
+                279,
+                5165,
+                11050,
+                323,
+                40365,
+                9849,
+                304,
+                279,
+                11999,
+                8502,
+                315,
+                220,
+                2366,
+                18,
+                374,
+                264,
+                16195,
+                6492,
+                315,
+                279,
+                7100,
+                6671
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-fresh-015-020-020-expressing",
+              "role": "expressing",
+              "cached": [
+                2,
+                353
+              ],
+              "first_0based": 1,
+              "tokens": [
+                74694,
+                14196
+              ],
+              "common_before": [
+                1432
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                [
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        14196,
+                        -2.2523202896118164
+                      ],
+                      [
+                        74694,
+                        -2.2523202896118164
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 353,
+                    "repeat": 0,
+                    "top2": [
+                      [
+                        14196,
+                        -2.3014168739318848
+                      ],
+                      [
+                        74694,
+                        -2.3014168739318848
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  },
+                  {
+                    "mode": "stage16",
+                    "prime": 0,
+                    "repeat": 1,
+                    "top2": [
+                      [
+                        14196,
+                        -2.2559263706207275
+                      ],
+                      [
+                        74694,
+                        -2.2559263706207275
+                      ]
+                    ],
+                    "margin": 0.0,
+                    "chosen_minus_other": 0.0
+                  }
+                ]
+              ]
+            },
+            {
+              "rid": "peer-test-021-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                346
+              ],
+              "first_0based": 21,
+              "tokens": [
+                91547,
+                9554
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                61075,
+                61826,
+                109806,
+                86206,
+                114706,
+                26948,
+                9554,
+                110770,
+                105343,
+                27479,
+                110553
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-023-planning",
+              "role": "planning",
+              "cached": [
+                345,
+                344
+              ],
+              "first_0based": 17,
+              "tokens": [
+                102478,
+                125328
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                61075,
+                61826,
+                109806,
+                86206,
+                114706,
+                90541,
+                9554
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            },
+            {
+              "rid": "peer-test-024-executing",
+              "role": "executing",
+              "cached": [
+                223,
+                214
+              ],
+              "first_0based": 7,
+              "tokens": [
+                101630,
+                98711
+              ],
+              "common_before": [
+                1432,
+                9411,
+                46055,
+                37046,
+                86206,
+                57668,
+                33764
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ],
+              "separate_probe_matches": [
+                [],
+                []
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "fp16-default": {
+      "processes": [
+        "01-kvflow",
+        "02-hmm"
+      ],
+      "pairs": [
+        {
+          "pair": [
+            "01-kvflow",
+            "02-hmm"
+          ],
+          "counts": {
+            "same_boundary": 47,
+            "different_boundary": 17,
+            "differ_at_different_boundary": 1
+          },
+          "differences": [
+            {
+              "rid": "peer-test-012-planning",
+              "role": "planning",
+              "cached": [
+                347,
+                345
+              ],
+              "first_0based": 12,
+              "tokens": [
+                109806,
+                98739
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                61075,
+                61826
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "fp16-static": {
+      "processes": [
+        "01-kvflow",
+        "02-hmm"
+      ],
+      "pairs": [
+        {
+          "pair": [
+            "01-kvflow",
+            "02-hmm"
+          ],
+          "counts": {
+            "different_boundary": 25,
+            "same_boundary": 39,
+            "differ_at_different_boundary": 1
+          },
+          "differences": [
+            {
+              "rid": "peer-test-023-planning",
+              "role": "planning",
+              "cached": [
+                345,
+                0
+              ],
+              "first_0based": 10,
+              "tokens": [
+                90541,
+                61075
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "fp16-static-warm": {
+      "processes": [
+        "01-kvflow",
+        "02-hmm",
+        "03-hmm",
+        "04-kvflow"
+      ],
+      "pairs": [
+        {
+          "pair": [
+            "01-kvflow",
+            "02-hmm"
+          ],
+          "counts": {
+            "different_boundary": 32,
+            "same_boundary": 32
+          },
+          "differences": []
+        },
+        {
+          "pair": [
+            "01-kvflow",
+            "03-hmm"
+          ],
+          "counts": {
+            "different_boundary": 27,
+            "same_boundary": 37,
+            "differ_at_different_boundary": 2
+          },
+          "differences": [
+            {
+              "rid": "peer-test-012-planning",
+              "role": "planning",
+              "cached": [
+                345,
+                344
+              ],
+              "first_0based": 12,
+              "tokens": [
+                109806,
+                98739
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                61075,
+                61826
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ]
+            },
+            {
+              "rid": "peer-test-022-expressing",
+              "role": "expressing",
+              "cached": [
+                342,
+                344
+              ],
+              "first_0based": 40,
+              "tokens": [
+                13254,
+                1217
+              ],
+              "common_before": [
+                7300,
+                35,
+                685,
+                596,
+                5652,
+                51534,
+                6020,
+                1934,
+                5039,
+                430,
+                279,
+                2883,
+                596,
+                13254,
+                14264,
+                555,
+                220,
+                508,
+                4,
+                1060,
+                29352,
+                4771,
+                11,
+                16625,
+                555,
+                3831,
+                6650,
+                304,
+                1202,
+                6332,
+                2626,
+                315,
+                2875,
+                8627,
+                2835,
+                2262,
+                13,
+                578,
+                2883,
+                596
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "pair": [
+            "01-kvflow",
+            "04-kvflow"
+          ],
+          "counts": {
+            "same_boundary": 45,
+            "different_boundary": 19
+          },
+          "differences": []
+        },
+        {
+          "pair": [
+            "02-hmm",
+            "03-hmm"
+          ],
+          "counts": {
+            "same_boundary": 41,
+            "different_boundary": 23,
+            "differ_at_different_boundary": 1,
+            "differ_at_same_boundary": 1
+          },
+          "differences": [
+            {
+              "rid": "peer-test-012-planning",
+              "role": "planning",
+              "cached": [
+                345,
+                344
+              ],
+              "first_0based": 12,
+              "tokens": [
+                109806,
+                98739
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                61075,
+                61826
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ]
+            },
+            {
+              "rid": "peer-test-022-expressing",
+              "role": "expressing",
+              "cached": [
+                344,
+                344
+              ],
+              "first_0based": 40,
+              "tokens": [
+                13254,
+                1217
+              ],
+              "common_before": [
+                7300,
+                35,
+                685,
+                596,
+                5652,
+                51534,
+                6020,
+                1934,
+                5039,
+                430,
+                279,
+                2883,
+                596,
+                13254,
+                14264,
+                555,
+                220,
+                508,
+                4,
+                1060,
+                29352,
+                4771,
+                11,
+                16625,
+                555,
+                3831,
+                6650,
+                304,
+                1202,
+                6332,
+                2626,
+                315,
+                2875,
+                8627,
+                2835,
+                2262,
+                13,
+                578,
+                2883,
+                596
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "pair": [
+            "02-hmm",
+            "04-kvflow"
+          ],
+          "counts": {
+            "different_boundary": 30,
+            "same_boundary": 34
+          },
+          "differences": []
+        },
+        {
+          "pair": [
+            "03-hmm",
+            "04-kvflow"
+          ],
+          "counts": {
+            "different_boundary": 27,
+            "same_boundary": 37,
+            "differ_at_different_boundary": 1,
+            "differ_at_same_boundary": 1
+          },
+          "differences": [
+            {
+              "rid": "peer-test-012-planning",
+              "role": "planning",
+              "cached": [
+                344,
+                345
+              ],
+              "first_0based": 12,
+              "tokens": [
+                98739,
+                109806
+              ],
+              "common_before": [
+                1432,
+                74694,
+                2285,
+                198,
+                517,
+                262,
+                330,
+                61665,
+                794,
+                330,
+                61075,
+                61826
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ]
+            },
+            {
+              "rid": "peer-test-022-expressing",
+              "role": "expressing",
+              "cached": [
+                344,
+                344
+              ],
+              "first_0based": 40,
+              "tokens": [
+                1217,
+                13254
+              ],
+              "common_before": [
+                7300,
+                35,
+                685,
+                596,
+                5652,
+                51534,
+                6020,
+                1934,
+                5039,
+                430,
+                279,
+                2883,
+                596,
+                13254,
+                14264,
+                555,
+                220,
+                508,
+                4,
+                1060,
+                29352,
+                4771,
+                11,
+                16625,
+                555,
+                3831,
+                6650,
+                304,
+                1202,
+                6332,
+                2626,
+                315,
+                2875,
+                8627,
+                2835,
+                2262,
+                13,
+                578,
+                2883,
+                596
+              ],
+              "stop": [
+                {
+                  "type": "length",
+                  "length": 64
+                },
+                {
+                  "type": "length",
+                  "length": 64
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

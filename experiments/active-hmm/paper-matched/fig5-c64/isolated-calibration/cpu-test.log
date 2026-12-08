@@ -1,0 +1,4 @@
+kvflow 1.0 1.0 16
+hmm 1.0 1.0 16
+gpu 1.0 1.0 16
+All 3 CPU-only mock arms observed only the identical prewarm order and round 1. No HTTP, GPU or trained model created.

@@ -1,0 +1,31 @@
+{
+  "commit": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+  "graph": false,
+  "command": [
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/serve.sh",
+    "Meta-Llama-3.1-8B",
+    "kvflow",
+    "--max-running-requests",
+    "32",
+    "--disable-overlap-schedule",
+    "--page-size",
+    "1",
+    "--hmm-cache-model",
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/peer/peer-agent.json",
+    "--hmm-cache-prefix-lookahead",
+    "--verified-repeat-tokens",
+    "63",
+    "--verified-repeat-gate",
+    "adaptive",
+    "--verified-repeat-refresh"
+  ],
+  "finqa": [
+    87,
+    88,
+    89,
+    90,
+    91,
+    92
+  ],
+  "device": 1
+}

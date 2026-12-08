@@ -1,0 +1,15 @@
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+...<frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+<frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/pp3-verified/source/python/sglang/srt/layers/quantization/awq.py:59: UserWarning: Only CUDA and HIP support AWQ currently.
+  warnings.warn(f"Only CUDA and HIP support AWQ currently.")
+W1208 18:43:59.102000 219085 torch/utils/cpp_extension.py:118] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+W1208 18:43:59.103000 219085 torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1208 18:43:59.103000 219085 torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+.
+----------------------------------------------------------------------
+Ran 4 tests in 5.172s
+
+OK
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

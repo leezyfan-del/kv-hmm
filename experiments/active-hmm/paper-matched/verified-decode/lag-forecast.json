@@ -1,0 +1,21 @@
+{
+  "input_jsonl_sha256": "4af6bb96b634ff43019e7210b180dd3935c5ac85f29ff33b34de0d026bb1c373",
+  "output_archive_sha256": "971e99394573ea536e6a1d1b2384f5b4f38c5f41925077dfd7d37ca35b3446aa",
+  "requests": 100,
+  "width": 31,
+  "reference": {
+    "ideal_target_calls": 1469,
+    "matching_draft_tokens": 24031,
+    "lag_blocks": 0,
+    "reference_blocks": 800,
+    "unit_cost_ratio": 17.358747447243022
+  },
+  "adaptive": {
+    "ideal_target_calls": 1462,
+    "matching_draft_tokens": 24038,
+    "lag_blocks": 745,
+    "reference_blocks": 56,
+    "unit_cost_ratio": 17.441860465116278
+  },
+  "interpretation": "Causal agreement under unit target-pass cost. Omits numeric rejection, KV capacity and wall time."
+}

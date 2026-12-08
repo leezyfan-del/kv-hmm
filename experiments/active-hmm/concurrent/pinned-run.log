@@ -1,0 +1,392 @@
+{"cohort": "heldout-concurrent-v1", "profile": "branch", "concurrency": 2, "instances": 4, "requests": 40, "req_s": 8.364440681245568, "elapsed_s": 4.782148804006283, "output_tokens_s": 66.91552544996455, "cached_tokens": 20480, "steps_with_full_prefix_cached": 40, "prompt_tokens": 21760, "graph_updates": 0, "two_request_waves": 18, "overlapping_waves": 18, "ttft_p50_ms": 67.64568200014764, "ttft_p95_ms": 107.30925199459307, "e2e_p50_ms": 208.6935990009806, "e2e_p95_ms": 238.51662199012935, "step_ttft_p50_ms": 68.90778850356583, "step_ttft_p95_ms": 108.7177419976797, "step_p50_ms": 208.9027405017987, "step_p95_ms": 238.7357799889287}
+{"cohort": "heldout-concurrent-v1", "profile": "branch", "concurrency": 2, "instances": 4, "requests": 40, "req_s": 8.254602203224236, "elapsed_s": 4.845781664000242, "output_tokens_s": 66.03681762579389, "cached_tokens": 20480, "steps_with_full_prefix_cached": 40, "prompt_tokens": 21760, "graph_updates": 0, "two_request_waves": 18, "overlapping_waves": 18, "ttft_p50_ms": 67.99062000209233, "ttft_p95_ms": 109.8178980028024, "e2e_p50_ms": 212.86151000094833, "e2e_p95_ms": 244.29911100014579, "step_ttft_p50_ms": 68.20316150697181, "step_ttft_p95_ms": 111.25564700341783, "step_p50_ms": 213.12171399767976, "step_p95_ms": 245.7184129889356}
+{"cohort": "heldout-concurrent-v1", "profile": "branch", "concurrency": 2, "instances": 4, "requests": 40, "req_s": 8.353305158393956, "elapsed_s": 4.788523733004695, "output_tokens_s": 66.82644126715165, "cached_tokens": 20480, "steps_with_full_prefix_cached": 40, "prompt_tokens": 21760, "graph_updates": 22, "two_request_waves": 18, "overlapping_waves": 18, "ttft_p50_ms": 74.75493799574906, "ttft_p95_ms": 103.4615390090039, "e2e_p50_ms": 206.57298050355166, "e2e_p95_ms": 230.1504820061382, "step_ttft_p50_ms": 78.83669699367601, "step_ttft_p95_ms": 109.11159501119982, "step_p50_ms": 210.5346739917877, "step_p95_ms": 235.40888499701396}
+{
+  "equal_requests_finish_reasons_and_budgets": true,
+  "equal_output_ids": false,
+  "strict_comparison_error": "1 requests differ; see /root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/concurrent/02-hmm/comparison-mismatches.json",
+  "measured_metrics_per_run": {
+    "01-kvflow": {
+      "cohort": "heldout-concurrent-v1",
+      "profile": "branch",
+      "concurrency": 2,
+      "instances": 4,
+      "requests": 40,
+      "req_s": 8.581887604733689,
+      "elapsed_s": 4.6609792439994635,
+      "output_tokens_s": 68.65510083786951,
+      "cached_tokens": 20480,
+      "steps_with_full_prefix_cached": 40,
+      "prompt_tokens": 21760,
+      "graph_updates": 22,
+      "two_request_waves": 18,
+      "overlapping_waves": 18,
+      "ttft_p50_ms": 69.7671835005167,
+      "ttft_p95_ms": 100.04223498981446,
+      "e2e_p50_ms": 201.69459249882493,
+      "e2e_p95_ms": 225.74199899099767,
+      "step_ttft_p50_ms": 73.42013398738345,
+      "step_ttft_p95_ms": 104.23580399947241,
+      "step_p50_ms": 204.76105051056948,
+      "step_p95_ms": 229.96843500004616,
+      "graph_mean_ms": 2.8481292286993596,
+      "batched_prefills": 6,
+      "prefills_alongside_running": 12
+    },
+    "02-hmm": {
+      "cohort": "heldout-concurrent-v1",
+      "profile": "branch",
+      "concurrency": 2,
+      "instances": 4,
+      "requests": 40,
+      "req_s": 8.364440681245568,
+      "elapsed_s": 4.782148804006283,
+      "output_tokens_s": 66.91552544996455,
+      "cached_tokens": 20480,
+      "steps_with_full_prefix_cached": 40,
+      "prompt_tokens": 21760,
+      "graph_updates": 0,
+      "two_request_waves": 18,
+      "overlapping_waves": 18,
+      "ttft_p50_ms": 67.64568200014764,
+      "ttft_p95_ms": 107.30925199459307,
+      "e2e_p50_ms": 208.6935990009806,
+      "e2e_p95_ms": 238.51662199012935,
+      "step_ttft_p50_ms": 68.90778850356583,
+      "step_ttft_p95_ms": 108.7177419976797,
+      "step_p50_ms": 208.9027405017987,
+      "step_p95_ms": 238.7357799889287,
+      "graph_mean_ms": 0.0,
+      "batched_prefills": 0,
+      "prefills_alongside_running": 18
+    },
+    "03-hmm": {
+      "cohort": "heldout-concurrent-v1",
+      "profile": "branch",
+      "concurrency": 2,
+      "instances": 4,
+      "requests": 40,
+      "req_s": 8.254602203224236,
+      "elapsed_s": 4.845781664000242,
+      "output_tokens_s": 66.03681762579389,
+      "cached_tokens": 20480,
+      "steps_with_full_prefix_cached": 40,
+      "prompt_tokens": 21760,
+      "graph_updates": 0,
+      "two_request_waves": 18,
+      "overlapping_waves": 18,
+      "ttft_p50_ms": 67.99062000209233,
+      "ttft_p95_ms": 109.8178980028024,
+      "e2e_p50_ms": 212.86151000094833,
+      "e2e_p95_ms": 244.29911100014579,
+      "step_ttft_p50_ms": 68.20316150697181,
+      "step_ttft_p95_ms": 111.25564700341783,
+      "step_p50_ms": 213.12171399767976,
+      "step_p95_ms": 245.7184129889356,
+      "graph_mean_ms": 0.0,
+      "batched_prefills": 0,
+      "prefills_alongside_running": 18
+    },
+    "04-kvflow": {
+      "cohort": "heldout-concurrent-v1",
+      "profile": "branch",
+      "concurrency": 2,
+      "instances": 4,
+      "requests": 40,
+      "req_s": 8.353305158393956,
+      "elapsed_s": 4.788523733004695,
+      "output_tokens_s": 66.82644126715165,
+      "cached_tokens": 20480,
+      "steps_with_full_prefix_cached": 40,
+      "prompt_tokens": 21760,
+      "graph_updates": 22,
+      "two_request_waves": 18,
+      "overlapping_waves": 18,
+      "ttft_p50_ms": 74.75493799574906,
+      "ttft_p95_ms": 103.4615390090039,
+      "e2e_p50_ms": 206.57298050355166,
+      "e2e_p95_ms": 230.1504820061382,
+      "step_ttft_p50_ms": 78.83669699367601,
+      "step_ttft_p95_ms": 109.11159501119982,
+      "step_p50_ms": 210.5346739917877,
+      "step_p95_ms": 235.40888499701396,
+      "graph_mean_ms": 3.4426107701041144,
+      "batched_prefills": 5,
+      "prefills_alongside_running": 13
+    }
+  },
+  "pairwise_token_comparisons": [
+    {
+      "left": "01-kvflow",
+      "right": "02-hmm",
+      "output_mismatch_count": 1,
+      "examples": [
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "left": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ],
+          "right": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ]
+        }
+      ]
+    },
+    {
+      "left": "01-kvflow",
+      "right": "03-hmm",
+      "output_mismatch_count": 2,
+      "examples": [
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "left": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ],
+          "right": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ]
+        },
+        {
+          "rid": "branch-heldout-concurrent-v1-0-4",
+          "left": [
+            291,
+            220,
+            16,
+            13,
+            15,
+            13,
+            15,
+            13
+          ],
+          "right": [
+            291,
+            220,
+            197,
+            322,
+            197,
+            197,
+            322,
+            197
+          ]
+        }
+      ]
+    },
+    {
+      "left": "01-kvflow",
+      "right": "04-kvflow",
+      "output_mismatch_count": 1,
+      "examples": [
+        {
+          "rid": "branch-heldout-concurrent-v1-1-0",
+          "left": [
+            15,
+            12,
+            16,
+            13,
+            15,
+            13,
+            15,
+            13
+          ],
+          "right": [
+            15,
+            12,
+            15,
+            13,
+            15,
+            13,
+            15,
+            13
+          ]
+        }
+      ]
+    },
+    {
+      "left": "02-hmm",
+      "right": "03-hmm",
+      "output_mismatch_count": 1,
+      "examples": [
+        {
+          "rid": "branch-heldout-concurrent-v1-0-4",
+          "left": [
+            291,
+            220,
+            16,
+            13,
+            15,
+            13,
+            15,
+            13
+          ],
+          "right": [
+            291,
+            220,
+            197,
+            322,
+            197,
+            197,
+            322,
+            197
+          ]
+        }
+      ]
+    },
+    {
+      "left": "02-hmm",
+      "right": "04-kvflow",
+      "output_mismatch_count": 2,
+      "examples": [
+        {
+          "rid": "branch-heldout-concurrent-v1-1-0",
+          "left": [
+            15,
+            12,
+            16,
+            13,
+            15,
+            13,
+            15,
+            13
+          ],
+          "right": [
+            15,
+            12,
+            15,
+            13,
+            15,
+            13,
+            15,
+            13
+          ]
+        },
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "left": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ],
+          "right": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ]
+        }
+      ]
+    },
+    {
+      "left": "03-hmm",
+      "right": "04-kvflow",
+      "output_mismatch_count": 3,
+      "examples": [
+        {
+          "rid": "branch-heldout-concurrent-v1-1-0",
+          "left": [
+            15,
+            12,
+            16,
+            13,
+            15,
+            13,
+            15,
+            13
+          ],
+          "right": [
+            15,
+            12,
+            15,
+            13,
+            15,
+            13,
+            15,
+            13
+          ]
+        },
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "left": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ],
+          "right": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ]
+        },
+        {
+          "rid": "branch-heldout-concurrent-v1-0-4",
+          "left": [
+            291,
+            220,
+            197,
+            322,
+            197,
+            197,
+            322,
+            197
+          ],
+          "right": [
+            291,
+            220,
+            16,
+            13,
+            15,
+            13,
+            15,
+            13
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "server_mode": "gpu",
+  "batch_workflow_steps": {
+    "A": [
+      1,
+      2
+    ],
+    "B": [
+      1,
+      2
+    ]
+  },
+  "native_reopen_steps": [
+    1,
+    2,
+    1,
+    2
+  ],
+  "distinct_native_generations": 2,
+  "http_observations": 8,
+  "posterior_rows": 8
+}

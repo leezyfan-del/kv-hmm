@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/pressure-repair/flush_probe.py", line 36, in <module>
+    runner.serve_one(args,'kvflow',Path(__file__).resolve().parent/'flush-native')
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/run_active_hmm.py", line 125, in serve_one
+    audit_transfers(out)
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/run_active_hmm.py", line 129, in audit_transfers
+    begin, end = json.loads((out/'client/measured-log-range.json').read_text())
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/environment/python/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/environment/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/pressure-repair/flush-native/client/measured-log-range.json'

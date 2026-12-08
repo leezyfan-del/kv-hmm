@@ -1,0 +1,39 @@
+{
+  "order": [
+    "hmm-period-refresh",
+    "gpu",
+    "kvflow"
+  ],
+  "cohort": "long-b1-reverse",
+  "expected_outputs_per_arm": 25600,
+  "device": 1,
+  "device_uuid": "GPU-17feba9c-90d4-ef38-f190-bb8f18af47ba",
+  "historical_requests_sha256": {
+    "hmm-period": "a4620204835f0cdb94bf282ee9ed664ca30580c11c77e1028933c29db74fc745",
+    "hmm-period-refresh": "04c089b48833cdd6e6fb893b683bfe1af0ec5a5bc35a3c926a9a104f081704a8",
+    "hmm-verify": "7c9c426232558f44974546a413effd37d831edd14242534b3e00becc15257b65",
+    "kvflow": "971e99394573ea536e6a1d1b2384f5b4f38c5f41925077dfd7d37ca35b3446aa",
+    "kvflow-period": "ef12005323724adaa2241429327aac9c4e24141cba7c84c1b9fc3464bad4b663",
+    "kvflow-period-refresh": "b04737078c260de35685f3d4bf210a620d219a38ee7f65e11bb12c2014372dcb"
+  },
+  "source_gzip_sha256": "078e01c5283d8c4171777cbacc534bd5f0de93dd5cee1acdc82e1e276e1dc11a",
+  "fixed_repair_commits": {
+    "kvflow-ab-baseline": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+    "kvflow-hmm-verify-repair": "470096a35f17d95c05226f8639e34b2efd27e05f"
+  },
+  "reference_template_model_sha256": "cc43628969cdb13bca5f5fab35d6ee663e724a307ab56dff58e971df1a934cd4",
+  "expected_gpu_slots": 13920,
+  "hierarchical_host_decimal_gb": 12,
+  "file_rounds": 10,
+  "requests_per_arm": 100,
+  "warmups_per_role": 2,
+  "width": 31,
+  "model": "Meta-Llama-3.1-8B BF16",
+  "sampling": "greedy, ignore EOS, max_new_tokens=256",
+  "main_metric": "Total wall time of the ten serial 10-stage workflows; includes graph HTTP on the graph arm, excludes fixed-prefix warmup and server initialization.",
+  "controls": "Eager, disabled overlap schedule, FlashInfer decode, Triton prefill, common GPU KV budget, backend max_running_requests=32, one HTTP generation in flight; GPU-only has no CPU hierarchy.",
+  "comparison": "Report fresh three-way GPU-only-normalized latency, fresh matched HMM over graph; compare historical and fresh graph/HMM ratios separately. Retain both old unrefreshed output mismatches.",
+  "hardware_monitor": "Sample physical GPU1 only via NVML from driver, approximately every second, recording actual UUID, SM and memory clocks, temperature, power, GPU use, host CPU PSI. Approximate timed window is after requests.jsonl creation and before summary.json, bounded by sampling interval.",
+  "output_gate": "Directly compare every one of 100 request identities, ordered role, exact source prompt SHA-256, finish reason and all 256 output IDs for each pair; report discrepancies.",
+  "per_cell_repetitions": "fresh 1 process each; combined with first cohort 2 for original/refresh-HMM and 1 for GPU-only and remaining original cells."
+}

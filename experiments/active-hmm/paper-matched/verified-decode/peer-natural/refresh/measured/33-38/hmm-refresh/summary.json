@@ -1,0 +1,41 @@
+{
+  "arm": "hmm-reference",
+  "finqa_lines": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ],
+  "elapsed_s": 17.396399220000603,
+  "finish_counts": {
+    "length": 23,
+    "stop": 1
+  },
+  "stop_details": {
+    "{'type': 'stop', 'matched': 128001}": 1
+  },
+  "graph_updates": 0,
+  "graph_seconds": 0,
+  "prompt_tokens": 8836,
+  "output_tokens": 1475,
+  "requests": 24,
+  "cached_tokens": 5698,
+  "hmm_cache_stats": {
+    "observations": 24,
+    "confident": 18,
+    "prefetches": 7,
+    "prefetch_tokens": 1428,
+    "bounded_admissions": 6
+  },
+  "verified_decode_stats": {
+    "verified_batches": 81,
+    "proposed_tokens": 1883,
+    "extra_tokens": 853,
+    "serial_refreshes": 25,
+    "refreshed_positions": 271,
+    "serial_rechecks": 20,
+    "no_free_slots": 38
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "trials": {
+    "81": {
+      "order": [
+        "adaptive",
+        "early",
+        "early",
+        "adaptive"
+      ],
+      "questions": [
+        {
+          "line": 81,
+          "source_line_sha256": "9f6911a62c695fbd412ba8b40c63f297d1f57c25367fd76c0de48243e3738a68"
+        },
+        {
+          "line": 82,
+          "source_line_sha256": "03121bab97bf9d1f81015816ef0cb1852866a659f0f6abf61646dbd703237d6a"
+        },
+        {
+          "line": 83,
+          "source_line_sha256": "d0b62b186ed45bdb304f4c933df062591e6f3815a7f236bb5bab1038fd7ef12f"
+        },
+        {
+          "line": 84,
+          "source_line_sha256": "bcfb59c0389dcc98b7b7b1ee693ab752fdfff058e2f8b40d1d019b66ddf424c8"
+        },
+        {
+          "line": 85,
+          "source_line_sha256": "2d230efe2ea8bb9daf306aed23dd88ff9496e87917f1ad5df4502432765a4859"
+        },
+        {
+          "line": 86,
+          "source_line_sha256": "601068104310e0fdab70035e24b4f80378dc3c3572828a770817232dae8ab713"
+        }
+      ]
+    },
+    "87": {
+      "order": [
+        "early",
+        "adaptive",
+        "adaptive",
+        "early"
+      ],
+      "questions": [
+        {
+          "line": 87,
+          "source_line_sha256": "a6225f2563516e188b64e02ed6cd393195a6cb2824c7fca17a73418e9bcbd9fb"
+        },
+        {
+          "line": 88,
+          "source_line_sha256": "0ed36d5b2e7615511639c5447fd472e1910f0fd141f2a71c57caf49b5ae27f0b"
+        },
+        {
+          "line": 89,
+          "source_line_sha256": "3a523ed71966f501475d5223014d896a0ff19a179435a881613910d6e26d3e59"
+        },
+        {
+          "line": 90,
+          "source_line_sha256": "7b6f071c6c78c4dbd18c1e26f625a6b3ae07cedefcc53bbf3b02232a56ee630a"
+        },
+        {
+          "line": 91,
+          "source_line_sha256": "cda5c82896cf8411021ccd5376e618e335bc3a54f3e8c4557938a7d6aa54b245"
+        },
+        {
+          "line": 92,
+          "source_line_sha256": "fd257ce9915040ce8d3b86f4851ace1eac403478af9520cd5c0c5995932a1c40"
+        }
+      ]
+    }
+  },
+  "sources": {
+    "adaptive": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+    "early": "b500ba391a47fcd3e70214e55a84d9bb9fa28553"
+  },
+  "gpu": 1,
+  "width": 63,
+  "host_decimal_gb": 2,
+  "real_admission": 32,
+  "ctx_and_gpu_slots": 1536,
+  "policy_model_sha256": "7e6630f66e00f0fe082b0cafa13d8041b969244583f6b2ea5ea22f1ed45ddd0b",
+  "finqa_sha256": "e59b552851b17527ba2003654f3b0918962a5d46058342852f2978d654e366c8",
+  "sampling": "Greedy, natural EOS allowed, at most 64 tokens. Four-role local PEER cascade, preceding stage text generated separately in each process.",
+  "role_policy": "Both use the same role HMM and prefix lookahead. Only the optional early proposal gate differs.",
+  "clocks": "6 complete four-stage workflows per process, wall clock includes prompt rendering and all HTTP requests; server startup and smoke warmup excluded.",
+  "criteria": "Input token IDs, outputs and full finish reasons must match across all four processes in each cohort. Report all divergences. No outcome-driven changes.",
+  "training": "Early policy calibrated on Fig5 round0 w0–1, branch-train 0–8 and FinQA lines1–4. Internal validation on w2–3, branch9–17, FinQA5–8. Formal question lines81–92 distinct."
+}

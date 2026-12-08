@@ -1,0 +1,1 @@
+{"instances": 128, "requests": 512, "frozen_sha": "c368271db59c0e038a00454a8d1dad20d0da23727bb99c4498705b3dbb32d60a", "model_sha": "d2fe20e45fc4e4fe9fcbaaf7a32fe929737894fd49f2b6dd79171f6daff8c08d", "override_all": ["--disable-overlap-schedule"], "role_counts": {"planning": 128, "executing": 128, "expressing": 128, "reviewing": 128}}

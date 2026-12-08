@@ -1,0 +1,8 @@
+{
+  "allocated_gpu_tokens": [
+    10240,
+    10240,
+    10240
+  ],
+  "device_host_token_pairs": []
+}

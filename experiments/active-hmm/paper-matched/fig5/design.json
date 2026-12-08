@@ -1,0 +1,47 @@
+{
+  "input_file": "/root/autodl-tmp/KVFlow-NeurIPS2025/datasets/synthetic/fig5-llama-1024-c64.jsonl.gz",
+  "source_sha256": "57699a0090bdc86cad4446f0c78106270cd23d897e8b380701d345d7f62f4057",
+  "all_6400_ordered_prompt_sha256": "61566b4191403e04bb909e7e82fbebf27fe0cea543f5b5bb85651a44cfcd1fb4",
+  "file_provenance": "Local seed-2025 reconstruction from paper shapes; authors' raw random tokens unavailable",
+  "paper": "https://proceedings.neurips.cc/paper_files/paper/2025/file/b7971d31a7d5eb0f1eed2f8f6f368195-Paper-Conference.pdf",
+  "model": "Meta-Llama-3.1-8B bfloat16",
+  "gpu": "RTX 4090 24 GB, device 2",
+  "paper_gpu": "H100 80 GB",
+  "prompt": [
+    1024,
+    256
+  ],
+  "generated": 256,
+  "input_transform": "exact on-disk prefix + exact on-disk request suffix",
+  "decoding": "greedy/ignore EOS to exactly 256 tokens",
+  "gpu_slots": 12288,
+  "hierarchical_host_gb": 12,
+  "server_admission_cap": 8,
+  "full_64_prefill_slots": 81920,
+  "full_64_last_decode_slots": 98240,
+  "measured_workflows": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "measured_rounds_zero_based": [
+    1,
+    2
+  ],
+  "calibration_round_zero_based": 0,
+  "policy_train": "only actual completed GPU-only requests in calibration round; no measured round used",
+  "warmup": "all participating fixed prefixes twice (1 generated token), followed by identical full calibration round",
+  "schedule": "The four workflows begin each round together and then advance independently after each prior reply",
+  "baseline": "Pristine graph engine receives the current position of each lane; serial aggregate graph updates",
+  "candidate": "Frozen 22ab2619, HMM prefix lookahead, no graph updates; no batch wait or host lookahead",
+  "order": [
+    "gpu",
+    "kvflow",
+    "hmm",
+    "offered64-gpu"
+  ],
+  "probe": "separate cold GPU-only process; first original stage of round 0 for all 64 workflows",
+  "metrics": "mean, sample SD and p95 per ten-stage workflow latency, mean four-lane makespan, normalized mean-latency speedup over GPU-only",
+  "limits": "Two measured rounds and four completed-workflow lanes; client responses captured nonstreaming. No TTFT estimate."
+}

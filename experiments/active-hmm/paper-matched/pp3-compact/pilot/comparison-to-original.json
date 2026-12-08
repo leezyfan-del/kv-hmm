@@ -1,0 +1,56 @@
+{
+  "reused_baseline": "../pp3/pilot-10240/kvflow",
+  "checks": [
+    {
+      "rid": "fig4-4096-32-b1-invocation-1-stage-1",
+      "exact": true,
+      "positions": 32
+    },
+    {
+      "rid": "fig4-4096-32-b1-invocation-1-stage-2",
+      "exact": true,
+      "positions": 32
+    },
+    {
+      "rid": "fig4-4096-32-b1-invocation-1-stage-3",
+      "exact": true,
+      "positions": 32
+    },
+    {
+      "rid": "fig4-4096-32-b1-invocation-1-stage-4",
+      "exact": true,
+      "positions": 32
+    },
+    {
+      "rid": "fig4-4096-32-b1-invocation-1-stage-5",
+      "exact": true,
+      "positions": 32
+    },
+    {
+      "rid": "fig4-4096-32-b1-invocation-1-stage-6",
+      "exact": true,
+      "positions": 32
+    },
+    {
+      "rid": "fig4-4096-32-b1-invocation-1-stage-7",
+      "exact": true,
+      "positions": 32
+    },
+    {
+      "rid": "fig4-4096-32-b1-invocation-1-stage-8",
+      "exact": true,
+      "positions": 32
+    },
+    {
+      "rid": "fig4-4096-32-b1-invocation-1-stage-9",
+      "exact": true,
+      "positions": 32
+    },
+    {
+      "rid": "fig4-4096-32-b1-invocation-1-stage-10",
+      "exact": true,
+      "positions": 32
+    }
+  ],
+  "compact_actual_headers": 300
+}

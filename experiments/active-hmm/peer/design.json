@@ -1,0 +1,43 @@
+{
+  "source_manifest_sha256": "88028d34df2682abecf2bec20a85d8cbcdc5603420fb5d27bbca0efe3267e836",
+  "finqa_sha256": "e59b552851b17527ba2003654f3b0918962a5d46058342852f2978d654e366c8",
+  "role_templates_sha256": {
+    "planning": "661e825427c538a25a6c0397ad2170ccf8d7bb6a843d1e541a69f68b9c1d19ac",
+    "executing": "3e1b771f184804ecded8f28787b55b056ce5e79da53179ca2815dbe1dcc5933f",
+    "expressing": "72cfb527304eed1bf4c0f3931b6cf961e46d3c6f223a8ae10ea9a7ef58abea72",
+    "reviewing": "a6718abf1cf3ec3111dd0457812238013f997cb25326f0aa44add14410e8abd4"
+  },
+  "train_finqa_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "heldout_finqa_lines": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "roles": [
+    "planning",
+    "executing",
+    "expressing",
+    "reviewing"
+  ],
+  "date_field": "2024-07-04",
+  "max_new_tokens": 64,
+  "temperature": 0,
+  "stop_at_eos": true,
+  "retrieval": false,
+  "context_length": 1536,
+  "kv_pool_tokens": 1536,
+  "clipping": "No source clipping: fail on context overflow. Generated responses capped at 64 new tokens.",
+  "schedule": "one role call in fixed order; execution consumes planning; expression consumes execution; review consumes expression"
+}

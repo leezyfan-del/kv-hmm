@@ -1,0 +1,10 @@
+{
+  "identical_prompt_and_ids": 24,
+  "identical_output_sequences": 24,
+  "identical_finish": 24,
+  "matching_positions": 1475,
+  "compared_positions": 1475,
+  "total": 24,
+  "differing_requests": [],
+  "difference_counts": {}
+}

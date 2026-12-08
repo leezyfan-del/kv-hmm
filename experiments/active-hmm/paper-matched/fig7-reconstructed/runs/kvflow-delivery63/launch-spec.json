@@ -1,0 +1,22 @@
+{
+  "tree": "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-hmm-delivery",
+  "revision": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+  "cmd": [
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/serve.sh",
+    "Meta-Llama-3.1-8B",
+    "kvflow",
+    "--max-running-requests",
+    "128",
+    "--decode-log-interval",
+    "1",
+    "--disable-overlap-schedule",
+    "--verified-repeat-refresh",
+    "--verified-repeat-tokens",
+    "63",
+    "--verified-repeat-gate",
+    "adaptive"
+  ],
+  "device": 0,
+  "gpu_token_budget": 32768,
+  "host_decimal_gb": 6
+}

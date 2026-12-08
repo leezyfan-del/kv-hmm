@@ -1,0 +1,131 @@
+{
+  "arm": "kvflow",
+  "trace_sha256": "1218a8441d1e6655142f18045283f9db2cde914b25a3325960c7baed3cd33de2",
+  "workflows": 16,
+  "requests": 64,
+  "group_makespan_s": 5.793521943996893,
+  "mean_workflow_completion_s": 5.638262112935081,
+  "median_workflow_completion_s": 5.786537510997732,
+  "peak_client_inflight": 16,
+  "graph_calls": 7,
+  "graph_http_s": 0.04240705598203931,
+  "sum_generated_tokens": 3971,
+  "cached_tokens": 16893,
+  "outputs_equal_archived": 51,
+  "workflow_latencies": [
+    {
+      "workflow_id": "peer-test-009",
+      "finqa_line": 9,
+      "completion_from_group_start_s": 5.793521943996893,
+      "end_to_end_from_lane_release_s": 5.787488033005502,
+      "release_offset_s": 0.006033910991391167
+    },
+    {
+      "workflow_id": "peer-test-010",
+      "finqa_line": 10,
+      "completion_from_group_start_s": 5.787042765994556,
+      "end_to_end_from_lane_release_s": 5.7679554039932555,
+      "release_offset_s": 0.01908736200130079
+    },
+    {
+      "workflow_id": "peer-test-011",
+      "finqa_line": 11,
+      "completion_from_group_start_s": 5.792494950001128,
+      "end_to_end_from_lane_release_s": 5.772060780000174,
+      "release_offset_s": 0.0204341700009536
+    },
+    {
+      "workflow_id": "peer-test-012",
+      "finqa_line": 12,
+      "completion_from_group_start_s": 5.747325151998666,
+      "end_to_end_from_lane_release_s": 5.739398870005971,
+      "release_offset_s": 0.007926281992695294
+    },
+    {
+      "workflow_id": "peer-test-013",
+      "finqa_line": 13,
+      "completion_from_group_start_s": 4.646648872992955,
+      "end_to_end_from_lane_release_s": 4.630231677001575,
+      "release_offset_s": 0.01641719599138014
+    },
+    {
+      "workflow_id": "peer-test-014",
+      "finqa_line": 14,
+      "completion_from_group_start_s": 5.78899071199703,
+      "end_to_end_from_lane_release_s": 5.780372452994925,
+      "release_offset_s": 0.008618259002105333
+    },
+    {
+      "workflow_id": "peer-fresh-015-020-015",
+      "finqa_line": 15,
+      "completion_from_group_start_s": 5.787915003995295,
+      "end_to_end_from_lane_release_s": 5.776348029001383,
+      "release_offset_s": 0.011566974993911572
+    },
+    {
+      "workflow_id": "peer-fresh-015-020-016",
+      "finqa_line": 16,
+      "completion_from_group_start_s": 5.791616417991463,
+      "end_to_end_from_lane_release_s": 5.784878655991633,
+      "release_offset_s": 0.006737761999829672
+    },
+    {
+      "workflow_id": "peer-fresh-015-020-017",
+      "finqa_line": 17,
+      "completion_from_group_start_s": 5.783484182000393,
+      "end_to_end_from_lane_release_s": 5.769733175999136,
+      "release_offset_s": 0.013751006001257338
+    },
+    {
+      "workflow_id": "peer-fresh-015-020-018",
+      "finqa_line": 18,
+      "completion_from_group_start_s": 5.785236968004028,
+      "end_to_end_from_lane_release_s": 5.772404604009353,
+      "release_offset_s": 0.012832363994675688
+    },
+    {
+      "workflow_id": "peer-fresh-015-020-019",
+      "finqa_line": 19,
+      "completion_from_group_start_s": 4.665394141993602,
+      "end_to_end_from_lane_release_s": 4.644059523998294,
+      "release_offset_s": 0.02133461799530778
+    },
+    {
+      "workflow_id": "peer-fresh-015-020-020",
+      "finqa_line": 20,
+      "completion_from_group_start_s": 5.784302594998735,
+      "end_to_end_from_lane_release_s": 5.7769455450034,
+      "release_offset_s": 0.007357049995334819
+    },
+    {
+      "workflow_id": "peer-test-021",
+      "finqa_line": 21,
+      "completion_from_group_start_s": 5.6915173750021495,
+      "end_to_end_from_lane_release_s": 5.673896391002927,
+      "release_offset_s": 0.017620983999222517
+    },
+    {
+      "workflow_id": "peer-test-022",
+      "finqa_line": 22,
+      "completion_from_group_start_s": 5.786032256000908,
+      "end_to_end_from_lane_release_s": 5.770851619003224,
+      "release_offset_s": 0.015180636997683905
+    },
+    {
+      "workflow_id": "peer-test-023",
+      "finqa_line": 23,
+      "completion_from_group_start_s": 5.789826337990235,
+      "end_to_end_from_lane_release_s": 5.766669683987857,
+      "release_offset_s": 0.023156654002377763
+    },
+    {
+      "workflow_id": "peer-test-024",
+      "finqa_line": 24,
+      "completion_from_group_start_s": 5.790844132003258,
+      "end_to_end_from_lane_release_s": 5.780670990003273,
+      "release_offset_s": 0.010173141999985091
+    }
+  ],
+  "logged_max_prefill_batch": 15,
+  "logged_max_decode_batch": 16
+}

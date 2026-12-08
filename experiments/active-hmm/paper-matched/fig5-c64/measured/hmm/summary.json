@@ -1,0 +1,373 @@
+{
+  "arm": "hmm",
+  "round": 1,
+  "requests": 640,
+  "generated": 163840,
+  "cached_tokens": 663553,
+  "peak_client_inflight": 64,
+  "inclusive_group_s": 262.61611167500087,
+  "last_completion_s": 262.6097615569888,
+  "mean_workflow_s": 250.33151273535464,
+  "median_workflow_s": 252.0685585014944,
+  "workflow_p95_s": 262.1334250309883,
+  "graph_updates": 0,
+  "graph_http_s": 0,
+  "workflows": [
+    {
+      "workflow": 0,
+      "release_s": 0.01045819699356798,
+      "last_reply_s": 262.1334250309883
+    },
+    {
+      "workflow": 1,
+      "release_s": 0.06775503599783406,
+      "last_reply_s": 259.1923863999982
+    },
+    {
+      "workflow": 2,
+      "release_s": 0.024789557995973155,
+      "last_reply_s": 262.6097615569888
+    },
+    {
+      "workflow": 3,
+      "release_s": 3.330699109937996e-05,
+      "last_reply_s": 242.46855796599993
+    },
+    {
+      "workflow": 4,
+      "release_s": 0.015534528996795416,
+      "last_reply_s": 247.15535710898985
+    },
+    {
+      "workflow": 5,
+      "release_s": 0.006450777989812195,
+      "last_reply_s": 248.4325571149966
+    },
+    {
+      "workflow": 6,
+      "release_s": 0.034194309992017224,
+      "last_reply_s": 262.6095968289883
+    },
+    {
+      "workflow": 7,
+      "release_s": 0.004215754001052119,
+      "last_reply_s": 247.4687286940025
+    },
+    {
+      "workflow": 8,
+      "release_s": 0.0007584179984405637,
+      "last_reply_s": 234.8995936930005
+    },
+    {
+      "workflow": 9,
+      "release_s": 0.007836524993763305,
+      "last_reply_s": 254.62201974999334
+    },
+    {
+      "workflow": 10,
+      "release_s": 0.03780650699627586,
+      "last_reply_s": 251.02085758399335
+    },
+    {
+      "workflow": 11,
+      "release_s": 0.02817621099529788,
+      "last_reply_s": 260.15458491799654
+    },
+    {
+      "workflow": 12,
+      "release_s": 0.02939899399643764,
+      "last_reply_s": 251.66769871399447
+    },
+    {
+      "workflow": 13,
+      "release_s": 0.0030396219954127446,
+      "last_reply_s": 242.48744986999372
+    },
+    {
+      "workflow": 14,
+      "release_s": 0.02138476399704814,
+      "last_reply_s": 259.2546016289998
+    },
+    {
+      "workflow": 15,
+      "release_s": 0.07339857998886146,
+      "last_reply_s": 260.1557357599959
+    },
+    {
+      "workflow": 16,
+      "release_s": 0.001387272001011297,
+      "last_reply_s": 242.48757326698978
+    },
+    {
+      "workflow": 17,
+      "release_s": 0.018874713001423515,
+      "last_reply_s": 236.2346287479886
+    },
+    {
+      "workflow": 18,
+      "release_s": 0.03234872699249536,
+      "last_reply_s": 234.89525281199894
+    },
+    {
+      "workflow": 19,
+      "release_s": 0.038343452994013205,
+      "last_reply_s": 259.2547587750014
+    },
+    {
+      "workflow": 20,
+      "release_s": 0.0024485339963575825,
+      "last_reply_s": 251.02104172499094
+    },
+    {
+      "workflow": 21,
+      "release_s": 0.007177683000918478,
+      "last_reply_s": 230.30964799699723
+    },
+    {
+      "workflow": 22,
+      "release_s": 0.0019315120007377118,
+      "last_reply_s": 254.61937940899224
+    },
+    {
+      "workflow": 23,
+      "release_s": 0.04675569500250276,
+      "last_reply_s": 253.3502736179944
+    },
+    {
+      "workflow": 24,
+      "release_s": 0.011071750996052288,
+      "last_reply_s": 241.1762251679902
+    },
+    {
+      "workflow": 25,
+      "release_s": 0.05635298800189048,
+      "last_reply_s": 259.29163129899825
+    },
+    {
+      "workflow": 26,
+      "release_s": 0.0036887219903292134,
+      "last_reply_s": 242.46873319499718
+    },
+    {
+      "workflow": 27,
+      "release_s": 0.008387426001718268,
+      "last_reply_s": 254.6237833579944
+    },
+    {
+      "workflow": 28,
+      "release_s": 0.022328753999317996,
+      "last_reply_s": 247.2730154890014
+    },
+    {
+      "workflow": 29,
+      "release_s": 0.011736292988643982,
+      "last_reply_s": 245.58750462099852
+    },
+    {
+      "workflow": 30,
+      "release_s": 0.053305230001569726,
+      "last_reply_s": 253.41942614899017
+    },
+    {
+      "workflow": 31,
+      "release_s": 0.03472685099404771,
+      "last_reply_s": 257.05456062499434
+    },
+    {
+      "workflow": 32,
+      "release_s": 0.009001519996672869,
+      "last_reply_s": 247.2728312429972
+    },
+    {
+      "workflow": 33,
+      "release_s": 0.02885917399544269,
+      "last_reply_s": 253.41785950100166
+    },
+    {
+      "workflow": 34,
+      "release_s": 0.04989296400162857,
+      "last_reply_s": 257.709650698991
+    },
+    {
+      "workflow": 35,
+      "release_s": 0.009714291998534463,
+      "last_reply_s": 248.60548656199535
+    },
+    {
+      "workflow": 36,
+      "release_s": 0.030626755993580446,
+      "last_reply_s": 257.0547158059926
+    },
+    {
+      "workflow": 37,
+      "release_s": 0.012275638000573963,
+      "last_reply_s": 248.43273787100043
+    },
+    {
+      "workflow": 38,
+      "release_s": 0.06476961399312131,
+      "last_reply_s": 258.5107756709913
+    },
+    {
+      "workflow": 39,
+      "release_s": 0.05790831499325577,
+      "last_reply_s": 252.46941828899435
+    },
+    {
+      "workflow": 40,
+      "release_s": 0.04461468099907506,
+      "last_reply_s": 253.42069231798814
+    },
+    {
+      "workflow": 41,
+      "release_s": 0.04172967300110031,
+      "last_reply_s": 241.17645487799018
+    },
+    {
+      "workflow": 42,
+      "release_s": 0.04040010098833591,
+      "last_reply_s": 259.35144135200244
+    },
+    {
+      "workflow": 43,
+      "release_s": 0.06267295499856118,
+      "last_reply_s": 254.62229036299686
+    },
+    {
+      "workflow": 44,
+      "release_s": 0.0704328150022775,
+      "last_reply_s": 257.70983018098923
+    },
+    {
+      "workflow": 45,
+      "release_s": 0.04302915500011295,
+      "last_reply_s": 258.04594925799756
+    },
+    {
+      "workflow": 46,
+      "release_s": 0.013683208002476022,
+      "last_reply_s": 242.3054277629999
+    },
+    {
+      "workflow": 47,
+      "release_s": 0.02628828599699773,
+      "last_reply_s": 247.4697666479915
+    },
+    {
+      "workflow": 48,
+      "release_s": 0.018347635996178724,
+      "last_reply_s": 259.3502645010012
+    },
+    {
+      "workflow": 49,
+      "release_s": 0.005005842001992278,
+      "last_reply_s": 240.9884911679983
+    },
+    {
+      "workflow": 50,
+      "release_s": 0.01717344699136447,
+      "last_reply_s": 245.58735902799526
+    },
+    {
+      "workflow": 51,
+      "release_s": 0.014840661999187432,
+      "last_reply_s": 253.2174547409959
+    },
+    {
+      "workflow": 52,
+      "release_s": 0.02714034500240814,
+      "last_reply_s": 241.17288291199657
+    },
+    {
+      "workflow": 53,
+      "release_s": 0.03290360199753195,
+      "last_reply_s": 239.3664790999901
+    },
+    {
+      "workflow": 54,
+      "release_s": 0.023297562001971528,
+      "last_reply_s": 259.3526758799999
+    },
+    {
+      "workflow": 55,
+      "release_s": 0.03635801299242303,
+      "last_reply_s": 253.33106831599434
+    },
+    {
+      "workflow": 56,
+      "release_s": 0.05180958399432711,
+      "last_reply_s": 262.13474508999207
+    },
+    {
+      "workflow": 57,
+      "release_s": 0.048341734989662655,
+      "last_reply_s": 241.00540637900122
+    },
+    {
+      "workflow": 58,
+      "release_s": 0.016621538990875706,
+      "last_reply_s": 239.36519077599223
+    },
+    {
+      "workflow": 59,
+      "release_s": 0.017843982990598306,
+      "last_reply_s": 240.87282921400038
+    },
+    {
+      "workflow": 60,
+      "release_s": 0.05489790899446234,
+      "last_reply_s": 253.33234121699934
+    },
+    {
+      "workflow": 61,
+      "release_s": 0.01976273399486672,
+      "last_reply_s": 248.60677604698867
+    },
+    {
+      "workflow": 62,
+      "release_s": 0.03924757298955228,
+      "last_reply_s": 260.1544997070014
+    },
+    {
+      "workflow": 63,
+      "release_s": 0.014281167997978628,
+      "last_reply_s": 236.4026737099921
+    }
+  ],
+  "warmup_s": 108.25191957199422,
+  "decode_periodic_samples": {
+    "(16, 'True')": 216,
+    "(14, 'True')": 17,
+    "(6, 'True')": 4,
+    "(8, 'True')": 1,
+    "(15, 'True')": 13,
+    "(5, 'True')": 1,
+    "(13, 'True')": 6,
+    "(9, 'True')": 4,
+    "(11, 'True')": 4,
+    "(7, 'True')": 1,
+    "(4, 'True')": 3
+  },
+  "scheduler_peak_sampled_real_decode": 16,
+  "scheduler_peak_queue": 61,
+  "prefill_shapes": {
+    "(1, 256, 1024)": 643,
+    "(2, 256, 1024)": 4,
+    "(1, 181, 0)": 1,
+    "(1, 36, 0)": 1,
+    "(1, 37, 0)": 1,
+    "(1, 39, 0)": 1,
+    "(1, 84, 0)": 1,
+    "(1, 117, 0)": 1,
+    "(1, 255, 1025)": 1,
+    "(1, 40, 0)": 1,
+    "(1, 108, 0)": 1
+  },
+  "frozen_model_sha256": "0c4dfe21a43df19e4ff4cd942e2ce38abd061568387c224390f252a5021553a8",
+  "actual_pool_slots": [
+    [
+      "32768",
+      "732421"
+    ]
+  ]
+}

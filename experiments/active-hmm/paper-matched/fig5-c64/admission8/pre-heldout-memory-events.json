@@ -1,0 +1,13 @@
+{
+  "epoch": 1796730780.0214868,
+  "cgroup": "/sys/fs/cgroup",
+  "memory_events": {
+    "low": "0",
+    "high": "0",
+    "max": "0",
+    "oom": "0",
+    "oom_kill": "0",
+    "oom_group_kill": "0"
+  },
+  "phase": "after graph calibration, before heldout"
+}

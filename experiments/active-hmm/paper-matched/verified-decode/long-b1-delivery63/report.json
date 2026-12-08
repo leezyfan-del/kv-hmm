@@ -1,0 +1,119 @@
+{
+  "settings": {
+    "model_path": "/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B",
+    "dtype": "bfloat16",
+    "context_length": 4640,
+    "max_total_tokens": 13920,
+    "max_running_requests": 32,
+    "chunked_prefill_size": 1024,
+    "page_size": 1,
+    "disable_overlap_schedule": true,
+    "disable_cuda_graph": true,
+    "attention_backend": "triton",
+    "prefill_attention_backend": "triton",
+    "decode_attention_backend": "flashinfer",
+    "sampling_backend": "pytorch",
+    "random_seed": 2025,
+    "tp_size": 1,
+    "pp_size": 1,
+    "source_jsonl_sha256": "4af6bb96b634ff43019e7210b180dd3935c5ac85f29ff33b34de0d026bb1c373",
+    "device": 1,
+    "profile": {
+      "profile": "fig4-4096-256-b1",
+      "file": "fig4-4096-256-b1.jsonl.gz",
+      "seed": 2025,
+      "workflows": 1,
+      "stages": 10,
+      "branches": 1,
+      "fixed_tokens": 4096,
+      "dynamic_tokens": 256,
+      "new_tokens": 256,
+      "rounds": 10,
+      "requests": 100,
+      "sha256": "078e01c5283d8c4171777cbacc534bd5f0de93dd5cee1acdc82e1e276e1dc11a"
+    },
+    "rounds": 10,
+    "warmup_per_role": 2
+  },
+  "arms": {
+    "hmm-adaptive-refresh": {
+      "series_s": 34.153532766969875,
+      "round_s": [
+        3.604485998992459,
+        3.2403579319943674,
+        3.122002703996259,
+        3.2823351709957933,
+        3.5264887329976773,
+        3.698794910000288,
+        3.4781796309980564,
+        3.4605222969985334,
+        3.4206858460092917,
+        3.3196795439871494
+      ],
+      "requests": 100,
+      "tokens": 25600,
+      "cached": 409600,
+      "verified_decode": {
+        "reference_proposals": 56,
+        "verified_batches": 414,
+        "proposed_tokens": 25307,
+        "extra_tokens": 24425,
+        "lag_proposals": 358,
+        "serial_rechecks": 14
+      },
+      "hmm": {
+        "observations": 100,
+        "confident": 90,
+        "bounded_admissions": 100,
+        "prefetches": 80,
+        "prefetch_tokens": 317440
+      },
+      "backend": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+      "speedup_over": {
+        "hmm-adaptive-refresh": 1.0,
+        "kvflow-adaptive-refresh": 1.1378875515504974
+      }
+    },
+    "kvflow-adaptive-refresh": {
+      "series_s": 38.86287977700704,
+      "round_s": [
+        3.8010308959928807,
+        5.288251894991845,
+        3.1048097220045747,
+        4.366664355999092,
+        3.883844309995766,
+        3.6244457230059197,
+        3.936742881007376,
+        3.6739488710009027,
+        3.817528329003835,
+        3.3656127940048464
+      ],
+      "requests": 100,
+      "tokens": 25600,
+      "cached": 409600,
+      "verified_decode": {
+        "reference_proposals": 56,
+        "verified_batches": 414,
+        "proposed_tokens": 25078,
+        "extra_tokens": 24196,
+        "lag_proposals": 587,
+        "serial_rechecks": 14,
+        "no_free_slots": 229
+      },
+      "hmm": null,
+      "backend": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+      "speedup_over": {
+        "hmm-adaptive-refresh": 0.8788214605541554,
+        "kvflow-adaptive-refresh": 1.0
+      }
+    }
+  },
+  "pairwise": {
+    "hmm-adaptive-refresh/kvflow-adaptive-refresh": {
+      "exact": 100,
+      "requests": 100,
+      "mismatches": [],
+      "same_positions": 25600
+    }
+  }
+}

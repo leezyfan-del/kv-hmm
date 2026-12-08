@@ -1,0 +1,53 @@
+{
+  "profile": {
+    "profile": "fig4-4096-32-b1",
+    "file": "fig4-4096-32-b1.jsonl.gz",
+    "seed": 2025,
+    "workflows": 1,
+    "stages": 10,
+    "branches": 1,
+    "fixed_tokens": 4096,
+    "dynamic_tokens": 32,
+    "new_tokens": 32,
+    "rounds": 10,
+    "requests": 100,
+    "sha256": "47679a0f52e1a147288cc0108310be8cb566178fc840bfa0d96b5c73a464135f"
+  },
+  "source_jsonl_sha256": "9123ad1d5a685950bdff6366dc2ee0070ee167696baecb81687d667203f244aa",
+  "backend": "098f558fe389567e1fc1eeb6c6cf1b0b163aab42",
+  "model": "Qwen2.5-32B",
+  "dtype": "bfloat16",
+  "pp_partition": [
+    21,
+    22,
+    21
+  ],
+  "model_sha256": "cc43628969cdb13bca5f5fab35d6ee663e724a307ab56dff58e971df1a934cd4",
+  "gpu_token_budget_per_stage": 10240,
+  "host_decimal_gb_per_stage": 8,
+  "warmup_per_role": 2,
+  "stages": 10,
+  "rounds": 1,
+  "command": [
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/serve.sh",
+    "Qwen2.5-32B",
+    "kvflow",
+    "--max-running-requests",
+    "1",
+    "--max-micro-batch-size",
+    "1",
+    "--page-size",
+    "1",
+    "--watchdog-timeout",
+    "90",
+    "--dist-timeout",
+    "120",
+    "--hmm-cache-model",
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/fig4/training/b1.model.json",
+    "--hmm-cache-prefix-lookahead",
+    "--verified-repeat-tokens",
+    "8",
+    "--verified-repeat-gate",
+    "reference"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "hmm": {
+    "transitions": 36,
+    "correct": 33,
+    "nll": 0.444934187912601
+  },
+  "markov": {
+    "transitions": 36,
+    "correct": 33,
+    "nll": 0.44878992859883965
+  },
+  "same_top1_decisions": 36
+}

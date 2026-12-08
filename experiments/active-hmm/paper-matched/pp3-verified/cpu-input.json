@@ -1,0 +1,10 @@
+{
+  "rows": 100,
+  "roles": 10,
+  "rounds": 10,
+  "immutable_input_sha256": "9123ad1d5a685950bdff6366dc2ee0070ee167696baecb81687d667203f244aa",
+  "archived_output_tokens": 3200,
+  "reference_backend": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+  "gpu_per_stage": 10240,
+  "host_gb_per_stage": 8
+}

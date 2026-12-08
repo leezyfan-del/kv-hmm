@@ -1,0 +1,36 @@
+{
+  "input": {
+    "profile": "fig4-4096-32-b1",
+    "file": "fig4-4096-32-b1.jsonl.gz",
+    "seed": 2025,
+    "workflows": 1,
+    "stages": 10,
+    "branches": 1,
+    "fixed_tokens": 4096,
+    "dynamic_tokens": 32,
+    "new_tokens": 32,
+    "rounds": 10,
+    "requests": 100,
+    "sha256": "47679a0f52e1a147288cc0108310be8cb566178fc840bfa0d96b5c73a464135f"
+  },
+  "device": 1,
+  "cohort": "short4096-b1-delivery63",
+  "order": [
+    "kvflow",
+    "hmm-adaptive-refresh",
+    "kvflow-adaptive-refresh",
+    "gpu"
+  ],
+  "width": 63,
+  "admission": 32,
+  "context": 4192,
+  "gpu_slots": 12576,
+  "host_decimal_gb": 12,
+  "requested_tokens_per_arm": 3200,
+  "warmups": 2,
+  "ordinary_source_commit": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+  "delivery_commit": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+  "model": "Meta-Llama-3.1-8B BF16",
+  "timer": "whole serial 10-stage workflow, ten rounds, includes graph requests on the graph arms",
+  "replicas": "one new process per arm, no timing-based selection"
+}

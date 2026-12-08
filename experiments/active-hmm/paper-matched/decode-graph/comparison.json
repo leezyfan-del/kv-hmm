@@ -1,0 +1,309 @@
+{
+  "design_sha256": "6528b48c10c6b54e19cb791b3bcb31eb062fce8e3c99d8f30f7c9a80d05235c1",
+  "status": {
+    "kvflow-b1": {
+      "complete": true
+    },
+    "hmm-eager": {
+      "complete": true
+    },
+    "kvflow-eager": {
+      "complete": true
+    },
+    "hmm-b1": {
+      "complete": true
+    }
+  },
+  "modes": {
+    "kvflow-b1": {
+      "mean_workflow_s": 6.297265535604675,
+      "within_process_workflow_sample_sd_s": 0.2693221102381256,
+      "total_workflow_s": 62.972655356046744,
+      "round_latency_s": [
+        7.060531396011356,
+        6.237235818000045,
+        6.209785794999334,
+        6.194370526995044,
+        6.222699543999624,
+        6.212248537005507,
+        6.2106621820130385,
+        6.2244623610022245,
+        6.1555546560121,
+        6.2451045400084695
+      ],
+      "request_s": 1.5879908419710274,
+      "output_token_s": 50.815706943072875,
+      "sum_graph_http_s": 0.3307053699536482,
+      "cached_tokens": 819200,
+      "generate_http_sum_s": 62.64082742195751,
+      "seconds_to_ready": 35.12096988299163,
+      "capture_evidence": {
+        "logged_decode_batches": 80,
+        "graph_true": 80,
+        "graph_false": 0,
+        "capture_logged": true
+      },
+      "capture_done_log": [
+        "[2026-12-08 18:21:51] INFO Capture cuda graph end. Time elapsed: 1.68 s. mem usage=0.03 GB. avail mem=4.35 GB."
+      ]
+    },
+    "hmm-eager": {
+      "mean_workflow_s": 6.789381920800952,
+      "within_process_workflow_sample_sd_s": 0.08049321959179659,
+      "total_workflow_s": 67.89381920800952,
+      "round_latency_s": [
+        6.831728395991377,
+        6.763060785990092,
+        6.793386974997702,
+        6.893719454004895,
+        6.939634855996701,
+        6.770382582995808,
+        6.78783790700254,
+        6.722223055010545,
+        6.697524405011791,
+        6.694320791008067
+      ],
+      "request_s": 1.4728881239340101,
+      "output_token_s": 47.132419965888324,
+      "sum_graph_http_s": 0,
+      "cached_tokens": 819200,
+      "generate_http_sum_s": 67.89263757700974,
+      "seconds_to_ready": 33.62561658699997,
+      "capture_evidence": {
+        "logged_decode_batches": 80,
+        "graph_true": 0,
+        "graph_false": 80,
+        "capture_logged": false
+      },
+      "capture_done_log": []
+    },
+    "kvflow-eager": {
+      "mean_workflow_s": 6.779390788500313,
+      "within_process_workflow_sample_sd_s": 0.28394625442641097,
+      "total_workflow_s": 67.79390788500314,
+      "round_latency_s": [
+        7.579918257004465,
+        6.741725903993938,
+        6.752052875002846,
+        6.726573427004041,
+        6.705795756002772,
+        6.665775154993753,
+        6.650611657998525,
+        6.650484772006166,
+        6.664135501996498,
+        6.656834579000133
+      ],
+      "request_s": 1.4750587939203494,
+      "output_token_s": 47.20188140545118,
+      "sum_graph_http_s": 0.3286160659918096,
+      "cached_tokens": 819200,
+      "generate_http_sum_s": 67.46422732096107,
+      "seconds_to_ready": 33.6050261210039,
+      "capture_evidence": {
+        "logged_decode_batches": 80,
+        "graph_true": 0,
+        "graph_false": 80,
+        "capture_logged": false
+      },
+      "capture_done_log": []
+    },
+    "hmm-b1": {
+      "mean_workflow_s": 6.3032829392032,
+      "within_process_workflow_sample_sd_s": 0.023533805420813753,
+      "total_workflow_s": 63.032829392032,
+      "round_latency_s": [
+        6.320111328997882,
+        6.267693732006592,
+        6.329294892013422,
+        6.318470135011012,
+        6.31641436398786,
+        6.318234460006352,
+        6.26561114800279,
+        6.279512092994992,
+        6.315364181005862,
+        6.302123058005236
+      ],
+      "request_s": 1.5864748729277418,
+      "output_token_s": 50.76719593368774,
+      "sum_graph_http_s": 0,
+      "cached_tokens": 819200,
+      "generate_http_sum_s": 63.03165717507363,
+      "seconds_to_ready": 35.1369421309937,
+      "capture_evidence": {
+        "logged_decode_batches": 80,
+        "graph_true": 80,
+        "graph_false": 0,
+        "capture_logged": true
+      },
+      "capture_done_log": [
+        "[2026-12-08 18:27:39] INFO Capture cuda graph end. Time elapsed: 1.59 s. mem usage=0.03 GB. avail mem=4.35 GB."
+      ]
+    }
+  },
+  "common_config": {
+    "model_path": "/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B",
+    "dtype": "bfloat16",
+    "quantization": null,
+    "context_length": 8288,
+    "max_total_tokens": 24864,
+    "hicache_size": 15,
+    "page_size": 1,
+    "tp_size": 1,
+    "pp_size": 1,
+    "attention_backend": "triton",
+    "prefill_attention_backend": "triton",
+    "decode_attention_backend": "flashinfer",
+    "max_running_requests": 8,
+    "chunked_prefill_size": 1024,
+    "enable_holding": true,
+    "load_ahead_step": 1,
+    "random_seed": 2025,
+    "sampling_backend": "pytorch",
+    "mem_fraction_static": 0.94,
+    "hicache_write_policy": "write_through",
+    "disable_prefetch": false,
+    "cuda_graph_max_bs": 1,
+    "cuda_graph_bs": [
+      1
+    ]
+  },
+  "all_input_hashes_stops_checked": true,
+  "paired": {
+    "cuda_over_eager_original": {
+      "denominator_policy": "kvflow-eager",
+      "numerator_policy": "kvflow-b1",
+      "speedup": 1.076561048628124,
+      "parity": {
+        "equal_prompt_stop_and_order": 100,
+        "exact_sequences": 100,
+        "total_sequences": 100,
+        "equal_output_ids": 3200,
+        "total_output_ids": 3200,
+        "differences": []
+      }
+    },
+    "cuda_over_eager_hmm": {
+      "denominator_policy": "hmm-eager",
+      "numerator_policy": "hmm-b1",
+      "speedup": 1.07711838200606,
+      "parity": {
+        "equal_prompt_stop_and_order": 100,
+        "exact_sequences": 100,
+        "total_sequences": 100,
+        "equal_output_ids": 3200,
+        "total_output_ids": 3200,
+        "differences": []
+      }
+    },
+    "hmm_over_original_after_common_cuda": {
+      "denominator_policy": "kvflow-b1",
+      "numerator_policy": "hmm-b1",
+      "speedup": 0.9990453540390675,
+      "parity": {
+        "equal_prompt_stop_and_order": 100,
+        "exact_sequences": 100,
+        "total_sequences": 100,
+        "equal_output_ids": 3200,
+        "total_output_ids": 3200,
+        "differences": []
+      }
+    },
+    "hmm_over_original_eager": {
+      "denominator_policy": "kvflow-eager",
+      "numerator_policy": "hmm-eager",
+      "speedup": 0.9985284179889736,
+      "parity": {
+        "equal_prompt_stop_and_order": 100,
+        "exact_sequences": 100,
+        "total_sequences": 100,
+        "equal_output_ids": 3200,
+        "total_output_ids": 3200,
+        "differences": []
+      }
+    }
+  },
+  "all_six_cross_mode_comparisons": {
+    "kvflow-b1_vs_hmm-eager": {
+      "equal_prompt_stop_and_order": 100,
+      "exact_sequences": 100,
+      "total_sequences": 100,
+      "equal_output_ids": 3200,
+      "total_output_ids": 3200,
+      "differences": []
+    },
+    "kvflow-b1_vs_kvflow-eager": {
+      "equal_prompt_stop_and_order": 100,
+      "exact_sequences": 100,
+      "total_sequences": 100,
+      "equal_output_ids": 3200,
+      "total_output_ids": 3200,
+      "differences": []
+    },
+    "kvflow-b1_vs_hmm-b1": {
+      "equal_prompt_stop_and_order": 100,
+      "exact_sequences": 100,
+      "total_sequences": 100,
+      "equal_output_ids": 3200,
+      "total_output_ids": 3200,
+      "differences": []
+    },
+    "hmm-eager_vs_kvflow-eager": {
+      "equal_prompt_stop_and_order": 100,
+      "exact_sequences": 100,
+      "total_sequences": 100,
+      "equal_output_ids": 3200,
+      "total_output_ids": 3200,
+      "differences": []
+    },
+    "hmm-eager_vs_hmm-b1": {
+      "equal_prompt_stop_and_order": 100,
+      "exact_sequences": 100,
+      "total_sequences": 100,
+      "equal_output_ids": 3200,
+      "total_output_ids": 3200,
+      "differences": []
+    },
+    "kvflow-eager_vs_hmm-b1": {
+      "equal_prompt_stop_and_order": 100,
+      "exact_sequences": 100,
+      "total_sequences": 100,
+      "equal_output_ids": 3200,
+      "total_output_ids": 3200,
+      "differences": []
+    }
+  },
+  "historical_reference_checks": {
+    "kvflow-b1": {
+      "equal_prompt_stop_and_order": 100,
+      "exact_sequences": 100,
+      "total_sequences": 100,
+      "equal_output_ids": 3200,
+      "total_output_ids": 3200,
+      "differences": []
+    },
+    "hmm-eager": {
+      "equal_prompt_stop_and_order": 100,
+      "exact_sequences": 100,
+      "total_sequences": 100,
+      "equal_output_ids": 3200,
+      "total_output_ids": 3200,
+      "differences": []
+    },
+    "kvflow-eager": {
+      "equal_prompt_stop_and_order": 100,
+      "exact_sequences": 100,
+      "total_sequences": 100,
+      "equal_output_ids": 3200,
+      "total_output_ids": 3200,
+      "differences": []
+    },
+    "hmm-b1": {
+      "equal_prompt_stop_and_order": 100,
+      "exact_sequences": 100,
+      "total_sequences": 100,
+      "equal_output_ids": 3200,
+      "total_output_ids": 3200,
+      "differences": []
+    }
+  }
+}

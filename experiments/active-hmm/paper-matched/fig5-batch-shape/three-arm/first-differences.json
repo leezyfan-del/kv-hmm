@@ -1,0 +1,168 @@
+{
+  "kvflow-b4 / graph-b4": {
+    "rid": "fig5-heldout-w0-r1-s5",
+    "first_different_token": 3,
+    "runs": {
+      "kvflow-b4": {
+        "input_sha256": "fd7fd8d4f9c8abf3c60a9c1e232309e212feb985917a544150dc88c50124cc0d",
+        "cached_tokens": 1024,
+        "first_12_ids": [
+          287,
+          220,
+          15,
+          87,
+          931,
+          931,
+          410,
+          220,
+          15,
+          87,
+          931,
+          931
+        ],
+        "wall_from_round_start_s": 23.717969702003757,
+        "client_order_same_stage": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "issue_s_same_stage": [
+          23.703842967006494,
+          23.708435755004757,
+          23.713182676001452,
+          23.717969702003757
+        ],
+        "round_prefills": {
+          "(1, 256, 1024)": 40
+        },
+        "sampled_round_decodes": {
+          "(4, 'True')": 64
+        },
+        "peak_inflight": 4
+      },
+      "graph-b4": {
+        "input_sha256": "fd7fd8d4f9c8abf3c60a9c1e232309e212feb985917a544150dc88c50124cc0d",
+        "cached_tokens": 1024,
+        "first_12_ids": [
+          287,
+          220,
+          16,
+          13,
+          15,
+          13,
+          15,
+          13,
+          15,
+          13,
+          15,
+          13
+        ],
+        "wall_from_round_start_s": 23.76411774501321,
+        "client_order_same_stage": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "issue_s_same_stage": [
+          23.76411774501321,
+          23.839224461000413,
+          23.844512319003115,
+          23.850898278004024
+        ],
+        "round_prefills": {
+          "(1, 256, 1024)": 40
+        },
+        "sampled_round_decodes": {
+          "(4, 'True')": 63,
+          "(3, 'True')": 1
+        },
+        "peak_inflight": 4
+      }
+    }
+  },
+  "graph-b4 / hmm-b4": {
+    "rid": "fig5-heldout-w0-r1-s5",
+    "first_different_token": 3,
+    "runs": {
+      "graph-b4": {
+        "input_sha256": "fd7fd8d4f9c8abf3c60a9c1e232309e212feb985917a544150dc88c50124cc0d",
+        "cached_tokens": 1024,
+        "first_12_ids": [
+          287,
+          220,
+          16,
+          13,
+          15,
+          13,
+          15,
+          13,
+          15,
+          13,
+          15,
+          13
+        ],
+        "wall_from_round_start_s": 23.76411774501321,
+        "client_order_same_stage": [
+          0,
+          1,
+          3,
+          2
+        ],
+        "issue_s_same_stage": [
+          23.76411774501321,
+          23.839224461000413,
+          23.844512319003115,
+          23.850898278004024
+        ],
+        "round_prefills": {
+          "(1, 256, 1024)": 40
+        },
+        "sampled_round_decodes": {
+          "(4, 'True')": 63,
+          "(3, 'True')": 1
+        },
+        "peak_inflight": 4
+      },
+      "hmm-b4": {
+        "input_sha256": "fd7fd8d4f9c8abf3c60a9c1e232309e212feb985917a544150dc88c50124cc0d",
+        "cached_tokens": 1024,
+        "first_12_ids": [
+          287,
+          220,
+          15,
+          87,
+          931,
+          931,
+          410,
+          220,
+          15,
+          87,
+          931,
+          931
+        ],
+        "wall_from_round_start_s": 23.595102776002022,
+        "client_order_same_stage": [
+          1,
+          2,
+          3,
+          0
+        ],
+        "issue_s_same_stage": [
+          23.588509517998318,
+          23.59131522801181,
+          23.593743873003405,
+          23.595102776002022
+        ],
+        "round_prefills": {
+          "(1, 256, 1024)": 40
+        },
+        "sampled_round_decodes": {
+          "(4, 'True')": 64
+        },
+        "peak_inflight": 4
+      }
+    }
+  }
+}

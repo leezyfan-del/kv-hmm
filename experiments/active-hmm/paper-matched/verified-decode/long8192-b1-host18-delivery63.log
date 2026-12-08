@@ -1,0 +1,2 @@
+long8192-b1-host18-delivery63 [('gpu', 587.409, None), ('kvflow', 498.099, None)] {'gpu/kvflow': 100}
+long8192-b1-host18-delivery63 [('gpu', 587.409, None), ('hmm-adaptive-refresh', 41.508, {'lag_proposals': 353, 'verified_batches': 410, 'proposed_tokens': 24986, 'extra_tokens': 24374, 'reference_proposals': 57, 'serial_rechecks': 7, 'serial_refreshes': 2, 'refreshed_positions': 31}), ('kvflow', 498.099, None)] {'gpu/hmm-adaptive-refresh': 100, 'gpu/kvflow': 100, 'hmm-adaptive-refresh/kvflow': 100}

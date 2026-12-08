@@ -1,0 +1,134 @@
+{
+  "models": {
+    "hmm": "08dd962bade8e794ef108f5c85fb253f73e672b035bec221d6fbb67f2c2774e1",
+    "markov": "68251dbc8071f1adadba182161e09b4e3803947a7233d1f0f4e228395b5841de",
+    "uniform": "6b50b68c16640b2dcf0cbb8409ae42b3e644b88d377f8f2df646e08340073a6c"
+  },
+  "cohort": "confirmation",
+  "instances": 8,
+  "unique_requests": 80,
+  "output_tokens_compared_per_run": 640,
+  "all_six_match_original_confirmation_outputs": true,
+  "rounds": [
+    {
+      "arm": "kvflow-no-graph",
+      "req_s": 5.551746608615075,
+      "step_ttft_p50_ms": 60.922167998796795,
+      "step_ttft_p95_ms": 63.18471900885925,
+      "step_p95_ms": 185.5220370052848,
+      "cached_tokens": 40960
+    },
+    {
+      "arm": "uniform",
+      "req_s": 5.57677677281048,
+      "step_ttft_p50_ms": 60.25563850562321,
+      "step_ttft_p95_ms": 64.29700698936358,
+      "step_p95_ms": 189.1960509965429,
+      "cached_tokens": 40960
+    },
+    {
+      "arm": "hmm",
+      "req_s": 5.722413192342615,
+      "step_ttft_p50_ms": 46.890701494703535,
+      "step_ttft_p95_ms": 63.57077400025446,
+      "step_p95_ms": 189.3646820099093,
+      "cached_tokens": 40960
+    },
+    {
+      "arm": "hmm",
+      "req_s": 5.803924486965552,
+      "step_ttft_p50_ms": 46.010077494429424,
+      "step_ttft_p95_ms": 61.48114199459087,
+      "step_p95_ms": 187.33189698832575,
+      "cached_tokens": 40960
+    },
+    {
+      "arm": "uniform",
+      "req_s": 5.609314919672735,
+      "step_ttft_p50_ms": 59.61321550421417,
+      "step_ttft_p95_ms": 61.98132500867359,
+      "step_p95_ms": 184.262034992571,
+      "cached_tokens": 40960
+    },
+    {
+      "arm": "kvflow-no-graph",
+      "req_s": 5.6029912534240855,
+      "step_ttft_p50_ms": 56.07351250364445,
+      "step_ttft_p95_ms": 63.10800099163316,
+      "step_p95_ms": 189.75198999396525,
+      "cached_tokens": 40960
+    }
+  ],
+  "medians": {
+    "kvflow-no-graph": {
+      "req_s": 5.57736893101958,
+      "output_tokens_s": 44.61895144815664,
+      "step_p50_ms": 180.78762974619167,
+      "step_p95_ms": 187.63701349962503,
+      "step_ttft_p50_ms": 58.49784025122062,
+      "step_ttft_p95_ms": 63.146360000246204,
+      "graph_mean_ms": 0.0,
+      "ttft_p50_ms": 58.49784025122062,
+      "ttft_p95_ms": 63.146360000246204,
+      "e2e_p50_ms": 180.75096724714967,
+      "e2e_p95_ms": 187.59684699762147,
+      "cached_tokens": 40960.0
+    },
+    "uniform": {
+      "req_s": 5.5930458462416075,
+      "output_tokens_s": 44.74436676993286,
+      "step_p50_ms": 181.75563649856485,
+      "step_p95_ms": 186.72904299455695,
+      "step_ttft_p50_ms": 59.93442700491869,
+      "step_ttft_p95_ms": 63.13916599901859,
+      "graph_mean_ms": 0.0,
+      "ttft_p50_ms": 59.93442700491869,
+      "ttft_p95_ms": 63.13916599901859,
+      "e2e_p50_ms": 181.72037250042195,
+      "e2e_p95_ms": 186.68029249965912,
+      "cached_tokens": 40960.0
+    },
+    "hmm": {
+      "req_s": 5.763168839654083,
+      "output_tokens_s": 46.10535071723267,
+      "step_p50_ms": 171.28259099990828,
+      "step_p95_ms": 188.34828949911753,
+      "step_ttft_p50_ms": 46.45038949456648,
+      "step_ttft_p95_ms": 62.525957997422665,
+      "graph_mean_ms": 0.0,
+      "ttft_p50_ms": 46.45038949456648,
+      "ttft_p95_ms": 62.525957997422665,
+      "e2e_p50_ms": 171.24816599971382,
+      "e2e_p95_ms": 188.31214800593443,
+      "cached_tokens": 40960.0
+    }
+  },
+  "hmm_over_uniform_req_s": 1.0304168780462966,
+  "uniform_over_graph_free_original_req_s": 1.0028108083607017,
+  "hmm_over_graph_free_original_req_s": 1.0333131824221171,
+  "paired_hmm_over_uniform_req_s": [
+    1.0261148016973145,
+    1.0346939991923596
+  ],
+  "offline_forecast_replay": {
+    "uniform": {
+      "events": 80,
+      "confident": 0,
+      "passed_two_candidate_threshold": 0
+    },
+    "markov": {
+      "events": 80,
+      "confident": 72,
+      "passed_two_candidate_threshold": 62
+    },
+    "hmm": {
+      "events": 80,
+      "confident": 67,
+      "passed_two_candidate_threshold": 47
+    }
+  },
+  "uniform_live_counter_check": {
+    "observations": 20,
+    "bounded_admissions": 20
+  }
+}

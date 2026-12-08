@@ -1,0 +1,61 @@
+{
+  "input": "Please analyze the recent performance of Xinyetech, Lexin, and 360 DigiTech, and compare the differences among the three companies.",
+  "first": {
+    "text": " What are the key factors that drive the performance of these companies",
+    "output_ids": [
+      3639,
+      527,
+      279,
+      1401,
+      9547,
+      430,
+      6678,
+      279,
+      5178,
+      315,
+      1521,
+      5220
+    ],
+    "meta_info": {
+      "id": "a56c16aad5cb4313ad56b94fd96a2829",
+      "finish_reason": {
+        "type": "length",
+        "length": 12
+      },
+      "prompt_tokens": 31,
+      "weight_version": "default",
+      "completion_tokens": 12,
+      "cached_tokens": 0,
+      "e2e_latency": 1.8770208358764648
+    }
+  },
+  "replay": {
+    "text": " What are the key factors that drive the performance of these companies",
+    "output_ids": [
+      3639,
+      527,
+      279,
+      1401,
+      9547,
+      430,
+      6678,
+      279,
+      5178,
+      315,
+      1521,
+      5220
+    ],
+    "meta_info": {
+      "id": "63a32c063ee74eb5ba7b60c8b7d16c0f",
+      "finish_reason": {
+        "type": "length",
+        "length": 12
+      },
+      "prompt_tokens": 31,
+      "weight_version": "default",
+      "completion_tokens": 12,
+      "cached_tokens": 30,
+      "e2e_latency": 0.22748708724975586
+    }
+  }
+}

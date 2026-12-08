@@ -1,0 +1,402 @@
+{
+  "settings": {
+    "model_path": "/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B",
+    "dtype": "bfloat16",
+    "context_length": 8736,
+    "max_total_tokens": 26208,
+    "max_running_requests": 32,
+    "chunked_prefill_size": 1024,
+    "page_size": 1,
+    "disable_overlap_schedule": true,
+    "disable_cuda_graph": true,
+    "attention_backend": "triton",
+    "prefill_attention_backend": "triton",
+    "decode_attention_backend": "flashinfer",
+    "sampling_backend": "pytorch",
+    "random_seed": 2025,
+    "tp_size": 1,
+    "pp_size": 1,
+    "source_jsonl_sha256": "295997969a3e05d339f0f0be22dde026ef090fbbcc3feaaa6b4619e4080aa261",
+    "device": 2,
+    "profile": {
+      "profile": "fig4-8192-256-b2",
+      "file": "fig4-8192-256-b2.jsonl.gz",
+      "seed": 2025,
+      "workflows": 1,
+      "stages": 10,
+      "branches": 2,
+      "fixed_tokens": 8192,
+      "dynamic_tokens": 256,
+      "new_tokens": 256,
+      "rounds": 10,
+      "requests": 100,
+      "sha256": "03b23fa4186ce2fd9be42a7b051b3754e22d05fe83fdf4dee7cab655c9528dc1"
+    },
+    "rounds": 10,
+    "warmup_per_role": 2
+  },
+  "stats": {
+    "GPU-only": {
+      "series_s": 589.2833096850227,
+      "round_s": [
+        59.09408815500501,
+        58.638414313987596,
+        59.505385938013205,
+        59.427244204998715,
+        58.55440789699787,
+        58.60331435401167,
+        58.77947877699626,
+        59.272400280999136,
+        58.605870452011004,
+        58.80270531200222
+      ],
+      "source": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+      "raw_sha256": "f3b5fb299ea2e357dbd80ee705830fdc5057bfb084982df44aff37efe2a2688a",
+      "cached": 0,
+      "batches": 0,
+      "extra": 0,
+      "lag": 0,
+      "reference": 0,
+      "over_graph": 0.8345934785373534,
+      "over_gpu": 1.0
+    },
+    "HMM + 自适应 HMM 验证 31": {
+      "series_s": 49.91175561801356,
+      "round_s": [
+        4.973990533995675,
+        5.486379433001275,
+        5.156938758009346,
+        4.809587463008938,
+        4.840035379995243,
+        5.1860787000041455,
+        4.853944497008342,
+        4.7571647059958195,
+        5.137983161999728,
+        4.709652984995046
+      ],
+      "source": "40cec2cf151e19602d7f21e0d4971ca31e572be1",
+      "raw_sha256": "674be12b995ed789c527737b4b276fffb5843943cb9cc3444a51d283d829d324",
+      "cached": 819200,
+      "batches": 811,
+      "extra": 24034,
+      "lag": 750,
+      "reference": 61,
+      "over_graph": 9.853630696503263,
+      "over_gpu": 11.806503345523385
+    },
+    "HMM + 周期验证 31": {
+      "series_s": 55.26793945796089,
+      "round_s": [
+        6.047353646994452,
+        5.358969120992697,
+        5.557641954990686,
+        5.3818698760005645,
+        5.556276714996784,
+        5.180547087991727,
+        5.106189073994756,
+        5.37172772399208,
+        6.133452114998363,
+        5.5739121430087835
+      ],
+      "source": "098f558fe389567e1fc1eeb6c6cf1b0b163aab42",
+      "raw_sha256": "98e0d31b7d606deb5378359065fb3e88d88605d838c0831751cfb2e5448dd00b",
+      "cached": 819200,
+      "batches": 1142,
+      "extra": 23930,
+      "lag": 0,
+      "reference": 0,
+      "over_graph": 8.898685424089681,
+      "over_gpu": 10.662299254584228
+    },
+    "KVFlow": {
+      "series_s": 491.81200727402756,
+      "round_s": [
+        50.245279345006566,
+        49.359193750002305,
+        48.89980307499354,
+        49.08637834500405,
+        49.17802625100012,
+        48.73179274600989,
+        48.96616768500826,
+        48.893874311004765,
+        49.20054489199538,
+        49.25094687400269
+      ],
+      "source": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+      "raw_sha256": "55f9ef64330aa199a16f0f9a232b0de6a040f4f8a27145791ec2bbc36f4a7a43",
+      "cached": 819200,
+      "batches": 0,
+      "extra": 0,
+      "lag": 0,
+      "reference": 0,
+      "over_graph": 1.0,
+      "over_gpu": 1.1981881307681983
+    },
+    "原图 + 自适应 HMM 验证 31": {
+      "series_s": 59.9443309379858,
+      "round_s": [
+        5.937951075000456,
+        6.323688944001333,
+        5.104856033009128,
+        6.8165719299868215,
+        5.538076002005255,
+        6.364171894994797,
+        6.0900445859879255,
+        5.516137461992912,
+        7.016548701009015,
+        5.236284309998155
+      ],
+      "source": "40cec2cf151e19602d7f21e0d4971ca31e572be1",
+      "raw_sha256": "9f5035774fdd24ab2f08602d0560b31b5894b4ff8d15359c15dfe7b52a14ba85",
+      "cached": 819200,
+      "batches": 802,
+      "extra": 23807,
+      "lag": 977,
+      "reference": 61,
+      "over_graph": 8.204479048783142,
+      "over_gpu": 9.830509415388319
+    },
+    "原图 + 周期验证 31": {
+      "series_s": 59.88309167402622,
+      "round_s": [
+        6.495774267998058,
+        6.0609622949996265,
+        5.520141090004472,
+        5.494575446995441,
+        5.579558184996131,
+        5.192262974000187,
+        5.446675017010421,
+        6.671152650000295,
+        7.461980795007548,
+        5.960008953014039
+      ],
+      "source": "098f558fe389567e1fc1eeb6c6cf1b0b163aab42",
+      "raw_sha256": "858d7ec02ed24793fdad6efd67029fabc97d0d44e5276c98f009d1ac34047a4c",
+      "cached": 819200,
+      "batches": 1119,
+      "extra": 23698,
+      "lag": 0,
+      "reference": 0,
+      "over_graph": 8.212869334656395,
+      "over_gpu": 9.840562556335403
+    },
+    "HMM + 自适应 HMM 验证 63": {
+      "series_s": 42.04751253503491,
+      "round_s": [
+        5.315001202005078,
+        4.373336596996523,
+        4.116626928007463,
+        4.096723310998641,
+        4.167038515006425,
+        4.187744427006692,
+        3.9396613700082526,
+        3.7925629740057047,
+        4.092803911000374,
+        3.9660132999997586
+      ],
+      "source": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+      "raw_sha256": "2a3e9e70e89a615d20686b758230e874fabc5bfe04d953db5c2ad84d644c6597",
+      "cached": 819200,
+      "batches": 410,
+      "extra": 24435,
+      "lag": 349,
+      "reference": 61,
+      "over_graph": 11.696577933456563,
+      "over_gpu": 14.014700850472876
+    },
+    "原图 + 自适应 HMM 验证 63": {
+      "series_s": 50.06509569600166,
+      "round_s": [
+        4.761486465999042,
+        4.826074301992776,
+        4.328249040001538,
+        4.084405043002334,
+        4.534300429993891,
+        5.730965101000038,
+        4.2947620100021595,
+        5.066546753005241,
+        6.802394005993847,
+        5.635912545010797
+      ],
+      "source": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+      "raw_sha256": "2673adadcff8643a4bed47190e31c2fdfd2e5d2472e2e4b573c4e69526238127",
+      "cached": 819200,
+      "batches": 410,
+      "extra": 24227,
+      "lag": 557,
+      "reference": 61,
+      "over_graph": 9.823450858065673,
+      "over_gpu": 11.770342221318963
+    }
+  },
+  "pairs": {
+    "GPU-only / HMM + 自适应 HMM 验证 31": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "GPU-only / HMM + 周期验证 31": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "GPU-only / KVFlow": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "GPU-only / 原图 + 自适应 HMM 验证 31": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "GPU-only / 原图 + 周期验证 31": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "GPU-only / HMM + 自适应 HMM 验证 63": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "GPU-only / 原图 + 自适应 HMM 验证 63": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "HMM + 自适应 HMM 验证 31 / HMM + 周期验证 31": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "HMM + 自适应 HMM 验证 31 / KVFlow": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "HMM + 自适应 HMM 验证 31 / 原图 + 自适应 HMM 验证 31": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "HMM + 自适应 HMM 验证 31 / 原图 + 周期验证 31": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "HMM + 自适应 HMM 验证 31 / HMM + 自适应 HMM 验证 63": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "HMM + 自适应 HMM 验证 31 / 原图 + 自适应 HMM 验证 63": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "HMM + 周期验证 31 / KVFlow": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "HMM + 周期验证 31 / 原图 + 自适应 HMM 验证 31": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "HMM + 周期验证 31 / 原图 + 周期验证 31": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "HMM + 周期验证 31 / HMM + 自适应 HMM 验证 63": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "HMM + 周期验证 31 / 原图 + 自适应 HMM 验证 63": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "KVFlow / 原图 + 自适应 HMM 验证 31": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "KVFlow / 原图 + 周期验证 31": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "KVFlow / HMM + 自适应 HMM 验证 63": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "KVFlow / 原图 + 自适应 HMM 验证 63": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "原图 + 自适应 HMM 验证 31 / 原图 + 周期验证 31": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "原图 + 自适应 HMM 验证 31 / HMM + 自适应 HMM 验证 63": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "原图 + 自适应 HMM 验证 31 / 原图 + 自适应 HMM 验证 63": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "原图 + 周期验证 31 / HMM + 自适应 HMM 验证 63": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "原图 + 周期验证 31 / 原图 + 自适应 HMM 验证 63": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    },
+    "HMM + 自适应 HMM 验证 63 / 原图 + 自适应 HMM 验证 63": {
+      "requests": 100,
+      "identical": 100,
+      "identical_positions": 25600,
+      "first_differences": []
+    }
+  }
+}

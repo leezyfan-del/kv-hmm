@@ -1,0 +1,184 @@
+{
+  "compared_runs": [
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/peer/keep-tails/replicate-009-014/01-kvflow",
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/peer/keep-tails/replicate-009-014/02-hmm"
+  ],
+  "requests_per_run": 24,
+  "verified_output_tokens_per_run": 1475,
+  "equal_requests_outputs_finish_reasons_and_budgets": true,
+  "median_of_run_metrics": {
+    "kvflow": {
+      "req_s": 0.9134010061105294,
+      "output_tokens_s": 56.13610350054296,
+      "step_p50_ms": 1127.023574503255,
+      "step_p95_ms": 1193.3430850040168,
+      "step_ttft_p50_ms": 57.71852250472875,
+      "step_ttft_p95_ms": 80.72491102211643,
+      "graph_mean_ms": 3.914293210376248,
+      "ttft_p50_ms": 51.66775749967201,
+      "ttft_p95_ms": 77.24267600860912,
+      "e2e_p50_ms": 1122.4763260033797,
+      "e2e_p95_ms": 1188.7393239885569,
+      "cached_tokens": 5644
+    },
+    "hmm": {
+      "req_s": 0.9220665276116742,
+      "output_tokens_s": 56.66867200946747,
+      "step_p50_ms": 1119.5549360054429,
+      "step_p95_ms": 1155.0767879962223,
+      "step_ttft_p50_ms": 56.03276849433314,
+      "step_ttft_p95_ms": 77.21141799993347,
+      "graph_mean_ms": 0.0,
+      "ttft_p50_ms": 56.03276849433314,
+      "ttft_p95_ms": 77.21141799993347,
+      "e2e_p50_ms": 1119.1754895044141,
+      "e2e_p95_ms": 1154.6907590090996,
+      "cached_tokens": 5644
+    }
+  },
+  "graph_free_hmm_over_kvflow_throughput": 1.0094870943245886,
+  "paired_throughput_ratios": [
+    1.0094870943245886
+  ],
+  "raw_prompts_and_token_ids_verified": true,
+  "resources_and_token_timing": {
+    "01-kvflow": {
+      "samples": 105,
+      "window_seconds": 26.273292433004826,
+      "resources": {
+        "sm_mhz": {
+          "mean": 2767.714285714286,
+          "p50": 2775,
+          "p95": 2775,
+          "min": 2520,
+          "max": 2775
+        },
+        "memory_mhz": {
+          "mean": 10501,
+          "p50": 10501,
+          "p95": 10501,
+          "min": 10501,
+          "max": 10501
+        },
+        "power_w": {
+          "mean": 349.4432380952381,
+          "p50": 360.689,
+          "p95": 370.816,
+          "min": 87.184,
+          "max": 372.298
+        },
+        "temperature_c": {
+          "mean": 63.74285714285714,
+          "p50": 64,
+          "p95": 67,
+          "min": 53,
+          "max": 67
+        },
+        "gpu_util_pct": {
+          "mean": 94.03809523809524,
+          "p50": 97,
+          "p95": 97,
+          "min": 2,
+          "max": 97
+        },
+        "memory_util_pct": {
+          "mean": 97.2,
+          "p50": 100,
+          "p95": 100,
+          "min": 0,
+          "max": 100
+        },
+        "load1": {
+          "mean": 9.257900855654762,
+          "p50": 9.28564453125,
+          "p95": 9.3603515625,
+          "min": 8.85400390625,
+          "max": 9.6533203125
+        },
+        "cpu_host_busy_pct": 8.677534995564084,
+        "cpu_host_psi_some_pct": 0.24888613170495166,
+        "cpu_cgroup_psi_some_pct": 0.1944229593302247,
+        "cpu_cgroup_mean_cores": 5.749157142794462
+      },
+      "mean_decode_ms": 17.08211785816751,
+      "p50_request_mean_decode_ms": 16.95943283335683,
+      "p95_request_mean_decode_ms": 18.040741333231658,
+      "p50_inter_event_ms": 16.89656500821002,
+      "p95_inter_event_ms": 18.017312992014922,
+      "p99_inter_event_ms": 20.3127729910193,
+      "aggregate_token_events": 0,
+      "intervals_observed": 1451,
+      "requests_with_decode_interval": 24,
+      "first_graph_s": 0.0027959639992332086
+    },
+    "02-hmm": {
+      "samples": 104,
+      "window_seconds": 26.026347949999035,
+      "resources": {
+        "sm_mhz": {
+          "mean": 2766.346153846154,
+          "p50": 2775.0,
+          "p95": 2775,
+          "min": 2520,
+          "max": 2775
+        },
+        "memory_mhz": {
+          "mean": 10501,
+          "p50": 10501.0,
+          "p95": 10501,
+          "min": 10501,
+          "max": 10501
+        },
+        "power_w": {
+          "mean": 355.28128846153845,
+          "p50": 364.2435,
+          "p95": 376.064,
+          "min": 91.547,
+          "max": 376.65
+        },
+        "temperature_c": {
+          "mean": 64.09615384615384,
+          "p50": 64.5,
+          "p95": 67,
+          "min": 53,
+          "max": 67
+        },
+        "gpu_util_pct": {
+          "mean": 94.26923076923077,
+          "p50": 97.0,
+          "p95": 97,
+          "min": 17,
+          "max": 97
+        },
+        "memory_util_pct": {
+          "mean": 97.40384615384616,
+          "p50": 100.0,
+          "p95": 100,
+          "min": 19,
+          "max": 100
+        },
+        "load1": {
+          "mean": 7.912381685697115,
+          "p50": 7.85107421875,
+          "p95": 8.376953125,
+          "min": 7.5205078125,
+          "max": 8.376953125
+        },
+        "cpu_host_busy_pct": 5.667456796126336,
+        "cpu_host_psi_some_pct": 0.1703394843908029,
+        "cpu_cgroup_psi_some_pct": 0.12220310099094223,
+        "cpu_cgroup_mean_cores": 2.8113743203767685
+      },
+      "mean_decode_ms": 17.000496629392845,
+      "p50_request_mean_decode_ms": 16.936946293826047,
+      "p95_request_mean_decode_ms": 17.226288460300395,
+      "p50_inter_event_ms": 16.8862110003829,
+      "p95_inter_event_ms": 17.422302000341006,
+      "p99_inter_event_ms": 19.19399100006558,
+      "aggregate_token_events": 0,
+      "intervals_observed": 1451,
+      "requests_with_decode_interval": 24,
+      "first_graph_s": 0.0
+    }
+  }
+}

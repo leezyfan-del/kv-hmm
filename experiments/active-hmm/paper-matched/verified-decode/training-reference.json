@@ -1,0 +1,36 @@
+{
+  "experiments/active-hmm/peer/train/client/requests.jsonl": {
+    "sha256": "19def889474be5614564286afac0553209373ae2a9066db9469aa3e401d9b078",
+    "hmm_period": {
+      "calls": 32,
+      "proposed": 109,
+      "accepted": 109,
+      "target_passes": 1778,
+      "idealized_speedup": 1.0613048368953881
+    },
+    "hmm_reference": {
+      "calls": 32,
+      "proposed": 2490,
+      "accepted": 1159,
+      "target_passes": 728,
+      "idealized_speedup": 2.592032967032967
+    }
+  },
+  "experiments/active-hmm/paper-matched/fig5/01-gpu/calibration-0-requests.jsonl": {
+    "sha256": "a06a5669cd2c325fdbaca9ebe9eb779a2e43d9a90517c549b6e8ee84dac90d81",
+    "hmm_period": {
+      "calls": 40,
+      "proposed": 39198,
+      "accepted": 5582,
+      "target_passes": 4618,
+      "idealized_speedup": 2.2087483759203117
+    },
+    "hmm_reference": {
+      "calls": 40,
+      "proposed": 10072,
+      "accepted": 9251,
+      "target_passes": 949,
+      "idealized_speedup": 10.748155953635406
+    }
+  }
+}

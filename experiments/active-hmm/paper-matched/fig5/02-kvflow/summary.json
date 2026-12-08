@@ -1,0 +1,19 @@
+{
+  "arm": "kvflow",
+  "included_rounds": [
+    1,
+    2
+  ],
+  "measured_workflow_stages": 10,
+  "measured_requests": 80,
+  "latency_mean_s": 53.12214463700002,
+  "latency_sample_sd_s": 2.479916108368272,
+  "latency_p95_s": 57.37517593399389,
+  "avg_group_makespan_s": 55.418801020496176,
+  "cached_tokens": 81920,
+  "scheduler_peak_running_in_log": 4,
+  "scheduler_peak_queue_in_log": 3,
+  "max_observed_client_inflight": 4,
+  "elapsed_s": 110.83760204099235,
+  "req_s": 0.7217767122967229
+}

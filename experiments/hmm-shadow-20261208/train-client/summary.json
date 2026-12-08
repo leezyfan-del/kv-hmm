@@ -1,0 +1,14 @@
+{
+  "cohort": "train",
+  "instances": 24,
+  "concurrency": 2,
+  "requests": 262,
+  "requests_per_second": 15.410474204670942,
+  "wall_seconds": 17.001423611000064,
+  "mean_cached_tokens": 96,
+  "output_ids_sha256": "1f76d4707b0e77aa8ade916179f9f6d8e2a60cf1c9e4fcd013d9414a0717168c",
+  "ttft_p50_ms": 60.66174749867059,
+  "ttft_p95_ms": 71.05598998896312,
+  "e2e_p50_ms": 125.20427500567166,
+  "e2e_p95_ms": 130.54083001043182
+}

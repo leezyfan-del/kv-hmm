@@ -1,0 +1,23 @@
+{
+  "kind": "exploratory, planned after the three-arm registration; separate new process",
+  "source_gzip_sha256": "078e01c5283d8c4171777cbacc534bd5f0de93dd5cee1acdc82e1e276e1dc11a",
+  "commit": "470096a35f17d95c05226f8639e34b2efd27e05f",
+  "profile": "fig4-4096-256-b1",
+  "arm": "hmm-reference-refresh",
+  "device": 1,
+  "uuid": "GPU-17feba9c-90d4-ef38-f190-bb8f18af47ba",
+  "requests": 100,
+  "output_tokens": 25600,
+  "width": 31,
+  "gpu_slots": 13920,
+  "hierarchical_host_decimal_gb": 12,
+  "main_metric": "10 serial workflow makespans",
+  "role_cache": "same graph-free role-HMM as the repaired HMM + period control",
+  "proposal": "Use current prompt and only currently committed output token IDs with ReferenceDraft and its repetitive confidence gate; no future output IDs or other requests feed proposals.",
+  "controls": {
+    "GPU-only": "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/verified-decode/long-b1-reverse/gpu",
+    "\u539f\u56fe KVFlow": "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/verified-decode/long-b1-reverse/kvflow",
+    "HMM + period + refresh": "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/verified-decode/long-b1-reverse/hmm-period-refresh",
+    "\u539f\u56fe + period + refresh (\u9996\u8f6e)": "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/verified-decode/long-b1/kvflow-period-refresh"
+  }
+}

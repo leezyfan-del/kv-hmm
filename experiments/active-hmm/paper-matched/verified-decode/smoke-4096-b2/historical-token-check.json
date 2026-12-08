@@ -1,0 +1,18 @@
+{
+  "reference": "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/fig4/runs-8b/fig4-4096-32-b2/01-kvflow/requests.jsonl",
+  "exact_requests": {
+    "rid": 10,
+    "agent": 10,
+    "prompt_sha256": 10,
+    "finish_reason": 10,
+    "output_ids": 10
+  },
+  "output_positions_equal": 320,
+  "expected_requests": 10,
+  "expected_output_ids": 320,
+  "verified_decode_stats": {
+    "verified_batches": 25,
+    "proposed_tokens": 334,
+    "extra_tokens": 156
+  }
+}

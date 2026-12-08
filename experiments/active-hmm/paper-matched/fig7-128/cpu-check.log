@@ -1,0 +1,27 @@
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+{
+  "questions": 100,
+  "instances": 128,
+  "corpus_file_language": "English questions with Chinese role prompts",
+  "precomputed_first_prompts_sha256": "76f1fceabebe6fbd6fafce07d52e8190de7269f77f8ccb4c4b49107e66b6d82d",
+  "first_prompt_tokens": {
+    "min": 353,
+    "max": 391,
+    "sum": 46892
+  },
+  "token_pool": 32768,
+  "kv_bytes_per_token": 131072,
+  "device_kv_bytes": 4294967296,
+  "physical_request_cap": 128,
+  "host_decimal_gb": 6,
+  "source_sha256": "76e48799b099d43365bd24ccd8ecc5aedac831718da780552f03b0a6eb4412aa",
+  "mock_transport_only": {
+    "canonical_requests": 512,
+    "replay_requests": 512,
+    "cpu_lanes_overlapping": 128,
+    "all_inputs_and_outputs_equal": true,
+    "corrupted_trace_rejected": true,
+    "mock_latency_excluded": true
+  }
+}

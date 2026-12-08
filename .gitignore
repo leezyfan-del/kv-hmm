@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+/.venv/
+/environment/python/
+/environment/tools/
+/environment/venv/
+/environment/wheels/
+/environment/rebuilt/
+/models/
+/records/
+/runtime/
+/experiments/active-hmm/paper-matched/peer-parity/bf16-cpu/worktrees/
+/experiments/active-hmm/paper-matched/pp3-verified/graph-source/
+/experiments/active-hmm/paper-matched/pp3-verified/source/

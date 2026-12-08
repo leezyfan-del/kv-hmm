@@ -1,0 +1,35 @@
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+test_first_passage_matches_exhaustive_paths (test_hmm_agent_policy.TestAgentDistanceHMM.test_first_passage_matches_exhaustive_paths) ... ok
+test_independent_instances_graph_merge_and_idle_expiry (test_hmm_agent_policy.TestAgentDistanceHMM.test_independent_instances_graph_merge_and_idle_expiry) ... ok
+test_shared_agent_can_have_distinct_future_visits (test_hmm_agent_policy.TestAgentDistanceHMM.test_shared_agent_can_have_distinct_future_visits) ... ok
+test_uncertain_and_unseen_accesses_do_not_speculate (test_hmm_agent_policy.TestAgentDistanceHMM.test_uncertain_and_unseen_accesses_do_not_speculate) ... ok
+test_budget_anchored_to_oldest_even_with_new_arrivals (test_hmm_batch_wait.TestIdlePrefillWindow.test_budget_anchored_to_oldest_even_with_new_arrivals) ... ok
+test_chunk_decode_untagged_and_failed_reservation (test_hmm_batch_wait.TestIdlePrefillWindow.test_chunk_decode_untagged_and_failed_reservation) ... ok
+test_pair_can_proceed_together_before_deadline (test_hmm_batch_wait.TestIdlePrefillWindow.test_pair_can_proceed_together_before_deadline) ... ok
+test_single_starts_demand_load_and_grace_expires (test_hmm_batch_wait.TestIdlePrefillWindow.test_single_starts_demand_load_and_grace_expires) ... ok
+test_chunked_then_retracted_then_rescheduled (test_hmm_cache_retention.TestHMMCacheRetention.test_chunked_then_retracted_then_rescheduled) ... ok
+test_immediately_finished_request_with_a_longer_shared_prefix (test_hmm_cache_retention.TestHMMCacheRetention.test_immediately_finished_request_with_a_longer_shared_prefix) ... ok
+test_predicted_prefetch_is_consumed_once (test_hmm_cache_retention.TestHMMCacheRetention.test_predicted_prefetch_is_consumed_once) ... ok
+test_recomputed_host_only_prefix_is_owned_by_hiradix (test_hmm_cache_retention.TestHMMCacheRetention.test_recomputed_host_only_prefix_is_owned_by_hiradix) ... ok
+test_same_batch_peer_inserts_longer_prefix_during_prefill (test_hmm_cache_retention.TestHMMCacheRetention.test_same_batch_peer_inserts_longer_prefix_during_prefill) ... ok
+test_template_lookup_stops_at_last_proven_edge (test_hmm_cache_retention.TestHMMCacheRetention.test_template_lookup_stops_at_last_proven_edge) ... ok
+test_unfinished_private_tail_survives_decode_then_is_freed_once (test_hmm_cache_retention.TestHMMCacheRetention.test_unfinished_private_tail_survives_decode_then_is_freed_once) ... ok
+test_active_forecast_identifies_partially_reachable_template (test_hmm_shadow_hooks.TestShadowHooks.test_active_forecast_identifies_partially_reachable_template) ... ok
+test_batch_instances_and_parallel_samples (test_hmm_shadow_hooks.TestShadowHooks.test_batch_instances_and_parallel_samples) ... ok
+test_first_real_match_survives_rematch (test_hmm_shadow_hooks.TestShadowHooks.test_first_real_match_survives_rematch) ... ok
+test_native_session_and_abort (test_hmm_shadow_hooks.TestShadowHooks.test_native_session_and_abort) ... ok
+test_forward_and_expected_counts_match_enumerated_paths (test_hmm_shadow_model.TestShadowHMM.test_forward_and_expected_counts_match_enumerated_paths) ... ok
+test_markov_source_and_artifact_validation (test_hmm_shadow_model.TestShadowHMM.test_markov_source_and_artifact_validation) ... ok
+test_second_order_uses_within_workflow_triples_and_first_order_backoff (test_hmm_shadow_model.TestShadowHMM.test_second_order_uses_within_workflow_triples_and_first_order_backoff) ... ok
+test_workflow_boundaries_and_unknown_symbols (test_hmm_shadow_model.TestShadowHMM.test_workflow_boundaries_and_unknown_symbols) ... ok
+test_missing_event_breaks_the_sequence (test_hmm_shadow_runtime.TestShadowRecorder.test_missing_event_breaks_the_sequence) ... WARNING:hmm_shadow.runtime:HMM shadow queue full, dropped 1 observations
+ok
+test_overlap_reopen_and_history_eviction (test_hmm_shadow_runtime.TestShadowRecorder.test_overlap_reopen_and_history_eviction) ... ok
+test_cross_owner_interleaving_is_preserved (test_hmm_shadow_trace.TestShadowTrace.test_cross_owner_interleaving_is_preserved) ... ok
+test_overtaking_within_owner (test_hmm_shadow_trace.TestShadowTrace.test_overtaking_within_owner) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.050s
+
+OK

@@ -1,0 +1,53 @@
+{
+  "rounds": 1,
+  "requests": 10,
+  "tokens": 320,
+  "verified_s": [
+    10.208028591994662
+  ],
+  "historical_gpu_only_s": [
+    34.19025926500035
+  ],
+  "gpu_only_s_over_verified_s": 3.349349872688741,
+  "comparisons": {
+    "archived-kvflow/verified": {
+      "requests": 10,
+      "identical_requests": 10,
+      "tokens": 320,
+      "identical_token_positions": 320,
+      "mismatches": [],
+      "elapsed_s": {
+        "archived-kvflow": 25.6361735649989,
+        "verified": 10.208028591994662
+      },
+      "elapsed_ratio": 2.5113736049978637
+    }
+  },
+  "verified_extra": 215,
+  "multirow": true,
+  "stage_counters": [
+    {
+      "pp_verification_batches": 30,
+      "pp_proposed_tokens": 215,
+      "pp_max_virtual_rows": 9,
+      "extra_tokens": 215
+    }
+  ],
+  "pipeline_log_checks": {
+    "prefill_batches_by_stage": [
+      60,
+      60,
+      60
+    ],
+    "prefill_shapes_ordered_equal": true,
+    "periodic_decode_logs_by_stage": [
+      2,
+      2,
+      2
+    ],
+    "periodic_decode_batch_sizes_equal": true,
+    "layout_mismatch_count": 0,
+    "rank_counters_returned": 1
+  },
+  "valid_for_comparison": true
+}

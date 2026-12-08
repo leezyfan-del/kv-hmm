@@ -1,0 +1,235 @@
+diff --git a/python/sglang/srt/hmm_shadow/cache_policy.py b/python/sglang/srt/hmm_shadow/cache_policy.py
+index 0faf452..074c499 100644
+--- a/python/sglang/srt/hmm_shadow/cache_policy.py
++++ b/python/sglang/srt/hmm_shadow/cache_policy.py
+@@ -1,5 +1,8 @@
+ """Admission, retention and bounded lookahead for KVFlow's hierarchical radix cache."""
+ import logging
++import json
++import os
++import time
+ from collections import Counter
+ 
+ from .agent_policy import AgentDistanceHMM, AgentReusePlanner
+@@ -8,6 +11,7 @@ logger = logging.getLogger(__name__)
+ 
+ 
+ class HMMCachePolicy:
++    branch_trace = None
+     boundary_confirmations = 3
+ 
+     def __init__(self, args):
+@@ -21,6 +25,12 @@ class HMMCachePolicy:
+         model = AgentDistanceHMM.load(args.hmm_cache_model)
+         self.planner = AgentReusePlanner(model, confidence=args.hmm_cache_confidence,
+                                          idle_seconds=args.hmm_cache_idle_seconds)
++        self.workflow_starts = None
++        if "workflow_end_probabilities" in model.metadata:
++            if args.pp_size != 1 or not args.hmm_cache_prefix_lookahead:
++                raise ValueError("Workflow-start prefetch requires local prefix-lookahead caching")
++            from .workflow_starts import WorkflowStartForecaster
++            self.workflow_starts = WorkflowStartForecaster(model, args.hmm_cache_idle_seconds)
+         self.trim = not args.hmm_cache_keep_tails and args.page_size == 1
+         self.previous_prompt = {}
+         self.prefix_lookahead = args.hmm_cache_prefix_lookahead
+@@ -29,9 +39,14 @@ class HMMCachePolicy:
+         self.distances = {}
+         self.pending_graph = None
+         self.stats = Counter()
++        path = os.getenv("KVFLOW_HMM_BRANCH_TRACE")
++        self.branch_trace = open(path, "x", buffering=1) if path else None
++
+ 
+     def reset(self):
+         self.planner.reset()
++        if self.workflow_starts is not None:
++            self.workflow_starts.reset()
+         self.previous_prompt.clear()
+         self.templates.clear()
+         self.boundary_support.clear()
+@@ -70,6 +85,8 @@ class HMMCachePolicy:
+         if self.prefix_lookahead and req.agent_id in self.planner.model.agents:
+             self.remember_template(req, standalone=not workflow_key)
+         if not workflow_key:
++            if self.workflow_starts is not None:
++                self.workflow_starts.reset()
+             return
+         req.hmm_batch_eligible = True
+         result = self.planner.observe(workflow_key, req.agent_id, graph, arrival=arrival)
+@@ -105,6 +122,15 @@ class HMMCachePolicy:
+                         req.hmm_next_agent = first
+                     if graph is None or graph.get(second) in (0, 1):
+                         req.hmm_alternate_agent = second
++            if self.workflow_starts is not None:
++                targets = self.workflow_starts.observe(workflow_key, req.agent_id, result.clone_posterior,
++                                                       arrival if arrival is not None else time.monotonic())
++                if targets and graph is None and req.hmm_next_agent is None:
++                    req.hmm_next_agent = targets[0]
++                    if len(targets) > 1:
++                        req.hmm_alternate_agent = targets[1]
++                    req.hmm_workflow_start_prefetch = True
++                    self.stats["workflow_start_forecasts"] += 1
+             return
+         if self.trim and result.next_probabilities:
+             # Learn the reusable boundary from the actual token inputs. The
+@@ -181,16 +207,49 @@ class HMMCachePolicy:
+             self.stats["host_ranked_evictions"] += 1
+         return scores
+ 
++    def branch_snapshot(self, tree, role):
++        template = self.templates.get(role, ())
++        node = self.template_node(tree, template)
++        segments = []
++        while node is not tree.root_node:
++            state = "host" if node.evicted else ("loading" if node.loading else "device")
++            segments.append([node.id,len(node.key),state])
++            node = node.parent
++        return dict(role=role,segments=segments[::-1],
++                    free=tree.token_to_kv_pool_allocator.available_size(), evictable=tree.evictable_size())
++
++    def branch_event(self, req, event, **data):
++        if not req.hmm_batch_eligible:
++            return
++        self.branch_trace.write(json.dumps(dict(rid=req.rid,agent=req.agent_id,time_ns=time.monotonic_ns(),
++                                                event=event,workflow_start=getattr(req, "hmm_workflow_start_prefetch", False),**data))+"\n")
++
++    def trace_prefetch(self, scheduler, req, role, alternate):
++        if not self.branch_trace:
++            return self._prefetch(scheduler, req, role, alternate)
++        tree = scheduler.tree_cache
++        before = self.branch_snapshot(tree, role)
++        self.branch_event(req,"prefetch_before",alternate=alternate,state=before)
++        n = self.stats["prefetch_tokens"]
++        self._prefetch(scheduler,req,role,alternate)
++        self.branch_event(req,"prefetch_after",alternate=alternate,state=self.branch_snapshot(tree,role),
++                          submitted=self.stats["prefetch_tokens"]-n)
++
+     def after_prefill(self, scheduler, req):
+         role = req.hmm_next_agent
+         req.hmm_next_agent = None
+         if role is None or scheduler.server_args.disable_prefetch or scheduler.server_args.disable_kv_pf:
+             return
+-        self._prefetch(scheduler, req, role, alternate=False)
++        is_start = getattr(req, "hmm_workflow_start_prefetch", False)
++        if is_start:
++            previous_tokens = self.stats["prefetch_tokens"]
++        self.trace_prefetch(scheduler, req, role, alternate=False)
+         alternate = getattr(req, "hmm_alternate_agent", None)
+         req.hmm_alternate_agent = None
+         if alternate is not None:
+-            self._prefetch(scheduler, req, alternate, alternate=True)
++            self.trace_prefetch(scheduler, req, alternate, alternate=True)
++        if is_start:
++            self.stats["workflow_start_prefetch_tokens"] += self.stats["prefetch_tokens"] - previous_tokens
+ 
+     def _prefetch(self, scheduler, req, role, alternate):
+         tree = scheduler.tree_cache
+diff --git a/python/sglang/srt/hmm_shadow/workflow_starts.py b/python/sglang/srt/hmm_shadow/workflow_starts.py
+new file mode 100644
+index 0000000..4d725dd
+--- /dev/null
++++ b/python/sglang/srt/hmm_shadow/workflow_starts.py
+@@ -0,0 +1,43 @@
++"""Anticipate new workflow invocations only after observed serial handoffs."""
++import numpy as np
++
++
++class WorkflowStartForecaster:
++    def __init__(self, model, idle_seconds):
++        n = len(model.agents)
++        endings = np.asarray(model.metadata["workflow_end_probabilities"], dtype=float)
++        if (endings.shape != (n * model.clones,) or not np.isfinite(endings).all()
++                or (endings < 0).any() or (endings > 1).any()):
++            raise ValueError("Invalid per-clone workflow end probabilities")
++        self.endings = dict(zip(model.agents, endings.reshape(n, model.clones)))
++        self.idle_seconds = idle_seconds
++        initial = model.initial.reshape(n, model.clones).sum(axis=1)
++        ranked = np.argsort(-initial,kind="stable")
++        selected = ranked[:1] if initial[ranked[0]] >= .85 else ranked[:2]
++        self.targets = tuple(model.agents[i] for i in selected) if initial[selected].sum() >= .85 else ()
++        self.reset()
++
++    def reset(self):
++        self.previous = None
++        self.handoffs = 0
++
++    def observe(self, owner, role, posterior, timestamp):
++        if not self.targets or role not in self.endings or posterior is None:
++            self.reset()
++            return ()
++        terminal = float(posterior @ self.endings[role]) >= .85
++        if self.previous is not None:
++            old_owner, old_terminal, last = self.previous
++            if not 0 <= timestamp - last <= self.idle_seconds:
++                self.handoffs = 0
++            elif old_owner != owner:
++                if old_terminal and role in self.targets:
++                    self.handoffs = min(2,self.handoffs + 1)
++                else:
++                    self.handoffs = 0
++            elif old_terminal:
++                # The inferred end was followed by another request in the same
++                # instance (e.g. a reflection loop). Re-establish serial evidence.
++                self.handoffs = 0
++        self.previous = owner, terminal, timestamp
++        return self.targets if self.handoffs >= 2 and terminal else ()
+diff --git a/python/sglang/srt/managers/scheduler.py b/python/sglang/srt/managers/scheduler.py
+index afb29e5..99007dd 100644
+--- a/python/sglang/srt/managers/scheduler.py
++++ b/python/sglang/srt/managers/scheduler.py
+@@ -1849,6 +1849,10 @@ class Scheduler(
+                 if not req.is_fetched:
+                     self.req_nums += 1
+                     req.init_next_round_input(self.tree_cache)
++                    if self.hmm_cache is not None and self.hmm_cache.branch_trace:
++                        self.hmm_cache.branch_event(req,"initial_match",
++                            device=len(req.prefix_indices),host=req.host_hit_length,
++                            state=self.hmm_cache.branch_snapshot(self.tree_cache,req.agent_id))
+                     self.tree_cache._update_agent_to_last_nodes(req, req.last_host_node)
+                     req.is_fetched = True
+ 
+@@ -1943,6 +1947,8 @@ class Scheduler(
+                 if req.hicache_wait_start_ns is not None:
+                     self.hicache_wait_metrics["wait_ns"] += time.perf_counter_ns() - req.hicache_wait_start_ns
+                     self.hicache_wait_metrics["wait_intervals"] += 1
++                    if self.hmm_cache is not None and self.hmm_cache.branch_trace:
++                        self.hmm_cache.branch_event(req,"wait_done",wait_ns=time.perf_counter_ns()-req.hicache_wait_start_ns)
+                     req.hicache_wait_start_ns = None
+ 
+             res = adder.add_one_req(req, has_chunked_req=(self.chunked_req is not None))
+diff --git a/test/srt/cpu/test_hmm_workflow_starts.py b/test/srt/cpu/test_hmm_workflow_starts.py
+new file mode 100644
+index 0000000..99378ac
+--- /dev/null
++++ b/test/srt/cpu/test_hmm_workflow_starts.py
+@@ -0,0 +1,30 @@
++import unittest
++from types import SimpleNamespace
++import numpy as np
++from sglang.srt.hmm_shadow.workflow_starts import WorkflowStartForecaster
++
++
++class TestStarts(unittest.TestCase):
++    def setUp(self):
++        m=SimpleNamespace(agents=["a","b","end"],clones=1,initial=np.array([.48,.51,.01]),
++                          metadata={"workflow_end_probabilities":[.01,.01,.95]})
++        self.f=WorkflowStartForecaster(m,10)
++
++    def observe(self,owner,role,t):
++        return self.f.observe(owner,role,np.array([1.]),t)
++
++    def test_two_handoffs_then_same_instance_loop_resets(self):
++        for i in range(2):
++            self.assertEqual(self.observe(i,'a',2*i),())
++            self.assertEqual(self.observe(i,'end',2*i+1),())
++        self.assertEqual(self.observe(2,'b',4),())
++        self.assertEqual(self.observe(2,'end',5),('b','a'))
++        self.assertEqual(self.observe(2,'end',6),())
++
++    def test_idle_or_interleaved_breaks_evidence(self):
++        for t,owner,role in [(0,0,'a'),(1,0,'end'),(2,1,'a'),(3,1,'end'),(50,2,'a'),(51,2,'end'),
++                             (52,3,'a'),(53,4,'a'),(54,4,'end')]:
++            self.assertEqual(self.observe(owner,role,t),())
++
++if __name__=='__main__':
++    unittest.main()

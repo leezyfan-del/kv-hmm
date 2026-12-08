@@ -1,0 +1,37 @@
+[
+  {
+    "file": "v20240704/FinQA.jsonl",
+    "url": "https://raw.githubusercontent.com/agentuniverse-ai/agentUniverse/f3d87c7eec2adf10a799a815e76f18965224e54d/dataset/peer_financial_training_dataset/v20240704/FinQA.jsonl",
+    "sha256": "e59b552851b17527ba2003654f3b0918962a5d46058342852f2978d654e366c8",
+    "upstream_bytes": 12723,
+    "byte_equal": true
+  },
+  {
+    "file": "templates/planning.yaml",
+    "url": "https://raw.githubusercontent.com/agentuniverse-ai/agentUniverse/f3d87c7eec2adf10a799a815e76f18965224e54d/examples/sample_apps/peer_agent_app/intelligence/agentic/prompt/peer_agent_case/demo_planning_agent/cn.yaml",
+    "sha256": "661e825427c538a25a6c0397ad2170ccf8d7bb6a843d1e541a69f68b9c1d19ac",
+    "upstream_bytes": 1495,
+    "byte_equal": true
+  },
+  {
+    "file": "templates/executing.yaml",
+    "url": "https://raw.githubusercontent.com/agentuniverse-ai/agentUniverse/f3d87c7eec2adf10a799a815e76f18965224e54d/examples/sample_apps/peer_agent_app/intelligence/agentic/prompt/peer_agent_case/demo_executing_agent/cn.yaml",
+    "sha256": "3e1b771f184804ecded8f28787b55b056ce5e79da53179ca2815dbe1dcc5933f",
+    "upstream_bytes": 1268,
+    "byte_equal": true
+  },
+  {
+    "file": "templates/expressing.yaml",
+    "url": "https://raw.githubusercontent.com/agentuniverse-ai/agentUniverse/f3d87c7eec2adf10a799a815e76f18965224e54d/examples/sample_apps/peer_agent_app/intelligence/agentic/prompt/peer_agent_case/demo_expressing_agent/cn.yaml",
+    "sha256": "72cfb527304eed1bf4c0f3931b6cf961e46d3c6f223a8ae10ea9a7ef58abea72",
+    "upstream_bytes": 1566,
+    "byte_equal": true
+  },
+  {
+    "file": "templates/reviewing.yaml",
+    "url": "https://raw.githubusercontent.com/agentuniverse-ai/agentUniverse/f3d87c7eec2adf10a799a815e76f18965224e54d/agentuniverse/agent/default/reviewing_agent/default_cn_prompt.yaml",
+    "sha256": "a6718abf1cf3ec3111dd0457812238013f997cb25326f0aa44add14410e8abd4",
+    "upstream_bytes": 1201,
+    "byte_equal": true
+  }
+]

@@ -1,0 +1,797 @@
+{
+  "provenance": {
+    "01-kvflow": {
+      "launch": "abba/01-kvflow/launch.json",
+      "tree": "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-pressure-fix",
+      "commit": "ee0f04460752a8fa81754105eb08a7953b71678f",
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gpu": "1",
+      "host_GB": "1"
+    },
+    "02-hmm": {
+      "launch": "abba/02-hmm/launch.json",
+      "tree": "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-pressure-fix",
+      "commit": "000fb55b6db8e3fb58520635cf9ed56f622771fd",
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gpu": "1",
+      "host_GB": "1"
+    },
+    "03-hmm": {
+      "launch": "abba/03-hmm/launch.json",
+      "tree": "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-pressure-fix",
+      "commit": "000fb55b6db8e3fb58520635cf9ed56f622771fd",
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gpu": "1",
+      "host_GB": "1"
+    },
+    "04-kvflow": {
+      "launch": "abba/04-kvflow/launch.json",
+      "tree": "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-pressure-fix",
+      "commit": "ee0f04460752a8fa81754105eb08a7953b71678f",
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gpu": "1",
+      "host_GB": "1"
+    },
+    "pristine-2GB": {
+      "launch": "short-oracle/graph-2gb/01-kvflow/launch.json",
+      "tree": "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-ab-baseline",
+      "commit": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+      "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gpu": "0",
+      "host_GB": "2"
+    }
+  },
+  "gpu1_provenance": {
+    "launch": "flush-native-default/launch.json",
+    "tree": "/root/autodl-tmp/KVFlow-NeurIPS2025/source/KVFlow",
+    "commit": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+    "diff_sha256": "c251c04b6bd16f49aad46330581c0e7779803fccd2e0da293520cde3814378b9",
+    "gpu": "1",
+    "host_GB": "1"
+  },
+  "gpu0_crossover_provenance": {
+    "launch": "short-oracle/gpu1-protocol-on-gpu0/launch.json",
+    "tree": "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-ab-baseline",
+    "commit": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+    "diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "gpu": "0",
+    "host_GB": "2"
+  },
+  "comparisons": {
+    "01-kvflow/02-hmm": {
+      "exact_requests": 78,
+      "positional_exact_tokens": 625,
+      "request_count": 80,
+      "output_token_count": 640,
+      "mismatch": [
+        {
+          "rid": "branch-host-pressure-3-1",
+          "positions_zero_based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "rid": "branch-host-pressure-7-5",
+          "positions_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "01-kvflow/03-hmm": {
+      "exact_requests": 78,
+      "positional_exact_tokens": 625,
+      "request_count": 80,
+      "output_token_count": 640,
+      "mismatch": [
+        {
+          "rid": "branch-host-pressure-3-1",
+          "positions_zero_based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "rid": "branch-host-pressure-7-5",
+          "positions_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "01-kvflow/04-kvflow": {
+      "exact_requests": 80,
+      "positional_exact_tokens": 640,
+      "request_count": 80,
+      "output_token_count": 640,
+      "mismatch": []
+    },
+    "01-kvflow/pristine-2GB": {
+      "exact_requests": 77,
+      "positional_exact_tokens": 620,
+      "request_count": 80,
+      "output_token_count": 640,
+      "mismatch": [
+        {
+          "rid": "branch-host-pressure-3-1",
+          "positions_zero_based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "rid": "branch-host-pressure-4-0",
+          "positions_zero_based": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "rid": "branch-host-pressure-7-5",
+          "positions_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "02-hmm/03-hmm": {
+      "exact_requests": 80,
+      "positional_exact_tokens": 640,
+      "request_count": 80,
+      "output_token_count": 640,
+      "mismatch": []
+    },
+    "02-hmm/04-kvflow": {
+      "exact_requests": 78,
+      "positional_exact_tokens": 625,
+      "request_count": 80,
+      "output_token_count": 640,
+      "mismatch": [
+        {
+          "rid": "branch-host-pressure-3-1",
+          "positions_zero_based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "rid": "branch-host-pressure-7-5",
+          "positions_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "02-hmm/pristine-2GB": {
+      "exact_requests": 79,
+      "positional_exact_tokens": 635,
+      "request_count": 80,
+      "output_token_count": 640,
+      "mismatch": [
+        {
+          "rid": "branch-host-pressure-4-0",
+          "positions_zero_based": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "03-hmm/04-kvflow": {
+      "exact_requests": 78,
+      "positional_exact_tokens": 625,
+      "request_count": 80,
+      "output_token_count": 640,
+      "mismatch": [
+        {
+          "rid": "branch-host-pressure-3-1",
+          "positions_zero_based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "rid": "branch-host-pressure-7-5",
+          "positions_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "03-hmm/pristine-2GB": {
+      "exact_requests": 79,
+      "positional_exact_tokens": 635,
+      "request_count": 80,
+      "output_token_count": 640,
+      "mismatch": [
+        {
+          "rid": "branch-host-pressure-4-0",
+          "positions_zero_based": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "04-kvflow/pristine-2GB": {
+      "exact_requests": 77,
+      "positional_exact_tokens": 620,
+      "request_count": 80,
+      "output_token_count": 640,
+      "mismatch": [
+        {
+          "rid": "branch-host-pressure-3-1",
+          "positions_zero_based": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "rid": "branch-host-pressure-4-0",
+          "positions_zero_based": [
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "rid": "branch-host-pressure-7-5",
+          "positions_zero_based": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    }
+  },
+  "cases": {
+    "branch-host-pressure-3-1": {
+      "agent": "2",
+      "input_sha256": "868f535b391f93b26a9259d25ceb1aefd460a2ad43531595e4a0feb88bdecb7c",
+      "input_len": 544,
+      "own_prefix_sha256": "3bb21962d730868d9245a411f25bbb85cbeb9c7110e2f7bb601332b980480d2c",
+      "differing_position_zero_based": 1,
+      "pressure_and_reference_outputs": {
+        "01-kvflow": [
+          220,
+          679,
+          20,
+          12,
+          605,
+          12,
+          1544,
+          51
+        ],
+        "02-hmm": [
+          220,
+          15,
+          13,
+          15,
+          13,
+          15,
+          13,
+          15
+        ],
+        "pristine-2GB": [
+          220,
+          15,
+          13,
+          15,
+          13,
+          15,
+          13,
+          15
+        ]
+      },
+      "run_cached_tokens": {
+        "01-kvflow": 512,
+        "02-hmm": 512,
+        "03-hmm": 512,
+        "04-kvflow": 512,
+        "pristine-2GB": 512
+      },
+      "probes": [
+        {
+          "source": "short-oracle/fresh-warm-case-0/client/observations.json",
+          "prime_token_counts": [
+            512,
+            512
+          ],
+          "cached_tokens": 512,
+          "output_ids": [
+            220,
+            15,
+            13,
+            15,
+            13,
+            15,
+            13,
+            15
+          ],
+          "selected_token_logprobs": {
+            "15": -3.56466007232666,
+            "679": -3.56466007232666
+          }
+        },
+        {
+          "source": "short-oracle/fresh-warm-case-1/client/observations.json",
+          "prime_token_counts": [],
+          "cached_tokens": 0,
+          "output_ids": [
+            220,
+            679,
+            20,
+            12,
+            605,
+            12,
+            1544,
+            51
+          ],
+          "selected_token_logprobs": {
+            "15": -3.5836338996887207,
+            "679": -3.5211338996887207
+          }
+        },
+        {
+          "source": "short-oracle/split-half/client/observations.json",
+          "prime_token_counts": [
+            256,
+            512,
+            512
+          ],
+          "cached_tokens": 512,
+          "output_ids": [
+            220,
+            679,
+            20,
+            12,
+            605,
+            12,
+            868,
+            51
+          ],
+          "selected_token_logprobs": {
+            "15": -3.601168394088745,
+            "679": -3.538668394088745
+          }
+        },
+        {
+          "source": "short-oracle/split-last/client/observations.json",
+          "prime_token_counts": [
+            511,
+            512,
+            512
+          ],
+          "cached_tokens": 512,
+          "output_ids": [
+            220,
+            679,
+            20,
+            12,
+            605,
+            12,
+            1544,
+            51
+          ],
+          "selected_token_logprobs": {
+            "15": -3.6410036087036133,
+            "679": -3.5785036087036133
+          }
+        },
+        {
+          "source": "flush-native-default/short-disagreements.json",
+          "device": "1",
+          "http_rid": null,
+          "prime_token_counts": [],
+          "includes_unique_sentinel": false,
+          "cached_tokens": 0,
+          "output_ids": [
+            220,
+            679,
+            20,
+            12,
+            605,
+            12,
+            1544,
+            51
+          ]
+        },
+        {
+          "source": "flush-native-default/short-disagreements.json",
+          "device": "1",
+          "http_rid": null,
+          "prime_token_counts": [
+            513
+          ],
+          "includes_unique_sentinel": true,
+          "cached_tokens": 512,
+          "output_ids": [
+            220,
+            679,
+            20,
+            12,
+            605,
+            12,
+            868,
+            51
+          ]
+        },
+        {
+          "source": "short-oracle/gpu1-protocol-on-gpu0/client/observations.json",
+          "device": "0",
+          "http_rid": "bc3c9aa052224467976473c6e1a559bd",
+          "prime_token_counts": [
+            513
+          ],
+          "includes_unique_sentinel": true,
+          "cached_tokens": 512,
+          "output_ids": [
+            220,
+            679,
+            20,
+            12,
+            605,
+            12,
+            868,
+            51
+          ]
+        }
+      ]
+    },
+    "branch-host-pressure-4-0": {
+      "agent": "0",
+      "input_sha256": "b87df3623b2394c65be7ad949d89f78832a0ac919ee170c70a70be300a9dc4a6",
+      "input_len": 544,
+      "own_prefix_sha256": "55812ca391cd2bbb70a99caec00121b4dfc2085586e20a696321d3a039d014bc",
+      "differing_position_zero_based": 3,
+      "pressure_and_reference_outputs": {
+        "01-kvflow": [
+          82,
+          220,
+          15,
+          87,
+          931,
+          931,
+          410,
+          220
+        ],
+        "02-hmm": [
+          82,
+          220,
+          15,
+          87,
+          931,
+          931,
+          410,
+          220
+        ],
+        "pristine-2GB": [
+          82,
+          220,
+          15,
+          13,
+          15,
+          13,
+          15,
+          13
+        ]
+      },
+      "run_cached_tokens": {
+        "01-kvflow": 512,
+        "02-hmm": 512,
+        "03-hmm": 512,
+        "04-kvflow": 512,
+        "pristine-2GB": 512
+      },
+      "probes": [
+        {
+          "source": "short-oracle/split-half/client/observations.json",
+          "prime_token_counts": [],
+          "cached_tokens": 0,
+          "output_ids": [
+            82,
+            220,
+            15,
+            87,
+            931,
+            931,
+            410,
+            220
+          ],
+          "selected_token_logprobs": {
+            "13": -2.8780510425567627,
+            "87": -2.8155510425567627
+          }
+        },
+        {
+          "source": "short-oracle/split-last/client/observations.json",
+          "prime_token_counts": [
+            512,
+            512
+          ],
+          "cached_tokens": 512,
+          "output_ids": [
+            82,
+            220,
+            15,
+            13,
+            15,
+            13,
+            15,
+            13
+          ],
+          "selected_token_logprobs": {
+            "13": -2.830087900161743,
+            "87": -2.830087900161743
+          }
+        }
+      ]
+    },
+    "branch-host-pressure-7-5": {
+      "agent": "10",
+      "input_sha256": "5b24d75ee062fcaf8a7fb23f00cb14d1d71a18fa36e485467319e0b4b4f4e4dc",
+      "input_len": 544,
+      "own_prefix_sha256": "b210afd00c0a50b86e8ca0cbd1270e242d82bc53cf345dae75b27054342fa932",
+      "differing_position_zero_based": 0,
+      "pressure_and_reference_outputs": {
+        "01-kvflow": [
+          220,
+          15,
+          87,
+          931,
+          931,
+          410,
+          220,
+          15
+        ],
+        "02-hmm": [
+          197,
+          197,
+          6,
+          197,
+          6,
+          197,
+          6,
+          197
+        ],
+        "pristine-2GB": [
+          197,
+          197,
+          6,
+          197,
+          6,
+          197,
+          6,
+          197
+        ]
+      },
+      "run_cached_tokens": {
+        "01-kvflow": 512,
+        "02-hmm": 512,
+        "03-hmm": 512,
+        "04-kvflow": 512,
+        "pristine-2GB": 512
+      },
+      "probes": [
+        {
+          "source": "short-oracle/fresh-warm-case-0/client/observations.json",
+          "prime_token_counts": [],
+          "cached_tokens": 0,
+          "output_ids": [
+            197,
+            197,
+            6,
+            197,
+            6,
+            197,
+            6,
+            197
+          ],
+          "selected_token_logprobs": {
+            "197": -4.454110622406006,
+            "220": -4.516610622406006
+          }
+        },
+        {
+          "source": "short-oracle/fresh-warm-case-1/client/observations.json",
+          "prime_token_counts": [
+            512,
+            512
+          ],
+          "cached_tokens": 512,
+          "output_ids": [
+            197,
+            197,
+            6,
+            197,
+            6,
+            197,
+            6,
+            197
+          ],
+          "selected_token_logprobs": {
+            "197": -4.507537364959717,
+            "220": -4.507537364959717
+          }
+        },
+        {
+          "source": "short-oracle/split-half/client/observations.json",
+          "prime_token_counts": [
+            256,
+            512,
+            512
+          ],
+          "cached_tokens": 512,
+          "output_ids": [
+            197,
+            197,
+            6,
+            197,
+            6,
+            197,
+            6,
+            197
+          ],
+          "selected_token_logprobs": {
+            "197": -4.478338241577148,
+            "220": -4.509588241577148
+          }
+        },
+        {
+          "source": "short-oracle/split-last/client/observations.json",
+          "prime_token_counts": [
+            511,
+            512,
+            512
+          ],
+          "cached_tokens": 512,
+          "output_ids": [
+            197,
+            197,
+            6,
+            197,
+            6,
+            197,
+            6,
+            197
+          ],
+          "selected_token_logprobs": {
+            "197": -4.477054119110107,
+            "220": -4.477054119110107
+          }
+        },
+        {
+          "source": "flush-native-default/short-disagreements.json",
+          "device": "1",
+          "http_rid": null,
+          "prime_token_counts": [],
+          "includes_unique_sentinel": false,
+          "cached_tokens": 0,
+          "output_ids": [
+            197,
+            197,
+            6,
+            197,
+            6,
+            197,
+            6,
+            197
+          ]
+        },
+        {
+          "source": "flush-native-default/short-disagreements.json",
+          "device": "1",
+          "http_rid": null,
+          "prime_token_counts": [
+            513
+          ],
+          "includes_unique_sentinel": true,
+          "cached_tokens": 512,
+          "output_ids": [
+            197,
+            197,
+            6,
+            197,
+            6,
+            197,
+            6,
+            197
+          ]
+        }
+      ]
+    }
+  },
+  "scope": {
+    "all_inputs": "Both repeats of both 1 GB arms and the original 2 GB graph used identical rid/workflow/agent/stage/prompt hashes, equal lengths and finish reasons, verified against make_workload(branch,host-pressure,8).",
+    "cold_warm": "GPU0 original 2 GB code, no graph, fresh process and disjoint initial tokens. Pure 512-token primes were repeated twice. Non-streaming target, explicit rid, logprob_start_len=-1, top 5 plus tracked alternatives.",
+    "gpu1": "GPU1 patched 1 GB code with HMM disabled, flush before every sample, no explicit HTTP rid or workflow, no logprobs, non-streamed. The labeled rid selects the specific 544-token generated input. A 513-token prime used the same 512 prefix and one unique suffix token.",
+    "crossover": "On GPU0 original 2 GB, a single 513-token sentinel prime, no explicit target rid/workflow or logprobs reproduced the GPU1 output on 3-1. The second flush succeeded, but its subsequent tracked-role request crashed in original _update_agent_to_last_nodes. Only the first sample is available from this crossover.",
+    "3-1": "The intact 2 GB graph and 1 GB HMM agree. The pristine original isolated server can reproduce the entire 1 GB graph or HMM output by changing only prefix construction. A third construction yields the same third output on GPU0/GPU1.",
+    "4-0": "Both 1 GB arms coincide. On pristine original code cold generates that sequence; primed generates the alternative 2 GB graph sequence.",
+    "7-5": "The intact 2 GB graph, pristine cold and all measured isolated warm setups agree with the HMM. Isolated warm returned equal first-token logprobs for both choices. No separate isolated construction reproduced the original 1 GB graph sequence. KV equality and causal attribution were not established.",
+    "interpretation": "At the first differing position, the compared runs share the same generated token history. Post-divergence scores depend on different generated histories. Underlying KV values were not compared. The 2 GB full-workflow run is a reference at another capacity, not a ground-truth oracle."
+  }
+}

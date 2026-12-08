@@ -1,0 +1,6 @@
+{
+  "test": "Temporary CPU reporting fixture with one injected early token difference; discarded synthetic timings",
+  "cross_arm_mismatch_detected": true,
+  "earlier_difference_propagated_to_three_downstream_context_checks": true,
+  "normalized_direction_checked": true
+}

@@ -1,0 +1,21 @@
+{
+  "arm": "hmm",
+  "rounds": 2,
+  "round_latency_s": [
+    7.019889011004125,
+    6.937438812004984
+  ],
+  "first_round_s": 7.019889011004125,
+  "warm_round_mean_s": 6.937438812004984,
+  "ten_round_series_s": 13.95732782300911,
+  "mean_round_s": 6.978663911504555,
+  "within_series_round_sd_s": 0.05830109482247248,
+  "requests": 20,
+  "generated_tokens": 640,
+  "graph_updates": 0,
+  "prompt_count_by_round": [
+    10,
+    10
+  ],
+  "cached_tokens": 163840
+}

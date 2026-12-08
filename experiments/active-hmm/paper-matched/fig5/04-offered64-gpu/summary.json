@@ -1,0 +1,18 @@
+{
+  "arm": "gpu",
+  "included_rounds": [
+    0
+  ],
+  "measured_workflow_stages": 1,
+  "measured_requests": 64,
+  "latency_mean_s": 28.13277694400017,
+  "latency_sample_sd_s": 13.577759884899834,
+  "latency_p95_s": 48.721599990007235,
+  "avg_group_makespan_s": 48.72905688699393,
+  "cached_tokens": 0,
+  "scheduler_peak_running_in_log": 8,
+  "scheduler_peak_queue_in_log": 62,
+  "max_observed_client_inflight": 64,
+  "elapsed_s": 48.72905688699393,
+  "req_s": 1.3133847459518957
+}

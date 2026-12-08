@@ -1,0 +1,17 @@
+{
+  "arm": "gpu",
+  "model": "Meta-Llama-3.1-8B",
+  "device": "1",
+  "trace": "1218a8441d1e6655142f18045283f9db2cde914b25a3325960c7baed3cd33de2",
+  "data_workflows": 16,
+  "stages": 4,
+  "real_requests": 64,
+  "max_new_tokens": 64,
+  "stop_at_eos": true,
+  "given_graph": false,
+  "hashes": {
+    "run.py": "7fcdb8d9b785aaea0b9240baa6fca29732d1acd5e1ac14a7789f5cb530c680ce",
+    "replay.py": "79e4826c7c4202c969b2c72163eaf1198a2ea78873bbe2c3bb6ec11744343706",
+    "manifest.json": "c0bf15334670ccea14604605683b845098f16c7b9a2eadbbbb17f8cefe5bb16d"
+  }
+}

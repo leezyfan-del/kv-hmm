@@ -1,0 +1,148 @@
+{
+  "order": [
+    "hmm-adaptive-refresh",
+    "kvflow",
+    "kvflow-adaptive-refresh",
+    "gpu"
+  ],
+  "dataset_sha256": "7cfca581b36c1529975c1c98cffa011963dcc06b595e45892b91f8750968e74e",
+  "arms": {
+    "hmm-adaptive-refresh": {
+      "time_s": 41.21417974597716,
+      "round_s": [
+        4.059575815990684,
+        4.846737359999679,
+        4.342205726003158,
+        4.013687693994143,
+        4.073403859001701,
+        3.9917717229982372,
+        3.8820032289950177,
+        3.9045079829957103,
+        4.227805973001523,
+        3.87248038299731
+      ],
+      "first_s": 4.059575815990684,
+      "warm_mean_s": 4.128289325554054,
+      "cached": 819200,
+      "graph_updates": 0,
+      "device_slots": 26208,
+      "host_slots": 114440,
+      "backend": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+      "decoder": {
+        "lag_proposals": 353,
+        "verified_batches": 410,
+        "proposed_tokens": 24986,
+        "extra_tokens": 24374,
+        "reference_proposals": 57,
+        "serial_rechecks": 7,
+        "serial_refreshes": 2,
+        "refreshed_positions": 31
+      },
+      "hmm": {
+        "observations": 100,
+        "confident": 90,
+        "bounded_admissions": 100,
+        "prefetches": 80,
+        "prefetch_tokens": 645120
+      },
+      "gpu_time_over_arm": 14.25258726245422
+    },
+    "kvflow-adaptive-refresh": {
+      "time_s": 51.20683260401711,
+      "round_s": [
+        4.754236691005644,
+        9.16190007601108,
+        4.192894551000791,
+        5.909946838000906,
+        5.41731977899326,
+        4.270547413005261,
+        3.9278811020049034,
+        3.9166888529871358,
+        4.832325876006507,
+        4.823091425001621
+      ],
+      "first_s": 4.754236691005644,
+      "warm_mean_s": 5.161399545890163,
+      "cached": 819200,
+      "graph_updates": 100,
+      "device_slots": 26208,
+      "host_slots": 114440,
+      "backend": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+      "decoder": {
+        "lag_proposals": 609,
+        "verified_batches": 409,
+        "proposed_tokens": 24665,
+        "extra_tokens": 24090,
+        "reference_proposals": 85,
+        "serial_rechecks": 7,
+        "no_free_slots": 285,
+        "serial_refreshes": 2,
+        "refreshed_positions": 31
+      },
+      "hmm": null,
+      "gpu_time_over_arm": 11.471295204342152
+    },
+    "gpu": {
+      "time_s": 587.4086932800128,
+      "round_s": [
+        58.698572464010795,
+        58.548279713999364,
+        58.49880041299912,
+        58.745298631998594,
+        59.24985568301054,
+        58.79771137199714,
+        58.77245298799244,
+        58.668075235007564,
+        58.77595404800377,
+        58.6536927309935
+      ],
+      "first_s": 58.698572464010795,
+      "warm_mean_s": 58.74556897955578,
+      "cached": 0,
+      "graph_updates": 0,
+      "device_slots": 26208,
+      "host_slots": 0,
+      "backend": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+      "decoder": null,
+      "hmm": null,
+      "gpu_time_over_arm": 1.0
+    }
+  },
+  "pairs": {
+    "hmm-adaptive-refresh/kvflow-adaptive-refresh": {
+      "identical_requests": 100,
+      "total_requests": 100,
+      "identical_token_positions": 25600,
+      "total_token_positions": 25600,
+      "mismatches": []
+    },
+    "hmm-adaptive-refresh/gpu": {
+      "identical_requests": 100,
+      "total_requests": 100,
+      "identical_token_positions": 25600,
+      "total_token_positions": 25600,
+      "mismatches": []
+    },
+    "kvflow-adaptive-refresh/gpu": {
+      "identical_requests": 100,
+      "total_requests": 100,
+      "identical_token_positions": 25600,
+      "total_token_positions": 25600,
+      "mismatches": []
+    }
+  },
+  "complete": false,
+  "all_pairs_exact": true,
+  "incomplete_original": {
+    "real_completed_http_200": 99,
+    "durable_full_output_records": 90,
+    "failed_rid": "fig4-8192-256-b1-invocation-10-stage-10",
+    "allocation_error": "AssertionError: No space left for only one request, self.token_to_kv_pool_allocator.available_size()=0",
+    "known_exact_against": {
+      "hmm-adaptive-refresh": 90,
+      "kvflow-adaptive-refresh": 90,
+      "gpu": 90
+    }
+  },
+  "shared_decoder_graph_time_over_hmm": 1.2424566719422654
+}

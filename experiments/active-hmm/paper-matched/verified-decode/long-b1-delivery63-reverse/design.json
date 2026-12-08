@@ -1,0 +1,32 @@
+{
+  "profile": "fig4-4096-256-b1",
+  "arm_order": [
+    "kvflow-adaptive-refresh",
+    "hmm-adaptive-refresh"
+  ],
+  "source_commit": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+  "source_gzip_sha256": "078e01c5283d8c4171777cbacc534bd5f0de93dd5cee1acdc82e1e276e1dc11a",
+  "controls": "Use both original width63 arms and the existing GPU1 long-b1-reverse/gpu and kvflow from the same file and budget; all six distinct processes compared position by position.",
+  "width": 63,
+  "admission": 32,
+  "device": 1,
+  "host_decimal_gb": 12,
+  "gpu_slots": 13920,
+  "rounds": 10,
+  "requests": 100,
+  "output_tokens": 25600,
+  "main_metric": "10 serial workflow makespans include graph HTTP on the graph arm",
+  "width_evidence": "Compute a lower bound from submitted proposed_tokens and verified_batches: 1+ceil(P/B) rows on at least one forward; at least ceil(max(P-31B,0)/32) batches exceed 32 rows when the allowed draft is at most 63 tokens.",
+  "independent_processes_per_new_arm": 1,
+  "registered_cohorts": [
+    "long-b1-delivery63",
+    "long-b1-delivery63-reverse"
+  ],
+  "reference_requests_sha256": {
+    "experiments/active-hmm/paper-matched/verified-decode/long-b1-delivery63/kvflow-adaptive-refresh": "5f4b34067a5847122d8a1f701ecdbe861b8357b8ef5f5188c4b9ea2e27f41526",
+    "experiments/active-hmm/paper-matched/verified-decode/long-b1-delivery63/hmm-adaptive-refresh": "dea4101d4825c5be87dd5a2373ad36da961e4fd85d6376e9254577d6dee55129",
+    "experiments/active-hmm/paper-matched/verified-decode/long-b1-reverse/gpu": "ddf219a209d7ec1f96c5b194ec5c058c6cb7dde9aa957f118f258966bd7948a4",
+    "experiments/active-hmm/paper-matched/verified-decode/long-b1-reverse/kvflow": "6fd5bfb364919ae9b23ce50c2015ef50c62519006df62b2974ab8dea46ac6890"
+  },
+  "paired_ratio": "graph duration / HMM duration for each complementary arm order; median duration ratio across two independent runs per wide arm; report the difference and range."
+}

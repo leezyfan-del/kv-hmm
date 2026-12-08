@@ -1,0 +1,595 @@
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1208 20:34:20.789000 308696 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1208 20:34:20.789000 308696 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+[2026-12-08 20:34:21] INFO server_args=ServerArgs(model_path='/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B', tokenizer_path='/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B', tokenizer_mode='auto', tokenizer_worker_num=1, skip_tokenizer_init=False, load_format='auto', model_loader_extra_config='{}', trust_remote_code=False, context_length=1536, is_embedding=False, enable_multimodal=None, revision=None, model_impl='auto', host='127.0.0.1', port=43573, skip_server_warmup=True, warmups=None, nccl_port=None, dtype='bfloat16', quantization=None, quantization_param_path=None, kv_cache_dtype='auto', mem_fraction_static=0.94, max_running_requests=128, max_queued_requests=9223372036854775807, max_total_tokens=32768, chunked_prefill_size=1024, max_prefill_tokens=16384, schedule_policy='fcfs', schedule_conservativeness=1.0, page_size=1, hybrid_kvcache_ratio=None, swa_full_tokens_ratio=0.8, disable_hybrid_swa_memory=False, device='cuda', tp_size=1, pp_size=1, max_micro_batch_size=None, stream_interval=1, stream_output=False, random_seed=2025, constrained_json_whitespace_pattern=None, watchdog_timeout=300, dist_timeout=None, download_dir=None, base_gpu_id=0, gpu_id_step=1, sleep_on_idle=False, log_level='info', log_level_http=None, log_requests=False, log_requests_level=2, crash_dump_folder=None, show_time_cost=False, enable_metrics=False, enable_metrics_for_all_schedulers=False, bucket_time_to_first_token=None, bucket_inter_token_latency=None, bucket_e2e_request_latency=None, collect_tokens_histogram=False, decode_log_interval=1, enable_request_time_stats_logging=False, kv_events_config=None, gc_warning_threshold_secs=0.0, api_key=None, served_model_name='/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B', weight_version='default', chat_template=None, completion_template=None, file_storage_path='sglang_storage', enable_cache_report=False, reasoning_parser=None, tool_call_parser=None, tool_server=None, dp_size=1, load_balance_method='round_robin', dist_init_addr=None, nnodes=1, node_rank=0, json_model_override_args='{}', preferred_sampling_params=None, enable_lora=None, max_lora_rank=None, lora_target_modules=None, lora_paths=None, max_loaded_loras=None, max_loras_per_batch=8, lora_backend='triton', attention_backend='triton', decode_attention_backend='flashinfer', prefill_attention_backend='triton', sampling_backend='pytorch', grammar_backend='none', mm_attention_backend=None, speculative_algorithm=None, speculative_draft_model_path=None, speculative_num_steps=None, speculative_eagle_topk=None, speculative_num_draft_tokens=None, speculative_accept_threshold_single=1.0, speculative_accept_threshold_acc=1.0, speculative_token_map=None, ep_size=1, moe_a2a_backend='none', moe_runner_backend='auto', flashinfer_mxfp4_moe_precision='default', enable_flashinfer_allreduce_fusion=False, deepep_mode='auto', ep_num_redundant_experts=0, ep_dispatch_algorithm='static', init_expert_location='trivial', enable_eplb=False, eplb_algorithm='auto', eplb_rebalance_num_iterations=1000, eplb_rebalance_layers_per_chunk=None, eplb_min_rebalancing_utilization_threshold=1.0, expert_distribution_recorder_mode=None, expert_distribution_recorder_buffer_size=1000, enable_expert_distribution_metrics=False, deepep_config=None, moe_dense_tp_size=None, enable_hierarchical_cache=False, hicache_ratio=2.0, hicache_size=0, hicache_write_policy='write_through', hicache_io_backend='kernel', hicache_mem_layout='layer_first', hicache_storage_backend=None, hicache_storage_prefetch_policy='best_effort', hicache_storage_backend_extra_config=None, enable_double_sparsity=False, ds_channel_config_path=None, ds_heavy_channel_num=32, ds_heavy_token_num=256, ds_heavy_channel_type='qk', ds_sparse_decode_threshold=4096, cpu_offload_gb=0, offload_group_size=-1, offload_num_in_group=1, offload_prefetch_step=1, offload_mode='cpu', disable_radix_cache=False, cuda_graph_max_bs=8, cuda_graph_bs=None, disable_cuda_graph=True, disable_cuda_graph_padding=False, enable_profile_cuda_graph=False, enable_cudagraph_gc=False, enable_nccl_nvls=False, enable_symm_mem=False, disable_flashinfer_cutlass_moe_fp4_allgather=False, enable_tokenizer_batch_encode=False, disable_outlines_disk_cache=False, disable_custom_all_reduce=False, enable_mscclpp=False, disable_overlap_schedule=True, enable_mixed_chunk=False, enable_dp_attention=False, enable_dp_lm_head=False, enable_two_batch_overlap=False, tbo_token_distribution_threshold=0.48, enable_torch_compile=False, torch_compile_max_bs=32, torchao_config='', enable_nan_detection=False, enable_p2p_check=False, triton_attention_reduce_in_fp32=False, triton_attention_num_kv_splits=8, num_continuous_decode_steps=1, delete_ckpt_after_loading=False, enable_memory_saver=False, allow_auto_truncate=False, enable_custom_logit_processor=False, flashinfer_mla_disable_ragged=False, disable_shared_experts_fusion=False, disable_chunked_prefix_cache=False, disable_fast_image_processor=False, enable_return_hidden_states=False, scheduler_recv_interval=1, debug_tensor_dump_output_folder=None, debug_tensor_dump_input_file=None, debug_tensor_dump_inject=False, debug_tensor_dump_prefill_only=False, disaggregation_mode='null', disaggregation_transfer_backend='mooncake', disaggregation_bootstrap_port=8998, disaggregation_decode_tp=None, disaggregation_decode_dp=None, disaggregation_prefill_pp=1, disaggregation_ib_device=None, num_reserved_decode_tokens=512, pdlb_url=None, custom_weight_loader=[], weight_loader_disable_mmap=False, enable_pdmux=False, sm_group_num=3, enable_ep_moe=False, enable_deepep_moe=False, enable_flashinfer_cutlass_moe=False, enable_flashinfer_trtllm_moe=False, enable_triton_kernel_moe=False, enable_flashinfer_mxfp4_moe=False, load_ahead_step=2, evict_pri_level=4, enable_holding=False, enable_interrupt=False, self_debug=False, disable_prefetch=True, disable_lr_pf=False, disable_kv_pf=False)
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-08 20:34:21] INFO No chat template found, defaulting to 'string' content format
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1208 20:34:28.199000 308861 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1208 20:34:28.199000 308861 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+W1208 20:34:28.763000 308860 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1208 20:34:28.763000 308860 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-08 20:34:29] INFO Init torch distributed begin.
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[2026-12-08 20:34:30] INFO Init torch distributed ends. mem usage=0.00 GB
+[2026-12-08 20:34:30] WARNING MOE_RUNNER_BACKEND is not initialized, using triton backend
+[2026-12-08 20:34:30] INFO Load weight begin. avail mem=23.12 GB
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:01<00:04,  1.33s/it]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:01<00:01,  1.20it/s]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:03<00:01,  1.09s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:04<00:00,  1.16s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:04<00:00,  1.12s/it]
+
+[2026-12-08 20:34:35] INFO Load weight end. type=LlamaForCausalLM, dtype=torch.bfloat16, avail mem=8.04 GB, mem usage=15.08 GB.
+[2026-12-08 20:34:35] INFO KV Cache is allocated. #tokens: 32768, K size: 2.00 GB, V size: 2.00 GB
+[2026-12-08 20:34:35] INFO Memory pool end. avail mem=3.89 GB
+[2026-12-08 20:34:36] INFO Using hybrid attention backend for decode and prefill: decode_backend=flashinfer, prefill_backend=triton.
+[2026-12-08 20:34:36] WARNING Warning: Attention backend specified by --attention-backend or default backend might be overridden.The feature of hybrid attention backend is experimental and unstable. Please raise an issue if you encounter any problem.
+[2026-12-08 20:34:36] INFO max_total_num_tokens=32768, chunked_prefill_size=1024, max_prefill_tokens=16384, max_running_requests=128, context_len=1536, available_gpu_mem=3.38 GB
+[2026-12-08 20:34:36] WARNING tree cache: <sglang.srt.mem_cache.radix_cache.RadixCache object at 0x77fbe2e3df70>
+[2026-12-08 20:34:36] CRITICAL [91m   Using normal event loop[0m
+[2026-12-08 20:34:36] INFO:     Started server process [308696]
+[2026-12-08 20:34:36] INFO:     Waiting for application startup.
+[2026-12-08 20:34:36] CRITICAL The server is fired up and ready to roll!
+[2026-12-08 20:34:36] INFO:     Application startup complete.
+[2026-12-08 20:34:36] INFO:     Uvicorn running on http://127.0.0.1:43573 (Press CTRL+C to quit)
+[2026-12-08 20:34:36] INFO:     127.0.0.1:35518 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-08 20:34:36] INFO Prefill batch. #new-seq: 1, #new-token: 2, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 20:34:37] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35518 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35522 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO Prefill batch. #new-seq: 1, #new-token: 118, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 20:34:38] INFO Prefill batch. #new-seq: 5, #new-token: 386, #cached-token: 235, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35562 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO Prefill batch. #new-seq: 16, #new-token: 907, #cached-token: 1026, token usage: 0.01, #running-req: 0, #queue-req: 0, 
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35552 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35620 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35640 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35874 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35658 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35864 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35726 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35892 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35634 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35656 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35930 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35846 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35730 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35878 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35932 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35978 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36010 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35976 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35532 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35968 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35980 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO Prefill batch. #new-seq: 1, #new-token: 19, #cached-token: 100, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 20:34:38] INFO Prefill batch. #new-seq: 18, #new-token: 1024, #cached-token: 1061, token usage: 0.01, #running-req: 0, #queue-req: 2, 
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36134 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35834 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35796 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35798 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35648 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35918 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35642 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35704 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35532 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35658 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35842 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36100 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35934 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36036 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35562 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO Prefill batch. #new-seq: 22, #new-token: 1024, #cached-token: 1543, token usage: 0.01, #running-req: 0, #queue-req: 89, 
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35554 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36074 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36158 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35730 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO Prefill batch. #new-seq: 24, #new-token: 1024, #cached-token: 1742, token usage: 0.01, #running-req: 0, #queue-req: 83, 
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35818 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35950 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35874 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35858 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35716 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35552 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35588 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35782 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36154 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35768 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35978 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35644 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36116 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36184 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36146 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35614 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36312 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35804 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35672 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35892 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36152 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35914 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO Prefill batch. #new-seq: 28, #new-token: 1024, #cached-token: 2178, token usage: 0.02, #running-req: 0, #queue-req: 77, 
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35598 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36192 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36380 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36058 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35870 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36028 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35990 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36324 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35904 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35980 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36196 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35538 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36220 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35760 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35620 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36026 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36120 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35640 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36224 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36414 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36048 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36162 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36212 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36338 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO Prefill batch. #new-seq: 30, #new-token: 1024, #cached-token: 2407, token usage: 0.02, #running-req: 0, #queue-req: 71, 
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36238 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35968 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35576 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35846 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36386 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36168 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36094 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36348 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36170 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36290 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36304 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36470 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36490 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35726 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35746 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36460 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35656 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36240 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35930 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35812 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36364 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35958 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36272 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36430 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO Prefill batch. #new-seq: 20, #new-token: 1024, #cached-token: 1321, token usage: 0.01, #running-req: 0, #queue-req: 79, 
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35864 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36292 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35932 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36420 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35952 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36252 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36010 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35998 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36282 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36486 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36476 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36510 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35688 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36508 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35956 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36434 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36128 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35878 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36408 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36504 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:35634 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36260 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36024 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36516 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36042 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36134 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36528 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36394 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:38] INFO:     127.0.0.1:36448 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO Prefill batch. #new-seq: 19, #new-token: 1024, #cached-token: 1120, token usage: 0.01, #running-req: 0, #queue-req: 87, 
+[2026-12-08 20:34:39] INFO Prefill batch. #new-seq: 19, #new-token: 1024, #cached-token: 1218, token usage: 0.01, #running-req: 0, #queue-req: 69, 
+[2026-12-08 20:34:39] INFO Prefill batch. #new-seq: 20, #new-token: 1024, #cached-token: 1289, token usage: 0.01, #running-req: 0, #queue-req: 50, 
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36396 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36514 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36088 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36498 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36540 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35976 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36546 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36548 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36560 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36564 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36574 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36100 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35562 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35642 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36074 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35918 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35532 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35842 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35834 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36036 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35554 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35658 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35798 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35796 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35934 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35648 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36158 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35704 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35552 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35614 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36116 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35874 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35588 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35892 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35716 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36154 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36146 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35804 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35818 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35782 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36184 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35644 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36312 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35730 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35978 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35858 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35950 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35672 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35768 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35870 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36220 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36414 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36152 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35980 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36058 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36380 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36120 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35990 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36048 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35904 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35914 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36196 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO Prefill batch. #new-seq: 23, #new-token: 1024, #cached-token: 1655, token usage: 0.01, #running-req: 0, #queue-req: 35, 
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35760 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36224 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36324 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35620 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36192 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35598 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35538 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35640 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36028 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36026 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36094 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36490 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36338 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35746 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36238 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36470 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36290 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35656 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35576 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36364 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35930 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35846 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36460 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36386 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36170 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36272 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35968 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO Prefill batch. #new-seq: 24, #new-token: 1024, #cached-token: 1738, token usage: 0.02, #running-req: 0, #queue-req: 82, 
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36168 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36430 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36162 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36212 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36240 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35812 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35958 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35726 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36348 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36304 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36476 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36528 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO Prefill batch. #new-seq: 19, #new-token: 1024, #cached-token: 1227, token usage: 0.01, #running-req: 0, #queue-req: 86, 
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36282 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35688 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36292 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36024 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36508 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36486 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36128 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35864 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35932 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36504 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36448 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36010 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35952 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36260 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35956 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36252 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36394 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35998 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36042 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36434 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO Prefill batch. #new-seq: 18, #new-token: 1024, #cached-token: 1126, token usage: 0.01, #running-req: 0, #queue-req: 92, 
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36516 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36420 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35634 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35878 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36134 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36510 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36408 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35834 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35562 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36498 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35934 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36058 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36546 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35842 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35644 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36514 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35642 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO Prefill batch. #new-seq: 17, #new-token: 1024, #cached-token: 1046, token usage: 0.01, #running-req: 0, #queue-req: 93, 
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36088 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35588 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36074 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36184 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36548 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35648 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36220 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36564 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35980 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36574 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36154 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35716 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35782 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35554 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35768 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36490 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO Prefill batch. #new-seq: 16, #new-token: 1024, #cached-token: 1042, token usage: 0.01, #running-req: 0, #queue-req: 94, 
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35532 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36094 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36116 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36414 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35640 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35874 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35892 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35672 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35704 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35620 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36396 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35538 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35760 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:36312 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35818 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:39] INFO:     127.0.0.1:35552 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35914 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO Prefill batch. #new-seq: 19, #new-token: 1024, #cached-token: 1391, token usage: 0.01, #running-req: 0, #queue-req: 86, 
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36380 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36120 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35658 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36146 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35798 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35870 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35804 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35904 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36048 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36036 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36026 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35858 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36324 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35614 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO Prefill batch. #new-seq: 19, #new-token: 1024, #cached-token: 1383, token usage: 0.02, #running-req: 0, #queue-req: 82, 
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36196 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35730 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35950 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35796 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36158 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35978 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35918 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36152 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36192 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36224 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36100 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36540 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36560 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35976 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35598 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36028 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35990 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36338 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35746 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO Prefill batch. #new-seq: 19, #new-token: 1024, #cached-token: 1394, token usage: 0.01, #running-req: 0, #queue-req: 80, 
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35812 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36430 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35846 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36168 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36386 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35656 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36170 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35576 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36238 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36240 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35968 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36470 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36162 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36272 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35958 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35930 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36212 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO Prefill batch. #new-seq: 18, #new-token: 1024, #cached-token: 1141, token usage: 0.01, #running-req: 0, #queue-req: 77, 
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36290 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36460 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36364 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35952 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36292 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36282 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36128 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36504 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36304 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35726 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36348 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36024 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35998 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36508 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36260 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36476 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36252 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35956 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35688 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO Prefill batch. #new-seq: 23, #new-token: 1024, #cached-token: 1694, token usage: 0.01, #running-req: 0, #queue-req: 72, 
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36010 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36528 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35932 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36394 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35864 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36486 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36448 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36058 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35834 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35634 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36510 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35644 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35878 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36498 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36546 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36514 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO Prefill batch. #new-seq: 24, #new-token: 1024, #cached-token: 1726, token usage: 0.01, #running-req: 0, #queue-req: 58, 
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35842 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36516 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36434 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35934 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36408 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36134 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36042 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36420 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36184 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36490 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35716 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36074 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35768 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35642 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36564 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35554 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35648 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36220 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35588 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36574 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36548 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35782 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO Prefill batch. #new-seq: 25, #new-token: 1024, #cached-token: 1821, token usage: 0.01, #running-req: 0, #queue-req: 42, 
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36154 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36088 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36414 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36094 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35538 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36312 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35672 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35704 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35760 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36396 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36116 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35818 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35870 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35858 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36120 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36048 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35904 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36324 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35914 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36026 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35804 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35614 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35798 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO Prefill batch. #new-seq: 24, #new-token: 1024, #cached-token: 1733, token usage: 0.01, #running-req: 0, #queue-req: 21, 
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36036 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36146 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36380 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36100 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36158 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36028 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35918 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35796 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35990 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36152 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36192 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35950 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35976 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36338 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36224 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36540 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36560 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36196 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35598 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36162 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36470 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36168 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36240 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36386 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO Prefill batch. #new-seq: 24, #new-token: 873, #cached-token: 1898, token usage: 0.01, #running-req: 0, #queue-req: 0, 
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35746 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36430 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35576 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36212 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35958 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35812 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36272 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36238 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36170 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36282 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36476 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36304 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36504 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36508 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36260 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35956 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36460 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36292 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36348 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36024 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36128 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36290 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35952 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36364 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35998 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36252 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36510 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36546 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36448 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36486 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:35688 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36514 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36498 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36528 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36394 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36516 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36042 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36548 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36574 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36420 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36434 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:40] INFO:     127.0.0.1:36564 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:41] INFO:     127.0.0.1:36408 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:41] INFO:     127.0.0.1:36088 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:41] INFO:     127.0.0.1:36396 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:41] INFO:     127.0.0.1:36540 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:41] INFO:     127.0.0.1:36560 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 20:34:41] INFO:     127.0.0.1:35522 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-08 20:34:41] INFO:     127.0.0.1:35518 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-08 20:34:41] WARNING SIGTERM received. signum=None frame=None. Draining requests and shutting down...
+[2026-12-08 20:34:41] INFO Gracefully exiting... remaining number of requests 0

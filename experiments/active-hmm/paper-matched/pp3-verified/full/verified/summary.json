@@ -1,0 +1,49 @@
+{
+  "arm": "hmm",
+  "rounds": 10,
+  "round_latency_s": [
+    9.982562807999784,
+    9.64103224100836,
+    9.243579385001794,
+    8.849257114998181,
+    8.914855576993432,
+    10.969105058000423,
+    9.331753581005614,
+    10.177148535003653,
+    9.423834950008313,
+    9.216764780998346
+  ],
+  "first_round_s": 9.982562807999784,
+  "warm_round_mean_s": 9.529703469224236,
+  "ten_round_series_s": 95.7498940310179,
+  "mean_round_s": 9.57498940310179,
+  "within_series_round_sd_s": 0.6462941068011178,
+  "requests": 100,
+  "generated_tokens": 3200,
+  "graph_updates": 0,
+  "prompt_count_by_round": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "cached_tokens": 409600,
+  "verification_stats_as_reported": [
+    {
+      "pp_verification_batches": 299,
+      "pp_proposed_tokens": 2097,
+      "pp_max_virtual_rows": 9,
+      "extra_tokens": 2097
+    }
+  ],
+  "executed_multirow": true,
+  "committed_extra_tokens": 2097,
+  "expected_requests": 100,
+  "expected_tokens": 3200
+}

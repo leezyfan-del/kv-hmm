@@ -1,0 +1,312 @@
+{
+  "cgroup_limit_bytes": 206158430208,
+  "qwen_measured_fig4": {
+    "source": "pp3-verified/delivery63/verified",
+    "revision": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+    "data": "fig4-4096-32-b1",
+    "measured_pp_layers": [
+      21,
+      22,
+      21
+    ],
+    "actual_device_host_slots_by_rank": {
+      "1": [
+        10240,
+        88778
+      ],
+      "0": [
+        10240,
+        93005
+      ],
+      "2": [
+        10240,
+        93005
+      ]
+    },
+    "logged_post_init_available_gpu_by_rank": {
+      "1": 1.32,
+      "0": 0.82,
+      "2": 0.82
+    },
+    "server_running": 1,
+    "max_microbatch": 1,
+    "evidence_scope": "Figure 4 single request, not G5 concurrent"
+  },
+  "profiles": {
+    "fig5-llama-512-c128": {
+      "profile": {
+        "profile": "fig5-llama-512-c128",
+        "file": "fig5-llama-512-c128.jsonl.gz",
+        "seed": 2025,
+        "workflows": 128,
+        "stages": 10,
+        "branches": 1,
+        "fixed_tokens": 512,
+        "dynamic_tokens": 256,
+        "new_tokens": 256,
+        "rounds": 10,
+        "requests": 12800,
+        "sha256": "b3c9c9068ec2ab74c2c3d3dd665f632ef8deebbf22279849bdbfb7324a04fa79"
+      },
+      "model": "Meta-Llama-3.1-8B",
+      "source_path": "datasets/synthetic/fig5-llama-512-c128.jsonl.gz",
+      "decompressed_sha256": "8cf9621de5754cc31749cdd833365a298dbbb74104dab8d1af6afd5dc85dd003",
+      "full_prompt_digest_calibration_round0": "cac6c2314b3dd3b3acfe18116ac0f751954bb59e3d6810baa863ec354ddb1e1d",
+      "full_prompt_digest_heldout_round1": "f81dfa0c0e3ea128851866f1fedb2b6ff0df78b8ed9022f8b816ab440a59a45c",
+      "full_prompt_overlap_across_all_rounds": 0,
+      "distinct_global_roles": 1280,
+      "unique_complete_request_prompts_all_rounds": 12800,
+      "formal": {
+        "steps": 10,
+        "independent_http_lanes": 128,
+        "formal_generated_requests": 1280,
+        "generated_tokens": 327680,
+        "separate_round0_requests_1_token_each": 1280,
+        "template_warmup_1_token_calls": 2560,
+        "isolated_training_realized": false
+      },
+      "host": {
+        "bytes_per_kv_position_by_rank": [
+          131072
+        ],
+        "template_unique_positions": 655334,
+        "unique_positions_by_heldout_stage_including_static": [
+          720742,
+          786150,
+          851558,
+          916966,
+          982374,
+          1047782,
+          1113190,
+          1178598,
+          1244006,
+          1309414
+        ],
+        "retained_complete_positions": 1309414,
+        "retained_required_decimal_gb_by_rank": [
+          171.627511808
+        ],
+        "required_uniform_integer_decimal_gb_per_rank": 172,
+        "uniform_pool_slots_by_rank": [
+          1312255
+        ],
+        "current_allocator_pinned_gib_per_rank": [
+          256
+        ],
+        "aggregate_pinned_gib": 256,
+        "exceeds_current_container_alone": true
+      },
+      "device": {
+        "reference_slots_each": 32768,
+        "logical_tokens_per_maximally_long_request": 1024,
+        "all_http_lanes_resident_worst_case_slots_each": 131072,
+        "all_lanes_device_decimal_gb_per_rank": [
+          17.179869184
+        ],
+        "reference_budget_subtract_all_lanes_each": -98304,
+        "reference_budget_before_precision_kernel_and_prefill_overhead": true,
+        "candidate_limited_admission_for_arithmetic_only": 16,
+        "active_reserved_slots_each": 16384,
+        "prefix_headroom_at_candidate_admission_slots_each": 16384
+      },
+      "schedule_cpu": {
+        "mock_transport": true,
+        "lanes": 128,
+        "completed": 1280,
+        "peak": 128,
+        "all_lanes_follow_own_previous_stage": true
+      },
+      "fig5_hardware_result": "unmeasured here"
+    },
+    "fig5-qwen-512-c20": {
+      "profile": {
+        "profile": "fig5-qwen-512-c20",
+        "file": "fig5-qwen-512-c20.jsonl.gz",
+        "seed": 2025,
+        "workflows": 20,
+        "stages": 10,
+        "branches": 1,
+        "fixed_tokens": 512,
+        "dynamic_tokens": 256,
+        "new_tokens": 256,
+        "rounds": 10,
+        "requests": 2000,
+        "sha256": "483a4a2c99bd24ebced81e686a8048070d5b4530566509fd97f1de8c55e7d9c9"
+      },
+      "model": "Qwen2.5-32B",
+      "source_path": "datasets/synthetic/fig5-qwen-512-c20.jsonl.gz",
+      "decompressed_sha256": "9227aee6c53b977b2f03c6ef6913979fad1ebc4132247d313f82bf965f76a1d3",
+      "full_prompt_digest_calibration_round0": "b4d4ce2a5acc753db6cb3bb59ac4860ca4f361ee9f8773d5acc838487d0e37ad",
+      "full_prompt_digest_heldout_round1": "093abb5270c1cfb8ffdbfa52a96b11d9db12b602b924a722ec24127f334ef0dd",
+      "full_prompt_overlap_across_all_rounds": 0,
+      "distinct_global_roles": 200,
+      "unique_complete_request_prompts_all_rounds": 2000,
+      "formal": {
+        "steps": 10,
+        "independent_http_lanes": 20,
+        "formal_generated_requests": 200,
+        "generated_tokens": 51200,
+        "separate_round0_requests_1_token_each": 200,
+        "template_warmup_1_token_calls": 400,
+        "isolated_training_realized": false
+      },
+      "host": {
+        "bytes_per_kv_position_by_rank": [
+          86016,
+          90112,
+          86016
+        ],
+        "template_unique_positions": 102400,
+        "unique_positions_by_heldout_stage_including_static": [
+          112620,
+          122840,
+          133060,
+          143280,
+          153500,
+          163720,
+          173940,
+          184160,
+          194380,
+          204600
+        ],
+        "retained_complete_positions": 204600,
+        "retained_required_decimal_gb_by_rank": [
+          17.5988736,
+          18.4369152,
+          17.5988736
+        ],
+        "required_uniform_integer_decimal_gb_per_rank": 19,
+        "uniform_pool_slots_by_rank": [
+          220889,
+          210848,
+          220889
+        ],
+        "current_allocator_pinned_gib_per_rank": [
+          32,
+          32,
+          32
+        ],
+        "aggregate_pinned_gib": 96,
+        "exceeds_current_container_alone": false
+      },
+      "device": {
+        "reference_slots_each": 10240,
+        "logical_tokens_per_maximally_long_request": 1024,
+        "all_http_lanes_resident_worst_case_slots_each": 20480,
+        "all_lanes_device_decimal_gb_per_rank": [
+          1.76160768,
+          1.84549376,
+          1.76160768
+        ],
+        "reference_budget_subtract_all_lanes_each": -10240,
+        "reference_budget_before_precision_kernel_and_prefill_overhead": true,
+        "candidate_limited_admission_for_arithmetic_only": 6,
+        "active_reserved_slots_each": 6144,
+        "prefix_headroom_at_candidate_admission_slots_each": 4096
+      },
+      "schedule_cpu": {
+        "mock_transport": true,
+        "lanes": 20,
+        "completed": 200,
+        "peak": 20,
+        "all_lanes_follow_own_previous_stage": true
+      },
+      "fig5_hardware_result": "unmeasured here"
+    },
+    "fig5-qwen-1024-c10": {
+      "profile": {
+        "profile": "fig5-qwen-1024-c10",
+        "file": "fig5-qwen-1024-c10.jsonl.gz",
+        "seed": 2025,
+        "workflows": 10,
+        "stages": 10,
+        "branches": 1,
+        "fixed_tokens": 1024,
+        "dynamic_tokens": 256,
+        "new_tokens": 256,
+        "rounds": 10,
+        "requests": 1000,
+        "sha256": "7c001da2e8116de4f383e815da0ee4745a6b131935b1c94d0158c374fa54c078"
+      },
+      "model": "Qwen2.5-32B",
+      "source_path": "datasets/synthetic/fig5-qwen-1024-c10.jsonl.gz",
+      "decompressed_sha256": "2634fedb12db142091eefb2b328adfe81be375a9eb6f2cb4f4ad093d3c20968b",
+      "full_prompt_digest_calibration_round0": "68925a229e293c88fb94bc66d87211d8fe776ee901c85d30d4910a8bfc535b7f",
+      "full_prompt_digest_heldout_round1": "4313df3843018c22de13f7a5e1cb7b62ad53069d0d548af732c9eebe6875c771",
+      "full_prompt_overlap_across_all_rounds": 0,
+      "distinct_global_roles": 100,
+      "unique_complete_request_prompts_all_rounds": 1000,
+      "formal": {
+        "steps": 10,
+        "independent_http_lanes": 10,
+        "formal_generated_requests": 100,
+        "generated_tokens": 25600,
+        "separate_round0_requests_1_token_each": 100,
+        "template_warmup_1_token_calls": 200,
+        "isolated_training_realized": false
+      },
+      "host": {
+        "bytes_per_kv_position_by_rank": [
+          86016,
+          90112,
+          86016
+        ],
+        "template_unique_positions": 102398,
+        "unique_positions_by_heldout_stage_including_static": [
+          107508,
+          112618,
+          117728,
+          122838,
+          127948,
+          133058,
+          138168,
+          143278,
+          148388,
+          153498
+        ],
+        "retained_complete_positions": 153498,
+        "retained_required_decimal_gb_by_rank": [
+          13.203283968,
+          13.832011776,
+          13.203283968
+        ],
+        "required_uniform_integer_decimal_gb_per_rank": 14,
+        "uniform_pool_slots_by_rank": [
+          162760,
+          155362,
+          162760
+        ],
+        "current_allocator_pinned_gib_per_rank": [
+          16,
+          16,
+          16
+        ],
+        "aggregate_pinned_gib": 48,
+        "exceeds_current_container_alone": false
+      },
+      "device": {
+        "reference_slots_each": 10240,
+        "logical_tokens_per_maximally_long_request": 1536,
+        "all_http_lanes_resident_worst_case_slots_each": 15360,
+        "all_lanes_device_decimal_gb_per_rank": [
+          1.32120576,
+          1.38412032,
+          1.32120576
+        ],
+        "reference_budget_subtract_all_lanes_each": -5120,
+        "reference_budget_before_precision_kernel_and_prefill_overhead": true,
+        "candidate_limited_admission_for_arithmetic_only": 4,
+        "active_reserved_slots_each": 6144,
+        "prefix_headroom_at_candidate_admission_slots_each": 4096
+      },
+      "schedule_cpu": {
+        "mock_transport": true,
+        "lanes": 10,
+        "completed": 100,
+        "peak": 10,
+        "all_lanes_follow_own_previous_stage": true
+      },
+      "fig5_hardware_result": "unmeasured here"
+    }
+  }
+}

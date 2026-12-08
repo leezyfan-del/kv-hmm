@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/run_active_hmm.py", line 131, in <module>
+    main()
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/run_active_hmm.py", line 127, in main
+    serve_one(args, arm, args.root / f'{index:02}-{arm}')
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/run_active_hmm.py", line 41, in serve_one
+    raise ValueError(f'Server exited {proc.returncode}, see {out}/server.log')
+ValueError: Server exited -9, see experiments/active-hmm/abba/01-kvflow/server.log

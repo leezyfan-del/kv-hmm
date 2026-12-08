@@ -1,0 +1,17 @@
+{
+  "recorded_decodes": 3100,
+  "inter_stage_hops": 2,
+  "scope": "Simulated empty request queue and one slot per invocation. CPU encoding, pickle round-trip and full logical validation; excludes GPU and interconnect time.",
+  "full": {
+    "header_and_payload_messages_one_hop": 6200,
+    "payload_sends_one_hop": 3100,
+    "pickled_bytes_one_hop": 226974,
+    "median_wall_ns_per_decode": 1739.6982258064515
+  },
+  "compact": {
+    "header_and_payload_messages_one_hop": 3200,
+    "payload_sends_one_hop": 100,
+    "pickled_bytes_one_hop": 7346,
+    "median_wall_ns_per_decode": 987.1596774193549
+  }
+}

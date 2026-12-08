@@ -1,0 +1,12 @@
+[
+  {
+    "file": "kvflow-neurips2025.pdf",
+    "source": "https://proceedings.neurips.cc/paper_files/paper/2025/file/b7971d31a7d5eb0f1eed2f8f6f368195-Paper-Conference.pdf",
+    "sha256": "81e68b20aa7d8d1c57cad9ffe8a8906474407c0d079fc37d9560ef149f890650"
+  },
+  {
+    "file": "kvflow.bib",
+    "source": "https://proceedings.neurips.cc/paper_files/paper/32616-/bibtex",
+    "sha256": "9b461066a1e9165e68a70e8f3f687a2c32cf7ee827b5d6a078054d9b304f17f6"
+  }
+]

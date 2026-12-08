@@ -1,0 +1,105 @@
+{
+  "kvflow-b4": {
+    "total_requests": 80,
+    "output_tokens": 20480,
+    "elapsed_s": 94.97221992698906,
+    "mean_makespan_s": 47.48610996349453,
+    "round_clocks": [
+      47.37190035599633,
+      47.600319570992724
+    ],
+    "sample_sd_makespan_s": 0.1615167758772573,
+    "mean_workflow_s": 47.4750151344997,
+    "median_workflow_s": 47.47499182749743,
+    "tokens_per_s": 215.64200579647635,
+    "cached": 81920,
+    "graph_calls": [
+      41,
+      41
+    ],
+    "graph_http_s": 0.41328976409567986,
+    "native_prefill_sizes": {
+      "(1, 256, 1024)": 80
+    },
+    "sampled_decode": {
+      "(4, 'True')": 128
+    },
+    "verified_common_shapes": true,
+    "peak_inflight": [
+      4,
+      4
+    ],
+    "role_stats_including_calibration": {}
+  },
+  "graph-b4": {
+    "total_requests": 80,
+    "output_tokens": 20480,
+    "elapsed_s": 95.31787247001193,
+    "mean_makespan_s": 47.65893623500597,
+    "round_clocks": [
+      47.44744513400656,
+      47.87042733600538
+    ],
+    "sample_sd_makespan_s": 0.299093583354584,
+    "mean_workflow_s": 47.64989806187987,
+    "median_workflow_s": 47.649590246001026,
+    "tokens_per_s": 214.86002015459627,
+    "cached": 81920,
+    "graph_calls": [
+      41,
+      41
+    ],
+    "graph_http_s": 0.3852852181153139,
+    "native_prefill_sizes": {
+      "(1, 256, 1024)": 80
+    },
+    "sampled_decode": {
+      "(4, 'True')": 127,
+      "(3, 'True')": 1
+    },
+    "verified_common_shapes": true,
+    "peak_inflight": [
+      4,
+      4
+    ],
+    "role_stats_including_calibration": {}
+  },
+  "hmm-b4": {
+    "total_requests": 80,
+    "output_tokens": 20480,
+    "elapsed_s": 94.36100535800506,
+    "mean_makespan_s": 47.18050267900253,
+    "round_clocks": [
+      47.15480355299951,
+      47.20620180500555
+    ],
+    "sample_sd_makespan_s": 0.036344052534604605,
+    "mean_workflow_s": 47.173198985878116,
+    "median_workflow_s": 47.16811784600577,
+    "tokens_per_s": 217.03880667971913,
+    "cached": 81920,
+    "graph_calls": [
+      0,
+      0
+    ],
+    "graph_http_s": 0,
+    "native_prefill_sizes": {
+      "(1, 256, 1024)": 80
+    },
+    "sampled_decode": {
+      "(4, 'True')": 128
+    },
+    "verified_common_shapes": true,
+    "peak_inflight": [
+      4,
+      4
+    ],
+    "role_stats_including_calibration": {
+      "observations": 120,
+      "confident": 108,
+      "bounded_admissions": 120,
+      "prefetches": 104,
+      "prefetch_tokens": 103937
+    }
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "primary_group_makespan": {
+    "01-gpu": {
+      "inclusive_round_s": [
+        56.7110044620058,
+        56.68110262999835
+      ],
+      "mean_s": 56.69605354600208,
+      "sample_sd_s": 0.02114378818237152,
+      "last_completion_round_s": [
+        56.71034552100173,
+        56.68040251400089
+      ],
+      "last_completion_mean_s": 56.69537401750131,
+      "last_completion_sample_sd_s": 0.021172903299409105,
+      "speedup_over_gpu_only": 1.0,
+      "speedup_over_kvflow": 0.9774719324252514
+    },
+    "02-kvflow": {
+      "inclusive_round_s": [
+        57.37965051099309,
+        53.457951529999264
+      ],
+      "mean_s": 55.418801020496176,
+      "sample_sd_s": 2.7730599432331062,
+      "last_completion_round_s": [
+        57.37517593399389,
+        53.4535844510101
+      ],
+      "last_completion_mean_s": 55.414380192501994,
+      "last_completion_sample_sd_s": 2.772983930661244,
+      "speedup_over_gpu_only": 1.0230472782158084,
+      "speedup_over_kvflow": 1.0
+    },
+    "03-hmm": {
+      "inclusive_round_s": [
+        48.091147819999605,
+        48.139020147005795
+      ],
+      "mean_s": 48.1150839835027,
+      "sample_sd_s": 0.033850847057256245,
+      "last_completion_round_s": [
+        48.09037471600459,
+        48.138398365001194
+      ],
+      "last_completion_mean_s": 48.11438654050289,
+      "last_completion_sample_sd_s": 0.033957847862821654,
+      "speedup_over_gpu_only": 1.1783426080154313,
+      "speedup_over_kvflow": 1.151796826115854
+    }
+  },
+  "group_clock": "Common monotonic clock starts before the initial graph update; inclusive makespan ends after all four final replies and client cleanup. last_completion ends at the last workflow reply.",
+  "secondary_metric": "Per-lane ten-stage latency (eight lanes over two synchronized runs).",
+  "modes": {
+    "01-gpu": {
+      "arm": "gpu",
+      "included_rounds": [
+        1,
+        2
+      ],
+      "measured_workflow_stages": 10,
+      "measured_requests": 80,
+      "latency_mean_s": 56.693596553124735,
+      "latency_sample_sd_s": 0.016274639877576526,
+      "latency_p95_s": 56.71034552100173,
+      "avg_group_makespan_s": 56.69605354600208,
+      "cached_tokens": 0,
+      "scheduler_peak_running_in_log": 4,
+      "scheduler_peak_queue_in_log": 2,
+      "max_observed_client_inflight": 4,
+      "elapsed_s": 113.39210709200415,
+      "req_s": 0.7055164777482225
+    },
+    "02-kvflow": {
+      "arm": "kvflow",
+      "included_rounds": [
+        1,
+        2
+      ],
+      "measured_workflow_stages": 10,
+      "measured_requests": 80,
+      "latency_mean_s": 53.12214463700002,
+      "latency_sample_sd_s": 2.479916108368272,
+      "latency_p95_s": 57.37517593399389,
+      "avg_group_makespan_s": 55.418801020496176,
+      "cached_tokens": 81920,
+      "scheduler_peak_running_in_log": 4,
+      "scheduler_peak_queue_in_log": 3,
+      "max_observed_client_inflight": 4,
+      "elapsed_s": 110.83760204099235,
+      "req_s": 0.7217767122967229
+    },
+    "03-hmm": {
+      "arm": "hmm",
+      "included_rounds": [
+        1,
+        2
+      ],
+      "measured_workflow_stages": 10,
+      "measured_requests": 80,
+      "latency_mean_s": 48.11311366924747,
+      "latency_sample_sd_s": 0.025866939502918684,
+      "latency_p95_s": 48.138398365001194,
+      "avg_group_makespan_s": 48.1150839835027,
+      "cached_tokens": 81920,
+      "scheduler_peak_running_in_log": 4,
+      "scheduler_peak_queue_in_log": 3,
+      "max_observed_client_inflight": 4,
+      "elapsed_s": 96.2301679670054,
+      "req_s": 0.8313401263877014
+    }
+  },
+  "comparison": {
+    "01-gpu_vs_02-kvflow": {
+      "equal_input_and_finish": 80,
+      "exact_output_sequences": 69,
+      "equal_token_positions": 18335,
+      "total_output_tokens": 20480,
+      "changed": [
+        {
+          "rid": "fig5-heldout-w0-r2-s1",
+          "first_mismatch": 2,
+          "equal_token_positions": 44
+        },
+        {
+          "rid": "fig5-heldout-w1-r1-s0",
+          "first_mismatch": 3,
+          "equal_token_positions": 255
+        },
+        {
+          "rid": "fig5-heldout-w1-r1-s5",
+          "first_mismatch": 2,
+          "equal_token_positions": 2
+        },
+        {
+          "rid": "fig5-heldout-w1-r1-s8",
+          "first_mismatch": 2,
+          "equal_token_positions": 2
+        },
+        {
+          "rid": "fig5-heldout-w1-r2-s1",
+          "first_mismatch": 3,
+          "equal_token_positions": 171
+        },
+        {
+          "rid": "fig5-heldout-w2-r1-s0",
+          "first_mismatch": 0,
+          "equal_token_positions": 0
+        },
+        {
+          "rid": "fig5-heldout-w2-r1-s4",
+          "first_mismatch": 0,
+          "equal_token_positions": 19
+        },
+        {
+          "rid": "fig5-heldout-w2-r1-s6",
+          "first_mismatch": 2,
+          "equal_token_positions": 44
+        },
+        {
+          "rid": "fig5-heldout-w2-r1-s8",
+          "first_mismatch": 0,
+          "equal_token_positions": 0
+        },
+        {
+          "rid": "fig5-heldout-w3-r1-s1",
+          "first_mismatch": 4,
+          "equal_token_positions": 4
+        },
+        {
+          "rid": "fig5-heldout-w3-r2-s3",
+          "first_mismatch": 4,
+          "equal_token_positions": 130
+        }
+      ]
+    },
+    "01-gpu_vs_03-hmm": {
+      "equal_input_and_finish": 80,
+      "exact_output_sequences": 71,
+      "equal_token_positions": 18917,
+      "total_output_tokens": 20480,
+      "changed": [
+        {
+          "rid": "fig5-heldout-w0-r1-s4",
+          "first_mismatch": 0,
+          "equal_token_positions": 84
+        },
+        {
+          "rid": "fig5-heldout-w0-r1-s5",
+          "first_mismatch": 1,
+          "equal_token_positions": 1
+        },
+        {
+          "rid": "fig5-heldout-w0-r2-s1",
+          "first_mismatch": 0,
+          "equal_token_positions": 1
+        },
+        {
+          "rid": "fig5-heldout-w1-r2-s7",
+          "first_mismatch": 1,
+          "equal_token_positions": 1
+        },
+        {
+          "rid": "fig5-heldout-w2-r1-s0",
+          "first_mismatch": 0,
+          "equal_token_positions": 0
+        },
+        {
+          "rid": "fig5-heldout-w2-r1-s4",
+          "first_mismatch": 10,
+          "equal_token_positions": 98
+        },
+        {
+          "rid": "fig5-heldout-w2-r1-s7",
+          "first_mismatch": 2,
+          "equal_token_positions": 255
+        },
+        {
+          "rid": "fig5-heldout-w2-r2-s3",
+          "first_mismatch": 3,
+          "equal_token_positions": 171
+        },
+        {
+          "rid": "fig5-heldout-w3-r2-s3",
+          "first_mismatch": 4,
+          "equal_token_positions": 130
+        }
+      ]
+    },
+    "02-kvflow_vs_03-hmm": {
+      "equal_input_and_finish": 80,
+      "exact_output_sequences": 66,
+      "equal_token_positions": 17929,
+      "total_output_tokens": 20480,
+      "changed": [
+        {
+          "rid": "fig5-heldout-w0-r1-s4",
+          "first_mismatch": 0,
+          "equal_token_positions": 84
+        },
+        {
+          "rid": "fig5-heldout-w0-r1-s5",
+          "first_mismatch": 1,
+          "equal_token_positions": 1
+        },
+        {
+          "rid": "fig5-heldout-w0-r2-s1",
+          "first_mismatch": 0,
+          "equal_token_positions": 1
+        },
+        {
+          "rid": "fig5-heldout-w1-r1-s0",
+          "first_mismatch": 3,
+          "equal_token_positions": 255
+        },
+        {
+          "rid": "fig5-heldout-w1-r1-s5",
+          "first_mismatch": 2,
+          "equal_token_positions": 2
+        },
+        {
+          "rid": "fig5-heldout-w1-r1-s8",
+          "first_mismatch": 2,
+          "equal_token_positions": 2
+        },
+        {
+          "rid": "fig5-heldout-w1-r2-s1",
+          "first_mismatch": 3,
+          "equal_token_positions": 171
+        },
+        {
+          "rid": "fig5-heldout-w1-r2-s7",
+          "first_mismatch": 1,
+          "equal_token_positions": 1
+        },
+        {
+          "rid": "fig5-heldout-w2-r1-s4",
+          "first_mismatch": 0,
+          "equal_token_positions": 42
+        },
+        {
+          "rid": "fig5-heldout-w2-r1-s6",
+          "first_mismatch": 2,
+          "equal_token_positions": 44
+        },
+        {
+          "rid": "fig5-heldout-w2-r1-s7",
+          "first_mismatch": 2,
+          "equal_token_positions": 255
+        },
+        {
+          "rid": "fig5-heldout-w2-r1-s8",
+          "first_mismatch": 0,
+          "equal_token_positions": 0
+        },
+        {
+          "rid": "fig5-heldout-w2-r2-s3",
+          "first_mismatch": 3,
+          "equal_token_positions": 171
+        },
+        {
+          "rid": "fig5-heldout-w3-r1-s1",
+          "first_mismatch": 4,
+          "equal_token_positions": 4
+        }
+      ]
+    }
+  },
+  "strict_all_outputs_match": false,
+  "normalized_mean_workflow_latency_speedup": {
+    "01-gpu": 1.0,
+    "02-kvflow": 1.0672309437152725,
+    "03-hmm": 1.178339796149208
+  },
+  "hmm_over_kvflow_mean_workflow_speedup": 1.1041094742316413
+}

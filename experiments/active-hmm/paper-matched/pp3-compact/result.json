@@ -1,0 +1,54 @@
+{
+  "profile": "fig4-4096-32-b1",
+  "device": "3x RTX4090 PP3",
+  "fresh_order": [
+    "kvflow",
+    "hmm_compact"
+  ],
+  "old_order": [
+    "hmm_full",
+    "kvflow",
+    "gpu"
+  ],
+  "elapsed_s": {
+    "hmm": 250.2012317010085,
+    "kvflow": 249.81780844501918
+  },
+  "speedup_vs_fresh_kvflow": 0.9984675404937754,
+  "normalized_vs_prior_gpu_only": {
+    "hmm": 1.347102563682611,
+    "kvflow": 1.3491701122466377
+  },
+  "fresh_kvflow_elapsed_change_percent": 0.8514733661595608,
+  "compact_vs_prior_hmm_elapsed_change_percent": -0.1412300400418176,
+  "prior_full_protocol_speedup_vs_kvflow": 0.9886394031810856,
+  "prior_hmm_elapsed_s": 250.55509075601003,
+  "prior_kvflow_elapsed_s": 247.70863538900448,
+  "prior_gpu_only_elapsed_s": 337.04672066097555,
+  "matched_requests": 100,
+  "matched_tokens": 3200,
+  "fresh_mismatches": [],
+  "output_agreement_with_previous_series": {
+    "gpu": {
+      "requests": 100,
+      "tokens": 3200
+    },
+    "kvflow": {
+      "requests": 100,
+      "tokens": 3200
+    },
+    "hmm": {
+      "requests": 100,
+      "tokens": 3200
+    }
+  },
+  "reported_scheduler_stats": {
+    "observations": 100,
+    "confident": 90,
+    "bounded_admissions": 100,
+    "prefetches": 90,
+    "prefetch_tokens": 358400,
+    "pp_compact_headers": 3000
+  },
+  "compact_pilot_headers": 300
+}

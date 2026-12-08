@@ -1,0 +1,4 @@
+CPU-only schedule check 0 inflight 64 requests 640 positions 640
+CPU-only schedule check 1 inflight 64 requests 640 positions 163840
+CPU-only invented 640-role scale probe 1280 states, tensor (12, 1280, 640) bytes 78643200 seconds 3.574
+All checks passed. No measured model was created by these tests.

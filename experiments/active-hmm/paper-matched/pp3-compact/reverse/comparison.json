@@ -1,0 +1,14 @@
+{
+  "hmm/kvflow": {
+    "requests": 100,
+    "identical_requests": 100,
+    "tokens": 3200,
+    "identical_token_positions": 3200,
+    "mismatches": [],
+    "elapsed_s": {
+      "hmm": 250.2012317010085,
+      "kvflow": 249.81780844501918
+    },
+    "elapsed_ratio": 1.0015348115427636
+  }
+}

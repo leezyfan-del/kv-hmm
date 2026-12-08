@@ -1,0 +1,38 @@
+{
+  "profile": {
+    "profile": "fig4-8192-32-b1",
+    "file": "fig4-8192-32-b1.jsonl.gz",
+    "seed": 2025,
+    "workflows": 1,
+    "stages": 10,
+    "branches": 1,
+    "fixed_tokens": 8192,
+    "dynamic_tokens": 32,
+    "new_tokens": 32,
+    "rounds": 10,
+    "requests": 100,
+    "sha256": "2b9f844f3d444cf12887e2d1001a864663a8d518e5b1e971b10efdd1869b30e6"
+  },
+  "source_jsonl_sha256": "d290b03a815629edca48b67511b0d4234534453432a0d3c06cf8a705a576a3db",
+  "device": 0,
+  "gpu_slots": 24864,
+  "host_gb": 15,
+  "rounds": 10,
+  "command": [
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/serve.sh",
+    "Meta-Llama-3.1-8B",
+    "kvflow",
+    "--max-running-requests",
+    "32",
+    "--disable-overlap-schedule",
+    "--verified-repeat-refresh",
+    "--verified-repeat-tokens",
+    "63",
+    "--verified-repeat-gate",
+    "adaptive"
+  ],
+  "policy": "kvflow",
+  "width": 63,
+  "admission": 32,
+  "warmup_per_role": 2
+}

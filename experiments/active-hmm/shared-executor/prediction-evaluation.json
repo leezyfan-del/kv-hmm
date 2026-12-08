@@ -1,0 +1,149 @@
+{
+  "workflows": 12,
+  "unique_requests": 120,
+  "trained_instances": 24,
+  "predictions": 108,
+  "scores": {
+    "markov": {
+      "all": {
+        "correct": 82,
+        "count": 108,
+        "top1": 0.7592592592592593,
+        "nll_nats": 0.3300923306872854
+      },
+      "shared": {
+        "correct": 22,
+        "count": 48,
+        "top1": 0.4583333333333333,
+        "nll_nats": 0.7325018574420867
+      },
+      "branch": {
+        "correct": 60,
+        "count": 60,
+        "top1": 1.0,
+        "nll_nats": 0.0081647092834442
+      }
+    },
+    "hmm": {
+      "all": {
+        "correct": 98,
+        "count": 108,
+        "top1": 0.9074074074074074,
+        "nll_nats": 0.2849992268822688
+      },
+      "shared": {
+        "correct": 38,
+        "count": 48,
+        "top1": 0.7916666666666666,
+        "nll_nats": 0.6226977262687882
+      },
+      "branch": {
+        "correct": 60,
+        "count": 60,
+        "top1": 1.0,
+        "nll_nats": 0.014840427373053395
+      }
+    }
+  },
+  "shared_role_successors_by_argmax_clone": {
+    "2": {
+      "0": {
+        "previous_agents": {
+          "1": 4
+        },
+        "next_agents": {
+          "5": 3,
+          "4": 1
+        }
+      },
+      "1": {
+        "previous_agents": {
+          "0": 8
+        },
+        "next_agents": {
+          "4": 7,
+          "5": 1
+        }
+      }
+    },
+    "6": {
+      "0": {
+        "previous_agents": {
+          "5": 4
+        },
+        "next_agents": {
+          "9": 3,
+          "8": 1
+        }
+      },
+      "1": {
+        "previous_agents": {
+          "4": 8
+        },
+        "next_agents": {
+          "8": 5,
+          "9": 3
+        }
+      }
+    },
+    "10": {
+      "0": {
+        "previous_agents": {
+          "9": 6
+        },
+        "next_agents": {
+          "12": 1,
+          "13": 5
+        }
+      },
+      "1": {
+        "previous_agents": {
+          "8": 6
+        },
+        "next_agents": {
+          "12": 5,
+          "13": 1
+        }
+      }
+    },
+    "14": {
+      "1": {
+        "previous_agents": {
+          "12": 6
+        },
+        "next_agents": {
+          "16": 5,
+          "17": 1
+        }
+      },
+      "0": {
+        "previous_agents": {
+          "13": 6
+        },
+        "next_agents": {
+          "17": 5,
+          "16": 1
+        }
+      }
+    }
+  },
+  "same_top1": 80,
+  "shared_hmm_minus_markov_top1_by_workflow": {
+    "shared-executor-independent-holdout-0": 0.0,
+    "shared-executor-independent-holdout-1": 0.75,
+    "shared-executor-independent-holdout-2": 0.25,
+    "shared-executor-independent-holdout-3": 0.5,
+    "shared-executor-independent-holdout-4": 0.25,
+    "shared-executor-independent-holdout-5": 0.25,
+    "shared-executor-independent-holdout-6": 0.75,
+    "shared-executor-independent-holdout-7": -0.25,
+    "shared-executor-independent-holdout-8": 0.0,
+    "shared-executor-independent-holdout-9": 0.25,
+    "shared-executor-independent-holdout-10": 0.75,
+    "shared-executor-independent-holdout-11": 0.5
+  },
+  "shared_top1_delta_paired_workflow_bootstrap95": [
+    0.14583333333333334,
+    0.5
+  ]
+}

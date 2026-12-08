@@ -1,0 +1,151 @@
+{
+  "settings": {
+    "model_path": "/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B",
+    "dtype": "bfloat16",
+    "context_length": 4640,
+    "max_total_tokens": 13920,
+    "chunked_prefill_size": 1024,
+    "page_size": 1,
+    "max_running_requests": 32,
+    "disable_overlap_schedule": true,
+    "disable_cuda_graph": true,
+    "tp_size": 1,
+    "pp_size": 1,
+    "attention_backend": "triton",
+    "decode_attention_backend": "flashinfer",
+    "prefill_attention_backend": "triton",
+    "sampling_backend": "pytorch",
+    "random_seed": 2025,
+    "mem_fraction_static": 0.94
+  },
+  "wall_s": {
+    "HMM63": 34.153532766969875,
+    "图63": 38.86287977700704,
+    "原图普通解码": 486.75700900399534,
+    "GPU-only": 528.5722605289629,
+    "HMM31 (40cec2c)": 41.084740817997954,
+    "HMM+period31": 43.97602106600243
+  },
+  "wide_arms": {
+    "HMM63": {
+      "proposed_tokens": 25307,
+      "completed_verified_batches": 414,
+      "mean_virtual_rows": 62.128019323671495,
+      "maximum_virtual_rows_at_least": 63,
+      "maximum_virtual_rows_at_most": 64,
+      "at_least_this_many_batches_over_admission": 390,
+      "verifier": {
+        "reference_proposals": 56,
+        "verified_batches": 414,
+        "proposed_tokens": 25307,
+        "extra_tokens": 24425,
+        "lag_proposals": 358,
+        "serial_rechecks": 14
+      },
+      "matched_prefix_tokens": 409600,
+      "physical_admission": 32
+    },
+    "图63": {
+      "proposed_tokens": 25078,
+      "completed_verified_batches": 414,
+      "mean_virtual_rows": 61.57487922705314,
+      "maximum_virtual_rows_at_least": 62,
+      "maximum_virtual_rows_at_most": 64,
+      "at_least_this_many_batches_over_admission": 383,
+      "verifier": {
+        "reference_proposals": 56,
+        "verified_batches": 414,
+        "proposed_tokens": 25078,
+        "extra_tokens": 24196,
+        "lag_proposals": 587,
+        "serial_rechecks": 14,
+        "no_free_slots": 229
+      },
+      "matched_prefix_tokens": 409600,
+      "physical_admission": 32
+    }
+  },
+  "all_pairs": {
+    "HMM63 / 图63": {
+      "exact_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": []
+    },
+    "HMM63 / 原图普通解码": {
+      "exact_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": []
+    },
+    "HMM63 / GPU-only": {
+      "exact_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": []
+    },
+    "HMM63 / HMM31 (40cec2c)": {
+      "exact_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": []
+    },
+    "HMM63 / HMM+period31": {
+      "exact_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": []
+    },
+    "图63 / 原图普通解码": {
+      "exact_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": []
+    },
+    "图63 / GPU-only": {
+      "exact_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": []
+    },
+    "图63 / HMM31 (40cec2c)": {
+      "exact_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": []
+    },
+    "图63 / HMM+period31": {
+      "exact_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": []
+    },
+    "原图普通解码 / GPU-only": {
+      "exact_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": []
+    },
+    "原图普通解码 / HMM31 (40cec2c)": {
+      "exact_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": []
+    },
+    "原图普通解码 / HMM+period31": {
+      "exact_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": []
+    },
+    "GPU-only / HMM31 (40cec2c)": {
+      "exact_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": []
+    },
+    "GPU-only / HMM+period31": {
+      "exact_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": []
+    },
+    "HMM31 (40cec2c) / HMM+period31": {
+      "exact_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": []
+    }
+  },
+  "wide_hmm_vs_gpu": 15.476356842362994,
+  "wide_graph_vs_gpu": 13.600954524262743,
+  "wide_hmm_vs_native_kvflow": 14.252025180678864,
+  "wide_graph_vs_native_kvflow": 12.5249855851388,
+  "same_decoder_hmm_over_graph": 1.1378875515504974,
+  "hmm_wide_over_width31": 1.2029426384181052
+}

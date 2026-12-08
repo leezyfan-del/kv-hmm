@@ -1,0 +1,180 @@
+{
+  "selection_metric": "minimum validation next_class_nll_nats, tie-break smaller states then seed",
+  "fit_instances": [
+    "train-1",
+    "train-0",
+    "train-2",
+    "train-3",
+    "train-4",
+    "train-5",
+    "train-6",
+    "train-7",
+    "train-8",
+    "train-9",
+    "train-10",
+    "train-11",
+    "train-12",
+    "train-13",
+    "train-14",
+    "train-15",
+    "train-16",
+    "train-17"
+  ],
+  "validation_instances": [
+    "train-18",
+    "train-19",
+    "train-20",
+    "train-21",
+    "train-22",
+    "train-23"
+  ],
+  "fresh_test_indices": [
+    12,
+    35
+  ],
+  "candidates": [
+    {
+      "states": 3,
+      "seed": 0,
+      "next_observations": 42,
+      "next_matched_prefixes": 42,
+      "unseen_targets": 0,
+      "top1_hits": 37,
+      "exact_prefix_top1": 0.8809523809523809,
+      "exact_prefix_top3": 1.0,
+      "next_class_nll_nats": 0.30335334738994424
+    },
+    {
+      "states": 3,
+      "seed": 1,
+      "next_observations": 42,
+      "next_matched_prefixes": 42,
+      "unseen_targets": 0,
+      "top1_hits": 37,
+      "exact_prefix_top1": 0.8809523809523809,
+      "exact_prefix_top3": 1.0,
+      "next_class_nll_nats": 0.33878858682153956
+    },
+    {
+      "states": 3,
+      "seed": 2,
+      "next_observations": 42,
+      "next_matched_prefixes": 42,
+      "unseen_targets": 0,
+      "top1_hits": 37,
+      "exact_prefix_top1": 0.8809523809523809,
+      "exact_prefix_top3": 1.0,
+      "next_class_nll_nats": 0.3033533473899443
+    },
+    {
+      "states": 4,
+      "seed": 0,
+      "next_observations": 42,
+      "next_matched_prefixes": 42,
+      "unseen_targets": 0,
+      "top1_hits": 37,
+      "exact_prefix_top1": 0.8809523809523809,
+      "exact_prefix_top3": 1.0,
+      "next_class_nll_nats": 0.304653926894075
+    },
+    {
+      "states": 4,
+      "seed": 1,
+      "next_observations": 42,
+      "next_matched_prefixes": 42,
+      "unseen_targets": 0,
+      "top1_hits": 37,
+      "exact_prefix_top1": 0.8809523809523809,
+      "exact_prefix_top3": 1.0,
+      "next_class_nll_nats": 0.3046539268940749
+    },
+    {
+      "states": 4,
+      "seed": 2,
+      "next_observations": 42,
+      "next_matched_prefixes": 42,
+      "unseen_targets": 0,
+      "top1_hits": 37,
+      "exact_prefix_top1": 0.8809523809523809,
+      "exact_prefix_top3": 1.0,
+      "next_class_nll_nats": 0.3070954381661939
+    },
+    {
+      "states": 5,
+      "seed": 0,
+      "next_observations": 42,
+      "next_matched_prefixes": 42,
+      "unseen_targets": 0,
+      "top1_hits": 36,
+      "exact_prefix_top1": 0.8571428571428571,
+      "exact_prefix_top3": 1.0,
+      "next_class_nll_nats": 0.2218828875005583
+    },
+    {
+      "states": 5,
+      "seed": 1,
+      "next_observations": 42,
+      "next_matched_prefixes": 42,
+      "unseen_targets": 0,
+      "top1_hits": 37,
+      "exact_prefix_top1": 0.8809523809523809,
+      "exact_prefix_top3": 1.0,
+      "next_class_nll_nats": 0.30594968542848433
+    },
+    {
+      "states": 5,
+      "seed": 2,
+      "next_observations": 42,
+      "next_matched_prefixes": 42,
+      "unseen_targets": 0,
+      "top1_hits": 37,
+      "exact_prefix_top1": 0.8809523809523809,
+      "exact_prefix_top3": 1.0,
+      "next_class_nll_nats": 0.3059496854284843
+    },
+    {
+      "states": 6,
+      "seed": 0,
+      "next_observations": 42,
+      "next_matched_prefixes": 42,
+      "unseen_targets": 0,
+      "top1_hits": 36,
+      "exact_prefix_top1": 0.8571428571428571,
+      "exact_prefix_top3": 1.0,
+      "next_class_nll_nats": 0.2236942564657829
+    },
+    {
+      "states": 6,
+      "seed": 1,
+      "next_observations": 42,
+      "next_matched_prefixes": 42,
+      "unseen_targets": 0,
+      "top1_hits": 37,
+      "exact_prefix_top1": 0.8809523809523809,
+      "exact_prefix_top3": 1.0,
+      "next_class_nll_nats": 0.3072405695574542
+    },
+    {
+      "states": 6,
+      "seed": 2,
+      "next_observations": 42,
+      "next_matched_prefixes": 42,
+      "unseen_targets": 0,
+      "top1_hits": 36,
+      "exact_prefix_top1": 0.8571428571428571,
+      "exact_prefix_top3": 1.0,
+      "next_class_nll_nats": 0.22370147735707724
+    }
+  ],
+  "selected": {
+    "states": 5,
+    "seed": 0,
+    "next_observations": 42,
+    "next_matched_prefixes": 42,
+    "unseen_targets": 0,
+    "top1_hits": 36,
+    "exact_prefix_top1": 0.8571428571428571,
+    "exact_prefix_top3": 1.0,
+    "next_class_nll_nats": 0.2218828875005583
+  }
+}

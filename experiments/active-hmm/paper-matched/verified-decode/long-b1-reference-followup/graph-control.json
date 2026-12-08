@@ -1,0 +1,56 @@
+{
+  "graph_series_s": 47.48308231703413,
+  "hmm_series_s": 42.096729217024404,
+  "hmm_over_graph_same_reference": 1.1279518195402085,
+  "graph_verification": {
+    "verified_batches": 807,
+    "proposed_tokens": 24274,
+    "extra_tokens": 23871,
+    "serial_rechecks": 13,
+    "no_free_slots": 153
+  },
+  "hmm_verification": {
+    "verified_batches": 813,
+    "proposed_tokens": 24421,
+    "extra_tokens": 24018,
+    "serial_rechecks": 13
+  },
+  "comparisons": {
+    "GPU-only": {
+      "graph_reference_speedup": 11.131801785735009,
+      "exact_sequences": 100,
+      "exact_positions": 25600,
+      "mismatches": []
+    },
+    "\u539f\u56fe KVFlow": {
+      "graph_reference_speedup": 10.251167052594132,
+      "exact_sequences": 100,
+      "exact_positions": 25600,
+      "mismatches": []
+    },
+    "HMM + period + refresh": {
+      "graph_reference_speedup": 0.9261408257447185,
+      "exact_sequences": 100,
+      "exact_positions": 25600,
+      "mismatches": []
+    },
+    "\u539f\u56fe + period + refresh (\u9996\u8f6e)": {
+      "graph_reference_speedup": 0.9589928501045288,
+      "exact_sequences": 100,
+      "exact_positions": 25600,
+      "mismatches": []
+    },
+    "HMM + reference + refresh": {
+      "graph_reference_speedup": 0.8865626906011234,
+      "exact_sequences": 100,
+      "exact_positions": 25600,
+      "mismatches": []
+    },
+    "HMM + adaptive + refresh": {
+      "graph_reference_speedup": 0.8652500809379674,
+      "exact_sequences": 100,
+      "exact_positions": 25600,
+      "mismatches": []
+    }
+  }
+}

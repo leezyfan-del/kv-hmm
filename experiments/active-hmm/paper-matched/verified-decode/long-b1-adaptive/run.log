@@ -1,0 +1,1 @@
+41.084740817997954 {'reference_proposals': 56, 'verified_batches': 814, 'proposed_tokens': 24459, 'extra_tokens': 24025, 'lag_proposals': 758, 'serial_rechecks': 14} {'GPU-only': (12.865415480421182, 100), '原图 KVFlow': (11.847634895892106, 100), 'HMM + period': (1.0703735788625908, 100), 'HMM + reference': (1.0246317337989177, 100)}

@@ -1,0 +1,22 @@
+{
+  "model": "Meta-Llama-3.1-8B",
+  "revision": "39ef6178f1f193f3636d4f6150d6966dc05fa366",
+  "trace_sha256": "e4599f6253f50f45493c4e29f3ae5194da3af66af40d8c949344c1efa78e0ef5",
+  "attention_backends": {
+    "prefill": "triton",
+    "decode": "flashinfer"
+  },
+  "reference": "20261208T083053065799Z_Meta-Llama-3.1-8B_kvflow_smoke-4090",
+  "candidate": "20261208T083500535480Z_Meta-Llama-3.1-8B_kvflow_smoke-4090",
+  "gpu_cache_capacities": [
+    3072,
+    3072
+  ],
+  "peer_outputs_equal": true,
+  "measured_requests": 20,
+  "matching_sequences": 20,
+  "matched_prefix_lengths": 20,
+  "matching_tokens": 160,
+  "total_tokens": 160,
+  "differences": []
+}

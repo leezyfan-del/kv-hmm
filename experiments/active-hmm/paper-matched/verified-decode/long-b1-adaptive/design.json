@@ -1,0 +1,38 @@
+{
+  "phase": "exploratory, after predeclared three arms and separate reference arm",
+  "candidate_commit": "40cec2cf151e19602d7f21e0d4971ca31e572be1",
+  "command": [
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/bin/python",
+    "-u",
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/verified-decode/run.py",
+    "--device",
+    "1",
+    "--profile",
+    "fig4-4096-256-b1",
+    "--cohort",
+    "long-b1-adaptive",
+    "--rounds",
+    "10",
+    "--width",
+    "31",
+    "--arm",
+    "hmm-adaptive-refresh",
+    "--candidate-source",
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-hmm-lag-draft",
+    "--candidate-revision",
+    "40cec2cf151e19602d7f21e0d4971ca31e572be1"
+  ],
+  "source_gzip_sha256": "078e01c5283d8c4171777cbacc534bd5f0de93dd5cee1acdc82e1e276e1dc11a",
+  "expected_device_uuid": "GPU-17feba9c-90d4-ef38-f190-bb8f18af47ba",
+  "metric": "Complete ten serial workflow duration on 100 requests and 25,600 output tokens.",
+  "channels": [
+    "Nine-state request-local lag HMM over already committed output",
+    "Fallback to request-local reference HMM"
+  ],
+  "controls": {
+    "GPU-only": "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/verified-decode/long-b1-reverse/gpu",
+    "原图 KVFlow": "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/verified-decode/long-b1-reverse/kvflow",
+    "HMM + period": "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/verified-decode/long-b1-reverse/hmm-period-refresh",
+    "HMM + reference": "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/verified-decode/long-b1-reference-followup/hmm-reference-refresh"
+  }
+}

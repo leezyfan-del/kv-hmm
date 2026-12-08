@@ -1,0 +1,27 @@
+{
+  "reused_gpu_only": {
+    "source": "../long8192-b1-delivery63/gpu",
+    "reused": true,
+    "files_sha256": {
+      "spec.json": "e2f2b4ec151a88be1162543975c79b307ff85fa8169f41c2cd78fda96db76291",
+      "launch.json": "06c9fcd7cbb6902da15724d0236a29613b8eab10724a6720e3fbc400560bcd77",
+      "server-config.json": "c408f59564446d9b00d47331660c30aa4a71bce41889f88d4e9ec77fd3a1f1ef",
+      "requests.jsonl": "b64946d597b37862b6a3814018f42553eef218b40ae057d5c103010d87755bdd",
+      "summary.json": "8cbcc2d78f52458169d5db402d2e958a5639fedb54e066f4a922009937391daf",
+      "internal-after.json": "226ac0e45985046671b982736585a80004a31b5b8f53092271a9d4d2ba62246d",
+      "server.log": "0bbd72843efdfa6b8fdf4ef994bf13f4518eef198c60d71e49227fc59a3819c5"
+    }
+  },
+  "completed_arms": [
+    "gpu",
+    "hmm-adaptive-refresh",
+    "kvflow"
+  ],
+  "failures": {},
+  "missing": [
+    "kvflow-adaptive-refresh"
+  ],
+  "gpu_over_hmm": 14.15181787319581,
+  "original_over_hmm": 12.000173388292843,
+  "same_decoder_graph_over_hmm": null
+}

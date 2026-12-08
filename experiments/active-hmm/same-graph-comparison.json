@@ -1,0 +1,41 @@
+{
+  "compared_runs": [
+    "experiments/active-hmm/same-graph/01-kvflow",
+    "experiments/active-hmm/same-graph/02-hmm-graph",
+    "experiments/active-hmm/same-graph/03-hmm-graph",
+    "experiments/active-hmm/same-graph/04-kvflow"
+  ],
+  "requests_per_run": 60,
+  "verified_output_tokens_per_run": 480,
+  "equal_requests_outputs_finish_reasons_and_budgets": true,
+  "median_of_run_metrics": {
+    "kvflow": {
+      "req_s": 5.168718825012306,
+      "output_tokens_s": 41.349750600098446,
+      "step_p50_ms": 196.36985399847617,
+      "step_p95_ms": 218.76923249510583,
+      "step_ttft_p50_ms": 73.76450000083423,
+      "step_ttft_p95_ms": 94.43528448900906,
+      "graph_mean_ms": 3.5913836408629622,
+      "ttft_p50_ms": 70.32285525201587,
+      "ttft_p95_ms": 91.03053799481131,
+      "e2e_p50_ms": 193.16464249641285,
+      "e2e_p95_ms": 215.19209099642467,
+      "cached_tokens": 30720.0
+    },
+    "hmm-graph": {
+      "req_s": 5.357250561022175,
+      "output_tokens_s": 42.8580044881774,
+      "step_p50_ms": 183.08601700118743,
+      "step_p95_ms": 203.569689001597,
+      "step_ttft_p50_ms": 61.29838424749323,
+      "step_ttft_p95_ms": 81.78832650446566,
+      "graph_mean_ms": 3.5916030092873066,
+      "ttft_p50_ms": 58.02186874279869,
+      "ttft_p95_ms": 78.225144497992,
+      "e2e_p50_ms": 179.70386974775465,
+      "e2e_p95_ms": 199.93991700175684,
+      "cached_tokens": 30720.0
+    }
+  }
+}

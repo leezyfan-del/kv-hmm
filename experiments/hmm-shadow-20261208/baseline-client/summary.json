@@ -1,0 +1,14 @@
+{
+  "cohort": "test",
+  "instances": 12,
+  "concurrency": 2,
+  "requests": 118,
+  "requests_per_second": 15.456318687863927,
+  "wall_seconds": 7.634418154993909,
+  "mean_cached_tokens": 96,
+  "output_ids_sha256": "bedb0e3eb8d2313152aab740dd4a6fd13edc25273d5b2fe354db01c4fef80153",
+  "ttft_p50_ms": 51.530728000216186,
+  "ttft_p95_ms": 68.30862601054832,
+  "e2e_p50_ms": 122.01156449737027,
+  "e2e_p95_ms": 127.24301099660806
+}

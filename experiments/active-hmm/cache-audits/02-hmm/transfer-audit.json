@@ -1,0 +1,22 @@
+{
+  "requests": 40,
+  "device_first_match_tokens": 17395,
+  "host_first_match_tokens": 3085,
+  "kv_bytes_per_token": 131072,
+  "h2d_submitted_operations": 47,
+  "h2d_submitted_tokens": 16832,
+  "h2d_logical_bytes": 2206203904,
+  "d2h_write_requests": 44,
+  "d2h_requested_tokens": 858,
+  "d2h_requested_logical_bytes": 112459776,
+  "h2d_priority0_operations": 20,
+  "h2d_priority1_operations": 0,
+  "h2d_lookahead_operations": 27,
+  "hmm_counters_delta": {
+    "observations": 40,
+    "confident": 35,
+    "prefetches": 27,
+    "prefetch_tokens": 13747,
+    "bounded_admissions": 18
+  }
+}

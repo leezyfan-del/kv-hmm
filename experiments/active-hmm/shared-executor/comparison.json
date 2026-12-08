@@ -1,0 +1,58 @@
+{
+  "compared_runs": [
+    "experiments/active-hmm/shared-executor/trials/01-kvflow",
+    "experiments/active-hmm/shared-executor/trials/02-markov",
+    "experiments/active-hmm/shared-executor/trials/03-hmm",
+    "experiments/active-hmm/shared-executor/trials/04-hmm",
+    "experiments/active-hmm/shared-executor/trials/05-markov",
+    "experiments/active-hmm/shared-executor/trials/06-kvflow"
+  ],
+  "requests_per_run": 120,
+  "verified_output_tokens_per_run": 960,
+  "equal_requests_outputs_finish_reasons_and_budgets": true,
+  "median_of_run_metrics": {
+    "kvflow": {
+      "req_s": 5.208655759036754,
+      "output_tokens_s": 41.66924607229403,
+      "step_p50_ms": 185.79667825179058,
+      "step_p95_ms": 226.43777699704515,
+      "step_ttft_p50_ms": 59.952928495476954,
+      "step_ttft_p95_ms": 96.85544000240043,
+      "graph_mean_ms": 3.5011928750463994,
+      "ttft_p50_ms": 56.320915995456744,
+      "ttft_p95_ms": 93.60075349832186,
+      "e2e_p50_ms": 182.41320374727366,
+      "e2e_p95_ms": 223.32041499612387,
+      "cached_tokens": 61440.0
+    },
+    "markov": {
+      "req_s": 5.651323112727573,
+      "output_tokens_s": 45.21058490182058,
+      "step_p50_ms": 171.08925824504695,
+      "step_p95_ms": 190.58647949714214,
+      "step_ttft_p50_ms": 47.75521650299197,
+      "step_ttft_p95_ms": 65.08561750524677,
+      "graph_mean_ms": 0.0,
+      "ttft_p50_ms": 47.75521650299197,
+      "ttft_p95_ms": 65.08561750524677,
+      "e2e_p50_ms": 171.05005375560722,
+      "e2e_p95_ms": 190.55090149777243,
+      "cached_tokens": 61440.0
+    },
+    "hmm": {
+      "req_s": 5.672865536996634,
+      "output_tokens_s": 45.38292429597307,
+      "step_p50_ms": 171.49560000325437,
+      "step_p95_ms": 199.99904349970166,
+      "step_ttft_p50_ms": 47.555881250445964,
+      "step_ttft_p95_ms": 63.708077497722115,
+      "graph_mean_ms": 0.0,
+      "ttft_p50_ms": 47.555881250445964,
+      "ttft_p95_ms": 63.708077497722115,
+      "e2e_p50_ms": 171.44826974981697,
+      "e2e_p95_ms": 199.94618099735817,
+      "cached_tokens": 61440.0
+    }
+  },
+  "graph_free_hmm_over_kvflow_throughput": 1.089122760158319
+}

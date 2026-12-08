@@ -1,0 +1,52 @@
+{
+  "source_revision": "40cec2cf151e19602d7f21e0d4971ca31e572be1",
+  "series_s": 41.084740817997954,
+  "requests": 100,
+  "checked_generated_tokens": 25600,
+  "cached_tokens": 409600,
+  "verifier": {
+    "reference_proposals": 56,
+    "verified_batches": 814,
+    "proposed_tokens": 24459,
+    "extra_tokens": 24025,
+    "lag_proposals": 758,
+    "serial_rechecks": 14
+  },
+  "agent_hmm": {
+    "observations": 100,
+    "confident": 90,
+    "bounded_admissions": 100,
+    "prefetches": 80,
+    "prefetch_tokens": 317440
+  },
+  "comparisons": {
+    "GPU-only": {
+      "series_s": 528.5722605289629,
+      "speedup": 12.865415480421182,
+      "exact_sequences": 100,
+      "exact_positions": 25600,
+      "differences": []
+    },
+    "原图 KVFlow": {
+      "series_s": 486.75700900399534,
+      "speedup": 11.847634895892106,
+      "exact_sequences": 100,
+      "exact_positions": 25600,
+      "differences": []
+    },
+    "HMM + period": {
+      "series_s": 43.97602106600243,
+      "speedup": 1.0703735788625908,
+      "exact_sequences": 100,
+      "exact_positions": 25600,
+      "differences": []
+    },
+    "HMM + reference": {
+      "series_s": 42.096729217024404,
+      "speedup": 1.0246317337989177,
+      "exact_sequences": 100,
+      "exact_positions": 25600,
+      "differences": []
+    }
+  }
+}

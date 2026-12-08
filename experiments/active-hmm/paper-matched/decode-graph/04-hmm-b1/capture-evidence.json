@@ -1,0 +1,6 @@
+{
+  "logged_decode_batches": 80,
+  "graph_true": 80,
+  "graph_false": 0,
+  "capture_logged": true
+}

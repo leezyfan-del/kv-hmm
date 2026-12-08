@@ -1,0 +1,74 @@
+{
+  "exact_template_trie_tokens": 61440,
+  "arms": {
+    "01-kvflow": {
+      "completed": false,
+      "oracle_parity": false,
+      "returncode": 1,
+      "gpu_slots": 12288,
+      "host_slots": 61035,
+      "failure": [
+        "[2026-12-08 17:17:16] ERROR Scheduler hit an exception: Traceback (most recent call last):",
+        "AttributeError: 'str' object has no attribute 'hit_cnt'"
+      ],
+      "observed_HTTP_200_generations_including_warmups": 62,
+      "observed_HTTP_200_graph_updates": 22,
+      "completed_client_rows_before_failure": 21,
+      "oracle_equal_rows_before_failure": 21,
+      "last_completed_rid": "fig4-4096-32-b2-heldout-host-pressure-2-0",
+      "allocation_evidence": [
+        "[2026-12-08 17:16:45] INFO Allocating 8.00 GB host memory for hierarchical KV cache.",
+        "[2026-12-08 17:17:16] ERROR Prefill out of memory. Try to lower your batch size.",
+        "Available tokens: 3009 (available_size=963 + evictable_size=2046)"
+      ]
+    },
+    "02-hmm": {
+      "completed": true,
+      "oracle_parity": true,
+      "returncode": 0,
+      "gpu_slots": 12288,
+      "host_slots": 61035,
+      "failure": [],
+      "observed_HTTP_200_generations_including_warmups": 120,
+      "observed_HTTP_200_graph_updates": 0,
+      "cached_tokens": 321536,
+      "full_template": 74,
+      "cache_token_histogram": {
+        "3072": 6,
+        "4096": 74
+      },
+      "cache_fraction_of_prompt": 0.9736434108527132,
+      "oracle_mismatch_count": 0,
+      "statistics": {
+        "profile": "fig4-4096-32-b2",
+        "cohort": "heldout-host-pressure",
+        "graph": false,
+        "instances": 8,
+        "requests": 80,
+        "elapsed_s": 51.71070226300799,
+        "req_s": 1.5470685273835312,
+        "output_tokens_s": 49.506192876273,
+        "cached_tokens": 321536,
+        "prompt_tokens": 330240,
+        "generated_tokens": 2560,
+        "fixed_tokens": 4096,
+        "steps_with_full_prefix_cached": 74,
+        "graph_mean_ms": 0.0,
+        "graph_p50_ms": 0.0,
+        "graph_p95_ms": 0.0,
+        "ttft_mean_ms": 83.82901643763034,
+        "ttft_p50_ms": 67.6590710063465,
+        "ttft_p95_ms": 193.5425679985201,
+        "e2e_mean_ms": 645.170346787927,
+        "e2e_p50_ms": 626.4139554987196,
+        "e2e_p95_ms": 766.179293001187,
+        "step_mean_ms": 645.2058807992216,
+        "step_p50_ms": 626.4491795009235,
+        "step_p95_ms": 766.2146990041947,
+        "step_ttft_p50_ms": 67.6590710063465,
+        "step_ttft_p95_ms": 193.5425679985201
+      }
+    }
+  },
+  "reverse_permitted": false
+}

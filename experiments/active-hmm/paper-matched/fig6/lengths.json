@@ -1,0 +1,700 @@
+{
+  "source_question_sha256": "e59b552851b17527ba2003654f3b0918962a5d46058342852f2978d654e366c8",
+  "used_question_lines": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "heldout_questions": 18,
+  "requests": 72,
+  "definition": "Fixed tokens end before the first varying template field; BOS is fixed. Any token crossing this character boundary starts the dynamic suffix.",
+  "scope": "Local four-role reconstruction on the PEER Financial QA source, greedy and limited to 64 new tokens. The paper's sampled prompts, request traces and exact length distribution are unavailable here.",
+  "parity": "All 72 prompts, input IDs, output IDs and stop reasons equal on each paired run.",
+  "summary": {
+    "fixed": {
+      "min": 207,
+      "median": 273.5,
+      "max": 344
+    },
+    "dynamic": {
+      "min": 9,
+      "median": 109.5,
+      "max": 156
+    },
+    "output": {
+      "min": 3,
+      "median": 64.0,
+      "max": 64
+    }
+  },
+  "source_profiles": [
+    "experiments/active-hmm/peer",
+    "experiments/active-hmm/peer/keep-tails/fresh-015-020",
+    "experiments/active-hmm/confirmed-boundary/peer-021-026"
+  ],
+  "rows": [
+    {
+      "rid": "peer-test-009-planning",
+      "role": "planning",
+      "finqa_line": 9,
+      "prompt_sha256": "bbc9bb3e6ab7a837cfa5649fc349f0925dac90fcd2ab13485eb10fe7ab1e4867",
+      "fixed": 344,
+      "dynamic": 10,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-009-executing",
+      "role": "executing",
+      "finqa_line": 9,
+      "prompt_sha256": "bb00e245643616c51a964ac3cc59237134edc00e0981a38a6cfbc084427aad5e",
+      "fixed": 207,
+      "dynamic": 129,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-009-expressing",
+      "role": "expressing",
+      "finqa_line": 9,
+      "prompt_sha256": "ad162fb93335f8e5c5bc157d61608896b4174eb633c6135e616478f41ce44fe1",
+      "fixed": 335,
+      "dynamic": 114,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-009-reviewing",
+      "role": "reviewing",
+      "finqa_line": 9,
+      "prompt_sha256": "a9dcd99841614b671ad8978e977decaf9a4646f03003b180c28a48e3155a128e",
+      "fixed": 212,
+      "dynamic": 80,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-010-planning",
+      "role": "planning",
+      "finqa_line": 10,
+      "prompt_sha256": "30b9842c1b2c932adf3ceebb727cd0a88206571356280f8417ad29b035df0b45",
+      "fixed": 344,
+      "dynamic": 21,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-010-executing",
+      "role": "executing",
+      "finqa_line": 10,
+      "prompt_sha256": "58cf60bc76dc62584aba4909aa544ca02050ea3793239f0bcc1f4ae48ac53b43",
+      "fixed": 207,
+      "dynamic": 141,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-010-expressing",
+      "role": "expressing",
+      "finqa_line": 10,
+      "prompt_sha256": "6dab9d250d25fed90d4ec3228de85d0f2751a0a0e6450d9072b576353c65eaab",
+      "fixed": 335,
+      "dynamic": 125,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-010-reviewing",
+      "role": "reviewing",
+      "finqa_line": 10,
+      "prompt_sha256": "60694b028a112c6a829c6df19f5ed4154ef242280e06d664dca9e26241423fab",
+      "fixed": 212,
+      "dynamic": 92,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-011-planning",
+      "role": "planning",
+      "finqa_line": 11,
+      "prompt_sha256": "2e86c1fce531331c3711b908dda04f65b53b0fbd6bc6d31c7cd0c2ab67df0bd0",
+      "fixed": 344,
+      "dynamic": 21,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-011-executing",
+      "role": "executing",
+      "finqa_line": 11,
+      "prompt_sha256": "de20c3cbf81f81ca8a4904b8f762f80f0351a7bb3eb1fc53d848effb1b694309",
+      "fixed": 207,
+      "dynamic": 141,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-011-expressing",
+      "role": "expressing",
+      "finqa_line": 11,
+      "prompt_sha256": "f2b043aeb2ec6fdb946a72e56934ee03c6381dda64011b89ad1f920144573cb9",
+      "fixed": 335,
+      "dynamic": 125,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-011-reviewing",
+      "role": "reviewing",
+      "finqa_line": 11,
+      "prompt_sha256": "711d75de5592d6cc1662e89f36445113bf10905548e0b3c74312ddf2ff2d71c9",
+      "fixed": 212,
+      "dynamic": 91,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-012-planning",
+      "role": "planning",
+      "finqa_line": 12,
+      "prompt_sha256": "3119b01f61153540bfeaf11c043d95b276f10987c4afdac05fa6f12068d00db3",
+      "fixed": 344,
+      "dynamic": 33,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-012-executing",
+      "role": "executing",
+      "finqa_line": 12,
+      "prompt_sha256": "60c6ecf341b2282ad3ff96304bf051f249846b0b5079f81fe92754ba47db0001",
+      "fixed": 207,
+      "dynamic": 152,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-012-expressing",
+      "role": "expressing",
+      "finqa_line": 12,
+      "prompt_sha256": "32ef2be8472284fab233570c84dc8c8a667cd2d8ddb82bc41872913a960accae",
+      "fixed": 335,
+      "dynamic": 137,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-012-reviewing",
+      "role": "reviewing",
+      "finqa_line": 12,
+      "prompt_sha256": "965389076564222bae12e8f13b786896a252a925ee41b5040245f6df96124466",
+      "fixed": 212,
+      "dynamic": 103,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-013-planning",
+      "role": "planning",
+      "finqa_line": 13,
+      "prompt_sha256": "5784268ff62c8265013ccf0135dfe35405bf2a4f76f5c2ebc7e40ca176608c24",
+      "fixed": 344,
+      "dynamic": 17,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-013-executing",
+      "role": "executing",
+      "finqa_line": 13,
+      "prompt_sha256": "4291dc0b4df898f8f4589ad6c2aa0b99c82fc20beeaa8de946c480b78a61fd75",
+      "fixed": 207,
+      "dynamic": 136,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-013-expressing",
+      "role": "expressing",
+      "finqa_line": 13,
+      "prompt_sha256": "2fc97ab850b3364886e5693d616e752efefb84a2de41b2b0903dee5a380315ba",
+      "fixed": 335,
+      "dynamic": 121,
+      "output": 3
+    },
+    {
+      "rid": "peer-test-013-reviewing",
+      "role": "reviewing",
+      "finqa_line": 13,
+      "prompt_sha256": "ba8243abc7709f1303ee5e95a13e4555eefc5a39dde7857b6d9bc08c8bf8a512",
+      "fixed": 212,
+      "dynamic": 25,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-014-planning",
+      "role": "planning",
+      "finqa_line": 14,
+      "prompt_sha256": "e5a2f1e7a0fac357bf8473459f1720b86adf19076935aab13c760fbf841adb46",
+      "fixed": 344,
+      "dynamic": 9,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-014-executing",
+      "role": "executing",
+      "finqa_line": 14,
+      "prompt_sha256": "e7564d06f6e1fb076556f190233fb408bd796a545e18bbdf56f678a956ec66bd",
+      "fixed": 207,
+      "dynamic": 129,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-014-expressing",
+      "role": "expressing",
+      "finqa_line": 14,
+      "prompt_sha256": "7346f1cc86b770ee8f0b936da0aadf9da0a1fe68b50a7c49a518189d1cdc0a3f",
+      "fixed": 335,
+      "dynamic": 113,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-014-reviewing",
+      "role": "reviewing",
+      "finqa_line": 14,
+      "prompt_sha256": "ea4d8ea0bfa4f274b4a0772c9a5ac682a777110bcf8e4628f9268389a9114ecd",
+      "fixed": 212,
+      "dynamic": 79,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-015-planning",
+      "role": "planning",
+      "finqa_line": 15,
+      "prompt_sha256": "4a698cb9a8547f1bd141d110dbd23b9ddf8798bb092b1c637d5c3a32ac71990d",
+      "fixed": 344,
+      "dynamic": 10,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-015-executing",
+      "role": "executing",
+      "finqa_line": 15,
+      "prompt_sha256": "2e38e268a284f4a5fc0b6b43a4d536c8b5d9e9a8327fe5370448564a0debb4fc",
+      "fixed": 207,
+      "dynamic": 130,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-015-expressing",
+      "role": "expressing",
+      "finqa_line": 15,
+      "prompt_sha256": "5c73f7e875657ed66043e6fd8f3f2d1c781bdfa4076bb747395499c2e132a2f2",
+      "fixed": 335,
+      "dynamic": 114,
+      "output": 3
+    },
+    {
+      "rid": "peer-fresh-015-020-015-reviewing",
+      "role": "reviewing",
+      "finqa_line": 15,
+      "prompt_sha256": "a0d05d240580c2dcca8ee1ee0c5537d19a96b94c1066c0e6b7da64910aa12390",
+      "fixed": 212,
+      "dynamic": 18,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-016-planning",
+      "role": "planning",
+      "finqa_line": 16,
+      "prompt_sha256": "e946378162cea2008b1977485c19d93e03335a131dfbdcd67ee726720f53ba0d",
+      "fixed": 344,
+      "dynamic": 10,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-016-executing",
+      "role": "executing",
+      "finqa_line": 16,
+      "prompt_sha256": "b0bd80ddfbda7f97012f1b010361adb75ada9f0e1d6ec5d2a4d7ef4e6f077314",
+      "fixed": 207,
+      "dynamic": 130,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-016-expressing",
+      "role": "expressing",
+      "finqa_line": 16,
+      "prompt_sha256": "91f8d263a465048080b1e2f7fde13242aa6de9369c5702aa437d2ae4fbbbb5e9",
+      "fixed": 335,
+      "dynamic": 114,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-016-reviewing",
+      "role": "reviewing",
+      "finqa_line": 16,
+      "prompt_sha256": "2f70c37856e1be3ca708f86d7e284e79ffb95eef4591a2d06f12e1f7fe91f786",
+      "fixed": 212,
+      "dynamic": 80,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-017-planning",
+      "role": "planning",
+      "finqa_line": 17,
+      "prompt_sha256": "87283473b712e1c54680895af86cb0efc3677dae507a786d33723d2795b7d55f",
+      "fixed": 344,
+      "dynamic": 28,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-017-executing",
+      "role": "executing",
+      "finqa_line": 17,
+      "prompt_sha256": "c9c9c3d8d5c10f37f293ee672dc3a4bd410b5212d32fddd45ed1b1a3a19bc87d",
+      "fixed": 207,
+      "dynamic": 147,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-017-expressing",
+      "role": "expressing",
+      "finqa_line": 17,
+      "prompt_sha256": "29f32406dde18f0ba85349cbcb5a818c212b3babecc550f52dae3515de9da3aa",
+      "fixed": 335,
+      "dynamic": 131,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-017-reviewing",
+      "role": "reviewing",
+      "finqa_line": 17,
+      "prompt_sha256": "0d410ae8a3f35d5f0f31fef948ef741aa15175c0c1bed901a08bd8f10ddfb79c",
+      "fixed": 212,
+      "dynamic": 98,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-018-planning",
+      "role": "planning",
+      "finqa_line": 18,
+      "prompt_sha256": "765ab768ca3a06d0b4680825f0ecf45f9f3eba4a2b5bbdd0ac4b49c47cd35f7b",
+      "fixed": 344,
+      "dynamic": 19,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-018-executing",
+      "role": "executing",
+      "finqa_line": 18,
+      "prompt_sha256": "0fb42b75b80bd6ca96bf7af25dafdda272f15247ee9b909a02928c66c6e3e77a",
+      "fixed": 207,
+      "dynamic": 139,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-018-expressing",
+      "role": "expressing",
+      "finqa_line": 18,
+      "prompt_sha256": "40d34c70cb94a66f5e6605685d4a7c2b725e2cefcca89aa4f79a62119fe4d0e2",
+      "fixed": 335,
+      "dynamic": 123,
+      "output": 4
+    },
+    {
+      "rid": "peer-fresh-015-020-018-reviewing",
+      "role": "reviewing",
+      "finqa_line": 18,
+      "prompt_sha256": "aa7d7eae640763884fbdf89430386f96db93666310f7cfab07a48778849ef08f",
+      "fixed": 212,
+      "dynamic": 27,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-019-planning",
+      "role": "planning",
+      "finqa_line": 19,
+      "prompt_sha256": "2c8569b76917eee8b8736ce83bc7a91ef1db1350e0dc58533aba8a16d59a7908",
+      "fixed": 344,
+      "dynamic": 24,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-019-executing",
+      "role": "executing",
+      "finqa_line": 19,
+      "prompt_sha256": "e838d6b1b2bc53bbd1d6bf4ca444816c7484fa876af53163568941afec15bdb4",
+      "fixed": 207,
+      "dynamic": 144,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-019-expressing",
+      "role": "expressing",
+      "finqa_line": 19,
+      "prompt_sha256": "34921295cd4f156728ccb0fdef85004cc96a9fb4a7e12c42a2e7a8697130c552",
+      "fixed": 335,
+      "dynamic": 128,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-019-reviewing",
+      "role": "reviewing",
+      "finqa_line": 19,
+      "prompt_sha256": "d87198921050df1b074c0727d74a3c81483537480a2eadf5bceb42f7514d98e7",
+      "fixed": 212,
+      "dynamic": 94,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-020-planning",
+      "role": "planning",
+      "finqa_line": 20,
+      "prompt_sha256": "bd0f00725a9ac851851ca7509cb5ba58dfd4b6ed9ba8c9c818632544579cecec",
+      "fixed": 344,
+      "dynamic": 30,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-020-executing",
+      "role": "executing",
+      "finqa_line": 20,
+      "prompt_sha256": "63389eea29a2b929f6c4def5c5f09d1798a6ae9bf690a0b9d1f20abc7085884a",
+      "fixed": 207,
+      "dynamic": 150,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-020-expressing",
+      "role": "expressing",
+      "finqa_line": 20,
+      "prompt_sha256": "4fffd17d2b7d9e2728ca3917e132d2219c98a419e764a91e9fbb0e43f7b0670d",
+      "fixed": 335,
+      "dynamic": 134,
+      "output": 64
+    },
+    {
+      "rid": "peer-fresh-015-020-020-reviewing",
+      "role": "reviewing",
+      "finqa_line": 20,
+      "prompt_sha256": "8252fc722c4a8dde90c10d1ff5b0ca2b832653a952825761b0c1ec726e3ce175",
+      "fixed": 212,
+      "dynamic": 100,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-021-planning",
+      "role": "planning",
+      "finqa_line": 21,
+      "prompt_sha256": "9c4767e80a52cdd1b4ea8c1d13184953da50cf804e4b92f41f3e5a8817378e28",
+      "fixed": 344,
+      "dynamic": 14,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-021-executing",
+      "role": "executing",
+      "finqa_line": 21,
+      "prompt_sha256": "ec731beae2d63976d4b9143cfe81c07aaf33787b1ab73be4550d204cbbc2ec9b",
+      "fixed": 207,
+      "dynamic": 134,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-021-expressing",
+      "role": "expressing",
+      "finqa_line": 21,
+      "prompt_sha256": "f869a4326ee8e07713f139827ddc6e02c0c17cea46574cea5412d88f08f1e168",
+      "fixed": 335,
+      "dynamic": 118,
+      "output": 60
+    },
+    {
+      "rid": "peer-test-021-reviewing",
+      "role": "reviewing",
+      "finqa_line": 21,
+      "prompt_sha256": "1b51c41033acc8b7f7aa3c89e2be0a3687a5985ae1957c02e7ef0b5686bd12d9",
+      "fixed": 212,
+      "dynamic": 78,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-022-planning",
+      "role": "planning",
+      "finqa_line": 22,
+      "prompt_sha256": "d391626425fe6fc5573ca722afc9bc97610087577bac9db0560ef010004de5be",
+      "fixed": 344,
+      "dynamic": 22,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-022-executing",
+      "role": "executing",
+      "finqa_line": 22,
+      "prompt_sha256": "d9113452bd1b1e80c2178e07619a6ab87a7e36510fa9eb059cae25c7c1553566",
+      "fixed": 207,
+      "dynamic": 141,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-022-expressing",
+      "role": "expressing",
+      "finqa_line": 22,
+      "prompt_sha256": "1a6f032012fc8b4a1273083aad29a7b58e2c944de4cb1d407a9be77157a755a1",
+      "fixed": 335,
+      "dynamic": 126,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-022-reviewing",
+      "role": "reviewing",
+      "finqa_line": 22,
+      "prompt_sha256": "d2749778ee165604969b6dbc67a9083c377ba336081a7a38a9759eb25a0bbaa3",
+      "fixed": 212,
+      "dynamic": 92,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-023-planning",
+      "role": "planning",
+      "finqa_line": 23,
+      "prompt_sha256": "4db98ded6bdffe084ace3cc4edeeb7a22a6a8897ea15b47ee059447a6f35d8c4",
+      "fixed": 344,
+      "dynamic": 18,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-023-executing",
+      "role": "executing",
+      "finqa_line": 23,
+      "prompt_sha256": "13bfa2f0c3341dc1a61478b743131f74a8c541f6462519eb93303fd9497aa312",
+      "fixed": 207,
+      "dynamic": 138,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-023-expressing",
+      "role": "expressing",
+      "finqa_line": 23,
+      "prompt_sha256": "5629b88003823ffa70e1cbf9a0d20f17453fbd960ba0a9cf4525544260c2ec1c",
+      "fixed": 335,
+      "dynamic": 122,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-023-reviewing",
+      "role": "reviewing",
+      "finqa_line": 23,
+      "prompt_sha256": "4a9d39a7cc15901059f7248dae1aeb36158186439a1e695f8ab6063d560acc2b",
+      "fixed": 212,
+      "dynamic": 88,
+      "output": 52
+    },
+    {
+      "rid": "peer-test-024-planning",
+      "role": "planning",
+      "finqa_line": 24,
+      "prompt_sha256": "bb7cfb9cf8c03d0f685d7ec8c2527576c45cb94d5247f29c14da1de35d47c021",
+      "fixed": 344,
+      "dynamic": 36,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-024-executing",
+      "role": "executing",
+      "finqa_line": 24,
+      "prompt_sha256": "e68e90278feb74d7ddf212a2fb823914548fe4531dd31defd82cac365c7632fc",
+      "fixed": 207,
+      "dynamic": 156,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-024-expressing",
+      "role": "expressing",
+      "finqa_line": 24,
+      "prompt_sha256": "02480b62b611879b283a5bcc3d3b300b1a5b782e6d4ce72e82f25c79f214bc81",
+      "fixed": 335,
+      "dynamic": 140,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-024-reviewing",
+      "role": "reviewing",
+      "finqa_line": 24,
+      "prompt_sha256": "4d1c090888285eed696991a9c2b2e72b7d34f18d3d99e3efb47c5a2867eeb1ae",
+      "fixed": 212,
+      "dynamic": 106,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-025-planning",
+      "role": "planning",
+      "finqa_line": 25,
+      "prompt_sha256": "fbcc17738b054d5d3db50075a9096e0ee301eb03dae0cf85f3e4be6d3ec51327",
+      "fixed": 344,
+      "dynamic": 17,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-025-executing",
+      "role": "executing",
+      "finqa_line": 25,
+      "prompt_sha256": "60710e7cf1bd33d3161bb2d5af4131faf72fb6d47aaac41f2071369872ab675a",
+      "fixed": 207,
+      "dynamic": 136,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-025-expressing",
+      "role": "expressing",
+      "finqa_line": 25,
+      "prompt_sha256": "8ee57c1d221f75fd412b606ddd709f8f32bd450ce1953d52d97e6d6ef0587cf4",
+      "fixed": 335,
+      "dynamic": 120,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-025-reviewing",
+      "role": "reviewing",
+      "finqa_line": 25,
+      "prompt_sha256": "bce9418eb482efd41695e2cc4b584fdaa199de7f96b440e963c178a9ab6c483f",
+      "fixed": 212,
+      "dynamic": 87,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-026-planning",
+      "role": "planning",
+      "finqa_line": 26,
+      "prompt_sha256": "7ec8a4265377a632ba12d3878f1142407c9c21ce89b76eaf6b1767b9e6b9540f",
+      "fixed": 344,
+      "dynamic": 24,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-026-executing",
+      "role": "executing",
+      "finqa_line": 26,
+      "prompt_sha256": "e091ab54e5fa4088731bfe35368dfcbfffa707ecea9414ec01804aad8e4c7822",
+      "fixed": 207,
+      "dynamic": 143,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-026-expressing",
+      "role": "expressing",
+      "finqa_line": 26,
+      "prompt_sha256": "f89a5a4850f161e0670845bfe42bbd3fa38a0a8aa2057ff229e1a5e4d3a6811b",
+      "fixed": 335,
+      "dynamic": 127,
+      "output": 64
+    },
+    {
+      "rid": "peer-test-026-reviewing",
+      "role": "reviewing",
+      "finqa_line": 26,
+      "prompt_sha256": "eccc2f63e89c02a8ff7013356b725d18eabfd597c3cb41f624a315b48c638bf1",
+      "fixed": 212,
+      "dynamic": 94,
+      "output": 64
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+test_existing_gate_precedence_and_no_new_default (test_hmm_early_draft.TestEarlyDraft.test_existing_gate_precedence_and_no_new_default) ... ok
+test_first_token_reference_and_width (test_hmm_early_draft.TestEarlyDraft.test_first_token_reference_and_width) ... ok
+test_second_observation_changes_same_source_confidence (test_hmm_early_draft.TestEarlyDraft.test_second_observation_changes_same_source_confidence) ... ok
+test_forward_matches_hidden_path_enumeration (test_hmm_lag_draft.LagDraftTests.test_forward_matches_hidden_path_enumeration) ... ok
+test_no_periodic_evidence (test_hmm_lag_draft.LagDraftTests.test_no_periodic_evidence) ... ok
+test_true_lag_survives_short_accidental_repetitions (test_hmm_lag_draft.LagDraftTests.test_true_lag_survives_short_accidental_repetitions) ... ok
+test_causal_filter (test_hmm_verified_decode.TestVerifiedDecode.test_causal_filter) ... ok
+test_refresh_rolls_back_private_suffix (test_hmm_verified_decode.TestVerifiedDecode.test_refresh_rolls_back_private_suffix) ... ok
+test_request_local_reference (test_hmm_verified_decode.TestVerifiedDecode.test_request_local_reference) ... ok
+test_slots_and_positions (test_hmm_verified_decode.TestVerifiedDecode.test_slots_and_positions) ... ok
+test_target_rejects_and_stops (test_hmm_verified_decode.TestVerifiedDecode.test_target_rejects_and_stops) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.011s
+
+OK

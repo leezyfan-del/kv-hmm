@@ -1,0 +1,378 @@
+{
+  "files": {
+    "experiments/active-hmm/paper-matched/fig5/01-gpu/calibration-0-requests.jsonl": "a06a5669cd2c325fdbaca9ebe9eb779a2e43d9a90517c549b6e8ee84dac90d81",
+    "experiments/active-hmm/train/client/requests.jsonl": "829d34147cead7bfb5f679f348cdb2ad025bc4c894ca588b7ff906e6386195cf",
+    "experiments/active-hmm/peer/train/client/requests.jsonl": "19def889474be5614564286afac0553209373ae2a9066db9469aa3e401d9b078",
+    "datasets/synthetic/fig5-llama-1024-c64.jsonl.gz": "57699a0090bdc86cad4446f0c78106270cd23d897e8b380701d345d7f62f4057"
+  },
+  "split": "Fig5 round0 owners 0-1/2-3; branch training owners 0-8/9-17; FinQA training lines 1-4/5-8. No Figure4 or official measured files opened.",
+  "chosen": {
+    "threshold": 0.15,
+    "width": 8
+  },
+  "train_priors": [
+    {
+      "key": [
+        "lag1",
+        1,
+        false,
+        false
+      ],
+      "q": 0.01
+    },
+    {
+      "key": [
+        "lag1",
+        1,
+        false,
+        true
+      ],
+      "q": 0.01
+    },
+    {
+      "key": [
+        "lag1",
+        1,
+        true,
+        false
+      ],
+      "q": 0.01
+    },
+    {
+      "key": [
+        "lag2",
+        2,
+        false,
+        false
+      ],
+      "q": 0.01
+    },
+    {
+      "key": [
+        "lag2",
+        2,
+        false,
+        true
+      ],
+      "q": 0.01
+    },
+    {
+      "key": [
+        "lag2",
+        2,
+        true,
+        false
+      ],
+      "q": 0.01
+    },
+    {
+      "key": [
+        "ref",
+        1,
+        false,
+        true
+      ],
+      "q": 0.4640522875816994
+    },
+    {
+      "key": [
+        "ref",
+        2,
+        false,
+        false
+      ],
+      "q": 0.7107843137254902
+    },
+    {
+      "key": [
+        "ref",
+        2,
+        true,
+        false
+      ],
+      "q": 0.19457013574660634
+    }
+  ],
+  "result": {
+    "train/branch-train": {
+      "requests": 90,
+      "owners": 9,
+      "output_positions": 720,
+      "base": {
+        "target_calls": 623,
+        "proposed_rows": 7,
+        "early_attempts": 0,
+        "early_nonzero": 0,
+        "early_matched": 0
+      },
+      "early": {
+        "target_calls": 622,
+        "proposed_rows": 37,
+        "early_attempts": 6,
+        "early_nonzero": 1,
+        "early_matched": 1
+      },
+      "oracle": {
+        "target_calls": 598,
+        "proposed_rows": 109,
+        "early_attempts": 20,
+        "early_nonzero": 20,
+        "early_matched": 29
+      },
+      "target_call_ratio": 1.0016077170418007,
+      "oracle_max_call_ratio": 1.0418060200668897,
+      "proxy_ratios": {
+        "0": 1.0016077170418007,
+        "0.01": 1.001124732875942,
+        "0.04": 0.999679219862706,
+        "0.1": 0.9968035799904107,
+        "0.2": 0.9920559262789959
+      }
+    },
+    "train/fig5-calibration": {
+      "requests": 20,
+      "owners": 2,
+      "output_positions": 640,
+      "base": {
+        "target_calls": 220,
+        "proposed_rows": 459,
+        "early_attempts": 0,
+        "early_nonzero": 0,
+        "early_matched": 0
+      },
+      "early": {
+        "target_calls": 216,
+        "proposed_rows": 479,
+        "early_attempts": 4,
+        "early_nonzero": 2,
+        "early_matched": 16
+      },
+      "oracle": {
+        "target_calls": 207,
+        "proposed_rows": 613,
+        "early_attempts": 7,
+        "early_nonzero": 7,
+        "early_matched": 65
+      },
+      "target_call_ratio": 1.0185185185185186,
+      "oracle_max_call_ratio": 1.0628019323671498,
+      "proxy_ratios": {
+        "0": 1.0185185185185186,
+        "0.01": 1.0172109244078085,
+        "0.04": 1.01360775642116,
+        "0.1": 1.0075786282682835,
+        "0.2": 1.0
+      }
+    },
+    "train/finqa-train": {
+      "requests": 16,
+      "owners": 4,
+      "output_positions": 483,
+      "base": {
+        "target_calls": 211,
+        "proposed_rows": 582,
+        "early_attempts": 0,
+        "early_nonzero": 0,
+        "early_matched": 0
+      },
+      "early": {
+        "target_calls": 178,
+        "proposed_rows": 483,
+        "early_attempts": 17,
+        "early_nonzero": 14,
+        "early_matched": 92
+      },
+      "oracle": {
+        "target_calls": 174,
+        "proposed_rows": 675,
+        "early_attempts": 14,
+        "early_nonzero": 14,
+        "early_matched": 132
+      },
+      "target_call_ratio": 1.1853932584269662,
+      "oracle_max_call_ratio": 1.2126436781609196,
+      "proxy_ratios": {
+        "0": 1.1853932584269662,
+        "0.01": 1.1859104085762728,
+        "0.04": 1.187309953375228,
+        "0.1": 1.1895713654441007,
+        "0.2": 1.1922796795338673
+      }
+    },
+    "train/all": {
+      "requests": 126,
+      "owners": 15,
+      "output_positions": 1843,
+      "base": {
+        "target_calls": 1054,
+        "proposed_rows": 1048,
+        "early_attempts": 0,
+        "early_nonzero": 0,
+        "early_matched": 0
+      },
+      "early": {
+        "target_calls": 1016,
+        "proposed_rows": 999,
+        "early_attempts": 27,
+        "early_nonzero": 17,
+        "early_matched": 109
+      },
+      "oracle": {
+        "target_calls": 979,
+        "proposed_rows": 1397,
+        "early_attempts": 41,
+        "early_nonzero": 41,
+        "early_matched": 226
+      },
+      "target_call_ratio": 1.0374015748031495,
+      "oracle_max_call_ratio": 1.076608784473953,
+      "proxy_ratios": {
+        "0": 1.0374015748031495,
+        "0.01": 1.0375149855261747,
+        "0.04": 1.037842342512974,
+        "0.1": 1.0384443050452548,
+        "0.2": 1.039315676920546
+      }
+    },
+    "heldout/branch-train": {
+      "requests": 90,
+      "owners": 9,
+      "output_positions": 720,
+      "base": {
+        "target_calls": 624,
+        "proposed_rows": 6,
+        "early_attempts": 0,
+        "early_nonzero": 0,
+        "early_matched": 0
+      },
+      "early": {
+        "target_calls": 621,
+        "proposed_rows": 24,
+        "early_attempts": 4,
+        "early_nonzero": 1,
+        "early_matched": 5
+      },
+      "oracle": {
+        "target_calls": 608,
+        "proposed_rows": 60,
+        "early_attempts": 11,
+        "early_nonzero": 11,
+        "early_matched": 20
+      },
+      "target_call_ratio": 1.0048309178743962,
+      "oracle_max_call_ratio": 1.0263157894736843,
+      "proxy_ratios": {
+        "0": 1.0048309178743962,
+        "0.01": 1.0045393084798144,
+        "0.04": 1.0036658306000386,
+        "0.1": 1.001924927815207,
+        "0.2": 0.9990412272291468
+      }
+    },
+    "heldout/fig5-calibration": {
+      "requests": 20,
+      "owners": 2,
+      "output_positions": 640,
+      "base": {
+        "target_calls": 221,
+        "proposed_rows": 483,
+        "early_attempts": 0,
+        "early_nonzero": 0,
+        "early_matched": 0
+      },
+      "early": {
+        "target_calls": 219,
+        "proposed_rows": 525,
+        "early_attempts": 6,
+        "early_nonzero": 1,
+        "early_matched": 8
+      },
+      "oracle": {
+        "target_calls": 204,
+        "proposed_rows": 644,
+        "early_attempts": 8,
+        "early_nonzero": 8,
+        "early_matched": 93
+      },
+      "target_call_ratio": 1.0091324200913243,
+      "oracle_max_call_ratio": 1.0833333333333333,
+      "proxy_ratios": {
+        "0": 1.0091324200913243,
+        "0.01": 1.0070457079152733,
+        "0.04": 1.0013333333333334,
+        "0.1": 0.9918968692449356,
+        "0.2": 0.980246913580247
+      }
+    },
+    "heldout/finqa-train": {
+      "requests": 16,
+      "owners": 4,
+      "output_positions": 483,
+      "base": {
+        "target_calls": 230,
+        "proposed_rows": 464,
+        "early_attempts": 0,
+        "early_nonzero": 0,
+        "early_matched": 0
+      },
+      "early": {
+        "target_calls": 203,
+        "proposed_rows": 458,
+        "early_attempts": 16,
+        "early_nonzero": 13,
+        "early_matched": 73
+      },
+      "oracle": {
+        "target_calls": 195,
+        "proposed_rows": 637,
+        "early_attempts": 14,
+        "early_nonzero": 14,
+        "early_matched": 169
+      },
+      "target_call_ratio": 1.1330049261083743,
+      "oracle_max_call_ratio": 1.1794871794871795,
+      "proxy_ratios": {
+        "0": 1.1330049261083743,
+        "0.01": 1.130359379516331,
+        "0.04": 1.1230797035966023,
+        "0.1": 1.1109324758842443,
+        "0.2": 1.095723014256619
+      }
+    },
+    "heldout/all": {
+      "requests": 126,
+      "owners": 15,
+      "output_positions": 1843,
+      "base": {
+        "target_calls": 1075,
+        "proposed_rows": 953,
+        "early_attempts": 0,
+        "early_nonzero": 0,
+        "early_matched": 0
+      },
+      "early": {
+        "target_calls": 1043,
+        "proposed_rows": 1007,
+        "early_attempts": 26,
+        "early_nonzero": 15,
+        "early_matched": 86
+      },
+      "oracle": {
+        "target_calls": 1007,
+        "proposed_rows": 1341,
+        "early_attempts": 33,
+        "early_nonzero": 33,
+        "early_matched": 282
+      },
+      "target_call_ratio": 1.0306807286673059,
+      "oracle_max_call_ratio": 1.067527308838133,
+      "proxy_ratios": {
+        "0": 1.0306807286673059,
+        "0.01": 1.0298745572469068,
+        "0.04": 1.0275459714939812,
+        "0.1": 1.0232578473375884,
+        "0.2": 1.0170363227258115
+      }
+    }
+  }
+}

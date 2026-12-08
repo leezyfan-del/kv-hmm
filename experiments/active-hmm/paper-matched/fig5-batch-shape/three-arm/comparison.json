@@ -1,0 +1,55 @@
+{
+  "arms": {
+    "kvflow-b4": {
+      "native_shapes": true,
+      "historical_same_policy_equal_outputs": 69,
+      "makespan_s": 47.48610996349453
+    },
+    "graph-b4": {
+      "native_shapes": true,
+      "historical_same_policy_equal_outputs": 69,
+      "makespan_s": 47.65893623500597
+    },
+    "hmm-b4": {
+      "native_shapes": true,
+      "historical_same_policy_equal_outputs": 69,
+      "makespan_s": 47.18050267900253
+    }
+  },
+  "pairs": {
+    "kvflow-b4 / graph-b4": {
+      "ratio": 0.9963736859199032,
+      "unchanged": 79,
+      "identical_token_positions": 20268,
+      "changed": [
+        {
+          "rid": "fig5-heldout-w0-r1-s5",
+          "first_different_token": 3
+        }
+      ],
+      "equal_outputs": false,
+      "both_layout_checks_pass": true
+    },
+    "kvflow-b4 / hmm-b4": {
+      "ratio": 1.0064774062830832,
+      "unchanged": 80,
+      "identical_token_positions": 20480,
+      "changed": [],
+      "equal_outputs": true,
+      "both_layout_checks_pass": true
+    },
+    "graph-b4 / hmm-b4": {
+      "ratio": 1.0101404929756368,
+      "unchanged": 79,
+      "identical_token_positions": 20268,
+      "changed": [
+        {
+          "rid": "fig5-heldout-w0-r1-s5",
+          "first_different_token": 3
+        }
+      ],
+      "equal_outputs": false,
+      "both_layout_checks_pass": true
+    }
+  }
+}

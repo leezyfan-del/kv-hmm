@@ -1,0 +1,16 @@
+{
+  "profile": "fig4-4096-32-b1",
+  "source_gzip_sha256": "47679a0f52e1a147288cc0108310be8cb566178fc840bfa0d96b5c73a464135f",
+  "source_jsonl_sha256": "9123ad1d5a685950bdff6366dc2ee0070ee167696baecb81687d667203f244aa",
+  "prepared_prompt_series_sha256": "a4eb8142232261c6f943d1db41170270f1de8cef6e338b4aa3e6b03b43bc52fe",
+  "model": "Meta-Llama-3.1-8B",
+  "gpu": "1",
+  "context": 4192,
+  "gpu_slots": 12576,
+  "host_gib": 8,
+  "rounds": 10,
+  "warmup_per_agent": 2,
+  "temperature": 0,
+  "runner_sha256": "7e83b9905ce84d108b2125218f4b6aa84b58158d9f836bc898d78ae9c94ceaa4",
+  "trained_role_model_sha256": null
+}

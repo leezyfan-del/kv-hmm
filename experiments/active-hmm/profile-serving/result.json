@@ -1,0 +1,80 @@
+{
+  "hardware": "single NVIDIA RTX 4090; BF16 8B for HTTP, 32 layers MHA and 2048 bytes per K or V token row for transfer",
+  "transfer_method": "pinned-host to scattered GPU destinations, warm 17 repetitions per size, all layers and untargeted slots verified; median CPU wall-clock includes stream completion",
+  "transfer_ms": [
+    {
+      "tokens": 1,
+      "original": 1.170716,
+      "bulk_option": 0.05334,
+      "speedup": 21.948181477315337
+    },
+    {
+      "tokens": 4,
+      "original": 1.185454,
+      "bulk_option": 0.087968,
+      "speedup": 13.475968534012367
+    },
+    {
+      "tokens": 8,
+      "original": 1.265666,
+      "bulk_option": 0.134227,
+      "speedup": 9.42929514926207
+    },
+    {
+      "tokens": 32,
+      "original": 1.61024,
+      "bulk_option": 0.487295,
+      "speedup": 3.304445972152392
+    },
+    {
+      "tokens": 128,
+      "original": 2.774176,
+      "bulk_option": 1.597655,
+      "speedup": 1.7364049184586159
+    },
+    {
+      "tokens": 512,
+      "original": 7.229339,
+      "bulk_option": 7.151994,
+      "speedup": 1.0108144665669463
+    },
+    {
+      "tokens": 2048,
+      "original": 23.911822,
+      "bulk_option": 23.922528,
+      "speedup": 0.9995524720464326
+    }
+  ],
+  "pressure_workload": {
+    "off": {
+      "measured_requests": 20,
+      "round_latency_s": [
+        1.963264716003323,
+        1.7614568740100367
+      ],
+      "workflow_cached_tokens": 10240,
+      "future_prefetch_submissions": 15,
+      "future_prefetch_completions": 13,
+      "completed_host_loads": 22
+    },
+    "on": {
+      "measured_requests": 20,
+      "round_latency_s": [
+        2.3039164310030174,
+        1.7687310519977473
+      ],
+      "workflow_cached_tokens": 10240,
+      "future_prefetch_submissions": 15,
+      "future_prefetch_completions": 13,
+      "completed_host_loads": 22
+    },
+    "parity": "pressure-comparison-final.json",
+    "startup": "This HTTP comparison included on-demand JIT on the first tiny transfer. A subsequent code revision precompiles that kernel when constructing an enabled cache controller. That revision has GPU tensor-level regression and timing coverage, with no separate system-time measurement."
+  },
+  "gpu_telemetry": "eager/summary.json and graph/summary.json; NVML GPU/memory busy percentages are time active, not bandwidth utilization",
+  "server_changes": [
+    "--hicache-bulk-load",
+    "--hmm-shadow-log / --hmm-shadow-model unchanged"
+  ],
+  "scope": "The quoted transfer ratios concern individual completed loads, independent of active policy. See separate throughput measurements for whole workflows."
+}

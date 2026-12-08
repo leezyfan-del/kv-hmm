@@ -1,0 +1,51 @@
+{
+  "measured_requests": 20,
+  "generated_tokens": 160,
+  "replay_cached_tokens": 30,
+  "workflow_cached_tokens": 10240,
+  "round_latency_s": [
+    2.014188307002769,
+    1.7321660199959297
+  ],
+  "mean_round_latency_s": 1.8731771634993493,
+  "model": "Meta-Llama-3.1-8B",
+  "revision": "39ef6178f1f193f3636d4f6150d6966dc05fa366",
+  "mode": "kvflow",
+  "trace": "smoke-4090.jsonl.gz",
+  "rounds": 2,
+  "status": "passed",
+  "trace_sha256": "e4599f6253f50f45493c4e29f3ae5194da3af66af40d8c949344c1efa78e0ef5",
+  "pp_size": 1,
+  "rank_events": {
+    "0": {
+      "steps": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "submitted": 15,
+      "completed": 13
+    }
+  },
+  "timestep_updates": 20,
+  "future_prefetch_submissions": 15,
+  "future_prefetch_completions": 13,
+  "completed_host_loads": 22
+}

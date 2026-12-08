@@ -1,0 +1,32 @@
+{
+  "command": [
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/serve.sh",
+    "Meta-Llama-3.1-8B",
+    "kvflow",
+    "--max-running-requests",
+    "32",
+    "--disable-overlap-schedule",
+    "--page-size",
+    "1",
+    "--verified-repeat-tokens",
+    "31",
+    "--verified-repeat-gate",
+    "reference"
+  ],
+  "source": "6d1f5d52a3010595536ef181dc43321b8f54f62b",
+  "role_model_sha": "7e6630f66e00f0fe082b0cafa13d8041b969244583f6b2ea5ea22f1ed45ddd0b",
+  "finqa_sha256": "e59b552851b17527ba2003654f3b0918962a5d46058342852f2978d654e366c8",
+  "lines": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+  ],
+  "stream": false,
+  "eos": true,
+  "limit": 64,
+  "graph": true,
+  "device": 0
+}

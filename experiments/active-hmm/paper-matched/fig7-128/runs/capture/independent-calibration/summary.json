@@ -1,0 +1,25 @@
+{
+  "arm": "kvflow",
+  "workflows": 8,
+  "concurrent_inflight_http_peak": 8,
+  "requests": 32,
+  "mode": "natural-four-role-render",
+  "group_makespan_s": 5.80761448899284,
+  "mean_workflow_s": 5.252919942371591,
+  "median_workflow_s": 5.271977614502248,
+  "workflow_completion_from_release_barrier_s": {
+    "peer-independent-cal-01": 4.686724735991447,
+    "peer-independent-cal-02": 5.804973880993202,
+    "peer-independent-cal-03": 4.688104080996709,
+    "peer-independent-cal-04": 4.740460954999435,
+    "peer-independent-cal-05": 5.803494274005061,
+    "peer-independent-cal-06": 4.685625630998402,
+    "peer-independent-cal-07": 5.80761448899284,
+    "peer-independent-cal-08": 5.806361491995631
+  },
+  "output_tokens": 1807,
+  "input_tokens": 11472,
+  "cached_tokens": 8165,
+  "graph_updates": 7,
+  "graph_http_s": 0.0525483400124358
+}

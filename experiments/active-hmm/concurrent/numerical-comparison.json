@@ -1,0 +1,162 @@
+[
+  {
+    "rid": "branch-heldout-concurrent-v1-0-2",
+    "first_divergent_token_1based": 3,
+    "baseline": [
+      197,
+      197,
+      11,
+      197,
+      197,
+      11,
+      197,
+      197
+    ],
+    "hmm": [
+      197,
+      197,
+      92,
+      197,
+      197,
+      92,
+      197,
+      197
+    ],
+    "clean_baseline_configurations": [
+      {
+        "batch_size": 1,
+        "warm": false,
+        "chosen": 92,
+        "top5_token_ids_logprobs": [
+          [
+            92,
+            -4.9417548179626465
+          ],
+          [
+            11,
+            -5.0042548179626465
+          ],
+          [
+            322,
+            -5.1917548179626465
+          ],
+          [
+            6,
+            -5.3167548179626465
+          ],
+          [
+            1,
+            -5.3167548179626465
+          ]
+        ],
+        "runnerup_gap_nats": 0.0625,
+        "runnerup_gap_abs_probability": 0.00043271519913561183,
+        "whole_sequence_equals_baseline": false,
+        "whole_sequence_equals_hmm": true
+      },
+      {
+        "batch_size": 2,
+        "warm": false,
+        "chosen": 92,
+        "top5_token_ids_logprobs": [
+          [
+            92,
+            -4.886944770812988
+          ],
+          [
+            11,
+            -5.011944770812988
+          ],
+          [
+            322,
+            -5.199444770812988
+          ],
+          [
+            6,
+            -5.324444770812988
+          ],
+          [
+            1,
+            -5.324444770812988
+          ]
+        ],
+        "runnerup_gap_nats": 0.125,
+        "runnerup_gap_abs_probability": 0.0008864947491641932,
+        "whole_sequence_equals_baseline": false,
+        "whole_sequence_equals_hmm": true
+      },
+      {
+        "batch_size": 1,
+        "warm": true,
+        "chosen": 92,
+        "top5_token_ids_logprobs": [
+          [
+            92,
+            -4.9192118644714355
+          ],
+          [
+            11,
+            -4.9817118644714355
+          ],
+          [
+            322,
+            -5.1692118644714355
+          ],
+          [
+            26,
+            -5.2942118644714355
+          ],
+          [
+            1,
+            -5.2942118644714355
+          ]
+        ],
+        "runnerup_gap_nats": 0.0625,
+        "runnerup_gap_abs_probability": 0.00044258065825155627,
+        "whole_sequence_equals_baseline": false,
+        "whole_sequence_equals_hmm": true
+      },
+      {
+        "batch_size": 2,
+        "warm": true,
+        "chosen": 92,
+        "top5_token_ids_logprobs": [
+          [
+            92,
+            -4.9405741691589355
+          ],
+          [
+            11,
+            -5.0030741691589355
+          ],
+          [
+            322,
+            -5.1905741691589355
+          ],
+          [
+            6,
+            -5.3155741691589355
+          ],
+          [
+            1,
+            -5.3155741691589355
+          ]
+        ],
+        "runnerup_gap_nats": 0.0625,
+        "runnerup_gap_abs_probability": 0.00043322638552423763,
+        "whole_sequence_equals_baseline": false,
+        "whole_sequence_equals_hmm": true
+      }
+    ],
+    "paired_same_warmth": [
+      {
+        "warm": false,
+        "paired_exact_reproduction": false
+      },
+      {
+        "warm": true,
+        "paired_exact_reproduction": false
+      }
+    ]
+  }
+]

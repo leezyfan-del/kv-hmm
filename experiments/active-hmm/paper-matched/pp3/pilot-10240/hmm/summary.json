@@ -1,0 +1,21 @@
+{
+  "arm": "hmm",
+  "rounds": 1,
+  "round_latency_s": [
+    25.386462681999546
+  ],
+  "first_round_s": 25.386462681999546,
+  "warm_round_mean_s": null,
+  "ten_round_series_s": 25.386462681999546,
+  "mean_round_s": 25.386462681999546,
+  "within_series_round_sd_s": null,
+  "requests": 10,
+  "generated_tokens": 320,
+  "graph_updates": 0,
+  "prompt_count_by_round": [
+    10
+  ],
+  "cached_tokens": 40960,
+  "expected_requests": 10,
+  "expected_tokens": 320
+}

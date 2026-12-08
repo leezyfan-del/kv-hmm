@@ -1,0 +1,22 @@
+{
+  "hmm-refresh": {
+    "identical_prompt_and_ids": 24,
+    "identical_output_sequences": 24,
+    "identical_finish": 24,
+    "matching_positions": 1407,
+    "compared_positions": 1407,
+    "total": 24,
+    "differing_requests": [],
+    "difference_counts": {}
+  },
+  "kvflow-refresh": {
+    "identical_prompt_and_ids": 24,
+    "identical_output_sequences": 24,
+    "identical_finish": 24,
+    "matching_positions": 1407,
+    "compared_positions": 1407,
+    "total": 24,
+    "differing_requests": [],
+    "difference_counts": {}
+  }
+}

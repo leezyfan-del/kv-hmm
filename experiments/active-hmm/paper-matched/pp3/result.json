@@ -1,0 +1,267 @@
+{
+  "model": "Qwen2.5-32B",
+  "precision": "bfloat16",
+  "hardware": "3x RTX 4090 24GB PP=3",
+  "profile": "fig4-4096-32-b1",
+  "local_trace_sha256": "9123ad1d5a685950bdff6366dc2ee0070ee167696baecb81687d667203f244aa",
+  "chronological_arms": [
+    "pilot: kvflow, hmm",
+    "full series: hmm, kvflow, gpu"
+  ],
+  "independent_full_series_per_arm": 1,
+  "pilot": {
+    "cohort": "pilot-10240",
+    "metrics": {
+      "kvflow": {
+        "elapsed_s": 26.434390076989075,
+        "per_ten_stage_workflow_s": [
+          26.434390076989075
+        ],
+        "mean_ten_stage_workflow_s": 26.434390076989075,
+        "within_series_sd_s": null,
+        "requests": 10,
+        "tokens": 320,
+        "graph_updates": 10,
+        "client_graph_seconds": 0.03369451401522383,
+        "cached_tokens": 40960,
+        "gpu_slots": 10240,
+        "host_slots": [
+          [
+            10240,
+            93005
+          ],
+          [
+            10240,
+            93005
+          ],
+          [
+            10240,
+            88778
+          ]
+        ],
+        "reported_policy_states": []
+      },
+      "hmm": {
+        "elapsed_s": 25.386462681999546,
+        "per_ten_stage_workflow_s": [
+          25.386462681999546
+        ],
+        "mean_ten_stage_workflow_s": 25.386462681999546,
+        "within_series_sd_s": null,
+        "requests": 10,
+        "tokens": 320,
+        "graph_updates": 0,
+        "client_graph_seconds": 0,
+        "cached_tokens": 40960,
+        "gpu_slots": 10240,
+        "host_slots": [
+          [
+            10240,
+            93005
+          ],
+          [
+            10240,
+            88778
+          ],
+          [
+            10240,
+            93005
+          ]
+        ],
+        "reported_policy_states": [
+          {
+            "observations": 10,
+            "confident": 9,
+            "bounded_admissions": 10,
+            "prefetches": 9,
+            "prefetch_tokens": 35840
+          }
+        ]
+      }
+    },
+    "speedup_over": {
+      "kvflow": {
+        "kvflow": 1.0,
+        "hmm": 1.0412789843199608
+      }
+    },
+    "pairwise_comparisons": {
+      "hmm/kvflow": {
+        "requests": 10,
+        "identical_requests": 10,
+        "tokens": 320,
+        "identical_token_positions": 320,
+        "mismatches": [],
+        "elapsed_s": {
+          "hmm": 25.386462681999546,
+          "kvflow": 26.434390076989075
+        },
+        "elapsed_ratio": 0.9603574210739312
+      }
+    }
+  },
+  "full_series": {
+    "cohort": "series-10240",
+    "metrics": {
+      "gpu": {
+        "elapsed_s": 337.04672066097555,
+        "per_ten_stage_workflow_s": [
+          34.19025926500035,
+          33.72318250600074,
+          33.7149757570005,
+          33.626965567993466,
+          33.717737955987104,
+          33.64047785999719,
+          33.63218759300071,
+          33.61260035900341,
+          33.59881205599231,
+          33.58952174099977
+        ],
+        "mean_ten_stage_workflow_s": 33.70467206609756,
+        "within_series_sd_s": 0.17787972865266866,
+        "requests": 100,
+        "tokens": 3200,
+        "graph_updates": 0,
+        "client_graph_seconds": 0,
+        "cached_tokens": 0,
+        "gpu_slots": 10240,
+        "host_slots": [],
+        "reported_policy_states": []
+      },
+      "kvflow": {
+        "elapsed_s": 247.70863538900448,
+        "per_ten_stage_workflow_s": [
+          25.6361735649989,
+          24.67946436200873,
+          24.664233800998772,
+          24.676010933995713,
+          24.66734075700515,
+          24.67023600000539,
+          24.67175429800409,
+          24.66370027299854,
+          24.688138418991002,
+          24.691582979998202
+        ],
+        "mean_ten_stage_workflow_s": 24.77086353890045,
+        "within_series_sd_s": 0.30418570645327414,
+        "requests": 100,
+        "tokens": 3200,
+        "graph_updates": 100,
+        "client_graph_seconds": 0.2693229509459343,
+        "cached_tokens": 409600,
+        "gpu_slots": 10240,
+        "host_slots": [
+          [
+            10240,
+            88778
+          ],
+          [
+            10240,
+            93005
+          ],
+          [
+            10240,
+            93005
+          ]
+        ],
+        "reported_policy_states": []
+      },
+      "hmm": {
+        "elapsed_s": 250.55509075601003,
+        "per_ten_stage_workflow_s": [
+          25.585777743996005,
+          25.03710585400404,
+          24.997414249999565,
+          24.99452583999664,
+          24.980172487004893,
+          24.985354873002507,
+          24.994743499002652,
+          24.988562444006675,
+          24.99145756199141,
+          24.999976203005644
+        ],
+        "mean_ten_stage_workflow_s": 25.055509075601,
+        "within_series_sd_s": 0.18695677452646434,
+        "requests": 100,
+        "tokens": 3200,
+        "graph_updates": 0,
+        "client_graph_seconds": 0,
+        "cached_tokens": 409600,
+        "gpu_slots": 10240,
+        "host_slots": [
+          [
+            10240,
+            93005
+          ],
+          [
+            10240,
+            93005
+          ],
+          [
+            10240,
+            88778
+          ]
+        ],
+        "reported_policy_states": [
+          {
+            "observations": 100,
+            "confident": 90,
+            "bounded_admissions": 100,
+            "prefetches": 90,
+            "prefetch_tokens": 358400
+          }
+        ]
+      }
+    },
+    "speedup_over": {
+      "gpu": {
+        "gpu": 1.0,
+        "kvflow": 1.360657936416603,
+        "hmm": 1.3452000501925179
+      },
+      "kvflow": {
+        "gpu": 0.7349385714337409,
+        "kvflow": 1.0,
+        "hmm": 0.9886394031810856
+      }
+    },
+    "pairwise_comparisons": {
+      "hmm/kvflow": {
+        "requests": 100,
+        "identical_requests": 100,
+        "tokens": 3200,
+        "identical_token_positions": 3200,
+        "mismatches": [],
+        "elapsed_s": {
+          "hmm": 250.55509075601003,
+          "kvflow": 247.70863538900448
+        },
+        "elapsed_ratio": 1.0114911430622329
+      },
+      "gpu/hmm": {
+        "requests": 100,
+        "identical_requests": 100,
+        "tokens": 3200,
+        "identical_token_positions": 3200,
+        "mismatches": [],
+        "elapsed_s": {
+          "gpu": 337.04672066097555,
+          "hmm": 250.55509075601003
+        },
+        "elapsed_ratio": 1.3452000501925179
+      },
+      "gpu/kvflow": {
+        "requests": 100,
+        "identical_requests": 100,
+        "tokens": 3200,
+        "identical_token_positions": 3200,
+        "mismatches": [],
+        "elapsed_s": {
+          "gpu": 337.04672066097555,
+          "kvflow": 247.70863538900448
+        },
+        "elapsed_ratio": 1.360657936416603
+      }
+    }
+  }
+}

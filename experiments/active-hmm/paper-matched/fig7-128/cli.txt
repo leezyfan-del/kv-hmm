@@ -1,0 +1,10 @@
+usage: run.py [-h] [--out OUT] --device DEVICE
+              [--order {capture,gpu,kvflow,hmm,natural-hmm} [{capture,gpu,kvflow,hmm,natural-hmm} ...]]
+
+Run the 128-lane PEER natural capture and fresh, frozen-input policy arms.
+
+options:
+  -h, --help            show this help message and exit
+  --out OUT
+  --device DEVICE
+  --order {capture,gpu,kvflow,hmm,natural-hmm} [{capture,gpu,kvflow,hmm,natural-hmm} ...]

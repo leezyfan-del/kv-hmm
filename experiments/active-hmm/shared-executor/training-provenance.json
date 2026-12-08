@@ -1,0 +1,35 @@
+{
+  "source_parts": [
+    {
+      "file": "training/01-kvflow/shadow.jsonl",
+      "sha256": "0c9feaf7a2378bbabb1cb6f270a1866d649425b85776ad5d0b2a9e979ed8268a",
+      "retained_complete_workflow_indices": [
+        0,
+        21
+      ],
+      "captured_rows": 229
+    },
+    {
+      "file": "resume-training/01-kvflow/shadow.jsonl",
+      "sha256": "f0de78d6e1b228825832ae12d5cef1e33ecb4b195b297291508679919f21197a",
+      "retained_complete_workflow_indices": [
+        22,
+        23
+      ],
+      "captured_rows": 20
+    }
+  ],
+  "failure": "The first capture stopped during instance 22 when the scheduler idle memory check reported a 32-token allocator discrepancy.",
+  "recovery": "Discarded the partial instance. Replayed instances 22 and 23 with their original request IDs and seeds on a fresh server; original server budgets and graph remained enabled.",
+  "combined_file": "training.jsonl",
+  "sha256": "a65c981a0d20e494b5536409ebfc8a0c8e4351e424c479db1d733a160ce18502",
+  "completed_instances": 24,
+  "requests": 240,
+  "incomplete_requests_in_training": 0,
+  "holdout_cohort": "independent-holdout",
+  "fixed_clones": [
+    1,
+    2
+  ],
+  "fixed_iterations": 20
+}

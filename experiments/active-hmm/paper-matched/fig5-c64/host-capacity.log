@@ -1,0 +1,128 @@
+{
+  "clean_protocol_formula": "unique static KV plus 640 times (256 dynamic input + 255 output)",
+  "clean_protocol": {
+    "gpu": {
+      "fixed": {
+        "unique_kv_tokens": 655351,
+        "host_decimal_gb": 85.898166272
+      },
+      "by_heldout_stage": [
+        {
+          "unique_kv_tokens": 688055,
+          "host_decimal_gb": 90.18474496
+        },
+        {
+          "unique_kv_tokens": 720759,
+          "host_decimal_gb": 94.471323648
+        },
+        {
+          "unique_kv_tokens": 753463,
+          "host_decimal_gb": 98.757902336
+        },
+        {
+          "unique_kv_tokens": 786167,
+          "host_decimal_gb": 103.044481024
+        },
+        {
+          "unique_kv_tokens": 818871,
+          "host_decimal_gb": 107.331059712
+        },
+        {
+          "unique_kv_tokens": 851575,
+          "host_decimal_gb": 111.6176384
+        },
+        {
+          "unique_kv_tokens": 884279,
+          "host_decimal_gb": 115.904217088
+        },
+        {
+          "unique_kv_tokens": 916983,
+          "host_decimal_gb": 120.190795776
+        },
+        {
+          "unique_kv_tokens": 949687,
+          "host_decimal_gb": 124.477374464
+        },
+        {
+          "unique_kv_tokens": 982391,
+          "host_decimal_gb": 128.763953152
+        }
+      ],
+      "full": {
+        "unique_kv_tokens": 982391,
+        "host_decimal_gb": 128.763953152
+      }
+    },
+    "hmm": {
+      "fixed": {
+        "unique_kv_tokens": 655351,
+        "host_decimal_gb": 85.898166272
+      },
+      "by_heldout_stage": [
+        {
+          "unique_kv_tokens": 688055,
+          "host_decimal_gb": 90.18474496
+        },
+        {
+          "unique_kv_tokens": 720759,
+          "host_decimal_gb": 94.471323648
+        },
+        {
+          "unique_kv_tokens": 753463,
+          "host_decimal_gb": 98.757902336
+        },
+        {
+          "unique_kv_tokens": 786167,
+          "host_decimal_gb": 103.044481024
+        },
+        {
+          "unique_kv_tokens": 818871,
+          "host_decimal_gb": 107.331059712
+        },
+        {
+          "unique_kv_tokens": 851575,
+          "host_decimal_gb": 111.6176384
+        },
+        {
+          "unique_kv_tokens": 884279,
+          "host_decimal_gb": 115.904217088
+        },
+        {
+          "unique_kv_tokens": 916983,
+          "host_decimal_gb": 120.190795776
+        },
+        {
+          "unique_kv_tokens": 949687,
+          "host_decimal_gb": 124.477374464
+        },
+        {
+          "unique_kv_tokens": 982391,
+          "host_decimal_gb": 128.763953152
+        }
+      ],
+      "full": {
+        "unique_kv_tokens": 982391,
+        "host_decimal_gb": 128.763953152
+      }
+    }
+  },
+  "clean_132gb_spare_slots": 24689,
+  "clean_132gb_spare_bytes": 3236036608,
+  "input_sha256": "57699a0090bdc86cad4446f0c78106270cd23d897e8b380701d345d7f62f4057",
+  "bytes_per_kv_position": 131072,
+  "process_cgroup_memory_max": 206158430208,
+  "static_only": {
+    "unique_kv_tokens": 655351,
+    "host_decimal_gb": 85.898166272
+  },
+  "pre_heldout_host_requirement": {
+    "unique_kv_tokens": 819191,
+    "host_decimal_gb": 107.373002752
+  },
+  "full_observed_host_requirement": {
+    "unique_kv_tokens": 1146230,
+    "host_decimal_gb": 150.23865856
+  },
+  "source_finished_sequence": "(origin_input_ids + output_ids)[:-1]",
+  "minimal_integer_decimal_host_gb": 151
+}

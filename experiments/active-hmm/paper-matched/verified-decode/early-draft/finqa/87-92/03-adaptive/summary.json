@@ -1,0 +1,43 @@
+{
+  "arm": "03-adaptive",
+  "finqa_lines": [
+    87,
+    88,
+    89,
+    90,
+    91,
+    92
+  ],
+  "elapsed_s": 15.501127280003857,
+  "finish_counts": {
+    "length": 23,
+    "stop": 1
+  },
+  "stop_details": {
+    "{'type': 'stop', 'matched': 128001}": 1
+  },
+  "graph_updates": 0,
+  "graph_seconds": 0,
+  "prompt_tokens": 8822,
+  "output_tokens": 1475,
+  "requests": 24,
+  "cached_tokens": 5701,
+  "hmm_cache_stats": {
+    "observations": 24,
+    "confident": 18,
+    "prefetches": 10,
+    "prefetch_tokens": 2241,
+    "bounded_admissions": 6
+  },
+  "verified_decode_stats": {
+    "reference_proposals": 175,
+    "verified_batches": 58,
+    "proposed_tokens": 2116,
+    "extra_tokens": 930,
+    "serial_refreshes": 22,
+    "refreshed_positions": 246,
+    "serial_rechecks": 10,
+    "no_free_slots": 129,
+    "lag_proposals": 12
+  }
+}

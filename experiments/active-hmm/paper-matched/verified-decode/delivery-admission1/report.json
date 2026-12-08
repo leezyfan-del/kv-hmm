@@ -1,0 +1,93 @@
+{
+  "settings": {
+    "model_path": "/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B",
+    "dtype": "bfloat16",
+    "context_length": 4192,
+    "max_total_tokens": 12576,
+    "max_running_requests": 1,
+    "chunked_prefill_size": 1024,
+    "page_size": 1,
+    "disable_overlap_schedule": true,
+    "disable_cuda_graph": true,
+    "attention_backend": "triton",
+    "prefill_attention_backend": "triton",
+    "decode_attention_backend": "flashinfer",
+    "sampling_backend": "pytorch",
+    "random_seed": 2025,
+    "tp_size": 1,
+    "pp_size": 1,
+    "source_jsonl_sha256": "e234762775dfea6f84576fcfcf3c0a9f31811ee0f60472f28e639a8de0a8b99b",
+    "device": 1,
+    "profile": {
+      "profile": "fig4-4096-32-b2",
+      "file": "fig4-4096-32-b2.jsonl.gz",
+      "seed": 2025,
+      "workflows": 1,
+      "stages": 10,
+      "branches": 2,
+      "fixed_tokens": 4096,
+      "dynamic_tokens": 32,
+      "new_tokens": 32,
+      "rounds": 10,
+      "requests": 100,
+      "sha256": "7bd764d56786930ef1b05e62946f5ec32c03d990451a2e7b613e3f0c82f5ad1f"
+    },
+    "rounds": 1,
+    "warmup_per_role": 2
+  },
+  "arms": {
+    "hmm-adaptive-refresh": {
+      "series_s": 2.9773766540020006,
+      "round_s": [
+        2.9773766540020006
+      ],
+      "requests": 10,
+      "tokens": 320,
+      "cached": 40960,
+      "verified_decode": {
+        "reference_proposals": 5,
+        "verified_batches": 31,
+        "proposed_tokens": 217,
+        "extra_tokens": 209,
+        "lag_proposals": 26,
+        "serial_rechecks": 1
+      },
+      "hmm": {
+        "observations": 10,
+        "bounded_admissions": 10,
+        "prefetches": 18,
+        "prefetch_tokens": 53248,
+        "confident": 1
+      },
+      "backend": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+      "speedup_over": {
+        "hmm-adaptive-refresh": 1.0,
+        "kvflow": 2.3877581475789533
+      }
+    },
+    "kvflow": {
+      "series_s": 7.109255364004639,
+      "round_s": [
+        7.109255364004639
+      ],
+      "requests": 10,
+      "tokens": 320,
+      "cached": 40960,
+      "verified_decode": null,
+      "hmm": null,
+      "backend": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+      "speedup_over": {
+        "hmm-adaptive-refresh": 0.41880288462796844,
+        "kvflow": 1.0
+      }
+    }
+  },
+  "pairwise": {
+    "hmm-adaptive-refresh/kvflow": {
+      "exact": 10,
+      "requests": 10,
+      "mismatches": [],
+      "same_positions": 320
+    }
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "peer-verified-028-planning": {
+    "position_1based": 39,
+    "original_top2": [
+      2103,
+      1101
+    ],
+    "original_scores": [
+      21.625,
+      21.5
+    ],
+    "emitted_original": 2103,
+    "emitted_candidate": 1101,
+    "candidate_ordinary_top2": [
+      2103,
+      1101
+    ],
+    "candidate_ordinary_scores": [
+      21.625,
+      21.625
+    ],
+    "emission_path": "ordinary",
+    "last_previous_accepted_block": {
+      "start": 6,
+      "last_emitted": 10,
+      "slots": [
+        1528,
+        1529,
+        1530,
+        1531,
+        1532
+      ],
+      "last": {
+        "position": 10,
+        "rows": 32,
+        "row": 4,
+        "virtual_top2": [
+          330,
+          8488
+        ],
+        "virtual_top2_scores": [
+          18.625,
+          15.125
+        ],
+        "serial_top2": [
+          330,
+          8488
+        ],
+        "serial_top2_scores": [
+          18.625,
+          15.125
+        ],
+        "virtual_b1_max_logit_difference": 0.125,
+        "key_max_absolute_difference": 0.125,
+        "value_max_absolute_difference": 0.03125
+      }
+    },
+    "prior_virtual_blocks": [
+      {
+        "start": 6,
+        "accepted": 5,
+        "rows": 32,
+        "actual_b1_disagrees_in_accepted_prefix": 0
+      }
+    ]
+  },
+  "peer-verified-029-executing": {
+    "position_1based": 64,
+    "original_top2": [
+      34208,
+      5486
+    ],
+    "original_scores": [
+      21.125,
+      21.125
+    ],
+    "emitted_original": 5486,
+    "emitted_candidate": 34208,
+    "candidate_ordinary_top2": [
+      34208,
+      5486
+    ],
+    "candidate_ordinary_scores": [
+      21.125,
+      21.0
+    ],
+    "emission_path": "ordinary",
+    "last_previous_accepted_block": {
+      "start": 47,
+      "last_emitted": 50,
+      "slots": [
+        865,
+        866,
+        867,
+        155
+      ],
+      "last": {
+        "position": 50,
+        "rows": 18,
+        "row": 3,
+        "virtual_top2": [
+          102890,
+          74318
+        ],
+        "virtual_top2_scores": [
+          22.0,
+          15.6875
+        ],
+        "serial_top2": [
+          102890,
+          74318
+        ],
+        "serial_top2_scores": [
+          22.0,
+          15.6875
+        ],
+        "virtual_b1_max_logit_difference": 0.3203125,
+        "key_max_absolute_difference": 0.5546875,
+        "value_max_absolute_difference": 0.2109375
+      }
+    },
+    "prior_virtual_blocks": [
+      {
+        "start": 5,
+        "accepted": 2,
+        "rows": 32,
+        "actual_b1_disagrees_in_accepted_prefix": 0
+      },
+      {
+        "start": 9,
+        "accepted": 19,
+        "rows": 32,
+        "actual_b1_disagrees_in_accepted_prefix": 0
+      },
+      {
+        "start": 47,
+        "accepted": 4,
+        "rows": 18,
+        "actual_b1_disagrees_in_accepted_prefix": 0
+      },
+      {
+        "start": 51,
+        "accepted": 0,
+        "rows": 14,
+        "actual_b1_disagrees_in_accepted_prefix": 0
+      }
+    ]
+  },
+  "peer-verified-032-planning": {
+    "position_1based": 34,
+    "original_top2": [
+      36818,
+      11571
+    ],
+    "original_scores": [
+      19.5,
+      19.375
+    ],
+    "emitted_original": 36818,
+    "emitted_candidate": 11571,
+    "candidate_ordinary_top2": [
+      36818,
+      11571
+    ],
+    "candidate_ordinary_scores": [
+      19.375,
+      19.375
+    ],
+    "emission_path": "ordinary",
+    "last_previous_accepted_block": {
+      "start": 6,
+      "last_emitted": 10,
+      "slots": [
+        563,
+        564,
+        565,
+        566,
+        567
+      ],
+      "last": {
+        "position": 10,
+        "rows": 32,
+        "row": 4,
+        "virtual_top2": [
+          330,
+          8488
+        ],
+        "virtual_top2_scores": [
+          18.625,
+          15.4375
+        ],
+        "serial_top2": [
+          330,
+          8488
+        ],
+        "serial_top2_scores": [
+          18.75,
+          15.4375
+        ],
+        "virtual_b1_max_logit_difference": 0.125,
+        "key_max_absolute_difference": 0.125,
+        "value_max_absolute_difference": 0.025390625
+      }
+    },
+    "prior_virtual_blocks": [
+      {
+        "start": 6,
+        "accepted": 5,
+        "rows": 32,
+        "actual_b1_disagrees_in_accepted_prefix": 0
+      }
+    ]
+  }
+}

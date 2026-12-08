@@ -1,0 +1,42 @@
+{
+  "kvflow": {
+    "requests": 20,
+    "output_reference": "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/fig4/runs-8b/fig4-8192-32-b1/01-kvflow/requests.jsonl",
+    "output_matches_nonstream": 20,
+    "mismatch_rids": [],
+    "every_token_separately_observed_requests": 20,
+    "pooled_mean_separate_intertoken_ms": 18.237933498387097,
+    "summed_http_clocks_s": {
+      "before_first": 2.610817947,
+      "first_to_last": 11.307518769,
+      "last_to_http_end": 0.004784227
+    },
+    "summed_graph_s": 0.07714475896500517,
+    "round_latency_s": [
+      7.352766159994644,
+      6.665528938989155
+    ],
+    "target_seconds_for_10x_of_this_run": 1.40182950989838,
+    "ceiling_if_observed_first_to_last_time_is_unchanged": 1.239732198138419
+  },
+  "hmm": {
+    "requests": 20,
+    "output_reference": "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/fig4/runs-8b/fig4-8192-32-b1/02-hmm/requests.jsonl",
+    "output_matches_nonstream": 20,
+    "mismatch_rids": [],
+    "every_token_separately_observed_requests": 20,
+    "pooled_mean_separate_intertoken_ms": 19.078493754838707,
+    "summed_http_clocks_s": {
+      "before_first": 2.099001377,
+      "first_to_last": 11.828666128,
+      "last_to_http_end": 0.006951134
+    },
+    "summed_graph_s": 1.3520984794013202e-05,
+    "round_latency_s": [
+      7.019889011004125,
+      6.937438812004984
+    ],
+    "target_seconds_for_10x_of_this_run": 1.395732782300911,
+    "ceiling_if_observed_first_to_last_time_is_unchanged": 1.1799578813007738
+  }
+}

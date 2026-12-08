@@ -1,0 +1,50 @@
+{
+  "arm": "kvflow",
+  "rounds": 10,
+  "round_latency_s": [
+    10.130595235008514,
+    9.5278343680111,
+    9.169549285012181,
+    8.7554867919971,
+    8.905672626991873,
+    10.789451721997466,
+    9.31354201400245,
+    10.125314270000672,
+    9.403443026007153,
+    9.24358010799915
+  ],
+  "first_round_s": 10.130595235008514,
+  "warm_round_mean_s": 9.470430468002128,
+  "ten_round_series_s": 95.36446944702766,
+  "mean_round_s": 9.536446944702766,
+  "within_series_round_sd_s": 0.6294096522687108,
+  "requests": 100,
+  "generated_tokens": 3200,
+  "graph_updates": 100,
+  "prompt_count_by_round": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "cached_tokens": 409600,
+  "verification_stats_as_reported": [
+    {
+      "pp_compact_headers": 603,
+      "pp_verification_batches": 299,
+      "pp_proposed_tokens": 2097,
+      "pp_max_virtual_rows": 9,
+      "extra_tokens": 2097
+    }
+  ],
+  "executed_multirow": true,
+  "committed_extra_tokens": 2097,
+  "expected_requests": 100,
+  "expected_tokens": 3200
+}

@@ -1,0 +1,20 @@
+{
+  "arm": "hmm",
+  "rounds": 1,
+  "round_latency_s": [
+    3.872686770002474
+  ],
+  "first_round_s": 3.872686770002474,
+  "warm_round_mean_s": null,
+  "ten_round_series_s": 3.872686770002474,
+  "mean_round_s": 3.872686770002474,
+  "within_series_round_sd_s": null,
+  "requests": 10,
+  "generated_tokens": 320,
+  "graph_updates": 0,
+  "prompt_count_by_round": [
+    10
+  ],
+  "cached_tokens": 40960,
+  "served_as": "hmm-verify"
+}

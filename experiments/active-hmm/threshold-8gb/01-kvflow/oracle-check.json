@@ -1,0 +1,12 @@
+{
+  "arm": "kvflow",
+  "returncode": 1,
+  "completed": false,
+  "oracle_parity": false,
+  "observed_gpu_slots": 12288,
+  "observed_host_slots": 61035,
+  "failure_evidence": [
+    "[2026-12-08 17:17:16] ERROR Scheduler hit an exception: Traceback (most recent call last):",
+    "AttributeError: 'str' object has no attribute 'hit_cnt'"
+  ]
+}

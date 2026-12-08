@@ -1,0 +1,151 @@
+{
+  "settings": {
+    "model_path": "/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B",
+    "dtype": "bfloat16",
+    "context_length": 4640,
+    "max_total_tokens": 13920,
+    "max_running_requests": 32,
+    "chunked_prefill_size": 1024,
+    "page_size": 1,
+    "disable_overlap_schedule": true,
+    "disable_cuda_graph": true,
+    "attention_backend": "triton",
+    "prefill_attention_backend": "triton",
+    "decode_attention_backend": "flashinfer",
+    "sampling_backend": "pytorch",
+    "random_seed": 2025,
+    "tp_size": 1,
+    "pp_size": 1,
+    "source_jsonl_sha256": "4af6bb96b634ff43019e7210b180dd3935c5ac85f29ff33b34de0d026bb1c373",
+    "device": 1,
+    "profile": {
+      "profile": "fig4-4096-256-b1",
+      "file": "fig4-4096-256-b1.jsonl.gz",
+      "seed": 2025,
+      "workflows": 1,
+      "stages": 10,
+      "branches": 1,
+      "fixed_tokens": 4096,
+      "dynamic_tokens": 256,
+      "new_tokens": 256,
+      "rounds": 10,
+      "requests": 100,
+      "sha256": "078e01c5283d8c4171777cbacc534bd5f0de93dd5cee1acdc82e1e276e1dc11a"
+    },
+    "rounds": 10,
+    "warmup_per_role": 2
+  },
+  "arms": {
+    "gpu": {
+      "series_s": 528.5722605289629,
+      "round_s": [
+        52.87741813599132,
+        52.64252849499462,
+        52.502864766007406,
+        52.53261843799555,
+        52.646997799995006,
+        52.934839486988494,
+        52.95578878800734,
+        52.932543502989574,
+        53.63743480399717,
+        52.90922631199646
+      ],
+      "requests": 100,
+      "tokens": 25600,
+      "cached": 0,
+      "verified_decode": null,
+      "hmm": null,
+      "backend": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+      "speedup_over": {
+        "gpu": 1.0,
+        "hmm-period-refresh": 0.08319774674137062,
+        "kvflow": 0.9208901891992564
+      }
+    },
+    "hmm-period-refresh": {
+      "series_s": 43.97602106600243,
+      "round_s": [
+        4.682587436996982,
+        4.7978518919990165,
+        4.079752011006349,
+        3.953344533001655,
+        4.416162773006363,
+        4.469710003992077,
+        4.7624643909948645,
+        4.254941063001752,
+        4.257809809001628,
+        4.301397153001744
+      ],
+      "requests": 100,
+      "tokens": 25600,
+      "cached": 409600,
+      "verified_decode": {
+        "verified_batches": 1047,
+        "proposed_tokens": 31333,
+        "extra_tokens": 24020,
+        "serial_rechecks": 42,
+        "serial_refreshes": 20,
+        "refreshed_positions": 54
+      },
+      "hmm": {
+        "observations": 100,
+        "confident": 90,
+        "bounded_admissions": 100,
+        "prefetches": 80,
+        "prefetch_tokens": 317440
+      },
+      "backend": "470096a35f17d95c05226f8639e34b2efd27e05f",
+      "speedup_over": {
+        "gpu": 12.01955628808807,
+        "hmm-period-refresh": 1.0,
+        "kvflow": 11.068691464228534
+      }
+    },
+    "kvflow": {
+      "series_s": 486.75700900399534,
+      "round_s": [
+        48.989295551000396,
+        48.54217351198895,
+        48.70220788400911,
+        48.65964441400138,
+        48.475786558003165,
+        48.63784759500413,
+        48.55773807100195,
+        48.61992496300081,
+        48.72635447999346,
+        48.84603597599198
+      ],
+      "requests": 100,
+      "tokens": 25600,
+      "cached": 409600,
+      "verified_decode": null,
+      "hmm": null,
+      "backend": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+      "speedup_over": {
+        "gpu": 1.0859058025903523,
+        "hmm-period-refresh": 0.09034491594889694,
+        "kvflow": 1.0
+      }
+    }
+  },
+  "pairwise": {
+    "gpu/hmm-period-refresh": {
+      "exact": 100,
+      "requests": 100,
+      "mismatches": [],
+      "same_positions": 25600
+    },
+    "gpu/kvflow": {
+      "exact": 100,
+      "requests": 100,
+      "mismatches": [],
+      "same_positions": 25600
+    },
+    "hmm-period-refresh/kvflow": {
+      "exact": 100,
+      "requests": 100,
+      "mismatches": [],
+      "same_positions": 25600
+    }
+  }
+}

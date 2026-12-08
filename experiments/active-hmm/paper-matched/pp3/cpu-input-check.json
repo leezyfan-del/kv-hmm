@@ -1,0 +1,24 @@
+[
+  {
+    "profile": "fig4-4096-32-b1",
+    "content_sha256": "9123ad1d5a685950bdff6366dc2ee0070ee167696baecb81687d667203f244aa",
+    "model_sha256": "cc43628969cdb13bca5f5fab35d6ee663e724a307ab56dff58e971df1a934cd4",
+    "compared_stages": 3,
+    "arrivals": 100,
+    "equal_holdings_targets_retention_across_stages": true,
+    "confident_requested": 90,
+    "bounded_admissions": 100,
+    "events_sha256": "a681140b6359f9407aa2c37fabb9bd87a3160b701489fabdd0c7d03f395b8961"
+  },
+  {
+    "profile": "fig4-4096-32-b2",
+    "content_sha256": "e234762775dfea6f84576fcfcf3c0a9f31811ee0f60472f28e639a8de0a8b99b",
+    "model_sha256": "8dab150d3aa461e7628be5e921a08d98a7813918b872b13e983c077570e4f604",
+    "compared_stages": 3,
+    "arrivals": 100,
+    "equal_holdings_targets_retention_across_stages": true,
+    "confident_requested": 90,
+    "bounded_admissions": 100,
+    "events_sha256": "e5a5c853f40442e90fe07c9d6c4e1d5831e3628d2128be2286668cf3703d78c6"
+  }
+]

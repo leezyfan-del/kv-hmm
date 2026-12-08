@@ -1,0 +1,7 @@
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+capture 11.904791951004881 128 128
+gpu 11.289231504997588 128 128
+kvflow 11.921097266007564 128 128
+hmm 12.215542605001247 128 128
+natural-hmm 12.199414175003767 128 128

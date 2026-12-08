@@ -1,0 +1,21 @@
+{
+  "arm": "kvflow",
+  "rounds": 2,
+  "round_latency_s": [
+    7.352766159994644,
+    6.665528938989155
+  ],
+  "first_round_s": 7.352766159994644,
+  "warm_round_mean_s": 6.665528938989155,
+  "ten_round_series_s": 14.018295098983799,
+  "mean_round_s": 7.0091475494918996,
+  "within_series_round_sd_s": 0.4859500992567794,
+  "requests": 20,
+  "generated_tokens": 640,
+  "graph_updates": 20,
+  "prompt_count_by_round": [
+    10,
+    10
+  ],
+  "cached_tokens": 163840
+}

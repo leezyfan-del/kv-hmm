@@ -1,0 +1,70 @@
+[
+  {
+    "rid": "branch-host-pressure-3-1",
+    "primed": false,
+    "cached_tokens": 0,
+    "output_ids": [
+      220,
+      679,
+      20,
+      12,
+      605,
+      12,
+      1544,
+      51
+    ],
+    "matches_graph_arm": true,
+    "matches_hmm_arm": false
+  },
+  {
+    "rid": "branch-host-pressure-3-1",
+    "primed": true,
+    "cached_tokens": 512,
+    "output_ids": [
+      220,
+      679,
+      20,
+      12,
+      605,
+      12,
+      868,
+      51
+    ],
+    "matches_graph_arm": false,
+    "matches_hmm_arm": false
+  },
+  {
+    "rid": "branch-host-pressure-7-5",
+    "primed": false,
+    "cached_tokens": 0,
+    "output_ids": [
+      197,
+      197,
+      6,
+      197,
+      6,
+      197,
+      6,
+      197
+    ],
+    "matches_graph_arm": false,
+    "matches_hmm_arm": true
+  },
+  {
+    "rid": "branch-host-pressure-7-5",
+    "primed": true,
+    "cached_tokens": 512,
+    "output_ids": [
+      197,
+      197,
+      6,
+      197,
+      6,
+      197,
+      6,
+      197
+    ],
+    "matches_graph_arm": false,
+    "matches_hmm_arm": true
+  }
+]

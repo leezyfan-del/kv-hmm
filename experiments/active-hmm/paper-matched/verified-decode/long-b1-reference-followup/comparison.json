@@ -1,0 +1,47 @@
+{
+  "series_s": 42.096729217024404,
+  "pairs": {
+    "GPU-only": {
+      "complete_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": [],
+      "base_series_s": 528.5722605289629,
+      "reference_speedup": 12.556136078980744
+    },
+    "\u539f\u56fe KVFlow": {
+      "complete_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": [],
+      "base_series_s": 486.75700900399534,
+      "reference_speedup": 11.562822529384187
+    },
+    "HMM + period + refresh": {
+      "complete_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": [],
+      "base_series_s": 43.97602106600243,
+      "reference_speedup": 1.0446422295492264
+    },
+    "\u539f\u56fe + period + refresh (\u9996\u8f6e)": {
+      "complete_sequences": 100,
+      "matched_positions": 25600,
+      "mismatches": [],
+      "base_series_s": 45.53593644296052,
+      "reference_speedup": 1.0816977302014537
+    }
+  },
+  "verification": {
+    "verified_batches": 813,
+    "proposed_tokens": 24421,
+    "extra_tokens": 24018,
+    "serial_rechecks": 13
+  },
+  "role_model": {
+    "observations": 100,
+    "confident": 90,
+    "bounded_admissions": 100,
+    "prefetches": 80,
+    "prefetch_tokens": 317440
+  },
+  "cached_tokens": 409600
+}

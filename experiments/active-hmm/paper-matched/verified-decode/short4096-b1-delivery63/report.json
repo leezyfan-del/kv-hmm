@@ -1,0 +1,210 @@
+{
+  "settings": {
+    "model_path": "/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B",
+    "dtype": "bfloat16",
+    "context_length": 4192,
+    "max_total_tokens": 12576,
+    "max_running_requests": 32,
+    "chunked_prefill_size": 1024,
+    "page_size": 1,
+    "disable_overlap_schedule": true,
+    "disable_cuda_graph": true,
+    "attention_backend": "triton",
+    "prefill_attention_backend": "triton",
+    "decode_attention_backend": "flashinfer",
+    "sampling_backend": "pytorch",
+    "random_seed": 2025,
+    "tp_size": 1,
+    "pp_size": 1,
+    "source_jsonl_sha256": "9123ad1d5a685950bdff6366dc2ee0070ee167696baecb81687d667203f244aa",
+    "device": 1,
+    "profile": {
+      "profile": "fig4-4096-32-b1",
+      "file": "fig4-4096-32-b1.jsonl.gz",
+      "seed": 2025,
+      "workflows": 1,
+      "stages": 10,
+      "branches": 1,
+      "fixed_tokens": 4096,
+      "dynamic_tokens": 32,
+      "new_tokens": 32,
+      "rounds": 10,
+      "requests": 100,
+      "sha256": "47679a0f52e1a147288cc0108310be8cb566178fc840bfa0d96b5c73a464135f"
+    },
+    "rounds": 10,
+    "warmup_per_role": 2
+  },
+  "arms": {
+    "gpu": {
+      "series_s": 108.66783504896739,
+      "round_s": [
+        10.974632790996111,
+        10.795113365995348,
+        10.829809469985776,
+        10.871314413001528,
+        10.843825239993748,
+        10.846903333003866,
+        10.851283209005487,
+        10.869824187000631,
+        10.886262090993114,
+        10.898866948991781
+      ],
+      "requests": 100,
+      "tokens": 3200,
+      "cached": 0,
+      "verified_decode": null,
+      "hmm": null,
+      "backend": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+      "speedup_over": {
+        "gpu": 1.0,
+        "hmm-adaptive-refresh": 0.21686612126193125,
+        "kvflow": 0.5983036396528739,
+        "kvflow-adaptive-refresh": 0.21831057471916987
+      }
+    },
+    "hmm-adaptive-refresh": {
+      "series_s": 23.566371893000905,
+      "round_s": [
+        2.768781756996759,
+        2.062492889992427,
+        2.316135443004896,
+        2.155918788004783,
+        2.4407374589936808,
+        2.6805916070006788,
+        2.296228922001319,
+        2.6652451980044134,
+        2.1578873959952034,
+        2.022352433006745
+      ],
+      "requests": 100,
+      "tokens": 3200,
+      "cached": 409600,
+      "verified_decode": {
+        "lag_proposals": 55,
+        "verified_batches": 114,
+        "proposed_tokens": 2497,
+        "extra_tokens": 2259,
+        "reference_proposals": 59,
+        "serial_rechecks": 6,
+        "serial_refreshes": 1,
+        "refreshed_positions": 3
+      },
+      "hmm": {
+        "observations": 100,
+        "confident": 90,
+        "bounded_admissions": 100,
+        "prefetches": 80,
+        "prefetch_tokens": 327680
+      },
+      "backend": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+      "speedup_over": {
+        "gpu": 4.61113978606275,
+        "hmm-adaptive-refresh": 1.0,
+        "kvflow": 2.7588617169495175,
+        "kvflow-adaptive-refresh": 1.0066605768057888
+      }
+    },
+    "kvflow": {
+      "series_s": 65.01636122299533,
+      "round_s": [
+        6.939740253990749,
+        6.434825579999597,
+        6.402895295002963,
+        6.399033239998971,
+        6.364904269998078,
+        6.375952569011133,
+        6.410033338994253,
+        6.513603642000817,
+        6.581073282999569,
+        6.594299750999198
+      ],
+      "requests": 100,
+      "tokens": 3200,
+      "cached": 409600,
+      "verified_decode": null,
+      "hmm": null,
+      "backend": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+      "speedup_over": {
+        "gpu": 1.6713921389149224,
+        "hmm-adaptive-refresh": 0.36246833027416225,
+        "kvflow": 1.0,
+        "kvflow-adaptive-refresh": 0.36488257842761934
+      }
+    },
+    "kvflow-adaptive-refresh": {
+      "series_s": 23.72333752302802,
+      "round_s": [
+        2.990267271990888,
+        2.017864098001155,
+        2.3313082300010137,
+        2.118025754010887,
+        2.480844835998141,
+        2.660992574004922,
+        2.298833652996109,
+        2.637538063005195,
+        2.1696304640063317,
+        2.0180325790133793
+      ],
+      "requests": 100,
+      "tokens": 3200,
+      "cached": 409600,
+      "verified_decode": {
+        "lag_proposals": 55,
+        "verified_batches": 114,
+        "proposed_tokens": 2497,
+        "extra_tokens": 2259,
+        "reference_proposals": 59,
+        "serial_rechecks": 6,
+        "serial_refreshes": 1,
+        "refreshed_positions": 3
+      },
+      "hmm": null,
+      "backend": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+      "speedup_over": {
+        "gpu": 4.580630147148754,
+        "hmm-adaptive-refresh": 0.9933834929476195,
+        "kvflow": 2.7406076889427786,
+        "kvflow-adaptive-refresh": 1.0
+      }
+    }
+  },
+  "pairwise": {
+    "gpu/hmm-adaptive-refresh": {
+      "exact": 100,
+      "requests": 100,
+      "mismatches": [],
+      "same_positions": 3200
+    },
+    "gpu/kvflow": {
+      "exact": 100,
+      "requests": 100,
+      "mismatches": [],
+      "same_positions": 3200
+    },
+    "gpu/kvflow-adaptive-refresh": {
+      "exact": 100,
+      "requests": 100,
+      "mismatches": [],
+      "same_positions": 3200
+    },
+    "hmm-adaptive-refresh/kvflow": {
+      "exact": 100,
+      "requests": 100,
+      "mismatches": [],
+      "same_positions": 3200
+    },
+    "hmm-adaptive-refresh/kvflow-adaptive-refresh": {
+      "exact": 100,
+      "requests": 100,
+      "mismatches": [],
+      "same_positions": 3200
+    },
+    "kvflow/kvflow-adaptive-refresh": {
+      "exact": 100,
+      "requests": 100,
+      "mismatches": [],
+      "same_positions": 3200
+    }
+  }
+}

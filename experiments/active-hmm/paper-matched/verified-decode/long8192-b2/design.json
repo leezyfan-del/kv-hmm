@@ -1,0 +1,46 @@
+{
+  "profile": {
+    "profile": "fig4-8192-256-b2",
+    "file": "fig4-8192-256-b2.jsonl.gz",
+    "seed": 2025,
+    "workflows": 1,
+    "stages": 10,
+    "branches": 2,
+    "fixed_tokens": 8192,
+    "dynamic_tokens": 256,
+    "new_tokens": 256,
+    "rounds": 10,
+    "requests": 100,
+    "sha256": "03b23fa4186ce2fd9be42a7b051b3754e22d05fe83fdf4dee7cab655c9528dc1"
+  },
+  "source_jsonl_sha256": "295997969a3e05d339f0f0be22dde026ef090fbbcc3feaaa6b4619e4080aa261",
+  "model": "Meta-Llama-3.1-8B",
+  "device": 2,
+  "precision": "bfloat16",
+  "candidate": "098f558fe389567e1fc1eeb6c6cf1b0b163aab42",
+  "baseline": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+  "rounds": 10,
+  "stages": 10,
+  "order": [
+    "hmm-period-refresh",
+    "kvflow",
+    "kvflow-period-refresh",
+    "gpu"
+  ],
+  "host_decimal_gb": 30,
+  "purpose": "Additional Fig. 4 shape after selecting the decoder on the 4096/256/256 single-branch file. Check first 4096 tokens in related files separately; this is a second profile, not a new author trace.",
+  "success": "Full input, output and stop parity across arms. Normalize to GPU-only and graph KVFlow. Report each measured time regardless of outcome.",
+  "implementation": "same repaired period decoder on both cache policies; 31 draft tokens, eager FlashInfer, common admission limit 32, serial HTTP workflows",
+  "prior_long_profile_overlap": {
+    "file": "fig4-4096-256-b1.jsonl.gz",
+    "common_role_ids": 10,
+    "common_first_token_by_role": 0,
+    "paired_identical_dynamic_suffixes": 0
+  },
+  "prelaunch_budget_amendment": {
+    "initial_gb": 12,
+    "reason": "Apply the existing fig4/run.py host sizing rule to all cached arms before any 8192/256/256 measurements. The 20 roles have 163840 fixed token positions before radix sharing. A 12 GB host pool holds fewer than 92k tokens and could also measure host-pressure eviction.",
+    "formula": "ceil(1.5 * all_role_fixed_kv_bytes / 2**30), passed to hicache-size in decimal GB",
+    "all_role_fixed_kv_bytes": 21474836480
+  }
+}

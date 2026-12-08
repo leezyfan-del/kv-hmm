@@ -1,0 +1,9 @@
+{
+  "backend": "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-pressure-fix",
+  "commit": "ee0f04460752a8fa81754105eb08a7953b71678f",
+  "arm": "kvflow",
+  "driver": "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/run_active_hmm.py",
+  "gpu": "1",
+  "clones": null,
+  "model_sha256": null
+}

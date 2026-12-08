@@ -1,0 +1,3 @@
+kvflow 7.109255364004639
+hmm-adaptive-refresh 2.9773766540020006
+delivery-admission1 [('hmm-adaptive-refresh', 2.977, {'reference_proposals': 5, 'verified_batches': 31, 'proposed_tokens': 217, 'extra_tokens': 209, 'lag_proposals': 26, 'serial_rechecks': 1}), ('kvflow', 7.109, None)] {'hmm-adaptive-refresh/kvflow': 10}

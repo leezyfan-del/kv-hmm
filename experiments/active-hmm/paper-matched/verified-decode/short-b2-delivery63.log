@@ -1,0 +1,3 @@
+kvflow-adaptive-refresh 23.181806342021446
+hmm-adaptive-refresh 22.103000307048205
+short-b2-delivery63 [('hmm-adaptive-refresh', 22.103, {'reference_proposals': 63, 'verified_batches': 108, 'proposed_tokens': 2531, 'extra_tokens': 2341, 'lag_proposals': 45, 'serial_rechecks': 8}), ('kvflow-adaptive-refresh', 23.182, {'reference_proposals': 63, 'verified_batches': 108, 'proposed_tokens': 2531, 'extra_tokens': 2341, 'lag_proposals': 45, 'serial_rechecks': 8})] {'hmm-adaptive-refresh/kvflow-adaptive-refresh': 100}

@@ -1,0 +1,2 @@
+ROLE-ONLY, PP3, 16 admission, verified tokens=0: Experimental PP HMM requires three local stages, max-running-requests=1, page-size=1, non-overlap scheduling and write-through, without mixed chunks, DP attention, speculation, interrupts, bulk or host lookahead, or batch wait.
+Two requests in one physical microbatch: PP HMM only supports one request per microbatch

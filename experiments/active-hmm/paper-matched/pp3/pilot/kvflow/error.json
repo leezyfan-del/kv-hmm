@@ -1,0 +1,4 @@
+{
+  "type": "RuntimeError",
+  "message": "GPU KV budget capped during allocation: [12245, 12245, 11688]; requested 12288"
+}

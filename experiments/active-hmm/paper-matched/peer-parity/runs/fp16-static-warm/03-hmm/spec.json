@@ -1,0 +1,20 @@
+{
+  "arm": "hmm",
+  "device": "1",
+  "profile": "fp16-static-warm",
+  "flags": [
+    "--dtype",
+    "float16",
+    "--decode-attention-backend",
+    "triton",
+    "--triton-attention-num-kv-splits",
+    "1",
+    "--triton-attention-reduce-in-fp32"
+  ],
+  "env": {
+    "SGLANG_TRITON_DECODE_ATTN_STATIC_KV_SPLITS": "true"
+  },
+  "runner_sha256": "c7658ca97f1c911646cfe8e2967cb377b260b5891f02f97308a572cf9b307587",
+  "protocol": "16 independent closed-loop lanes on immutable recorded downstream inputs",
+  "trace": "1218a8441d1e6655142f18045283f9db2cde914b25a3325960c7baed3cd33de2"
+}

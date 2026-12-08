@@ -1,0 +1,322 @@
+{
+  "source_sha256": "078e01c5283d8c4171777cbacc534bd5f0de93dd5cee1acdc82e1e276e1dc11a",
+  "order": [
+    "kvflow",
+    "hmm-verify",
+    "kvflow-period",
+    "hmm-period",
+    "hmm-period-refresh",
+    "kvflow-period-refresh"
+  ],
+  "common_budget": {
+    "dtype": "bfloat16",
+    "tp_size": 1,
+    "pp_size": 1,
+    "context_length": 4640,
+    "max_total_tokens": 13920,
+    "hicache_size": 12,
+    "max_running_requests": 32,
+    "disable_overlap_schedule": true,
+    "disable_cuda_graph": true,
+    "chunked_prefill_size": 1024,
+    "page_size": 1,
+    "mem_fraction_static": 0.94,
+    "attention_backend": "triton",
+    "decode_attention_backend": "flashinfer",
+    "prefill_attention_backend": "triton",
+    "sampling_backend": "pytorch",
+    "random_seed": 2025,
+    "hicache_write_policy": "write_through",
+    "enable_holding": true,
+    "load_ahead_step": 1,
+    "model_path": "/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B",
+    "gpu_slots": 13920,
+    "host_slots": 91552,
+    "physical_gpu": 1
+  },
+  "all_inputs_traced": true,
+  "arms": {
+    "kvflow": {
+      "commit": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+      "elapsed_s": 486.35804032899614,
+      "round_sample_sd_s": 0.24898175197071545,
+      "total_generation_http_s": 486.0116443490406,
+      "graph_api_s": 0.3451965949789155,
+      "effective_output_tokens_s": 52.63611964281072,
+      "output_tokens": 25600,
+      "prompt_matches": 409600,
+      "verify": null,
+      "role_hmm": null
+    },
+    "hmm-verify": {
+      "commit": "a962654632a675f6d147807ab2c5fc2882e156db",
+      "elapsed_s": 159.73325920599746,
+      "round_sample_sd_s": 7.1951393968591715,
+      "total_generation_http_s": 159.73213663400384,
+      "graph_api_s": 0,
+      "effective_output_tokens_s": 160.2671862281691,
+      "output_tokens": 25600,
+      "prompt_matches": 409600,
+      "verify": {
+        "verified_batches": 2574,
+        "proposed_tokens": 75238,
+        "extra_tokens": 18195
+      },
+      "role_hmm": {
+        "observations": 100,
+        "confident": 90,
+        "bounded_admissions": 100,
+        "prefetches": 80,
+        "prefetch_tokens": 317440
+      }
+    },
+    "kvflow-period": {
+      "commit": "a962654632a675f6d147807ab2c5fc2882e156db",
+      "elapsed_s": 45.29863320401637,
+      "round_sample_sd_s": 0.4435198791349975,
+      "total_generation_http_s": 44.957153525945614,
+      "graph_api_s": 0.3404267619625898,
+      "effective_output_tokens_s": 565.1384642159621,
+      "output_tokens": 25600,
+      "prompt_matches": 409600,
+      "verify": {
+        "verified_batches": 1036,
+        "proposed_tokens": 31056,
+        "extra_tokens": 23902,
+        "serial_rechecks": 42,
+        "no_free_slots": 127
+      },
+      "role_hmm": null
+    },
+    "hmm-period": {
+      "commit": "a962654632a675f6d147807ab2c5fc2882e156db",
+      "elapsed_s": 42.657738249967224,
+      "round_sample_sd_s": 0.32125618139695455,
+      "total_generation_http_s": 42.656662610024796,
+      "graph_api_s": 0,
+      "effective_output_tokens_s": 600.125582139125,
+      "output_tokens": 25600,
+      "prompt_matches": 409600,
+      "verify": {
+        "verified_batches": 1048,
+        "proposed_tokens": 31361,
+        "extra_tokens": 24017,
+        "serial_rechecks": 42
+      },
+      "role_hmm": {
+        "observations": 100,
+        "confident": 90,
+        "bounded_admissions": 100,
+        "prefetches": 80,
+        "prefetch_tokens": 317440
+      }
+    },
+    "hmm-period-refresh": {
+      "commit": "470096a35f17d95c05226f8639e34b2efd27e05f",
+      "elapsed_s": 44.030312143979245,
+      "round_sample_sd_s": 0.27803946720689643,
+      "total_generation_http_s": 44.029132352006854,
+      "graph_api_s": 0,
+      "effective_output_tokens_s": 581.4176360205653,
+      "output_tokens": 25600,
+      "prompt_matches": 409600,
+      "verify": {
+        "verified_batches": 1047,
+        "proposed_tokens": 31333,
+        "extra_tokens": 24020,
+        "serial_rechecks": 42,
+        "serial_refreshes": 20,
+        "refreshed_positions": 54
+      },
+      "role_hmm": {
+        "observations": 100,
+        "confident": 90,
+        "bounded_admissions": 100,
+        "prefetches": 80,
+        "prefetch_tokens": 317440
+      }
+    },
+    "kvflow-period-refresh": {
+      "commit": "470096a35f17d95c05226f8639e34b2efd27e05f",
+      "elapsed_s": 45.53593644296052,
+      "round_sample_sd_s": 0.40472518908886757,
+      "total_generation_http_s": 45.2491623100359,
+      "graph_api_s": 0.2857616609544493,
+      "effective_output_tokens_s": 562.1933356321159,
+      "output_tokens": 25600,
+      "prompt_matches": 409600,
+      "verify": {
+        "verified_batches": 1035,
+        "proposed_tokens": 31028,
+        "extra_tokens": 23905,
+        "serial_rechecks": 42,
+        "serial_refreshes": 20,
+        "refreshed_positions": 54,
+        "no_free_slots": 127
+      },
+      "role_hmm": null
+    }
+  },
+  "parity": {
+    "kvflow vs hmm-verify": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "mismatches": []
+    },
+    "kvflow vs kvflow-period": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "mismatches": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_zero_based": 7,
+          "first_tokens": [
+            931,
+            15
+          ],
+          "different_positions": 168
+        }
+      ]
+    },
+    "kvflow vs hmm-period": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "mismatches": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_zero_based": 7,
+          "first_tokens": [
+            931,
+            15
+          ],
+          "different_positions": 168
+        }
+      ]
+    },
+    "kvflow vs hmm-period-refresh": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "mismatches": []
+    },
+    "kvflow vs kvflow-period-refresh": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "mismatches": []
+    },
+    "hmm-verify vs kvflow-period": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "mismatches": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_zero_based": 7,
+          "first_tokens": [
+            931,
+            15
+          ],
+          "different_positions": 168
+        }
+      ]
+    },
+    "hmm-verify vs hmm-period": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "mismatches": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_zero_based": 7,
+          "first_tokens": [
+            931,
+            15
+          ],
+          "different_positions": 168
+        }
+      ]
+    },
+    "hmm-verify vs hmm-period-refresh": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "mismatches": []
+    },
+    "hmm-verify vs kvflow-period-refresh": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "mismatches": []
+    },
+    "kvflow-period vs hmm-period": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "mismatches": []
+    },
+    "kvflow-period vs hmm-period-refresh": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "mismatches": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_zero_based": 7,
+          "first_tokens": [
+            15,
+            931
+          ],
+          "different_positions": 168
+        }
+      ]
+    },
+    "kvflow-period vs kvflow-period-refresh": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "mismatches": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_zero_based": 7,
+          "first_tokens": [
+            15,
+            931
+          ],
+          "different_positions": 168
+        }
+      ]
+    },
+    "hmm-period vs hmm-period-refresh": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "mismatches": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_zero_based": 7,
+          "first_tokens": [
+            15,
+            931
+          ],
+          "different_positions": 168
+        }
+      ]
+    },
+    "hmm-period vs kvflow-period-refresh": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "mismatches": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_zero_based": 7,
+          "first_tokens": [
+            15,
+            931
+          ],
+          "different_positions": 168
+        }
+      ]
+    },
+    "hmm-period-refresh vs kvflow-period-refresh": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "mismatches": []
+    }
+  },
+  "baseline_output_description": {
+    "total_after_first": 25500,
+    "has_recent_period": 25067,
+    "one_step_match": 22627
+  }
+}

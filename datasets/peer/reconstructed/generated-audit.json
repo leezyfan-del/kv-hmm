@@ -1,0 +1,87 @@
+{
+  "templates": 512,
+  "instances": 128,
+  "roles": [
+    "planning",
+    "executing",
+    "expressing",
+    "reviewing"
+  ],
+  "generated_jsonl_sha256": "d4e788853495925dccb49e468a07b775a15543de87d703fc9389a82981e5774b",
+  "stops": {
+    "eos": 512
+  },
+  "model_output_tokens": {
+    "n": 512,
+    "min": 25,
+    "p25": 34,
+    "median": 40.0,
+    "p95": 53,
+    "max": 64,
+    "mean": 40.015625,
+    "sum": 20488
+  },
+  "llama_fixed_prompts_with_bos": {
+    "lengths": {
+      "n": 512,
+      "min": 80,
+      "p25": 93,
+      "median": 99.0,
+      "p95": 118,
+      "max": 135,
+      "mean": 99.66796875,
+      "sum": 51030
+    },
+    "deepest_overlap_with_another_agent": {
+      "n": 512,
+      "min": 45,
+      "p25": 69,
+      "median": 78.0,
+      "p95": 101,
+      "max": 114,
+      "mean": 79.091796875,
+      "sum": 40495
+    },
+    "sum_tokens": 51030,
+    "unique_radix_slots": 13599,
+    "entire_collection_shared_tokens": 23,
+    "distinct_sequences": 446
+  },
+  "llama_generated_text_without_header_or_bos": {
+    "lengths": {
+      "n": 512,
+      "min": 31,
+      "p25": 41,
+      "median": 48.0,
+      "p95": 62,
+      "max": 78,
+      "mean": 48.16796875,
+      "sum": 24662
+    },
+    "deepest_overlap_with_another_agent": {
+      "n": 512,
+      "min": 1,
+      "p25": 20,
+      "median": 30.0,
+      "p95": 52,
+      "max": 61,
+      "mean": 30.03515625,
+      "sum": 15378
+    },
+    "sum_tokens": 24662,
+    "unique_radix_slots": 12113,
+    "entire_collection_shared_tokens": 0,
+    "distinct_sequences": 446
+  },
+  "supplied_stage_header_lengths": {
+    "n": 512,
+    "min": 45,
+    "p25": 45,
+    "median": 47.5,
+    "p95": 54,
+    "max": 54,
+    "mean": 48.5,
+    "sum": 24832
+  },
+  "token_definitions": "Nearest other prompt is the largest token LCP with any other member of the 512 templates. Static-prefix measurements include Llama BOS. LLM-only segments exclude the forced application/stage header and BOS. Exact token boundaries of full measured requests are audited separately."
+}

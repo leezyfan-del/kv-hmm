@@ -1,0 +1,40 @@
+{
+  "profile": {
+    "profile": "fig4-4096-32-b2",
+    "file": "fig4-4096-32-b2.jsonl.gz",
+    "seed": 2025,
+    "workflows": 1,
+    "stages": 10,
+    "branches": 2,
+    "fixed_tokens": 4096,
+    "dynamic_tokens": 32,
+    "new_tokens": 32,
+    "rounds": 10,
+    "requests": 100,
+    "sha256": "7bd764d56786930ef1b05e62946f5ec32c03d990451a2e7b613e3f0c82f5ad1f"
+  },
+  "source_jsonl_sha256": "e234762775dfea6f84576fcfcf3c0a9f31811ee0f60472f28e639a8de0a8b99b",
+  "device": 2,
+  "gpu_slots": 12576,
+  "host_gb": 12,
+  "rounds": 10,
+  "command": [
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/serve.sh",
+    "Meta-Llama-3.1-8B",
+    "kvflow",
+    "--max-running-requests",
+    "32",
+    "--disable-overlap-schedule",
+    "--hmm-cache-model",
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/fig4/training/b2.model.json",
+    "--hmm-cache-prefix-lookahead",
+    "--hmm-cache-host-lookahead",
+    "--verified-repeat-tokens",
+    "31",
+    "--verified-repeat-gate",
+    "reference"
+  ],
+  "policy": "hmm",
+  "width": 31,
+  "warmup_per_role": 2
+}

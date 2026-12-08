@@ -1,0 +1,71 @@
+{
+  "protocol": "PEER retain all private tails; no changes to inference sampling or phase training",
+  "baseline": "runtime/kvflow-ab-baseline @ 1224da8",
+  "candidate": "runtime/kvflow-hmm-template @ d258e33",
+  "candidate_flags": [
+    "--hmm-cache-prefix-lookahead",
+    "--hmm-cache-keep-tails"
+  ],
+  "run_order": [
+    "kvflow",
+    "hmm",
+    "hmm",
+    "kvflow"
+  ],
+  "cohort_order": {
+    "fresh-015-020": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "replicate-009-014": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "finqa_sha256": "e59b552851b17527ba2003654f3b0918962a5d46058342852f2978d654e366c8",
+  "role_template_sha256": {
+    "planning": "661e825427c538a25a6c0397ad2170ccf8d7bb6a843d1e541a69f68b9c1d19ac",
+    "executing": "3e1b771f184804ecded8f28787b55b056ce5e79da53179ca2815dbe1dcc5933f",
+    "expressing": "72cfb527304eed1bf4c0f3931b6cf961e46d3c6f223a8ae10ea9a7ef58abea72",
+    "reviewing": "a6718abf1cf3ec3111dd0457812238013f997cb25326f0aa44add14410e8abd4"
+  },
+  "model_sha256": "7e6630f66e00f0fe082b0cafa13d8041b969244583f6b2ea5ea22f1ed45ddd0b",
+  "train_log_sha256": "19def889474be5614564286afac0553209373ae2a9066db9469aa3e401d9b078",
+  "parent_driver_sha256": "2719e5097bcf66f1de8d2893b611d61f5bbb77e889d66adcfe07c97a1848e205",
+  "driver_sha256": "6c2d2320bcc871bedb271d74d4525a7d7c61747ec71c89cd312d44fcf218b50b",
+  "inference_model": "Meta-Llama-3.1-8B",
+  "gpu": 2,
+  "role_order": [
+    "planning",
+    "executing",
+    "expressing",
+    "reviewing"
+  ],
+  "context": 1536,
+  "pool_tokens": 1536,
+  "seed": 2025,
+  "temperature": 0,
+  "generation_cap": 64,
+  "stop_on_eos": true,
+  "telemetry_sample_interval_seconds": 0.25,
+  "graph": "One graph update per request on KVFlow only",
+  "timing": "Token receive times from SSE origin; intra-event spacing is not observable for aggregated chunks.",
+  "endpoints": [
+    "req/s",
+    "output token/s",
+    "cached_tokens",
+    "TTFT with and without graph",
+    "E2E",
+    "per-request mean generation interval after first token",
+    "inter-event interval quantiles",
+    "raw GPU utilization, power, temperature, memory/SM clocks and host/cgroup CPU pressure"
+  ]
+}

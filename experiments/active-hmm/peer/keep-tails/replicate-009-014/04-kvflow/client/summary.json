@@ -1,0 +1,27 @@
+{
+  "cohort": "replicate-009-014",
+  "workflow_count": 6,
+  "requests": 24,
+  "graph_updates": 24,
+  "elapsed_s": 26.86294087099668,
+  "req_s": 0.8934241457498894,
+  "output_tokens_s": 54.90835895754529,
+  "cached_tokens": 5644,
+  "prompt_tokens": 8732,
+  "generated_tokens": 1475,
+  "finish_types": {
+    "length": 23,
+    "stop": 1
+  },
+  "min_prompt": 237,
+  "max_prompt": 472,
+  "graph_mean_ms": 3.6916106661616745,
+  "ttft_p50_ms": 58.598730494850315,
+  "ttft_p95_ms": 77.45613499719184,
+  "e2e_p50_ms": 1139.7579749973374,
+  "e2e_p95_ms": 1255.9569599980023,
+  "step_p50_ms": 1144.0748835011618,
+  "step_p95_ms": 1259.4853290065657,
+  "step_ttft_p50_ms": 62.87078599416418,
+  "step_ttft_p95_ms": 80.94188099494204
+}

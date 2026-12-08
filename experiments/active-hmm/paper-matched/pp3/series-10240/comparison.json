@@ -1,0 +1,38 @@
+{
+  "hmm/kvflow": {
+    "requests": 100,
+    "identical_requests": 100,
+    "tokens": 3200,
+    "identical_token_positions": 3200,
+    "mismatches": [],
+    "elapsed_s": {
+      "hmm": 250.55509075601003,
+      "kvflow": 247.70863538900448
+    },
+    "elapsed_ratio": 1.0114911430622329
+  },
+  "gpu/hmm": {
+    "requests": 100,
+    "identical_requests": 100,
+    "tokens": 3200,
+    "identical_token_positions": 3200,
+    "mismatches": [],
+    "elapsed_s": {
+      "gpu": 337.04672066097555,
+      "hmm": 250.55509075601003
+    },
+    "elapsed_ratio": 1.3452000501925179
+  },
+  "gpu/kvflow": {
+    "requests": 100,
+    "identical_requests": 100,
+    "tokens": 3200,
+    "identical_token_positions": 3200,
+    "mismatches": [],
+    "elapsed_s": {
+      "gpu": 337.04672066097555,
+      "kvflow": 247.70863538900448
+    },
+    "elapsed_ratio": 1.360657936416603
+  }
+}

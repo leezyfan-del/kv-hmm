@@ -1,0 +1,11 @@
+{
+  "profile":"fig4-4096-256-b1",
+  "arm_order":["hmm-adaptive-refresh","kvflow-adaptive-refresh"],
+  "source_commit":"c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+  "source_gzip_sha256":"078e01c5283d8c4171777cbacc534bd5f0de93dd5cee1acdc82e1e276e1dc11a",
+  "controls":"GPU1 long-b1-reverse/gpu and kvflow (matching eager nonoverlap unquantized settings); width=31 active HMM from long-b1-adaptive reported separately",
+  "width":63,"admission":32,"device":1,"host_decimal_gb":12,"gpu_slots":13920,"rounds":10,"requests":100,"output_tokens":25600,
+  "main_metric":"10 serial workflow makespans include graph HTTP on the graph arm",
+  "width_evidence":"Compute a lower bound from submitted proposed_tokens and verified_batches: 1+ceil(P/B) rows on at least one forward; at least ceil(max(P-31B,0)/32) batches exceed 32 rows when the allowed draft is at most 63 tokens.",
+  "independent_processes_per_new_arm":1
+}

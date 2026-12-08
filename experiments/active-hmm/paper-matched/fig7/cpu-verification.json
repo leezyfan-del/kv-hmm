@@ -1,0 +1,42 @@
+{
+  "test": "CPU loopback HTTP fixture returns archived tokens; verifies transport and scheduling only",
+  "real_GPU_measurements": 0,
+  "branches": [
+    {
+      "arm": "gpu",
+      "inflight_verified": 16,
+      "exact_request_payloads": 64,
+      "previous_stage_received_before_next": true,
+      "graph_supplied": false,
+      "copy_count": 0,
+      "workflow_ids_match": true
+    },
+    {
+      "arm": "hicache",
+      "inflight_verified": 16,
+      "exact_request_payloads": 64,
+      "previous_stage_received_before_next": true,
+      "graph_supplied": false,
+      "copy_count": 0,
+      "workflow_ids_match": true
+    },
+    {
+      "arm": "kvflow",
+      "inflight_verified": 16,
+      "exact_request_payloads": 64,
+      "previous_stage_received_before_next": true,
+      "graph_supplied": true,
+      "copy_count": 0,
+      "workflow_ids_match": true
+    },
+    {
+      "arm": "hmm",
+      "inflight_verified": 16,
+      "exact_request_payloads": 64,
+      "previous_stage_received_before_next": true,
+      "graph_supplied": false,
+      "copy_count": 0,
+      "workflow_ids_match": true
+    }
+  ]
+}

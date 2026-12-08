@@ -1,0 +1,253 @@
+{
+  "equal_requests_finish_reasons_and_budgets": true,
+  "equal_output_ids": false,
+  "strict_comparison_error": "1 requests differ; see /root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/concurrent/dag/02-hmm/comparison-mismatches.json",
+  "measured_metrics_per_run": {
+    "01-kvflow": {
+      "cohort": "heldout-concurrent-v1",
+      "profile": "branch",
+      "terminal_graph": true,
+      "concurrency": 2,
+      "instances": 4,
+      "requests": 40,
+      "req_s": 8.358125434839923,
+      "elapsed_s": 4.785762108003837,
+      "output_tokens_s": 66.86500347871939,
+      "cached_tokens": 20480,
+      "steps_with_full_prefix_cached": 40,
+      "prompt_tokens": 21760,
+      "graph_updates": 22,
+      "two_request_waves": 18,
+      "overlapping_waves": 18,
+      "ttft_p50_ms": 75.05259000026854,
+      "ttft_p95_ms": 105.16947299765889,
+      "e2e_p50_ms": 205.24276750074932,
+      "e2e_p95_ms": 227.44396099005826,
+      "step_ttft_p50_ms": 79.84685099654598,
+      "step_ttft_p95_ms": 110.41106899210718,
+      "step_p50_ms": 209.1067319997819,
+      "step_p95_ms": 232.73142499965616,
+      "graph_mean_ms": 3.9725502296774224,
+      "batched_prefills": 6,
+      "prefills_alongside_running": 12
+    },
+    "02-hmm": {
+      "cohort": "heldout-concurrent-v1",
+      "profile": "branch",
+      "terminal_graph": true,
+      "concurrency": 2,
+      "instances": 4,
+      "requests": 40,
+      "req_s": 7.817968047190197,
+      "elapsed_s": 5.116418966994388,
+      "output_tokens_s": 62.54374437752158,
+      "cached_tokens": 20480,
+      "steps_with_full_prefix_cached": 40,
+      "prompt_tokens": 21760,
+      "graph_updates": 0,
+      "two_request_waves": 18,
+      "overlapping_waves": 18,
+      "ttft_p50_ms": 73.90885399945546,
+      "ttft_p95_ms": 113.78980299923569,
+      "e2e_p50_ms": 223.62455799884629,
+      "e2e_p95_ms": 279.3014490016503,
+      "step_ttft_p50_ms": 75.40634799806867,
+      "step_ttft_p95_ms": 115.20826500782277,
+      "step_p50_ms": 224.49477800546447,
+      "step_p95_ms": 279.7078169969609,
+      "graph_mean_ms": 0.0,
+      "batched_prefills": 0,
+      "prefills_alongside_running": 18
+    },
+    "03-hmm": {
+      "cohort": "heldout-concurrent-v1",
+      "profile": "branch",
+      "terminal_graph": true,
+      "concurrency": 2,
+      "instances": 4,
+      "requests": 40,
+      "req_s": 8.276612860493339,
+      "elapsed_s": 4.832894890001626,
+      "output_tokens_s": 66.21290288394671,
+      "cached_tokens": 20480,
+      "steps_with_full_prefix_cached": 40,
+      "prompt_tokens": 21760,
+      "graph_updates": 0,
+      "two_request_waves": 18,
+      "overlapping_waves": 18,
+      "ttft_p50_ms": 69.68453100125771,
+      "ttft_p95_ms": 107.75085900968406,
+      "e2e_p50_ms": 215.16984250047244,
+      "e2e_p95_ms": 238.9521400036756,
+      "step_ttft_p50_ms": 70.47384999896167,
+      "step_ttft_p95_ms": 109.0840050164843,
+      "step_p50_ms": 216.1287395065301,
+      "step_p95_ms": 239.55782300618012,
+      "graph_mean_ms": 0.0,
+      "batched_prefills": 0,
+      "prefills_alongside_running": 18
+    },
+    "04-kvflow": {
+      "cohort": "heldout-concurrent-v1",
+      "profile": "branch",
+      "terminal_graph": true,
+      "concurrency": 2,
+      "instances": 4,
+      "requests": 40,
+      "req_s": 8.652696559702587,
+      "elapsed_s": 4.622836328999256,
+      "output_tokens_s": 69.2215724776207,
+      "cached_tokens": 20480,
+      "steps_with_full_prefix_cached": 40,
+      "prompt_tokens": 21760,
+      "graph_updates": 22,
+      "two_request_waves": 18,
+      "overlapping_waves": 18,
+      "ttft_p50_ms": 70.17174400243675,
+      "ttft_p95_ms": 99.64040500926785,
+      "e2e_p50_ms": 199.55054450110765,
+      "e2e_p95_ms": 225.40376101096626,
+      "step_ttft_p50_ms": 74.47995250549866,
+      "step_ttft_p95_ms": 104.18794400175102,
+      "step_p50_ms": 203.31820950377733,
+      "step_p95_ms": 229.98042999824975,
+      "graph_mean_ms": 3.299433181713208,
+      "batched_prefills": 7,
+      "prefills_alongside_running": 11
+    }
+  },
+  "pairwise_token_comparisons": [
+    {
+      "left": "01-kvflow",
+      "right": "02-hmm",
+      "output_mismatch_count": 1,
+      "examples": [
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "left": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ],
+          "right": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ]
+        }
+      ]
+    },
+    {
+      "left": "01-kvflow",
+      "right": "03-hmm",
+      "output_mismatch_count": 1,
+      "examples": [
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "left": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ],
+          "right": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ]
+        }
+      ]
+    },
+    {
+      "left": "01-kvflow",
+      "right": "04-kvflow",
+      "output_mismatch_count": 0,
+      "examples": []
+    },
+    {
+      "left": "02-hmm",
+      "right": "03-hmm",
+      "output_mismatch_count": 0,
+      "examples": []
+    },
+    {
+      "left": "02-hmm",
+      "right": "04-kvflow",
+      "output_mismatch_count": 1,
+      "examples": [
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "left": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ],
+          "right": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ]
+        }
+      ]
+    },
+    {
+      "left": "03-hmm",
+      "right": "04-kvflow",
+      "output_mismatch_count": 1,
+      "examples": [
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "left": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ],
+          "right": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ]
+        }
+      ]
+    }
+  ]
+}

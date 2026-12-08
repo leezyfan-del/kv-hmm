@@ -1,0 +1,46 @@
+{
+  "compared_runs": [
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/peer/01-kvflow",
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/peer/02-hmm",
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/peer/03-hmm",
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/peer/04-kvflow"
+  ],
+  "requests_per_run": 24,
+  "verified_output_tokens_per_run": 1475,
+  "equal_requests_outputs_finish_reasons_and_budgets": true,
+  "median_of_run_metrics": {
+    "kvflow": {
+      "req_s": 0.9155898439787789,
+      "output_tokens_s": 56.270625827862446,
+      "step_p50_ms": 1124.817061747308,
+      "step_p95_ms": 1167.8902409912553,
+      "step_ttft_p50_ms": 55.444380745029775,
+      "step_ttft_p95_ms": 77.90720650518779,
+      "graph_mean_ms": 3.5414380196622615,
+      "ttft_p50_ms": 52.18361649531289,
+      "ttft_p95_ms": 75.0000705011189,
+      "e2e_p50_ms": 1120.9831827472954,
+      "e2e_p95_ms": 1163.6954894929659,
+      "cached_tokens": 5644.0
+    },
+    "hmm": {
+      "req_s": 0.8792306101147056,
+      "output_tokens_s": 54.03604791329961,
+      "step_p50_ms": 1160.7094942519325,
+      "step_p95_ms": 1291.5338585007703,
+      "step_ttft_p50_ms": 52.6867670014326,
+      "step_ttft_p95_ms": 78.11581249552546,
+      "graph_mean_ms": 0.0,
+      "ttft_p50_ms": 52.6867670014326,
+      "ttft_p95_ms": 78.11581249552546,
+      "e2e_p50_ms": 1160.3180787496967,
+      "e2e_p95_ms": 1291.2055769993458,
+      "cached_tokens": 5626.0
+    }
+  },
+  "graph_free_hmm_over_kvflow_throughput": 0.9602887317905681,
+  "paired_throughput_ratios": [
+    0.9661362142895322,
+    0.9544750227834532
+  ]
+}

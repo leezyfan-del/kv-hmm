@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/requests/models.py", line 820, in generate
+    yield from self.raw.stream(chunk_size, decode_content=True)
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/urllib3/response.py", line 1088, in stream
+    yield from self.read_chunked(amt, decode_content=decode_content)
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/urllib3/response.py", line 1248, in read_chunked
+    self._update_chunk_length()
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/urllib3/response.py", line 1178, in _update_chunk_length
+    raise ProtocolError("Response ended prematurely") from None
+urllib3.exceptions.ProtocolError: Response ended prematurely
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/run_active_hmm.py", line 259, in <module>
+    main()
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/run_active_hmm.py", line 255, in main
+    serve_one(args, arm, args.root / f'{index:02}-{arm}')
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/run_active_hmm.py", line 108, in serve_one
+    replay(SimpleNamespace(out=out/'client', url=url, profile=args.profile,
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/bench_active_hmm.py", line 123, in replay
+    result = generate(session, args.url, payload)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/source/KVFlow/scripts/bench_hmm_workflow.py", line 40, in generate
+    for line in reply.iter_lines(chunk_size=1):
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/requests/models.py", line 869, in iter_lines
+    for chunk in self.iter_content(
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/requests/models.py", line 822, in generate
+    raise ChunkedEncodingError(e)
+requests.exceptions.ChunkedEncodingError: Response ended prematurely

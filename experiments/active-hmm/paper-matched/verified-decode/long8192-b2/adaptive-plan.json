@@ -1,0 +1,9 @@
+{
+  "order": [
+    "hmm-adaptive-refresh",
+    "kvflow-adaptive-refresh"
+  ],
+  "candidate": "40cec2cf151e19602d7f21e0d4971ca31e572be1",
+  "reason": "Test the same fixed request-local lag/reference HMM used in natural FinQA 39-44 on the longer independent two-branch file; compare graph and agent HMM with matched decoder. Appended after observing periodic arms; exploratory.",
+  "fixed_other_settings": "design.json including 30 decimal GB of host KV, same GPU2 and 100 real requests"
+}

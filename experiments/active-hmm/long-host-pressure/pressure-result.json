@@ -1,0 +1,62 @@
+{
+  "hicache_size_flag": 6,
+  "host_tokens": 45776,
+  "device_kv_tokens": 12288,
+  "same_budget_original_failures": [
+    {
+      "path": "trials/01-kvflow",
+      "measured_requests_completed": 0,
+      "failed_rid": "fig4-4096-32-b2-heldout-host-pressure-0-0",
+      "reason": "Prefill KV slot allocation failed; tree diagnostics then raised AttributeError"
+    },
+    {
+      "path": "retry-6gb/01-kvflow",
+      "measured_requests_completed": 0,
+      "failed_rid": "fig4-4096-32-b2-heldout-host-pressure-0-0",
+      "reason": "Prefill KV slot allocation failed; tree diagnostics then raised AttributeError"
+    }
+  ],
+  "same_budget_ratio": null,
+  "candidate": {
+    "profile": "fig4-4096-32-b2",
+    "cohort": "heldout-host-pressure",
+    "graph": false,
+    "instances": 8,
+    "requests": 80,
+    "elapsed_s": 64.98336387399468,
+    "req_s": 1.2310843149813417,
+    "output_tokens_s": 39.394698079402936,
+    "cached_tokens": 215040,
+    "prompt_tokens": 330240,
+    "generated_tokens": 2560,
+    "fixed_tokens": 4096,
+    "steps_with_full_prefix_cached": 31,
+    "graph_mean_ms": 0.0,
+    "graph_p50_ms": 0.0,
+    "graph_p95_ms": 0.0,
+    "ttft_mean_ms": 232.90034666206338,
+    "ttft_p50_ms": 301.88279599678935,
+    "ttft_p95_ms": 502.3908210132504,
+    "e2e_mean_ms": 811.1085878368613,
+    "e2e_p50_ms": 883.8437689992134,
+    "e2e_p95_ms": 1099.7372400015593,
+    "step_mean_ms": 811.1427904996162,
+    "step_p50_ms": 883.8791099988157,
+    "step_p95_ms": 1099.7709380026208,
+    "step_ttft_p50_ms": 301.88279599678935,
+    "step_ttft_p95_ms": 502.3908210132504
+  },
+  "candidate_hit_histogram": {
+    "0": 6,
+    "2048": 43,
+    "4096": 31
+  },
+  "reference_hicache_size_flag": 12,
+  "reference_role": "Output identity check only, given a larger original host KV pool",
+  "prompts_and_finish_reasons_equal": true,
+  "reference_requests": 80,
+  "equal_outputs": 80,
+  "matching_token_positions": 2560,
+  "total_output_tokens": 2560,
+  "output_differences": []
+}

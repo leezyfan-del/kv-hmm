@@ -1,0 +1,35 @@
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 91.65it/s]
+saved 16/512
+saved 32/512
+saved 48/512
+saved 64/512
+saved 80/512
+saved 96/512
+saved 112/512
+saved 128/512
+saved 144/512
+saved 160/512
+saved 176/512
+saved 192/512
+saved 208/512
+saved 224/512
+saved 240/512
+saved 256/512
+saved 272/512
+saved 288/512
+saved 304/512
+saved 320/512
+saved 336/512
+saved 352/512
+saved 368/512
+saved 384/512
+saved 400/512
+saved 416/512
+saved 432/512
+saved 448/512
+saved 464/512
+saved 480/512
+saved 496/512
+saved 512/512

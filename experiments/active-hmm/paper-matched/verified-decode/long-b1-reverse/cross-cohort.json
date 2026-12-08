@@ -1,0 +1,474 @@
+{
+  "registered_order": [
+    "hmm-period-refresh",
+    "gpu",
+    "kvflow"
+  ],
+  "first_cohort_verified_unchanged": true,
+  "settings": {
+    "model_path": "/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B",
+    "dtype": "bfloat16",
+    "context_length": 4640,
+    "max_total_tokens": 13920,
+    "max_running_requests": 32,
+    "chunked_prefill_size": 1024,
+    "page_size": 1,
+    "disable_overlap_schedule": true,
+    "disable_cuda_graph": true,
+    "attention_backend": "triton",
+    "prefill_attention_backend": "triton",
+    "decode_attention_backend": "flashinfer",
+    "sampling_backend": "pytorch",
+    "random_seed": 2025,
+    "tp_size": 1,
+    "pp_size": 1,
+    "source_jsonl_sha256": "4af6bb96b634ff43019e7210b180dd3935c5ac85f29ff33b34de0d026bb1c373",
+    "device": 1,
+    "profile": {
+      "profile": "fig4-4096-256-b1",
+      "file": "fig4-4096-256-b1.jsonl.gz",
+      "seed": 2025,
+      "workflows": 1,
+      "stages": 10,
+      "branches": 1,
+      "fixed_tokens": 4096,
+      "dynamic_tokens": 256,
+      "new_tokens": 256,
+      "rounds": 10,
+      "requests": 100,
+      "sha256": "078e01c5283d8c4171777cbacc534bd5f0de93dd5cee1acdc82e1e276e1dc11a"
+    },
+    "rounds": 10,
+    "warmup_per_role": 2
+  },
+  "new_metrics": {
+    "hmm-period-refresh": {
+      "elapsed_s": 43.97602106600243,
+      "round_s": [
+        4.682587436996982,
+        4.7978518919990165,
+        4.079752011006349,
+        3.953344533001655,
+        4.416162773006363,
+        4.469710003992077,
+        4.7624643909948645,
+        4.254941063001752,
+        4.257809809001628,
+        4.301397153001744
+      ],
+      "sample_sd_s": 0.28433704392354653,
+      "mean_workflow_s": 4.397602106600243,
+      "output_tokens_s": 582.1354315247768,
+      "cached_tokens": 409600,
+      "clock_samples": 44,
+      "hardware": {
+        "sm_mhz": {
+          "min": 2640,
+          "median": 2700.0,
+          "max": 2700
+        },
+        "mem_mhz": {
+          "min": 10251,
+          "median": 10251.0,
+          "max": 10251
+        },
+        "power_w": {
+          "min": 256.286,
+          "median": 327.602,
+          "max": 401.402
+        },
+        "temp_c": {
+          "min": 61,
+          "median": 66.0,
+          "max": 68
+        },
+        "gpu_util_percent": {
+          "min": 70,
+          "median": 93.5,
+          "max": 100
+        }
+      },
+      "speedup_vs_gpu": 12.01955628808807,
+      "speedup_vs_graph": 11.068691464228534
+    },
+    "gpu": {
+      "elapsed_s": 528.5722605289629,
+      "round_s": [
+        52.87741813599132,
+        52.64252849499462,
+        52.502864766007406,
+        52.53261843799555,
+        52.646997799995006,
+        52.934839486988494,
+        52.95578878800734,
+        52.932543502989574,
+        53.63743480399717,
+        52.90922631199646
+      ],
+      "sample_sd_s": 0.32565858120929514,
+      "mean_workflow_s": 52.857226052896294,
+      "output_tokens_s": 48.43235620117688,
+      "cached_tokens": 0,
+      "clock_samples": 528,
+      "hardware": {
+        "sm_mhz": {
+          "min": 2505,
+          "median": 2685.0,
+          "max": 2700
+        },
+        "mem_mhz": {
+          "min": 10251,
+          "median": 10251.0,
+          "max": 10251
+        },
+        "power_w": {
+          "min": 200.106,
+          "median": 337.339,
+          "max": 420.137
+        },
+        "temp_c": {
+          "min": 64,
+          "median": 73.0,
+          "max": 81
+        },
+        "gpu_util_percent": {
+          "min": 0,
+          "median": 94.0,
+          "max": 100
+        }
+      },
+      "speedup_vs_gpu": 1.0,
+      "speedup_vs_graph": 0.9208901891992564
+    },
+    "kvflow": {
+      "elapsed_s": 486.75700900399534,
+      "round_s": [
+        48.989295551000396,
+        48.54217351198895,
+        48.70220788400911,
+        48.65964441400138,
+        48.475786558003165,
+        48.63784759500413,
+        48.55773807100195,
+        48.61992496300081,
+        48.72635447999346,
+        48.84603597599198
+      ],
+      "sample_sd_s": 0.1517074024843157,
+      "mean_workflow_s": 48.675700900399534,
+      "output_tokens_s": 52.59297663198081,
+      "cached_tokens": 409600,
+      "clock_samples": 487,
+      "hardware": {
+        "sm_mhz": {
+          "min": 2610,
+          "median": 2700,
+          "max": 2700
+        },
+        "mem_mhz": {
+          "min": 10251,
+          "median": 10251,
+          "max": 10251
+        },
+        "power_w": {
+          "min": 291.592,
+          "median": 333.004,
+          "max": 405.939
+        },
+        "temp_c": {
+          "min": 64,
+          "median": 70,
+          "max": 73
+        },
+        "gpu_util_percent": {
+          "min": 58,
+          "median": 94,
+          "max": 100
+        }
+      },
+      "speedup_vs_gpu": 1.0859058025903523,
+      "speedup_vs_graph": 1.0
+    }
+  },
+  "all_nine_run_pairs": {
+    "first/hmm-period vs first/hmm-period-refresh": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "differences": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_index": 7,
+          "different_ids": 168
+        }
+      ]
+    },
+    "first/hmm-period vs first/hmm-verify": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "differences": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_index": 7,
+          "different_ids": 168
+        }
+      ]
+    },
+    "first/hmm-period vs first/kvflow": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "differences": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_index": 7,
+          "different_ids": 168
+        }
+      ]
+    },
+    "first/hmm-period vs first/kvflow-period": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/hmm-period vs first/kvflow-period-refresh": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "differences": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_index": 7,
+          "different_ids": 168
+        }
+      ]
+    },
+    "first/hmm-period vs reverse/hmm-period-refresh": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "differences": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_index": 7,
+          "different_ids": 168
+        }
+      ]
+    },
+    "first/hmm-period vs reverse/gpu": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "differences": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_index": 7,
+          "different_ids": 168
+        }
+      ]
+    },
+    "first/hmm-period vs reverse/kvflow": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "differences": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_index": 7,
+          "different_ids": 168
+        }
+      ]
+    },
+    "first/hmm-period-refresh vs first/hmm-verify": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/hmm-period-refresh vs first/kvflow": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/hmm-period-refresh vs first/kvflow-period": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "differences": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_index": 7,
+          "different_ids": 168
+        }
+      ]
+    },
+    "first/hmm-period-refresh vs first/kvflow-period-refresh": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/hmm-period-refresh vs reverse/hmm-period-refresh": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/hmm-period-refresh vs reverse/gpu": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/hmm-period-refresh vs reverse/kvflow": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/hmm-verify vs first/kvflow": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/hmm-verify vs first/kvflow-period": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "differences": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_index": 7,
+          "different_ids": 168
+        }
+      ]
+    },
+    "first/hmm-verify vs first/kvflow-period-refresh": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/hmm-verify vs reverse/hmm-period-refresh": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/hmm-verify vs reverse/gpu": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/hmm-verify vs reverse/kvflow": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/kvflow vs first/kvflow-period": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "differences": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_index": 7,
+          "different_ids": 168
+        }
+      ]
+    },
+    "first/kvflow vs first/kvflow-period-refresh": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/kvflow vs reverse/hmm-period-refresh": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/kvflow vs reverse/gpu": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/kvflow vs reverse/kvflow": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/kvflow-period vs first/kvflow-period-refresh": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "differences": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_index": 7,
+          "different_ids": 168
+        }
+      ]
+    },
+    "first/kvflow-period vs reverse/hmm-period-refresh": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "differences": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_index": 7,
+          "different_ids": 168
+        }
+      ]
+    },
+    "first/kvflow-period vs reverse/gpu": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "differences": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_index": 7,
+          "different_ids": 168
+        }
+      ]
+    },
+    "first/kvflow-period vs reverse/kvflow": {
+      "exact_sequences": 99,
+      "equal_positions": 25432,
+      "differences": [
+        {
+          "rid": "fig4-4096-256-b1-invocation-2-stage-1",
+          "first_index": 7,
+          "different_ids": 168
+        }
+      ]
+    },
+    "first/kvflow-period-refresh vs reverse/hmm-period-refresh": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/kvflow-period-refresh vs reverse/gpu": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "first/kvflow-period-refresh vs reverse/kvflow": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "reverse/hmm-period-refresh vs reverse/gpu": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "reverse/hmm-period-refresh vs reverse/kvflow": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    },
+    "reverse/gpu vs reverse/kvflow": {
+      "exact_sequences": 100,
+      "equal_positions": 25600,
+      "differences": []
+    }
+  },
+  "complete_exact_pairs": 22,
+  "mismatched_pair_counts": {
+    "99": 14,
+    "100": 22
+  },
+  "first_then_repeat_hmm_over_kvflow": [
+    11.045982112018738,
+    11.068691464228534
+  ],
+  "ratio_of_two_process_medians": 11.057329783427686,
+  "independent_processes": {
+    "gpu": 1,
+    "hmm-period-refresh": 2,
+    "kvflow": 2
+  }
+}

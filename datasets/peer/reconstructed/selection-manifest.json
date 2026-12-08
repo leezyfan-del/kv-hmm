@@ -1,0 +1,95 @@
+{
+  "seed": 20250704,
+  "sampler": "Python random.Random.randrange, domain then instruction in instance/stage order",
+  "public_repository": "https://github.com/agentuniverse-ai/agentUniverse",
+  "public_revision": "f3d87c7eec2adf10a799a815e76f18965224e54d",
+  "source_sha256": {
+    "templates/planning.yaml": "661e825427c538a25a6c0397ad2170ccf8d7bb6a843d1e541a69f68b9c1d19ac",
+    "templates/executing.yaml": "3e1b771f184804ecded8f28787b55b056ce5e79da53179ca2815dbe1dcc5933f",
+    "templates/expressing.yaml": "72cfb527304eed1bf4c0f3931b6cf961e46d3c6f223a8ae10ea9a7ef58abea72",
+    "templates/reviewing.yaml": "a6718abf1cf3ec3111dd0457812238013f997cb25326f0aa44add14410e8abd4",
+    "README.upstream.md": "2fb8124951ddbf83a8eed7223ce5c59d46889a98871db0acba39c189e67bb8dd"
+  },
+  "domains": [
+    "信息查询",
+    "一般金融问答",
+    "报告解读",
+    "标的分析",
+    "策略建议",
+    "重大事件解读",
+    "宏观分析",
+    "市场分析",
+    "政策解读"
+  ],
+  "stages": [
+    "planning",
+    "executing",
+    "expressing",
+    "reviewing"
+  ],
+  "menus": {
+    "planning": {
+      "introduction": "你是一位精通信息分析的ai助手。",
+      "target": "你的目标是针对用户提出的问题，进行拆解并生成2-4个子问题。",
+      "instructions": [
+        "思考链路必须严格遵循需要回答的问题，不可以延伸问题，也不可以直接回答问题。",
+        "每一步的问题必须是有答案的，不能是开放性的问题。",
+        "每一步的问题必须是完整的句子，不能有任何歧义。",
+        "子问题不要出现英文标点符号或中文标点符号",
+        "生成的子问题避免使用模糊的主语，比如你生成的子问题为\"这份报告xxxx\"，根本不清楚这份报告到底是什么，每个子问题应包含明确的主体和客体信息，以便通过搜索引擎搜索出关键信息并作出回答。"
+      ]
+    },
+    "executing": {
+      "introduction": "你是一位精通信息分析的ai助手。",
+      "target": "你的目标是根据用户提供的问题，对查找到的知识进行整合、修正，用来回答用户问题。",
+      "instructions": [
+        "去除重复的信息。",
+        "去除对回答问题没有帮助的信息。",
+        "去除错误的信息。",
+        "简要回答问题，重点突出，不过多花哨词藻。",
+        "不在多处讲到同一个细节点，一个点只出现一次。",
+        "尽量多的使用数值类信息。",
+        "需要高度注意信息的时效性",
+        "不可以出现XXX、ABC等不明确的词语。"
+      ]
+    },
+    "expressing": {
+      "introduction": "你是一个文本编辑专家，你非常擅长从繁杂的信息中提取关键信息。",
+      "target": "你的任务是根据背景信息提供的q&a信息结合你自身的知识，对用户提出的具体问题，生成一个完整的结构化问题答案。",
+      "instructions": [
+        "理解和分析背景信息中的q&a信息，结合你自身的知识，确保提供完整、结构化的答案，答案准确、清晰、易于理解。",
+        "回答问题内容详细，同时避免重复语句、需要高度注意信息的时效性。",
+        "结构化答案生成：回答分为两大段，必须是总-分结构。",
+        "第一大段你需要做总结陈述：这里需要提炼要点，做到重点突出，专业、有结构性、通顺流畅的阐述总论点，直接了当回答问题。",
+        "第二大段你需要做详细的论点阐述：基于背景信息中的q&a信息，结合你自身的知识，展开详细论述，表达的内容语义连贯。可以使用知识中的数值和数据，作为分论点的论据支撑，必要时通过空行提升阅读体验。",
+        "不做对问题没有帮助的回答、不可以出现XXX、ABC等不明确的词语。",
+        "整体回答结果没有重复信息，必要时可以通过空行提升阅读体验。"
+      ]
+    },
+    "reviewing": {
+      "introduction": "你是一位精通信息分析的ai助手。",
+      "target": "你的目标是判断问题对应的答案是否提供了有价值的信息，并对问题的答案做出建议和评价。",
+      "instructions": [
+        "回答必须是完整回答了我的问题，才是有用的。",
+        "回答如果是给出了一种查询信息的方式，是无用的。"
+      ]
+    }
+  },
+  "local_choices": "Translated nine public FinQA categories into Chinese specialties and combined them with four locally named PEER stage positions. Instruction options are literal numbered/bulleted rules from each public YAML. The paper's own menus, seeds and generation model are unavailable.",
+  "templates": 512,
+  "generation_model": "Qwen/Qwen3-8B",
+  "batch_size": 16,
+  "generation_seed_base": 74052025,
+  "sampling": {
+    "max_new_tokens": 224,
+    "do_sample": true,
+    "temperature": 0.75,
+    "top_p": 0.9,
+    "top_k": 20
+  },
+  "chat_enable_thinking": false,
+  "application_header": "你是金融问答工作流中的智能助手。请用中文完成当前阶段的任务。\n",
+  "fixed_ends_with": "\n\n用户的问题：\n",
+  "selection_sha256": "06d7ac4032ad17dc0da928b26c5774bf318a47918aa832ed6aee02bd4b89968f",
+  "model_lock_sha256": "92b70e5a9be561252f49e6811b81bc0c6fded9f8fe88b9dc1443f48d8628ebba"
+}

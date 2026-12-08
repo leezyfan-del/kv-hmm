@@ -1,0 +1,719 @@
+diff --git a/python/sglang/srt/entrypoints/openai/protocol.py b/python/sglang/srt/entrypoints/openai/protocol.py
+index 00bf449..284d6bd 100644
+--- a/python/sglang/srt/entrypoints/openai/protocol.py
++++ b/python/sglang/srt/entrypoints/openai/protocol.py
+@@ -231,6 +231,7 @@ class CompletionRequest(BaseModel):
+     
+     # For PFEngine Backend
+     agent_id: Optional[Union[List[str], str]] = None
++    workflow_id: Optional[Union[List[str], str]] = None
+     
+     @field_validator("max_tokens")
+     @classmethod
+@@ -455,6 +456,7 @@ class ChatCompletionRequest(BaseModel):
+ 
+     # For PFEngine Backend
+     agent_id: Optional[Union[List[str], str]] = None
++    workflow_id: Optional[Union[List[str], str]] = None
+ 
+     @model_validator(mode="before")
+     @classmethod
+diff --git a/python/sglang/srt/entrypoints/openai/serving_chat.py b/python/sglang/srt/entrypoints/openai/serving_chat.py
+index c3f650a..7304ff4 100644
+--- a/python/sglang/srt/entrypoints/openai/serving_chat.py
++++ b/python/sglang/srt/entrypoints/openai/serving_chat.py
+@@ -141,6 +141,7 @@ class OpenAIServingChat(OpenAIServingBase):
+             return_hidden_states=request.return_hidden_states,
+             rid=request.rid,
+             agent_id=request.agent_id,
++            workflow_id=request.workflow_id,
+         )
+ 
+         return adapted_request, request
+diff --git a/python/sglang/srt/entrypoints/openai/serving_completions.py b/python/sglang/srt/entrypoints/openai/serving_completions.py
+index 7f106d9..ede2eb3 100644
+--- a/python/sglang/srt/entrypoints/openai/serving_completions.py
++++ b/python/sglang/srt/entrypoints/openai/serving_completions.py
+@@ -98,6 +98,7 @@ class OpenAIServingCompletion(OpenAIServingBase):
+             return_hidden_states=request.return_hidden_states,
+             rid=request.rid,
+             agent_id=request.agent_id,
++            workflow_id=request.workflow_id,
+         )
+ 
+         return adapted_request, request
+diff --git a/python/sglang/srt/managers/agent_manager.py b/python/sglang/srt/managers/agent_manager.py
+index a8494d1..cd2fe45 100644
+--- a/python/sglang/srt/managers/agent_manager.py
++++ b/python/sglang/srt/managers/agent_manager.py
+@@ -37,7 +37,7 @@ class AgentManager:
+         if agent_id not in self.update_dict_agent:
+             logger.debug(f"\033[91m hold agent_id: {agent_id} not in update_dict_agent\033[0m")
+             return self.hold_step + 1
+-        if self.update_dict_agent[agent_id] is None:
++        if self.update_dict_agent.get(agent_id) is None:
+             logger.error(f"\033[91m hold agent_id: {agent_id} 's value is invalid!!! \033[0m")
+             return self.hold_step + 2
+         return min(self.hold_step + 1, self.update_dict_agent[agent_id])
+@@ -65,7 +65,7 @@ class AgentManager:
+         return agent_id, priority
+ 
+     def get_agent_prefetch_priority(self, agent_id: str) -> int:
+-        if self.update_dict_agent[agent_id] is None:
++        if self.update_dict_agent.get(agent_id) is None:
+             logger.error(f"\033[91m prefetch agent_id: {agent_id} 's value is invalid!!! \033[0m")
+             return self.prefetch_step + 2
+         return min(self.prefetch_step + 1, self.update_dict_agent[agent_id])
+diff --git a/python/sglang/srt/managers/cache_controller.py b/python/sglang/srt/managers/cache_controller.py
+index 41a2e06..e1f5940 100644
+--- a/python/sglang/srt/managers/cache_controller.py
++++ b/python/sglang/srt/managers/cache_controller.py
+@@ -62,9 +62,9 @@ class LayerDoneCounter:
+     def set_consumer(self, index):
+         self.consumer_index = index
+ 
+-    def increment(self):
++    def increment(self, count=1):
+         with self.conditions[self.producer_index]:
+-            self.counters[self.producer_index] += 1
++            self.counters[self.producer_index] += count
+             self.conditions[self.producer_index].notify_all()
+ 
+     def wait_until(self, threshold):
+@@ -244,6 +244,7 @@ class HiCacheController:
+         model_name: Optional[str] = None,
+         storage_backend_extra_config: Optional[str] = None,
+         enable_interrupt: bool = False,
++        bulk_load: bool = False,
+     ):
+         self.mem_pool_device_allocator = token_to_kv_pool_allocator
+         self.mem_pool_device = token_to_kv_pool_allocator.get_kvcache()
+@@ -253,6 +254,24 @@ class HiCacheController:
+         self.io_backend = io_backend
+         self.enable_storage = False
+         self.enable_interrupt = enable_interrupt
++        self.bulk_load = (
++            bulk_load
++            and not enable_interrupt
++            and io_backend == "kernel"
++            and mem_pool_host.layout == "layer_first"
++            and mem_pool_host.pin_memory
++            and torch.version.cuda is not None
++            and isinstance(self.mem_pool_device, MHATokenToKVPool)
++        )
++        if self.bulk_load and mem_pool_host.supports_short_load():
++            # Compile before accepting traffic. This only specializes the kernel;
++            # it never launches a transfer or changes a KV slot.
++            from sglang.srt.mem_cache.kv_load import load_short_prefix
++
++            dummy = torch.empty(1, device=self.mem_pool_device.device, dtype=torch.int64)
++            load_short_prefix(mem_pool_host, self.mem_pool_device, dummy, dummy, compile_only=True)
++        if bulk_load and not self.bulk_load:
++            logger.warning("Using layer-wise KV loads for this cache layout, backend or interrupt mode")
+         
+         if storage_backend is not None:
+             self.storage_backend_type = storage_backend
+@@ -582,22 +601,33 @@ class HiCacheController:
+                     self.layer_done_counter.reset()
+                     host_indices, device_indices = self.move_indices(operation.host_indices, operation.device_indices)
+ 
+-                    for layer_i in range(self.mem_pool_host.layer_num):
+-                        is_interrupt = self._check_interrupt_signal(operation)
+-                        if is_interrupt:
+-                            interrupted_operation = [operation]
+-                            logger.info(f"\033[93m [Interrupt][layer_{layer_i}]   Interrupt operation {operation.id}, node {operation.node_id}, priority: {operation.priority}\033[0m")
+-                            self._handle_outdated_operations(interrupted_operation)
+-                            break
+-                        self.mem_pool_host.load_to_device_per_layer(
+-                            self.mem_pool_device,
+-                            host_indices,
+-                            device_indices,
+-                            layer_i,
+-                            self.io_backend,
++                    # Short loads are launch/fence bound. The legacy layer-wise
++                    # kernel had higher throughput for large scatter transfers.
++                    if self.bulk_load and 0 < len(host_indices) <= 128:
++                        self.mem_pool_host.load_to_device_all_layer(
++                            self.mem_pool_device, host_indices, device_indices
+                         )
++                        # Publish slots for use and acknowledge the node only after
++                        # every destination layer has finished on the transfer stream.
+                         self.load_stream.synchronize()
+-                        self.layer_done_counter.increment()
++                        self.layer_done_counter.increment(self.mem_pool_host.layer_num)
++                    else:
++                        for layer_i in range(self.mem_pool_host.layer_num):
++                            is_interrupt = self._check_interrupt_signal(operation)
++                            if is_interrupt:
++                                interrupted_operation = [operation]
++                                logger.info(f"\033[93m [Interrupt][layer_{layer_i}]   Interrupt operation {operation.id}, node {operation.node_id}, priority: {operation.priority}\033[0m")
++                                self._handle_outdated_operations(interrupted_operation)
++                                break
++                            self.mem_pool_host.load_to_device_per_layer(
++                                self.mem_pool_device,
++                                host_indices,
++                                device_indices,
++                                layer_i,
++                                self.io_backend,
++                            )
++                            self.load_stream.synchronize()
++                            self.layer_done_counter.increment()
+ 
+                     if is_interrupt:
+                         continue
+diff --git a/python/sglang/srt/managers/io_struct.py b/python/sglang/srt/managers/io_struct.py
+index 9ecc66b..4a0ac00 100644
+--- a/python/sglang/srt/managers/io_struct.py
++++ b/python/sglang/srt/managers/io_struct.py
+@@ -130,6 +130,8 @@ class GenerateReqInput:
+ 
+     # For PFEngine Backend
+     agent_id: Optional[Union[List[str], str]] = None
++    # Correlates independent calls in one workflow execution (no prompt reuse semantics).
++    workflow_id: Optional[Union[List[str], str]] = None
+ 
+     def contains_mm_input(self) -> bool:
+         return (
+@@ -153,6 +155,9 @@ class GenerateReqInput:
+         """
+         self._validate_inputs()
+         self._determine_batch_size()
++        if isinstance(self.workflow_id, list):
++            if self.is_single or len(self.workflow_id) != self.batch_size:
++                raise ValueError("Provide one workflow_id per input in a batch.")
+         self._handle_parallel_sampling()
+ 
+         if self.is_single:
+@@ -482,7 +487,13 @@ class GenerateReqInput:
+             data_parallel_rank=(
+                 self.data_parallel_rank if self.data_parallel_rank is not None else None
+             ),
+-            agent_id=self.agent_id,
++            agent_id=self.agent_id[i] if isinstance(self.agent_id, list) else self.agent_id,
++            workflow_id=(
++                self.workflow_id[i] if isinstance(self.workflow_id, list) else self.workflow_id
++            ),
++            session_params=(
++                self.session_params[i] if isinstance(self.session_params, list) else self.session_params
++            ),
+         )
+ 
+ 
+@@ -538,6 +549,8 @@ class TokenizedGenerateReqInput:
+ 
+     # For PFEngine Backend
+     agent_id: Optional[str] = None
++    workflow_id: Optional[str] = None
++    hmm_arrived_at: Optional[float] = None
+ 
+ 
+ @dataclass
+diff --git a/python/sglang/srt/managers/schedule_batch.py b/python/sglang/srt/managers/schedule_batch.py
+index 8d87761..7b32300 100644
+--- a/python/sglang/srt/managers/schedule_batch.py
++++ b/python/sglang/srt/managers/schedule_batch.py
+@@ -412,6 +412,12 @@ class MultimodalInputs:
+ class Req:
+     """The input and output status of a request."""
+ 
++    hmm_observation = None
++    hmm_batch_eligible = False
++    hmm_next_agent = None
++    hmm_retain_tokens = None
++    hicache_wait_start_ns = None
++
+     def __init__(
+         self,
+         rid: str,
+@@ -662,6 +668,8 @@ class Req:
+                 ) = tree_cache.match_prefix(
+                     key=self.adjust_max_prefix_ids(),
+                 )
++            if self.hmm_observation is not None:
++                self.hmm_observation.capture(self)
+         elif enable_hicache:
+             # in case last_node is evicted during scheduling, we need to update the prefix_indices
+             while self.last_node.evicted:
+diff --git a/python/sglang/srt/managers/schedule_policy.py b/python/sglang/srt/managers/schedule_policy.py
+index 4665207..60b7d29 100644
+--- a/python/sglang/srt/managers/schedule_policy.py
++++ b/python/sglang/srt/managers/schedule_policy.py
+@@ -170,6 +170,9 @@ class SchedulePolicy:
+                 self.tree_cache.match_prefix(rid=r.rid, key=prefix_ids)
+             )
+ 
++            if r.hmm_observation is not None:
++                r.hmm_observation.capture(r)
++
+             # NOTE(sang): This logic is for in-batch prefix caching;
+             # If there are more than 1 request that have small matching prefix from
+             # existing cache, but all those requests share the same prefix, we prefer
+diff --git a/python/sglang/srt/managers/scheduler.py b/python/sglang/srt/managers/scheduler.py
+index fe44987..fe504fd 100644
+--- a/python/sglang/srt/managers/scheduler.py
++++ b/python/sglang/srt/managers/scheduler.py
+@@ -62,6 +62,7 @@ from sglang.srt.hf_transformers_utils import (
+     get_tokenizer,
+     get_tokenizer_from_processor,
+ )
++from sglang.srt.hmm_shadow.hooks import begin_observation, create_shadow_recorder
+ from sglang.srt.layers.dp_attention import compute_dp_attention_world_info
+ from sglang.srt.layers.logits_processor import LogitsProcessorOutput
+ from sglang.srt.layers.moe import initialize_moe_config
+@@ -596,6 +597,19 @@ class Scheduler(
+             assert dp_balance_meta is not None
+ 
+         self.recv_dp_balance_id_this_term = []
++        self.hicache_wait_metrics = ({"wait_intervals": 0, "wait_ns": 0}
++                                     if server_args.hicache_wait_metrics else None)
++        self.hmm_shadow = create_shadow_recorder(server_args, tp_rank, pp_rank)
++        self.hmm_cache = None
++        self.hmm_batch_wait = None
++        if server_args.hmm_cache_batch_wait_ms:
++            from sglang.srt.hmm_shadow.batch_wait import IdlePrefillWindow
++
++            self.hmm_batch_wait = IdlePrefillWindow(server_args.hmm_cache_batch_wait_ms)
++        if server_args.hmm_cache_model:
++            from sglang.srt.hmm_shadow.cache_policy import HMMCachePolicy
++
++            self.hmm_cache = HMMCachePolicy(server_args)
+ 
+     def init_tokenizer(self):
+         server_args = self.server_args
+@@ -676,6 +690,7 @@ class Scheduler(
+                         hicache_size=server_args.hicache_size,
+                         hicache_write_policy=server_args.hicache_write_policy,
+                         hicache_io_backend=server_args.hicache_io_backend,
++                        hicache_bulk_load=server_args.hicache_bulk_load,
+                         hicache_mem_layout=server_args.hicache_mem_layout,
+                         hicache_storage_backend=server_args.hicache_storage_backend,
+                         hicache_storage_prefetch_policy=server_args.hicache_storage_prefetch_policy,
+@@ -699,6 +714,7 @@ class Scheduler(
+                         hicache_size=server_args.hicache_size,
+                         hicache_write_policy=server_args.hicache_write_policy,
+                         hicache_io_backend=server_args.hicache_io_backend,
++                        hicache_bulk_load=server_args.hicache_bulk_load,
+                         hicache_mem_layout=server_args.hicache_mem_layout,
+                         hicache_storage_backend=server_args.hicache_storage_backend,
+                         hicache_storage_prefetch_policy=server_args.hicache_storage_prefetch_policy,
+@@ -1328,7 +1344,12 @@ class Scheduler(
+         else:
+             # Create a new request from a previous session
+             session = self.sessions[recv_req.session_params.id]
+-            req = session.create_req(recv_req, self.tokenizer)
++            req = session.create_req(
++                recv_req,
++                self.tokenizer,
++                vocab_size=self.model_config.vocab_size,
++                eos_token_ids=self.model_config.hf_eos_token_id,
++            )
+             if isinstance(req.finished_reason, FINISH_ABORT):
+                 self._add_request_to_queue(req)
+                 return
+@@ -1415,6 +1436,20 @@ class Scheduler(
+                     error_msg = f"Invalid grammar request with cache hit: {key=}"
+                     req.set_finish_with_abort(error_msg)
+ 
++        if self.hmm_shadow is not None and not req.finished():
++            req.hmm_observation = begin_observation(
++                recv_req, req, self.server_args, self.sessions.get(req.session_id)
++            )
++
++        if self.hmm_cache is not None and not req.finished() and req.sampling_params.max_new_tokens > 0:
++            owner = ("workflow", recv_req.workflow_id) if recv_req.workflow_id else None
++            if owner is None and req.session_id in self.sessions:
++                session = self.sessions[req.session_id]
++                if session.hmm_generation is None:
++                    from uuid import uuid4
++                    session.hmm_generation = uuid4().hex
++                owner = ("session", session.hmm_generation)
++            self.hmm_cache.observe(self, req, owner)
+         if add_to_grammar_queue:
+             req.queue_time_start = time.perf_counter()
+             self.grammar_queue.append(req)
+@@ -1779,6 +1814,10 @@ class Scheduler(
+                     self.tree_cache._update_agent_to_last_nodes(req, req.last_host_node)
+                     req.is_fetched = True
+ 
++        if self.hmm_batch_wait is not None and not adder.can_run_list:
++            if self.hmm_batch_wait.defer(self):
++                return None
++
+         # Get requests from the waiting queue to a new prefill batch
+         waiting_queue_iter = self.waiting_queue
+         if self.enable_lora:
+@@ -1842,6 +1881,10 @@ class Scheduler(
+                 self.tree_cache.ready_to_load_host_cache() # TODO whether or not to do this? -> MUST DO IT!  enable layer?
+                 loading_status = self.tree_cache.get_node_chain_status(req.last_host_node)
+                 logger.debug(f"[aid: {req.agent_id}] Request {req.rid} Node {req.last_host_node.id} evicted {req.last_host_node.evicted} loading {req.last_host_node.loading} loading status: {loading_status}")
++                if (self.hicache_wait_metrics is not None
++                        and loading_status != self.tree_cache.REQ_IS_READY
++                        and req.hicache_wait_start_ns is None):
++                    req.hicache_wait_start_ns = time.perf_counter_ns()
+                 if loading_status == self.tree_cache.REQ_IS_EVICTED:
+                     self.tree_cache.load_back(req.last_host_node, priority=0, check_reserve=True)
+                     loading_status = self.tree_cache.get_node_chain_status(req.last_host_node)
+@@ -1855,6 +1898,10 @@ class Scheduler(
+                     req.init_next_round_input(self.tree_cache)
+                 if loading_status != self.tree_cache.REQ_IS_READY:
+                     continue
++                if req.hicache_wait_start_ns is not None:
++                    self.hicache_wait_metrics["wait_ns"] += time.perf_counter_ns() - req.hicache_wait_start_ns
++                    self.hicache_wait_metrics["wait_intervals"] += 1
++                    req.hicache_wait_start_ns = None
+ 
+             res = adder.add_one_req(req, has_chunked_req=(self.chunked_req is not None))
+             if (
+@@ -2468,6 +2515,11 @@ class Scheduler(
+             self.cur_batch = None
+             self.last_batch = None
+             self.tree_cache.reset()
++            if self.hmm_cache is not None:
++                self.hmm_cache.reset()
++                self.agent_manager.agent_to_last_nodes.clear()
++                self.agent_manager.update_dict_agent.clear()
++                self.agent_manager.update_dict_timestep.clear()
+             if self.grammar_backend:
+                 self.grammar_backend.reset()
+             self.req_to_token_pool.clear()
+@@ -2532,6 +2584,10 @@ class Scheduler(
+     def get_internal_state(self, recv_req: GetInternalStateReq):
+         ret = dict(global_server_args_dict)
+         ret["last_gen_throughput"] = self.last_gen_throughput
++        if self.hicache_wait_metrics is not None:
++            ret["hicache_wait_metrics"] = dict(self.hicache_wait_metrics)
++        if self.hmm_cache is not None:
++            ret["hmm_cache_stats"] = dict(self.hmm_cache.stats)
+         ret["memory_usage"] = {
+             "weight": round(
+                 self.tp_worker.worker.model_runner.weight_load_mem_usage, 2
+@@ -2774,6 +2830,10 @@ class Scheduler(
+         return self.attn_tp_rank == 0 or self.enable_metrics_for_all_schedulers
+ 
+     def maybe_sleep_on_idle(self):
++        # A timed coalescing window and an existing H2D copy both need another
++        # scheduler tick even when no new message arrives on the ZMQ socket.
++        if self.hmm_batch_wait is not None and self.waiting_queue:
++            return
+         if self.idle_sleeper is not None:
+             self.idle_sleeper.maybe_sleep()
+ 
+@@ -2829,6 +2889,8 @@ class Scheduler(
+                     logger.error("Received None for agent timestep update request")
+                     return
+                 logger.info(f"Received agent timestep update request: {recv_req.agent_data}, {recv_req.timestep_data}, {recv_req.timestep_cnt}")
++                if self.hmm_cache is not None:
++                    self.hmm_cache.pending_graph = dict(recv_req.agent_data)
+                 self.agent_manager.update_agent_timestep(recv_req.agent_data, recv_req.timestep_data)
+                 self.tree_cache._update_leaf_node_timestep()
+                 activate_agent_list = sorted(self.activate_agent)
+@@ -2846,7 +2908,9 @@ class Scheduler(
+                     if missing_activate_agent_ids:
+                         logger.info(f"\033[94m [{ts} Ts][Statistic] \033[0m: [Cache-Miss Agent] {len(missing_activate_agent_ids)} {missing_activate_agent_ids}")
+                 if not self.server_args.disable_prefetch:
+-                    self.DispatchLoadTasks(self.server_args.load_ahead_step)
++                    groups = (self.hmm_cache.graph_candidates(recv_req.timestep_data)
++                              if self.hmm_cache is not None else None)
++                    self.DispatchLoadTasks(self.server_args.load_ahead_step, groups)
+                 lasting_time = time.perf_counter() - self.timestep_start if self.timestep_start else 0.0
+                 rate = self.decode_token_count / self.prefill_token_count if self.prefill_token_count > 0 else -1
+                 logger.info(f"\033[94m [{ts} Ts][Statistic] \033[0m:  [Prefill Token: {self.prefill_token_count}][Decode Token: {self.decode_token_count}][rate: {rate:.4f}]")
+diff --git a/python/sglang/srt/managers/scheduler_output_processor_mixin.py b/python/sglang/srt/managers/scheduler_output_processor_mixin.py
+index 1951370..7025b14 100644
+--- a/python/sglang/srt/managers/scheduler_output_processor_mixin.py
++++ b/python/sglang/srt/managers/scheduler_output_processor_mixin.py
+@@ -96,6 +96,8 @@ class SchedulerOutputProcessorMixin:
+                         # This updates radix so others can match
+                         self.tree_cache.cache_unfinished_req(req)
+                         self.tree_cache._update_leaf_node_priority(req, req.last_node)
++                    if req.hmm_next_agent is not None:
++                        self.hmm_cache.after_prefill(self, req)
+ 
+                     if batch.return_logprob:
+                         assert extend_logprob_start_len_per_req is not None
+@@ -556,6 +558,8 @@ class SchedulerOutputProcessorMixin:
+                     # because of the one additional delayed token. This "continue" prevented the dummy output.
+                     continue
+                 req.finished_output = True
++                if req.hmm_observation is not None:
++                    req.hmm_observation.finish(req, self.hmm_shadow)
+                 should_output = True
+             else:
+                 if req.stream:
+@@ -744,13 +748,14 @@ class SchedulerOutputProcessorMixin:
+             )
+         )
+ 
+-    def DispatchLoadTasks(self, prefetch_step: Optional[int] = None):
++    def DispatchLoadTasks(self, prefetch_step: Optional[int] = None, groups=None):
+         self.tree_cache.cache_controller._clear_outdated_operations(0)
+         if self.enable_lora:
+             self.lora_manager.memory_pool.update_lora_priority()
+         self.prefetch_agent = set()
+         self.tree_cache.check_hicache_events()
+-        if self.agent_manager.update_dict_timestep is None:
++        groups = self.agent_manager.update_dict_timestep if groups is None else groups
++        if groups is None:
+             logger.warning("\033[91m update_dict_timestep is None\033[0m")
+             return
+         p_step = prefetch_step if prefetch_step is not None else self.agent_manager.prefetch_step
+@@ -759,7 +764,7 @@ class SchedulerOutputProcessorMixin:
+         try:
+             for step in range(0, p_step+1):
+                 last_nodes = []
+-                agent_ids = self.agent_manager.update_dict_timestep.get(step, [])
++                agent_ids = groups.get(step, [])
+                 if agent_ids is None or len(agent_ids) == 0:
+                     logger.info("\033[95m [Prefetch] step: %s, no agent_ids found\033[0m", step)
+                     continue
+diff --git a/python/sglang/srt/managers/session_controller.py b/python/sglang/srt/managers/session_controller.py
+index 5f041be..b8dd7be 100644
+--- a/python/sglang/srt/managers/session_controller.py
++++ b/python/sglang/srt/managers/session_controller.py
+@@ -60,12 +60,16 @@ class SessionReqNode:
+ 
+ 
+ class Session:
++    hmm_generation = None
++
+     def __init__(self, capacity_of_str_len: int, session_id: Optional[str] = None):
+         self.session_id = session_id if session_id is not None else uuid.uuid4().hex
+         self.capacity_of_str_len = capacity_of_str_len
+         self.req_nodes: Dict[str, SessionReqNode] = {}
+ 
+-    def create_req(self, req: TokenizedGenerateReqInput, tokenizer):
++    def create_req(
++        self, req: TokenizedGenerateReqInput, tokenizer, *, vocab_size=None, eos_token_ids=None
++    ):
+         assert req.session_params is not None
+         session_params = req.session_params
+ 
+@@ -137,7 +141,10 @@ class Session:
+             origin_input_ids=input_ids,
+             origin_input_ids_unpadded=input_ids_unpadded,
+             sampling_params=req.sampling_params,
+-            lora_path=req.lora_path,
++            lora_id=req.lora_id,
++            agent_id=req.agent_id,
++            vocab_size=vocab_size,
++            eos_token_ids=eos_token_ids,
+             session_id=self.session_id,
+             custom_logit_processor=req.custom_logit_processor,
+             stream=req.stream,
+diff --git a/python/sglang/srt/managers/tokenizer_manager.py b/python/sglang/srt/managers/tokenizer_manager.py
+index 22a3384..1fc720a 100644
+--- a/python/sglang/srt/managers/tokenizer_manager.py
++++ b/python/sglang/srt/managers/tokenizer_manager.py
+@@ -744,6 +744,7 @@ class TokenizerManager:
+                 return_hidden_states=obj.return_hidden_states,
+                 data_parallel_rank=obj.data_parallel_rank,
+                 agent_id=obj.agent_id,
++                workflow_id=obj.workflow_id,
+             )
+         elif isinstance(obj, EmbeddingReqInput):
+             tokenized_obj = TokenizedEmbeddingReqInput(
+@@ -807,6 +808,8 @@ class TokenizerManager:
+         tokenized_obj: Union[TokenizedGenerateReqInput, TokenizedEmbeddingReqInput],
+         created_time: Optional[float] = None,
+     ):
++        if self.server_args.hmm_shadow_log and isinstance(tokenized_obj, TokenizedGenerateReqInput):
++            tokenized_obj.hmm_arrived_at = created_time
+         self.send_to_scheduler.send_pyobj(tokenized_obj)
+         state = ReqState([], False, asyncio.Event(), obj, created_time=created_time)
+         self.rid_to_state[obj.rid] = state
+@@ -822,6 +825,9 @@ class TokenizerManager:
+     ):
+         """Send a batch of tokenized requests as a single batched request to the scheduler."""
+         if isinstance(tokenized_objs[0], TokenizedGenerateReqInput):
++            if self.server_args.hmm_shadow_log:
++                for tokenized in tokenized_objs:
++                    tokenized.hmm_arrived_at = created_time
+             batch_req = BatchTokenizedGenerateReqInput(batch=tokenized_objs)
+         else:
+             batch_req = BatchTokenizedEmbeddingReqInput(batch=tokenized_objs)
+diff --git a/python/sglang/srt/mem_cache/hiradix_cache.py b/python/sglang/srt/mem_cache/hiradix_cache.py
+index f94361b..9f80c97 100644
+--- a/python/sglang/srt/mem_cache/hiradix_cache.py
++++ b/python/sglang/srt/mem_cache/hiradix_cache.py
+@@ -50,6 +50,7 @@ class HiRadixCache(RadixCache):
+         agent_manager: Optional[AgentManager] = None,
+         enable_interrupt: Optional[bool] = False,
+         enable_holding: Optional[bool] = False,
++        hicache_bulk_load: bool = False,
+     ):
+ 
+         if hicache_io_backend == "direct":
+@@ -98,6 +99,7 @@ class HiRadixCache(RadixCache):
+             page_size,
+             self.tp_group,
+             load_cache_event=self.load_cache_event,
++            bulk_load=hicache_bulk_load,
+             write_policy=hicache_write_policy,
+             io_backend=hicache_io_backend,
+             storage_backend=hicache_storage_backend,
+diff --git a/python/sglang/srt/mem_cache/lora_hiradix_cache.py b/python/sglang/srt/mem_cache/lora_hiradix_cache.py
+index d0f8ef7..b95796f 100644
+--- a/python/sglang/srt/mem_cache/lora_hiradix_cache.py
++++ b/python/sglang/srt/mem_cache/lora_hiradix_cache.py
+@@ -51,6 +51,7 @@ class LoRAHiRadixCache(LoRARadixCache):
+         agent_manager: Optional[AgentManager] = None,
+         enable_interrupt: Optional[bool] = False,
+         enable_holding: Optional[bool] = False,
++        hicache_bulk_load: bool = False,
+     ):
+ 
+         if hicache_io_backend == "direct":
+@@ -99,6 +100,7 @@ class LoRAHiRadixCache(LoRARadixCache):
+             page_size,
+             self.tp_group,
+             load_cache_event=self.load_cache_event,
++            bulk_load=hicache_bulk_load,
+             write_policy=hicache_write_policy,
+             io_backend=hicache_io_backend,
+             storage_backend=hicache_storage_backend,
+diff --git a/python/sglang/srt/mem_cache/memory_pool_host.py b/python/sglang/srt/mem_cache/memory_pool_host.py
+index f1825ef..47b1cab 100644
+--- a/python/sglang/srt/mem_cache/memory_pool_host.py
++++ b/python/sglang/srt/mem_cache/memory_pool_host.py
+@@ -385,6 +385,29 @@ class MHATokenToKVPoolHost(HostKVCache):
+         else:
+             raise ValueError(f"Unsupported IO backend: {io_backend}")
+ 
++    def supports_short_load(self):
++        return self.token_stride_size % 4 == 0 and self.token_stride_size <= 8192
++
++    def load_to_device_all_layer(self, device_pool, host_indices, device_indices):
++        if len(host_indices) <= 8 and self.supports_short_load():
++            from sglang.srt.mem_cache.kv_load import load_short_prefix
++
++            load_short_prefix(self, device_pool, host_indices, device_indices)
++            return
++        # The pointer-table kernel accepts pinned host or device layer buffers
++        # on either side. Scatter into the allocated GPU token slots in one call.
++        transfer_kv_all_layer(
++            src_k_layers=self.k_data_ptrs,
++            dst_k_layers=device_pool.k_data_ptrs,
++            src_v_layers=self.v_data_ptrs,
++            dst_v_layers=device_pool.v_data_ptrs,
++            src_indices=host_indices,
++            dst_indices=device_indices,
++            item_size=self.token_stride_size,
++            num_layers=self.layer_num,
++            block_quota=16,
++        )
++
+     def backup_from_device_all_layer(
+         self, device_pool, host_indices, device_indices, io_backend
+     ):
+diff --git a/python/sglang/srt/mem_cache/radix_cache.py b/python/sglang/srt/mem_cache/radix_cache.py
+index d288e76..8dc3173 100644
+--- a/python/sglang/srt/mem_cache/radix_cache.py
++++ b/python/sglang/srt/mem_cache/radix_cache.py
+@@ -279,6 +279,15 @@ class RadixCache(BasePrefixCache):
+             return
+ 
+         token_ids = (req.origin_input_ids + req.output_ids)[:-1]
++        if req.hmm_retain_tokens is not None:
++            # Existing shared slots remain owned by Radix. Only the request's
++            # private suffix is released at completion.
++            keep = max(len(req.prefix_indices), req.hmm_retain_tokens)
++            if keep < len(token_ids):
++                self.token_to_kv_pool_allocator.free(
++                    self.req_to_token_pool.req_to_token[req.req_pool_idx, keep:len(token_ids)]
++                )
++                token_ids = token_ids[:keep]
+         kv_indices = self.req_to_token_pool.req_to_token[
+             req.req_pool_idx, : len(token_ids)
+         ]
+@@ -311,6 +320,9 @@ class RadixCache(BasePrefixCache):
+             return
+ 
+         token_ids = req.fill_ids
++        if req.hmm_retain_tokens is not None and not chunked:
++            # Private slots remain in req_to_token for decoding and retraction.
++            token_ids = token_ids[:max(len(req.prefix_indices), req.hmm_retain_tokens)]
+         kv_indices = self.req_to_token_pool.req_to_token[
+             req.req_pool_idx, : len(token_ids)
+         ]
+diff --git a/python/sglang/srt/server_args.py b/python/sglang/srt/server_args.py
+index 988c0cd..b7b15f2 100644
+--- a/python/sglang/srt/server_args.py
++++ b/python/sglang/srt/server_args.py
+@@ -17,6 +17,7 @@ import argparse
+ import dataclasses
+ import json
+ import logging
++import math
+ import os
+ import random
+ import sys
+@@ -290,6 +291,7 @@ class ServerArgs:
+     hicache_size: int = 0
+     hicache_write_policy: str = "write_through"
+     hicache_io_backend: str = "kernel"
++    hicache_bulk_load: bool = False
+     hicache_mem_layout: str = "layer_first"
+     hicache_storage_backend: Optional[str] = None
+     hicache_storage_prefetch_policy: str = "best_effort"
+@@ -392,9 +394,21 @@ class ServerArgs:
+     disable_prefetch: bool = False
+     disable_lr_pf: bool = False
+     disable_kv_pf: bool = False
++    hmm_shadow_log: Optional[str] = None
++    hmm_shadow_model: Optional[str] = None
++    hmm_cache_model: Optional[str] = None
++    hmm_cache_batch_wait_ms: float = 0.0
++    hmm_cache_confidence: float = 0.6
++    hmm_cache_keep_tails: bool = False
++    hmm_cache_prefix_lookahead: bool = False
++    hicache_wait_metrics: bool = False
+ 
+ 
+     def __post_init__(self):
++        if not math.isfinite(self.hmm_cache_batch_wait_ms) or self.hmm_cache_batch_wait_ms < 0:
++            raise ValueError("--hmm-cache-batch-wait-ms must be finite and nonnegative")
++        if self.hmm_cache_batch_wait_ms and not self.hmm_cache_model:
++            raise ValueError("--hmm-cache-batch-wait-ms requires --hmm-cache-model")
+         # Check deprecated arguments
+         if self.enable_ep_moe:
+             self.ep_size = self.tp_size
+@@ -1675,6 +1689,11 @@ class ServerArgs:
+             default=ServerArgs.hicache_write_policy,
+             help="The write policy of hierarchical cache.",
+         )
++        parser.add_argument(
++            "--hicache-bulk-load",
++            action="store_true",
++            help="Fuse short host-to-device KV loads on supported non-interruptible CUDA MHA caches.",
++        )
+         parser.add_argument(
+             "--hicache-io-backend",
+             type=str,
+@@ -2126,6 +2145,27 @@ class ServerArgs:
+             action="store_true",
+             help="(Deprecated) Enable FlashInfer MXFP4 MoE backend for modelopt_fp4 quant on Blackwell.",
+         )
++        parser.add_argument("--hmm-cache-model", help="Use the fitted agent HMM for active KV cache decisions.")
++        parser.add_argument(
++            "--hmm-cache-batch-wait-ms", type=float, default=0,
++            help="Maximum idle-prefill coalescing delay for active HMM workflows, in milliseconds.",
++        )
++        parser.add_argument("--hmm-cache-confidence", type=float, default=ServerArgs.hmm_cache_confidence,
++                            help="Minimum next-agent probability for active lookahead.")
++        parser.add_argument("--hicache-wait-metrics", action="store_true",
++                            help="Count scheduler admission delays from waiting for host KV (diagnostic).")
++        parser.add_argument("--hmm-cache-prefix-lookahead", action="store_true",
++                            help="Prefetch verified reusable radix prefixes and budget for likely branch siblings.")
++        parser.add_argument("--hmm-cache-keep-tails", action="store_true",
++                            help="Keep private prompt tails in Radix for active-policy ablations.")
++        parser.add_argument(
++            "--hmm-shadow-log",
++            help="Write observations for completed workflow requests to this JSONL file.",
++        )
++        parser.add_argument(
++            "--hmm-shadow-model",
++            help="Use a trained HMM for online predictions in the shadow log.",
++        )
+         parser.add_argument(
+             "--load-ahead-step",
+             type=int,

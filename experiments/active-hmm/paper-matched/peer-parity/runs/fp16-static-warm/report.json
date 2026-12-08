@@ -1,0 +1,1679 @@
+{
+  "physical_configuration": {
+    "model_path": "/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B",
+    "context_length": 1536,
+    "dtype": "float16",
+    "kv_cache_dtype": "auto",
+    "max_total_tokens": 12288,
+    "max_running_requests": 16,
+    "tp_size": 1,
+    "pp_size": 1,
+    "dp_size": 1,
+    "page_size": 1,
+    "random_seed": 2025,
+    "disable_cuda_graph": true,
+    "attention_backend": "triton",
+    "physical_device": "1"
+  },
+  "hierarchical_configuration": {
+    "hicache_size": 2,
+    "hicache_ratio": 2.0,
+    "hicache_mem_layout": "layer_first",
+    "hicache_io_backend": "kernel",
+    "hicache_write_policy": "write_through"
+  },
+  "trace_sha256": "1218a8441d1e6655142f18045283f9db2cde914b25a3325960c7baed3cd33de2",
+  "arms": {
+    "kvflow": {
+      "series": 2,
+      "mean_makespan_s": 6.331226188500295,
+      "mean_instance_s": 6.149290373094118,
+      "min_peak_inflight": 16,
+      "makespan_speedup_over_kvflow": 1.0,
+      "mean_instance_speedup_over_kvflow": 1.0,
+      "all_outputs_equal_kvflow": true
+    },
+    "hmm": {
+      "series": 2,
+      "mean_makespan_s": 6.536683402999188,
+      "mean_instance_s": 6.359433749339587,
+      "min_peak_inflight": 16,
+      "makespan_speedup_over_kvflow": 0.96856858412255,
+      "mean_instance_speedup_over_kvflow": 0.9669556465986784,
+      "all_outputs_equal_kvflow": false
+    }
+  },
+  "measured_series": {
+    "01-kvflow": {
+      "arm": "kvflow",
+      "trace_sha256": "1218a8441d1e6655142f18045283f9db2cde914b25a3325960c7baed3cd33de2",
+      "workflows": 16,
+      "requests": 64,
+      "group_makespan_s": 6.398728410000331,
+      "mean_workflow_completion_s": 6.2140223996239,
+      "median_workflow_completion_s": 6.3915969934969326,
+      "peak_client_inflight": 16,
+      "graph_calls": 7,
+      "graph_http_s": 0.037958243978209794,
+      "sum_generated_tokens": 3970,
+      "cached_tokens": 17975,
+      "outputs_equal_archived": 51,
+      "workflow_latencies": [
+        {
+          "workflow_id": "peer-test-009",
+          "finqa_line": 9,
+          "completion_from_group_start_s": 6.389394355996046,
+          "end_to_end_from_lane_release_s": 6.376578276991495,
+          "release_offset_s": 0.012816079004551284
+        },
+        {
+          "workflow_id": "peer-test-010",
+          "finqa_line": 10,
+          "completion_from_group_start_s": 6.348999854992144,
+          "end_to_end_from_lane_release_s": 6.344667813988053,
+          "release_offset_s": 0.00433204100409057
+        },
+        {
+          "workflow_id": "peer-test-011",
+          "finqa_line": 11,
+          "completion_from_group_start_s": 6.395986036004615,
+          "end_to_end_from_lane_release_s": 6.386622131001786,
+          "release_offset_s": 0.009363905002828687
+        },
+        {
+          "workflow_id": "peer-test-012",
+          "finqa_line": 12,
+          "completion_from_group_start_s": 6.398728410000331,
+          "end_to_end_from_lane_release_s": 6.393763775005937,
+          "release_offset_s": 0.004964634994394146
+        },
+        {
+          "workflow_id": "peer-test-013",
+          "finqa_line": 13,
+          "completion_from_group_start_s": 5.033003500997438,
+          "end_to_end_from_lane_release_s": 5.0210399810021045,
+          "release_offset_s": 0.011963519995333627
+        },
+        {
+          "workflow_id": "peer-test-014",
+          "finqa_line": 14,
+          "completion_from_group_start_s": 6.388752029000898,
+          "end_to_end_from_lane_release_s": 6.383176014001947,
+          "release_offset_s": 0.0055760149989509955
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-015",
+          "finqa_line": 15,
+          "completion_from_group_start_s": 5.0338578800001414,
+          "end_to_end_from_lane_release_s": 5.01997011200001,
+          "release_offset_s": 0.013887768000131473
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-016",
+          "finqa_line": 16,
+          "completion_from_group_start_s": 6.396920479994151,
+          "end_to_end_from_lane_release_s": 6.390673021989642,
+          "release_offset_s": 0.006247458004509099
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-017",
+          "finqa_line": 17,
+          "completion_from_group_start_s": 6.395045668003149,
+          "end_to_end_from_lane_release_s": 6.385034211998573,
+          "release_offset_s": 0.010011456004576758
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-018",
+          "finqa_line": 18,
+          "completion_from_group_start_s": 6.390229438999086,
+          "end_to_end_from_lane_release_s": 6.3834052339952905,
+          "release_offset_s": 0.006824205003795214
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-019",
+          "finqa_line": 19,
+          "completion_from_group_start_s": 6.393944726005429,
+          "end_to_end_from_lane_release_s": 6.378381849004654,
+          "release_offset_s": 0.015562877000775188
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-020",
+          "finqa_line": 20,
+          "completion_from_group_start_s": 6.397806199005572,
+          "end_to_end_from_lane_release_s": 6.390389165011584,
+          "release_offset_s": 0.007417033993988298
+        },
+        {
+          "workflow_id": "peer-test-021",
+          "finqa_line": 21,
+          "completion_from_group_start_s": 6.285546076993342,
+          "end_to_end_from_lane_release_s": 6.274879603995942,
+          "release_offset_s": 0.010666472997399978
+        },
+        {
+          "workflow_id": "peer-test-022",
+          "finqa_line": 22,
+          "completion_from_group_start_s": 6.392949750996195,
+          "end_to_end_from_lane_release_s": 6.384852085990133,
+          "release_offset_s": 0.008097665006062016
+        },
+        {
+          "workflow_id": "peer-test-023",
+          "finqa_line": 23,
+          "completion_from_group_start_s": 6.391992457996821,
+          "end_to_end_from_lane_release_s": 6.383287317992654,
+          "release_offset_s": 0.008705140004167333
+        },
+        {
+          "workflow_id": "peer-test-024",
+          "finqa_line": 24,
+          "completion_from_group_start_s": 6.391201528997044,
+          "end_to_end_from_lane_release_s": 6.3799248059949605,
+          "release_offset_s": 0.0112767230020836
+        }
+      ],
+      "logged_max_prefill_batch": 15,
+      "logged_max_decode_batch": 16,
+      "requests_whose_prior_lane_outputs_equal_archive": 33,
+      "complete_lanes_matching_archived_tokens_and_stops": 5
+    },
+    "02-hmm": {
+      "arm": "hmm",
+      "trace_sha256": "1218a8441d1e6655142f18045283f9db2cde914b25a3325960c7baed3cd33de2",
+      "workflows": 16,
+      "requests": 64,
+      "group_makespan_s": 6.494658704003086,
+      "mean_workflow_completion_s": 6.318933572749302,
+      "median_workflow_completion_s": 6.487920815998223,
+      "peak_client_inflight": 16,
+      "graph_calls": 0,
+      "graph_http_s": 0,
+      "sum_generated_tokens": 3970,
+      "cached_tokens": 17913,
+      "outputs_equal_archived": 51,
+      "workflow_latencies": [
+        {
+          "workflow_id": "peer-test-009",
+          "finqa_line": 9,
+          "completion_from_group_start_s": 6.444814490998397,
+          "end_to_end_from_lane_release_s": 6.4425965400005225,
+          "release_offset_s": 0.0022179509978741407
+        },
+        {
+          "workflow_id": "peer-test-010",
+          "finqa_line": 10,
+          "completion_from_group_start_s": 6.491983665997395,
+          "end_to_end_from_lane_release_s": 6.485937182995258,
+          "release_offset_s": 0.006046483002137393
+        },
+        {
+          "workflow_id": "peer-test-011",
+          "finqa_line": 11,
+          "completion_from_group_start_s": 6.493898435001029,
+          "end_to_end_from_lane_release_s": 6.482585033008945,
+          "release_offset_s": 0.011313401992083527
+        },
+        {
+          "workflow_id": "peer-test-012",
+          "finqa_line": 12,
+          "completion_from_group_start_s": 6.488400845992146,
+          "end_to_end_from_lane_release_s": 6.481436034999206,
+          "release_offset_s": 0.006964810992940329
+        },
+        {
+          "workflow_id": "peer-test-013",
+          "finqa_line": 13,
+          "completion_from_group_start_s": 5.200369992002379,
+          "end_to_end_from_lane_release_s": 5.188058361003641,
+          "release_offset_s": 0.01231163099873811
+        },
+        {
+          "workflow_id": "peer-test-014",
+          "finqa_line": 14,
+          "completion_from_group_start_s": 6.486618144001113,
+          "end_to_end_from_lane_release_s": 6.48372982100409,
+          "release_offset_s": 0.0028883229970233515
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-015",
+          "finqa_line": 15,
+          "completion_from_group_start_s": 5.199958259996492,
+          "end_to_end_from_lane_release_s": 5.199107466003625,
+          "release_offset_s": 0.0008507939928676933
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-016",
+          "finqa_line": 16,
+          "completion_from_group_start_s": 6.48935735199484,
+          "end_to_end_from_lane_release_s": 6.487790097002289,
+          "release_offset_s": 0.0015672549925511703
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-017",
+          "finqa_line": 17,
+          "completion_from_group_start_s": 6.49023252799816,
+          "end_to_end_from_lane_release_s": 6.485980430006748,
+          "release_offset_s": 0.004252097991411574
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-018",
+          "finqa_line": 18,
+          "completion_from_group_start_s": 6.494658704003086,
+          "end_to_end_from_lane_release_s": 6.486976127009257,
+          "release_offset_s": 0.007682576993829571
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-019",
+          "finqa_line": 19,
+          "completion_from_group_start_s": 6.485117428004742,
+          "end_to_end_from_lane_release_s": 6.474875687010353,
+          "release_offset_s": 0.010241740994388238
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-020",
+          "finqa_line": 20,
+          "completion_from_group_start_s": 6.487440786004299,
+          "end_to_end_from_lane_release_s": 6.478901526003028,
+          "release_offset_s": 0.008539260001271032
+        },
+        {
+          "workflow_id": "peer-test-021",
+          "finqa_line": 21,
+          "completion_from_group_start_s": 6.38023985500331,
+          "end_to_end_from_lane_release_s": 6.376638975998503,
+          "release_offset_s": 0.0036008790048072115
+        },
+        {
+          "workflow_id": "peer-test-022",
+          "finqa_line": 22,
+          "completion_from_group_start_s": 6.492879070996423,
+          "end_to_end_from_lane_release_s": 6.4874973650003085,
+          "release_offset_s": 0.005381705996114761
+        },
+        {
+          "workflow_id": "peer-test-023",
+          "finqa_line": 23,
+          "completion_from_group_start_s": 6.485974126000656,
+          "end_to_end_from_lane_release_s": 6.476685982008348,
+          "release_offset_s": 0.009288143992307596
+        },
+        {
+          "workflow_id": "peer-test-024",
+          "finqa_line": 24,
+          "completion_from_group_start_s": 6.4909934799943585,
+          "end_to_end_from_lane_release_s": 6.490900771997985,
+          "release_offset_s": 9.270799637306482e-05
+        }
+      ],
+      "logged_max_prefill_batch": 15,
+      "logged_max_decode_batch": 16,
+      "requests_whose_prior_lane_outputs_equal_archive": 33,
+      "complete_lanes_matching_archived_tokens_and_stops": 5,
+      "hmm_policy_counters_by_rank": [
+        {
+          "observations": 64,
+          "confident": 48,
+          "bounded_admissions": 13
+        }
+      ]
+    },
+    "03-hmm": {
+      "arm": "hmm",
+      "trace_sha256": "1218a8441d1e6655142f18045283f9db2cde914b25a3325960c7baed3cd33de2",
+      "workflows": 16,
+      "requests": 64,
+      "group_makespan_s": 6.578708101995289,
+      "mean_workflow_completion_s": 6.399933925929872,
+      "median_workflow_completion_s": 6.57168440449459,
+      "peak_client_inflight": 16,
+      "graph_calls": 0,
+      "graph_http_s": 0,
+      "sum_generated_tokens": 3970,
+      "cached_tokens": 17954,
+      "outputs_equal_archived": 52,
+      "workflow_latencies": [
+        {
+          "workflow_id": "peer-test-009",
+          "finqa_line": 9,
+          "completion_from_group_start_s": 6.569928656987031,
+          "end_to_end_from_lane_release_s": 6.560974539999734,
+          "release_offset_s": 0.008954116987297311
+        },
+        {
+          "workflow_id": "peer-test-010",
+          "finqa_line": 10,
+          "completion_from_group_start_s": 6.5712363089987775,
+          "end_to_end_from_lane_release_s": 6.561620541004231,
+          "release_offset_s": 0.009615767994546331
+        },
+        {
+          "workflow_id": "peer-test-011",
+          "finqa_line": 11,
+          "completion_from_group_start_s": 6.572132499990403,
+          "end_to_end_from_lane_release_s": 6.571270143991569,
+          "release_offset_s": 0.0008623559988336638
+        },
+        {
+          "workflow_id": "peer-test-012",
+          "finqa_line": 12,
+          "completion_from_group_start_s": 6.574937040000805,
+          "end_to_end_from_lane_release_s": 6.567950650001876,
+          "release_offset_s": 0.006986389998928644
+        },
+        {
+          "workflow_id": "peer-test-013",
+          "finqa_line": 13,
+          "completion_from_group_start_s": 5.263419033988612,
+          "end_to_end_from_lane_release_s": 5.261902521990123,
+          "release_offset_s": 0.0015165119984885678
+        },
+        {
+          "workflow_id": "peer-test-014",
+          "finqa_line": 14,
+          "completion_from_group_start_s": 6.574049695991562,
+          "end_to_end_from_lane_release_s": 6.56888890999835,
+          "release_offset_s": 0.005160785993211903
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-015",
+          "finqa_line": 15,
+          "completion_from_group_start_s": 5.264409985989914,
+          "end_to_end_from_lane_release_s": 5.262296626999159,
+          "release_offset_s": 0.002113358990754932
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-016",
+          "finqa_line": 16,
+          "completion_from_group_start_s": 6.57074434698734,
+          "end_to_end_from_lane_release_s": 6.56315254799847,
+          "release_offset_s": 0.007591798988869414
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-017",
+          "finqa_line": 17,
+          "completion_from_group_start_s": 6.575894955996773,
+          "end_to_end_from_lane_release_s": 6.567710932009504,
+          "release_offset_s": 0.008184023987269029
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-018",
+          "finqa_line": 18,
+          "completion_from_group_start_s": 6.5690599999943515,
+          "end_to_end_from_lane_release_s": 6.566361381002935,
+          "release_offset_s": 0.002698618991416879
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-019",
+          "finqa_line": 19,
+          "completion_from_group_start_s": 6.578708101995289,
+          "end_to_end_from_lane_release_s": 6.57294212000852,
+          "release_offset_s": 0.005765981986769475
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-020",
+          "finqa_line": 20,
+          "completion_from_group_start_s": 6.57662370998878,
+          "end_to_end_from_lane_release_s": 6.573333351989277,
+          "release_offset_s": 0.0032903579995036125
+        },
+        {
+          "workflow_id": "peer-test-021",
+          "finqa_line": 21,
+          "completion_from_group_start_s": 6.458410112987622,
+          "end_to_end_from_lane_release_s": 6.454458590000286,
+          "release_offset_s": 0.00395152298733592
+        },
+        {
+          "workflow_id": "peer-test-022",
+          "finqa_line": 22,
+          "completion_from_group_start_s": 6.577491627991549,
+          "end_to_end_from_lane_release_s": 6.571121291999589,
+          "release_offset_s": 0.006370335991960019
+        },
+        {
+          "workflow_id": "peer-test-023",
+          "finqa_line": 23,
+          "completion_from_group_start_s": 6.573087072989438,
+          "end_to_end_from_lane_release_s": 6.568562706001103,
+          "release_offset_s": 0.004524366988334805
+        },
+        {
+          "workflow_id": "peer-test-024",
+          "finqa_line": 24,
+          "completion_from_group_start_s": 6.528809663999709,
+          "end_to_end_from_lane_release_s": 6.5286983539990615,
+          "release_offset_s": 0.00011131000064779073
+        }
+      ],
+      "logged_max_prefill_batch": 15,
+      "logged_max_decode_batch": 16,
+      "requests_whose_prior_lane_outputs_equal_archive": 36,
+      "complete_lanes_matching_archived_tokens_and_stops": 6,
+      "hmm_policy_counters_by_rank": [
+        {
+          "observations": 64,
+          "confident": 48,
+          "bounded_admissions": 11
+        }
+      ]
+    },
+    "04-kvflow": {
+      "arm": "kvflow",
+      "trace_sha256": "1218a8441d1e6655142f18045283f9db2cde914b25a3325960c7baed3cd33de2",
+      "workflows": 16,
+      "requests": 64,
+      "group_makespan_s": 6.26372396700026,
+      "mean_workflow_completion_s": 6.084558346564336,
+      "median_workflow_completion_s": 6.256771052998374,
+      "peak_client_inflight": 16,
+      "graph_calls": 7,
+      "graph_http_s": 0.0682595020334702,
+      "sum_generated_tokens": 3970,
+      "cached_tokens": 17998,
+      "outputs_equal_archived": 51,
+      "workflow_latencies": [
+        {
+          "workflow_id": "peer-test-009",
+          "finqa_line": 9,
+          "completion_from_group_start_s": 6.26372396700026,
+          "end_to_end_from_lane_release_s": 6.256986132997554,
+          "release_offset_s": 0.006737834002706222
+        },
+        {
+          "workflow_id": "peer-test-010",
+          "finqa_line": 10,
+          "completion_from_group_start_s": 6.25478884500626,
+          "end_to_end_from_lane_release_s": 6.250957761003519,
+          "release_offset_s": 0.003831084002740681
+        },
+        {
+          "workflow_id": "peer-test-011",
+          "finqa_line": 11,
+          "completion_from_group_start_s": 6.258242190000601,
+          "end_to_end_from_lane_release_s": 6.248375740004121,
+          "release_offset_s": 0.009866449996479787
+        },
+        {
+          "workflow_id": "peer-test-012",
+          "finqa_line": 12,
+          "completion_from_group_start_s": 6.260273491003318,
+          "end_to_end_from_lane_release_s": 6.255870569002582,
+          "release_offset_s": 0.004402922000735998
+        },
+        {
+          "workflow_id": "peer-test-013",
+          "finqa_line": 13,
+          "completion_from_group_start_s": 4.931409345997963,
+          "end_to_end_from_lane_release_s": 4.926137636997737,
+          "release_offset_s": 0.00527170900022611
+        },
+        {
+          "workflow_id": "peer-test-014",
+          "finqa_line": 14,
+          "completion_from_group_start_s": 6.262580611000885,
+          "end_to_end_from_lane_release_s": 6.250493065002956,
+          "release_offset_s": 0.012087545997928828
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-015",
+          "finqa_line": 15,
+          "completion_from_group_start_s": 4.932236267995904,
+          "end_to_end_from_lane_release_s": 4.921200748998672,
+          "release_offset_s": 0.01103551899723243
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-016",
+          "finqa_line": 16,
+          "completion_from_group_start_s": 6.2555429250060115,
+          "end_to_end_from_lane_release_s": 6.244960776006337,
+          "release_offset_s": 0.010582148999674246
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-017",
+          "finqa_line": 17,
+          "completion_from_group_start_s": 6.259372165004606,
+          "end_to_end_from_lane_release_s": 6.251818254007958,
+          "release_offset_s": 0.007553910996648483
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-018",
+          "finqa_line": 18,
+          "completion_from_group_start_s": 6.261318898003083,
+          "end_to_end_from_lane_release_s": 6.248500650995993,
+          "release_offset_s": 0.012818247007089667
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-019",
+          "finqa_line": 19,
+          "completion_from_group_start_s": 6.25425817600626,
+          "end_to_end_from_lane_release_s": 6.248364120008773,
+          "release_offset_s": 0.005894055997487158
+        },
+        {
+          "workflow_id": "peer-fresh-015-020-020",
+          "finqa_line": 20,
+          "completion_from_group_start_s": 6.256276886997512,
+          "end_to_end_from_lane_release_s": 6.253526513988618,
+          "release_offset_s": 0.0027503730088938028
+        },
+        {
+          "workflow_id": "peer-test-021",
+          "finqa_line": 21,
+          "completion_from_group_start_s": 6.130388425008277,
+          "end_to_end_from_lane_release_s": 6.121949051012052,
+          "release_offset_s": 0.008439373996225186
+        },
+        {
+          "workflow_id": "peer-test-022",
+          "finqa_line": 22,
+          "completion_from_group_start_s": 6.253395061998162,
+          "end_to_end_from_lane_release_s": 6.250212482002098,
+          "release_offset_s": 0.0031825799960643053
+        },
+        {
+          "workflow_id": "peer-test-023",
+          "finqa_line": 23,
+          "completion_from_group_start_s": 6.261861070001032,
+          "end_to_end_from_lane_release_s": 6.252694224996958,
+          "release_offset_s": 0.009166845004074275
+        },
+        {
+          "workflow_id": "peer-test-024",
+          "finqa_line": 24,
+          "completion_from_group_start_s": 6.257265218999237,
+          "end_to_end_from_lane_release_s": 6.255220291990554,
+          "release_offset_s": 0.002044927008682862
+        }
+      ],
+      "logged_max_prefill_batch": 14,
+      "logged_max_decode_batch": 16,
+      "requests_whose_prior_lane_outputs_equal_archive": 33,
+      "complete_lanes_matching_archived_tokens_and_stops": 5
+    }
+  },
+  "token_and_stop_checks": {
+    "01-kvflow/02-hmm": {
+      "exact_sequences_and_stops": 64,
+      "total": 64,
+      "differences": []
+    },
+    "01-kvflow/03-hmm": {
+      "exact_sequences_and_stops": 62,
+      "total": 64,
+      "differences": [
+        {
+          "rid": "peer-test-012-planning",
+          "first_difference_or_common_prefix_length": 12,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-022-expressing",
+          "first_difference_or_common_prefix_length": 40,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        }
+      ]
+    },
+    "01-kvflow/04-kvflow": {
+      "exact_sequences_and_stops": 64,
+      "total": 64,
+      "differences": []
+    },
+    "01-kvflow/archived-natural": {
+      "exact_sequences_and_stops": 51,
+      "total": 64,
+      "differences": [
+        {
+          "rid": "peer-test-009-planning",
+          "first_difference_or_common_prefix_length": 23,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-010-planning",
+          "first_difference_or_common_prefix_length": 19,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-012-planning",
+          "first_difference_or_common_prefix_length": 12,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-013-planning",
+          "first_difference_or_common_prefix_length": 51,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-014-planning",
+          "first_difference_or_common_prefix_length": 39,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-fresh-015-020-016-planning",
+          "first_difference_or_common_prefix_length": 0,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-fresh-015-020-018-planning",
+          "first_difference_or_common_prefix_length": 28,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-fresh-015-020-018-expressing",
+          "first_difference_or_common_prefix_length": 2,
+          "lengths": [
+            64,
+            4
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "stop",
+              "matched": 128001
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-021-planning",
+          "first_difference_or_common_prefix_length": 33,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-022-expressing",
+          "first_difference_or_common_prefix_length": 3,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-023-planning",
+          "first_difference_or_common_prefix_length": 17,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-023-reviewing",
+          "first_difference_or_common_prefix_length": 51,
+          "lengths": [
+            64,
+            52
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "stop",
+              "matched": 128001
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-024-planning",
+          "first_difference_or_common_prefix_length": 40,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        }
+      ]
+    },
+    "02-hmm/03-hmm": {
+      "exact_sequences_and_stops": 62,
+      "total": 64,
+      "differences": [
+        {
+          "rid": "peer-test-012-planning",
+          "first_difference_or_common_prefix_length": 12,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-022-expressing",
+          "first_difference_or_common_prefix_length": 40,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        }
+      ]
+    },
+    "02-hmm/04-kvflow": {
+      "exact_sequences_and_stops": 64,
+      "total": 64,
+      "differences": []
+    },
+    "02-hmm/archived-natural": {
+      "exact_sequences_and_stops": 51,
+      "total": 64,
+      "differences": [
+        {
+          "rid": "peer-test-009-planning",
+          "first_difference_or_common_prefix_length": 23,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-010-planning",
+          "first_difference_or_common_prefix_length": 19,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-012-planning",
+          "first_difference_or_common_prefix_length": 12,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-013-planning",
+          "first_difference_or_common_prefix_length": 51,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-014-planning",
+          "first_difference_or_common_prefix_length": 39,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-fresh-015-020-016-planning",
+          "first_difference_or_common_prefix_length": 0,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-fresh-015-020-018-planning",
+          "first_difference_or_common_prefix_length": 28,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-fresh-015-020-018-expressing",
+          "first_difference_or_common_prefix_length": 2,
+          "lengths": [
+            64,
+            4
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "stop",
+              "matched": 128001
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-021-planning",
+          "first_difference_or_common_prefix_length": 33,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-022-expressing",
+          "first_difference_or_common_prefix_length": 3,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-023-planning",
+          "first_difference_or_common_prefix_length": 17,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-023-reviewing",
+          "first_difference_or_common_prefix_length": 51,
+          "lengths": [
+            64,
+            52
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "stop",
+              "matched": 128001
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-024-planning",
+          "first_difference_or_common_prefix_length": 40,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        }
+      ]
+    },
+    "03-hmm/04-kvflow": {
+      "exact_sequences_and_stops": 62,
+      "total": 64,
+      "differences": [
+        {
+          "rid": "peer-test-012-planning",
+          "first_difference_or_common_prefix_length": 12,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-022-expressing",
+          "first_difference_or_common_prefix_length": 40,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        }
+      ]
+    },
+    "03-hmm/archived-natural": {
+      "exact_sequences_and_stops": 52,
+      "total": 64,
+      "differences": [
+        {
+          "rid": "peer-test-009-planning",
+          "first_difference_or_common_prefix_length": 23,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-010-planning",
+          "first_difference_or_common_prefix_length": 19,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-013-planning",
+          "first_difference_or_common_prefix_length": 51,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-014-planning",
+          "first_difference_or_common_prefix_length": 39,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-fresh-015-020-016-planning",
+          "first_difference_or_common_prefix_length": 0,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-fresh-015-020-018-planning",
+          "first_difference_or_common_prefix_length": 28,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-fresh-015-020-018-expressing",
+          "first_difference_or_common_prefix_length": 2,
+          "lengths": [
+            64,
+            4
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "stop",
+              "matched": 128001
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-021-planning",
+          "first_difference_or_common_prefix_length": 33,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-022-expressing",
+          "first_difference_or_common_prefix_length": 3,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-023-planning",
+          "first_difference_or_common_prefix_length": 17,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-023-reviewing",
+          "first_difference_or_common_prefix_length": 51,
+          "lengths": [
+            64,
+            52
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "stop",
+              "matched": 128001
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-024-planning",
+          "first_difference_or_common_prefix_length": 40,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        }
+      ]
+    },
+    "04-kvflow/archived-natural": {
+      "exact_sequences_and_stops": 51,
+      "total": 64,
+      "differences": [
+        {
+          "rid": "peer-test-009-planning",
+          "first_difference_or_common_prefix_length": 23,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-010-planning",
+          "first_difference_or_common_prefix_length": 19,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-012-planning",
+          "first_difference_or_common_prefix_length": 12,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-013-planning",
+          "first_difference_or_common_prefix_length": 51,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-014-planning",
+          "first_difference_or_common_prefix_length": 39,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-fresh-015-020-016-planning",
+          "first_difference_or_common_prefix_length": 0,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-fresh-015-020-018-planning",
+          "first_difference_or_common_prefix_length": 28,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-fresh-015-020-018-expressing",
+          "first_difference_or_common_prefix_length": 2,
+          "lengths": [
+            64,
+            4
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "stop",
+              "matched": 128001
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-021-planning",
+          "first_difference_or_common_prefix_length": 33,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-022-expressing",
+          "first_difference_or_common_prefix_length": 3,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-023-planning",
+          "first_difference_or_common_prefix_length": 17,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-023-reviewing",
+          "first_difference_or_common_prefix_length": 51,
+          "lengths": [
+            64,
+            52
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "stop",
+              "matched": 128001
+            }
+          ]
+        },
+        {
+          "rid": "peer-test-024-planning",
+          "first_difference_or_common_prefix_length": 40,
+          "lengths": [
+            64,
+            64
+          ],
+          "finish_reasons": [
+            {
+              "type": "length",
+              "length": 64
+            },
+            {
+              "type": "length",
+              "length": 64
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

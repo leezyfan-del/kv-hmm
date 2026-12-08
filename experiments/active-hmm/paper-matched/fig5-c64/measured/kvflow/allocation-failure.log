@@ -1,0 +1,56 @@
+[2026-12-08 19:38:07] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 19:38:07] INFO [33m [Evict][holding=False] No more leaves to evict [0m
+[2026-12-08 19:38:07] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 19:38:07] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 19:38:07] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 19:38:07] INFO [33m [Evict][holding=False] No more leaves to evict [0m
+[2026-12-08 19:38:07] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 19:38:07] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 19:38:07] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 19:38:07] INFO [33m [Evict][holding=False] No more leaves to evict [0m
+[2026-12-08 19:38:07] WARNING can run list is 0, batch is full = False
+[2026-12-08 19:38:07] WARNING available size: 761
+[2026-12-08 19:38:07] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.42, #running-req: 10, #queue-req: 53, 
+[2026-12-08 19:38:08] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.46, #running-req: 11, #queue-req: 52, 
+[2026-12-08 19:38:08] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.50, #running-req: 12, #queue-req: 51, 
+[2026-12-08 19:38:08] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 19:38:08] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 19:38:08] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 19:38:08] INFO [33m [Evict][holding=False] No more leaves to evict [0m
+[2026-12-08 19:38:08] ERROR Prefill out of memory. Try to lower your batch size.
+Try to allocate 256 tokens.
+Available tokens: 16367 (available_size=239 + evictable_size=16128)
+
+ | 0 0 p=1000 r=1 {}
+   | 4716 256 p=6 r=0 {}
+     | 4717 256 p=6 r=0 {}
+[2026-12-08 19:38:08] ERROR Scheduler hit an exception: Traceback (most recent call last):
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-ab-baseline/python/sglang/srt/managers/scheduler.py", line 2977, in run_scheduler_process
+    scheduler.event_loop_overlap()
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-ab-baseline/python/sglang/srt/managers/scheduler.py", line 910, in event_loop_overlap
+    batch = self.get_next_batch_to_run()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-ab-baseline/python/sglang/srt/managers/scheduler.py", line 1684, in get_next_batch_to_run
+    new_batch = self.get_new_batch_prefill()
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-ab-baseline/python/sglang/srt/managers/scheduler.py", line 1932, in get_new_batch_prefill
+    new_batch.prepare_for_extend()
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-ab-baseline/python/sglang/srt/managers/schedule_batch.py", line 1280, in prepare_for_extend
+    out_cache_loc = self.alloc_token_slots(extend_num_tokens)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-ab-baseline/python/sglang/srt/managers/schedule_batch.py", line 1006, in alloc_token_slots
+    self.tree_cache.pretty_print()
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-ab-baseline/python/sglang/srt/mem_cache/radix_cache.py", line 356, in pretty_print
+    self._print_helper(self.root_node, 0)
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-ab-baseline/python/sglang/srt/mem_cache/radix_cache.py", line 523, in _print_helper
+    agents_str = '{' + ', '.join(f'({k}:{v.hit_cnt})' for k, v in current_node.agents.items()) + '}'
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-ab-baseline/python/sglang/srt/mem_cache/radix_cache.py", line 523, in <genexpr>
+    agents_str = '{' + ', '.join(f'({k}:{v.hit_cnt})' for k, v in current_node.agents.items()) + '}'
+                                         ^^^^^^^^^
+AttributeError: 'str' object has no attribute 'hit_cnt'
+
+[2026-12-08 19:38:08] ERROR Received sigquit from a child process. It usually means the child failed.

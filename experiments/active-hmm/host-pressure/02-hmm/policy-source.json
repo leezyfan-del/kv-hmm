@@ -1,0 +1,9 @@
+{
+  "backend": "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-hmm-template",
+  "commit": "d258e33a5e3046f9d8d005b4cc2b613c5c76486c",
+  "arm": "hmm",
+  "driver": "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/run_active_hmm.py",
+  "gpu": "2",
+  "clones": 2,
+  "model_sha256": "08dd962bade8e794ef108f5c85fb253f73e672b035bec221d6fbb67f2c2774e1"
+}

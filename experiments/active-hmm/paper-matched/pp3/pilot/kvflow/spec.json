@@ -1,0 +1,46 @@
+{
+  "profile": {
+    "profile": "fig4-4096-32-b1",
+    "file": "fig4-4096-32-b1.jsonl.gz",
+    "seed": 2025,
+    "workflows": 1,
+    "stages": 10,
+    "branches": 1,
+    "fixed_tokens": 4096,
+    "dynamic_tokens": 32,
+    "new_tokens": 32,
+    "rounds": 10,
+    "requests": 100,
+    "sha256": "47679a0f52e1a147288cc0108310be8cb566178fc840bfa0d96b5c73a464135f"
+  },
+  "source_jsonl_sha256": "9123ad1d5a685950bdff6366dc2ee0070ee167696baecb81687d667203f244aa",
+  "backend": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+  "model": "Qwen2.5-32B",
+  "dtype": "bfloat16",
+  "pp_partition": [
+    21,
+    22,
+    21
+  ],
+  "model_sha256": null,
+  "gpu_token_budget_per_stage": 12288,
+  "host_decimal_gb_per_stage": 8,
+  "warmup_per_role": 2,
+  "stages": 10,
+  "rounds": 1,
+  "command": [
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/serve.sh",
+    "Qwen2.5-32B",
+    "kvflow",
+    "--max-running-requests",
+    "1",
+    "--max-micro-batch-size",
+    "1",
+    "--page-size",
+    "1",
+    "--watchdog-timeout",
+    "90",
+    "--dist-timeout",
+    "120"
+  ]
+}

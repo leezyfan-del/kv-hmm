@@ -1,0 +1,122 @@
+{
+  "pp3/series-10240/kvflow/requests.jsonl": {
+    "file_sha256": "b8e394789e5721f397a4126bd3da3ae2400601bc2a8fbc9972152f492818ae9d",
+    "requests": 100,
+    "hmm": {
+      "decode_steps": 3100,
+      "unit_cost_target_calls": 725,
+      "proposed": 2432,
+      "verification_batches": 105,
+      "accepted": 2375,
+      "idealized_decode_only_ratio": 4.275862068965517
+    },
+    "period": {
+      "decode_steps": 3100,
+      "unit_cost_target_calls": 505,
+      "proposed": 2812,
+      "verification_batches": 108,
+      "accepted": 2595,
+      "idealized_decode_only_ratio": 6.138613861386139
+    }
+  },
+  "fig4/runs-8b/fig4-4096-32-b1/01-kvflow/requests.jsonl": {
+    "file_sha256": "d6bdddd4e827b6ef9a9a4f9928b42e364d0e2548bec929ce83d0f46ce3011205",
+    "requests": 100,
+    "hmm": {
+      "decode_steps": 3100,
+      "unit_cost_target_calls": 1771,
+      "proposed": 3633,
+      "verification_batches": 291,
+      "accepted": 1329,
+      "idealized_decode_only_ratio": 1.7504234895539243
+    },
+    "period": {
+      "decode_steps": 3100,
+      "unit_cost_target_calls": 771,
+      "proposed": 5083,
+      "verification_batches": 214,
+      "accepted": 2329,
+      "idealized_decode_only_ratio": 4.020752269779507
+    }
+  },
+  "fig4/runs-8b/fig4-4096-32-b2/01-kvflow/requests.jsonl": {
+    "file_sha256": "3ad500568ca5f7f1d2f4d66f1a69831908b39f865b9eb16d3dd039cd37477821",
+    "requests": 100,
+    "hmm": {
+      "decode_steps": 3100,
+      "unit_cost_target_calls": 1371,
+      "proposed": 3413,
+      "verification_batches": 240,
+      "accepted": 1729,
+      "idealized_decode_only_ratio": 2.261123267687819
+    },
+    "period": {
+      "decode_steps": 3100,
+      "unit_cost_target_calls": 582,
+      "proposed": 4251,
+      "verification_batches": 170,
+      "accepted": 2518,
+      "idealized_decode_only_ratio": 5.326460481099656
+    }
+  },
+  "fig4/runs-8b/fig4-8192-32-b1/01-kvflow/requests.jsonl": {
+    "file_sha256": "33520e38879a8d117d12d437e01dfdfbfa5767c88b5b4c9665546001c0778962",
+    "requests": 100,
+    "hmm": {
+      "decode_steps": 3100,
+      "unit_cost_target_calls": 1620,
+      "proposed": 3509,
+      "verification_batches": 273,
+      "accepted": 1480,
+      "idealized_decode_only_ratio": 1.9135802469135803
+    },
+    "period": {
+      "decode_steps": 3100,
+      "unit_cost_target_calls": 690,
+      "proposed": 4605,
+      "verification_batches": 189,
+      "accepted": 2410,
+      "idealized_decode_only_ratio": 4.492753623188406
+    }
+  },
+  "fig5/02-kvflow/heldout-1-requests.jsonl": {
+    "file_sha256": "af12b86a32b81d09839075fd98c9f725ff4427d34cf0da47f287c3400110e776",
+    "requests": 40,
+    "hmm": {
+      "decode_steps": 10200,
+      "unit_cost_target_calls": 3045,
+      "proposed": 28564,
+      "verification_batches": 979,
+      "accepted": 7155,
+      "idealized_decode_only_ratio": 3.3497536945812807
+    },
+    "period": {
+      "decode_steps": 10200,
+      "unit_cost_target_calls": 833,
+      "proposed": 12547,
+      "verification_batches": 421,
+      "accepted": 9367,
+      "idealized_decode_only_ratio": 12.244897959183673
+    }
+  },
+  "fig7/runs-8b/02-kvflow/requests.jsonl": {
+    "file_sha256": "d23ebf6fc29a0c1aa63d66f14a94d11d81bbf879d4d6e2686c9fc932c98a9cca",
+    "requests": 64,
+    "hmm": {
+      "decode_steps": 3907,
+      "unit_cost_target_calls": 3764,
+      "proposed": 143,
+      "verification_batches": 6,
+      "accepted": 143,
+      "idealized_decode_only_ratio": 1.037991498405951
+    },
+    "period": {
+      "decode_steps": 3907,
+      "unit_cost_target_calls": 3755,
+      "proposed": 338,
+      "verification_batches": 12,
+      "accepted": 152,
+      "idealized_decode_only_ratio": 1.0404793608521972
+    }
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "order": [
+    "kvflow",
+    "hmm-adaptive-refresh",
+    "kvflow-adaptive-refresh",
+    "gpu"
+  ],
+  "settings": {
+    "dtype": "bfloat16",
+    "model_path": "/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B",
+    "max_total_tokens": 13920,
+    "context_length": 4640,
+    "tp_size": 1,
+    "pp_size": 1,
+    "max_running_requests": 32,
+    "page_size": 1,
+    "chunked_prefill_size": 1024,
+    "prefill_attention_backend": "triton",
+    "decode_attention_backend": "flashinfer",
+    "disable_cuda_graph": true,
+    "disable_overlap_schedule": true,
+    "sampling_backend": "pytorch",
+    "random_seed": 2025,
+    "mem_fraction_static": 0.94
+  },
+  "source_sha256": "fe4d659716d945b810ca26d82d0b131e0f4b2dae9776f11fe9d72bdf074b3311",
+  "completed": {
+    "kvflow": {
+      "series_s": 486.41191081897705,
+      "rounds_s": [
+        51.53156612800376,
+        48.60805076498946,
+        48.52777914500621,
+        48.13927576599235,
+        48.357224621999194,
+        48.25713656000153,
+        48.246955394002725,
+        48.290976147996844,
+        48.26785672499682,
+        48.185089565988164
+      ],
+      "round_mean_s": 48.6411910818977,
+      "sd_s": 1.0259825468549213,
+      "output_tokens_s": 52.63029015242863,
+      "cached_tokens": 409600,
+      "prompt_tokens": 435200,
+      "graph_s": 0.321264879865339,
+      "real_device_host_slots": [
+        13920,
+        114440
+      ],
+      "verified": null,
+      "role_hmm": null,
+      "sampled_intervals": 486,
+      "median_sm_mhz": 2700.0,
+      "median_mem_mhz": 10251.0,
+      "median_power_w": 335.56550000000004
+    },
+    "hmm-adaptive-refresh": {
+      "series_s": 35.80443181100418,
+      "rounds_s": [
+        3.762477129988838,
+        3.56328872400627,
+        3.440500520009664,
+        3.5175643200054765,
+        3.2624536149960477,
+        3.706715656997403,
+        3.936442619000445,
+        3.490231345000211,
+        3.5256026499992004,
+        3.5991552310006227
+      ],
+      "round_mean_s": 3.580443181100418,
+      "sd_s": 0.18626797770145365,
+      "output_tokens_s": 714.9952870396359,
+      "cached_tokens": 409600,
+      "prompt_tokens": 435200,
+      "graph_s": 0,
+      "real_device_host_slots": [
+        13920,
+        114440
+      ],
+      "verified": {
+        "reference_proposals": 55,
+        "verified_batches": 420,
+        "proposed_tokens": 25607,
+        "extra_tokens": 24348,
+        "lag_proposals": 365,
+        "serial_rechecks": 18,
+        "serial_refreshes": 2,
+        "refreshed_positions": 5
+      },
+      "role_hmm": {
+        "observations": 100,
+        "bounded_admissions": 100,
+        "prefetches": 180,
+        "prefetch_tokens": 522240,
+        "confident": 6
+      },
+      "sampled_intervals": 36,
+      "median_sm_mhz": 2700.0,
+      "median_mem_mhz": 10251.0,
+      "median_power_w": 328.03999999999996,
+      "max_virtual_rows_lower_bound": 62,
+      "min_batches_exceeding_32_rows": 394
+    },
+    "kvflow-adaptive-refresh": {
+      "series_s": 45.29107096600637,
+      "rounds_s": [
+        4.1927824830054305,
+        3.9837301049992675,
+        4.188631665005232,
+        4.617945878999308,
+        3.401422099006595,
+        4.335202201997163,
+        4.411318432001281,
+        4.682337453996297,
+        5.550482525999541,
+        5.927218120996258
+      ],
+      "round_mean_s": 4.5291070966006375,
+      "sd_s": 0.7362755097001703,
+      "output_tokens_s": 565.2328252342346,
+      "cached_tokens": 409600,
+      "prompt_tokens": 435200,
+      "graph_s": 0.3124261879711412,
+      "real_device_host_slots": [
+        13920,
+        114440
+      ],
+      "verified": {
+        "reference_proposals": 55,
+        "verified_batches": 420,
+        "proposed_tokens": 25231,
+        "extra_tokens": 23972,
+        "lag_proposals": 741,
+        "serial_rechecks": 18,
+        "no_free_slots": 376,
+        "serial_refreshes": 2,
+        "refreshed_positions": 5
+      },
+      "role_hmm": null,
+      "sampled_intervals": 45,
+      "median_sm_mhz": 2700,
+      "median_mem_mhz": 10251,
+      "median_power_w": 319.598,
+      "max_virtual_rows_lower_bound": 62,
+      "min_batches_exceeding_32_rows": 382
+    },
+    "gpu": {
+      "series_s": 526.3236608440202,
+      "rounds_s": [
+        52.92423432499345,
+        52.46546539700648,
+        52.4993950240023,
+        52.500647592009045,
+        52.627228457000456,
+        52.45429474300181,
+        52.7101924210001,
+        52.69091144599952,
+        52.62301982899953,
+        52.828271610007505
+      ],
+      "round_mean_s": 52.63236608440202,
+      "sd_s": 0.15908090072880848,
+      "output_tokens_s": 48.63927257031818,
+      "cached_tokens": 0,
+      "prompt_tokens": 435200,
+      "graph_s": 0,
+      "real_device_host_slots": null,
+      "verified": null,
+      "role_hmm": null,
+      "sampled_intervals": 526,
+      "median_sm_mhz": 2685.0,
+      "median_mem_mhz": 10251.0,
+      "median_power_w": 337.9845
+    }
+  },
+  "failures": {},
+  "exact_parity": {
+    "kvflow vs hmm-adaptive-refresh": {
+      "exact": 100,
+      "positions": 25600,
+      "mismatches": []
+    },
+    "kvflow vs kvflow-adaptive-refresh": {
+      "exact": 100,
+      "positions": 25600,
+      "mismatches": []
+    },
+    "kvflow vs gpu": {
+      "exact": 100,
+      "positions": 25600,
+      "mismatches": []
+    },
+    "hmm-adaptive-refresh vs kvflow-adaptive-refresh": {
+      "exact": 100,
+      "positions": 25600,
+      "mismatches": []
+    },
+    "hmm-adaptive-refresh vs gpu": {
+      "exact": 100,
+      "positions": 25600,
+      "mismatches": []
+    },
+    "kvflow-adaptive-refresh vs gpu": {
+      "exact": 100,
+      "positions": 25600,
+      "mismatches": []
+    }
+  },
+  "speedup_vs_gpu": {
+    "kvflow": 1.082053397824579,
+    "hmm-adaptive-refresh": 14.699958475036022,
+    "kvflow-adaptive-refresh": 11.620914445566042,
+    "gpu": 1.0
+  },
+  "speedup_vs_kvflow": {
+    "kvflow": 1.0,
+    "hmm-adaptive-refresh": 13.585243117012196,
+    "kvflow-adaptive-refresh": 10.739686663273163,
+    "gpu": 0.9241688090536533
+  },
+  "hmm_vs_graph_same_adaptive_decoder": 1.264957120534072
+}

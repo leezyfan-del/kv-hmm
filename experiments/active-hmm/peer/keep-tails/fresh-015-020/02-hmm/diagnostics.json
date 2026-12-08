@@ -1,0 +1,69 @@
+{
+  "samples": 100,
+  "window_seconds": 25.03708546399139,
+  "resources": {
+    "sm_mhz": {
+      "mean": 2767.35,
+      "p50": 2775.0,
+      "p95": 2775,
+      "min": 2505,
+      "max": 2790
+    },
+    "memory_mhz": {
+      "mean": 10501,
+      "p50": 10501.0,
+      "p95": 10501,
+      "min": 10501,
+      "max": 10501
+    },
+    "power_w": {
+      "mean": 353.13079,
+      "p50": 359.724,
+      "p95": 370.317,
+      "min": 87.974,
+      "max": 371.757
+    },
+    "temperature_c": {
+      "mean": 63.28,
+      "p50": 64.0,
+      "p95": 66,
+      "min": 52,
+      "max": 66
+    },
+    "gpu_util_pct": {
+      "mean": 94.46,
+      "p50": 97.0,
+      "p95": 97,
+      "min": 17,
+      "max": 98
+    },
+    "memory_util_pct": {
+      "mean": 96.99,
+      "p50": 100.0,
+      "p95": 100,
+      "min": 19,
+      "max": 100
+    },
+    "load1": {
+      "mean": 7.1551123046875,
+      "p50": 7.20263671875,
+      "p95": 7.25732421875,
+      "min": 7.02587890625,
+      "max": 7.25732421875
+    },
+    "cpu_host_busy_pct": 6.528771895785967,
+    "cpu_host_psi_some_pct": 0.08729093269515696,
+    "cpu_cgroup_psi_some_pct": 0.07281443615698775,
+    "cpu_cgroup_mean_cores": 3.6692369938845757
+  },
+  "mean_decode_ms": 17.073978366612913,
+  "p50_request_mean_decode_ms": 16.925636055511568,
+  "p95_request_mean_decode_ms": 17.943269335470784,
+  "p50_inter_event_ms": 16.8848900066223,
+  "p95_inter_event_ms": 17.24380899395328,
+  "p99_inter_event_ms": 18.557760005933233,
+  "aggregate_token_events": 0,
+  "intervals_observed": 1391,
+  "requests_with_decode_interval": 24,
+  "first_graph_s": 0.0
+}

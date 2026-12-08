@@ -1,0 +1,118 @@
+{
+  "rounds": 10,
+  "requests": 100,
+  "tokens": 3200,
+  "verified_s": [
+    8.465526658997987,
+    8.21497566900507,
+    7.836833143999684,
+    7.419771111992304,
+    7.523378792000585,
+    9.292768027997226,
+    7.866355755002587,
+    8.495561613002792,
+    7.897252518989262,
+    7.694236051000189
+  ],
+  "historical_gpu_only_s": [
+    34.19025926500035,
+    33.72318250600074,
+    33.7149757570005,
+    33.626965567993466,
+    33.717737955987104,
+    33.64047785999719,
+    33.63218759300071,
+    33.61260035900341,
+    33.59881205599231,
+    33.58952174099977
+  ],
+  "gpu_only_s_over_verified_s": 4.176194671034126,
+  "verified_extra": 2301,
+  "multirow": true,
+  "pipeline_log_checks": {
+    "prefill_batches_by_stage": [
+      150,
+      150,
+      150
+    ],
+    "prefill_shapes_ordered_equal": true,
+    "periodic_decode_logs_by_stage": [
+      19,
+      19,
+      19
+    ],
+    "periodic_decode_batch_sizes_equal": true,
+    "layout_mismatch_count": 0,
+    "rank_counters_returned": 1
+  },
+  "valid_for_comparison": true,
+  "gpu_normalization_verified": true,
+  "contemporaneous_kvflow_s": [
+    25.94563102500979,
+    24.937378098999034,
+    24.757201827000245,
+    24.776880278994213,
+    24.746306107990677,
+    24.806005873004324,
+    24.830794427005458,
+    24.81221569199988,
+    24.844020403994364,
+    24.813340647000587
+  ],
+  "kvflow_over_verified": 3.0885899182710417,
+  "first_round_ratio": 3.0648572817891067,
+  "mean_warm_round_ratio": 3.091371010695323,
+  "paired_round_ratios": [
+    3.0648572817891067,
+    3.0355997514499324,
+    3.159082421699349,
+    3.339305202952723,
+    3.289254308755899,
+    2.6693882595873326,
+    3.156581675220369,
+    2.920609233652524,
+    3.1459068004038007,
+    3.2249258383195887
+  ],
+  "cached_prompt_tokens": {
+    "kvflow": 409600,
+    "verified": 409600
+  },
+  "graph_verifier_control": {
+    "total_s": 79.29199019302905,
+    "round_s": [
+      8.582860319002066,
+      7.982725977009977,
+      7.635591071011731,
+      7.272174761994393,
+      7.344878244010033,
+      9.138954920999822,
+      7.695509949000552,
+      8.302536610994139,
+      7.781000599003164,
+      7.555757740003173
+    ],
+    "graph_updates": 100,
+    "graph_http_200": 100,
+    "hmm_model": null,
+    "prefix_lookahead": false,
+    "graph_over_graph_verified": 3.143694259334067,
+    "graph_verified_over_hmm_verified": 0.9824714693868805,
+    "graph_versus_hmm_rate_difference_pct": -1.7528530613119542,
+    "correct": true,
+    "matches_graph_without_verifier": true,
+    "extra": 2301,
+    "counters": [
+      {
+        "pp_compact_headers": 599,
+        "reference_proposals": 78,
+        "pp_verification_batches": 100,
+        "pp_proposed_tokens": 2301,
+        "pp_max_virtual_rows": 25,
+        "extra_tokens": 2301,
+        "lag_proposals": 22
+      }
+    ],
+    "cached_tokens": 409600
+  }
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/concurrent/diagnose.py", line 62, in <module>
+    runner.serve_one(args,"kvflow",HERE/"baseline-numerics-retry")
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/run_active_hmm.py", line 65, in serve_one
+    if args.audit_waits:
+       ^^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'audit_waits'

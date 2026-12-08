@@ -1,0 +1,1348 @@
+{
+  "fig4-4096-32-b1": {
+    "device": 1,
+    "host_decimal_gb": 12,
+    "gpu_slots": 12576,
+    "file_sha256": "47679a0f52e1a147288cc0108310be8cb566178fc840bfa0d96b5c73a464135f",
+    "content_sha256": "9123ad1d5a685950bdff6366dc2ee0070ee167696baecb81687d667203f244aa",
+    "requests": 100,
+    "output_count": 3200,
+    "arms": {
+      "gpu": {
+        "seconds": 108.66783504896739,
+        "raw_sha256": "08766a36b4cdeb50008953469ee5649c2823ab5cd46738b0a167ce868bb371fd",
+        "source_dir": "short4096-b1-delivery63/gpu",
+        "round_s": [
+          10.974632790996111,
+          10.795113365995348,
+          10.829809469985776,
+          10.871314413001528,
+          10.843825239993748,
+          10.846903333003866,
+          10.851283209005487,
+          10.869824187000631,
+          10.886262090993114,
+          10.898866948991781
+        ]
+      },
+      "kvflow": {
+        "seconds": 65.01636122299533,
+        "raw_sha256": "c5ac4f2599bfadc8d58fd22a7be18d8d0e3baa37619fd77a7c1e224dc1c9e8ea",
+        "source_dir": "short4096-b1-delivery63/kvflow",
+        "round_s": [
+          6.939740253990749,
+          6.434825579999597,
+          6.402895295002963,
+          6.399033239998971,
+          6.364904269998078,
+          6.375952569011133,
+          6.410033338994253,
+          6.513603642000817,
+          6.581073282999569,
+          6.594299750999198
+        ]
+      },
+      "hmm": {
+        "seconds": 23.566371893000905,
+        "raw_sha256": "21457e9abe16695c5efd06a5583858979cbe5605f819776cb6b0e130c618a6c7",
+        "source_dir": "short4096-b1-delivery63/hmm-adaptive-refresh",
+        "round_s": [
+          2.768781756996759,
+          2.062492889992427,
+          2.316135443004896,
+          2.155918788004783,
+          2.4407374589936808,
+          2.6805916070006788,
+          2.296228922001319,
+          2.6652451980044134,
+          2.1578873959952034,
+          2.022352433006745
+        ],
+        "verified_decode_stats": {
+          "lag_proposals": 55,
+          "verified_batches": 114,
+          "proposed_tokens": 2497,
+          "extra_tokens": 2259,
+          "reference_proposals": 59,
+          "serial_rechecks": 6,
+          "serial_refreshes": 1,
+          "refreshed_positions": 3
+        },
+        "hmm_cache_stats": {
+          "observations": 100,
+          "confident": 90,
+          "bounded_admissions": 100,
+          "prefetches": 80,
+          "prefetch_tokens": 327680
+        },
+        "training": {
+          "training_sha256": "ccedcd9f14a250dd30c64ef46baecd3fb253ec4d1fbe0e883b9304d8033d98d6",
+          "training_seeds": [
+            380000,
+            380031
+          ],
+          "observations": 3200,
+          "sequences": 320,
+          "clones": 2,
+          "iterations": 20,
+          "generator": "scripts/make_traces.py:workflow",
+          "test_files_read": false,
+          "model_sha256": "cc43628969cdb13bca5f5fab35d6ee663e724a307ab56dff58e971df1a934cd4"
+        }
+      },
+      "graph": {
+        "seconds": 23.72333752302802,
+        "raw_sha256": "b2366b43bac3e3209f5c64c670dd3c3595233f64e21b9edaf79066928acde10d",
+        "source_dir": "short4096-b1-delivery63/kvflow-adaptive-refresh",
+        "round_s": [
+          2.990267271990888,
+          2.017864098001155,
+          2.3313082300010137,
+          2.118025754010887,
+          2.480844835998141,
+          2.660992574004922,
+          2.298833652996109,
+          2.637538063005195,
+          2.1696304640063317,
+          2.0180325790133793
+        ],
+        "verified_decode_stats": {
+          "lag_proposals": 55,
+          "verified_batches": 114,
+          "proposed_tokens": 2497,
+          "extra_tokens": 2259,
+          "reference_proposals": 59,
+          "serial_rechecks": 6,
+          "serial_refreshes": 1,
+          "refreshed_positions": 3
+        }
+      }
+    },
+    "pairs": {
+      "gpu/kvflow": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "gpu/hmm": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "gpu/graph": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "kvflow/hmm": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "kvflow/graph": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "hmm/graph": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      }
+    },
+    "pending": [],
+    "failed": {}
+  },
+  "fig4-4096-32-b2": {
+    "device": 2,
+    "host_decimal_gb": 12,
+    "gpu_slots": 12576,
+    "file_sha256": "7bd764d56786930ef1b05e62946f5ec32c03d990451a2e7b613e3f0c82f5ad1f",
+    "content_sha256": "e234762775dfea6f84576fcfcf3c0a9f31811ee0f60472f28e639a8de0a8b99b",
+    "requests": 100,
+    "output_count": 3200,
+    "arms": {
+      "gpu": {
+        "seconds": 106.85957230300119,
+        "raw_sha256": "2ea7074388d3e85e51d3e44a6c60504d8f57a4a8e5cd229529552aad4468a749",
+        "source_dir": "short-b2/gpu",
+        "round_s": [
+          10.729912401002366,
+          11.190811770997243,
+          10.555587694005226,
+          10.600240736006526,
+          10.656607185999746,
+          10.688004691997776,
+          10.62102765099553,
+          10.6002084609936,
+          10.596406237993506,
+          10.62076547300967
+        ]
+      },
+      "kvflow": {
+        "seconds": 63.709618326014606,
+        "raw_sha256": "82002628015ee817fc00b962d8387129ee8ce1082e26f5f649df54e62631ed21",
+        "source_dir": "short-b2/kvflow",
+        "round_s": [
+          6.789949468002305,
+          6.388848792994395,
+          6.413852288009366,
+          6.253307723003672,
+          6.45277609200275,
+          6.311856361004175,
+          6.293179815998883,
+          6.261665989004541,
+          6.284271639000508,
+          6.25991015699401
+        ]
+      },
+      "hmm": {
+        "seconds": 22.103000307048205,
+        "raw_sha256": "68f27e763df1ffe49f56b5a2f8452761b6657db505911fea838bf38bc2e3d5a1",
+        "source_dir": "short-b2-delivery63/hmm-adaptive-refresh",
+        "round_s": [
+          2.5276779030100442,
+          2.1238413300015964,
+          2.1361200980027206,
+          2.1512829960120143,
+          2.1969989870121935,
+          2.3309980970079778,
+          2.23877590399934,
+          2.086132712996914,
+          2.178793337006937,
+          2.132378941998468
+        ],
+        "verified_decode_stats": {
+          "reference_proposals": 63,
+          "verified_batches": 108,
+          "proposed_tokens": 2531,
+          "extra_tokens": 2341,
+          "lag_proposals": 45,
+          "serial_rechecks": 8
+        },
+        "hmm_cache_stats": {
+          "observations": 100,
+          "bounded_admissions": 100,
+          "prefetches": 180,
+          "prefetch_tokens": 534528,
+          "confident": 11
+        },
+        "training": {
+          "training_sha256": "b42aad71c29d6170d4bb63578aba4500640a4ed17ed9887c10cde1936d11a1b1",
+          "training_seeds": [
+            380000,
+            380031
+          ],
+          "observations": 3200,
+          "sequences": 320,
+          "clones": 2,
+          "iterations": 20,
+          "generator": "scripts/make_traces.py:workflow",
+          "test_files_read": false,
+          "model_sha256": "8dab150d3aa461e7628be5e921a08d98a7813918b872b13e983c077570e4f604"
+        }
+      },
+      "graph": {
+        "seconds": 23.181806342021446,
+        "raw_sha256": "7e3c62dbd1bc3eb1f84a57daacb4a28f9ecd98107f05044876defce405a81476",
+        "source_dir": "short-b2-delivery63/kvflow-adaptive-refresh",
+        "round_s": [
+          3.064325927000027,
+          2.194789450004464,
+          2.2427943759976188,
+          2.136182271002326,
+          2.2847703130100854,
+          1.9933176469930913,
+          2.7575176030077273,
+          2.0614519730006577,
+          2.294927152004675,
+          2.151729630000773
+        ],
+        "verified_decode_stats": {
+          "reference_proposals": 63,
+          "verified_batches": 108,
+          "proposed_tokens": 2531,
+          "extra_tokens": 2341,
+          "lag_proposals": 45,
+          "serial_rechecks": 8
+        }
+      }
+    },
+    "pairs": {
+      "gpu/kvflow": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "gpu/hmm": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "gpu/graph": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "kvflow/hmm": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "kvflow/graph": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "hmm/graph": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      }
+    },
+    "pending": [],
+    "failed": {}
+  },
+  "fig4-4096-256-b1": {
+    "device": 1,
+    "host_decimal_gb": 12,
+    "gpu_slots": 13920,
+    "file_sha256": "078e01c5283d8c4171777cbacc534bd5f0de93dd5cee1acdc82e1e276e1dc11a",
+    "content_sha256": "4af6bb96b634ff43019e7210b180dd3935c5ac85f29ff33b34de0d026bb1c373",
+    "requests": 100,
+    "output_count": 25600,
+    "arms": {
+      "gpu": {
+        "seconds": 528.5722605289629,
+        "raw_sha256": "ddf219a209d7ec1f96c5b194ec5c058c6cb7dde9aa957f118f258966bd7948a4",
+        "source_dir": "long-b1-reverse/gpu",
+        "round_s": [
+          52.87741813599132,
+          52.64252849499462,
+          52.502864766007406,
+          52.53261843799555,
+          52.646997799995006,
+          52.934839486988494,
+          52.95578878800734,
+          52.932543502989574,
+          53.63743480399717,
+          52.90922631199646
+        ]
+      },
+      "kvflow": {
+        "seconds": 486.75700900399534,
+        "raw_sha256": "6fd5bfb364919ae9b23ce50c2015ef50c62519006df62b2974ab8dea46ac6890",
+        "source_dir": "long-b1-reverse/kvflow",
+        "round_s": [
+          48.989295551000396,
+          48.54217351198895,
+          48.70220788400911,
+          48.65964441400138,
+          48.475786558003165,
+          48.63784759500413,
+          48.55773807100195,
+          48.61992496300081,
+          48.72635447999346,
+          48.84603597599198
+        ]
+      },
+      "hmm": {
+        "seconds": 34.153532766969875,
+        "raw_sha256": "dea4101d4825c5be87dd5a2373ad36da961e4fd85d6376e9254577d6dee55129",
+        "source_dir": "long-b1-delivery63/hmm-adaptive-refresh",
+        "round_s": [
+          3.604485998992459,
+          3.2403579319943674,
+          3.122002703996259,
+          3.2823351709957933,
+          3.5264887329976773,
+          3.698794910000288,
+          3.4781796309980564,
+          3.4605222969985334,
+          3.4206858460092917,
+          3.3196795439871494
+        ],
+        "verified_decode_stats": {
+          "reference_proposals": 56,
+          "verified_batches": 414,
+          "proposed_tokens": 25307,
+          "extra_tokens": 24425,
+          "lag_proposals": 358,
+          "serial_rechecks": 14
+        },
+        "hmm_cache_stats": {
+          "observations": 100,
+          "confident": 90,
+          "bounded_admissions": 100,
+          "prefetches": 80,
+          "prefetch_tokens": 317440
+        },
+        "training": {
+          "training_sha256": "ccedcd9f14a250dd30c64ef46baecd3fb253ec4d1fbe0e883b9304d8033d98d6",
+          "training_seeds": [
+            380000,
+            380031
+          ],
+          "observations": 3200,
+          "sequences": 320,
+          "clones": 2,
+          "iterations": 20,
+          "generator": "scripts/make_traces.py:workflow",
+          "test_files_read": false,
+          "model_sha256": "cc43628969cdb13bca5f5fab35d6ee663e724a307ab56dff58e971df1a934cd4"
+        }
+      },
+      "graph": {
+        "seconds": 38.86287977700704,
+        "raw_sha256": "5f4b34067a5847122d8a1f701ecdbe861b8357b8ef5f5188c4b9ea2e27f41526",
+        "source_dir": "long-b1-delivery63/kvflow-adaptive-refresh",
+        "round_s": [
+          3.8010308959928807,
+          5.288251894991845,
+          3.1048097220045747,
+          4.366664355999092,
+          3.883844309995766,
+          3.6244457230059197,
+          3.936742881007376,
+          3.6739488710009027,
+          3.817528329003835,
+          3.3656127940048464
+        ],
+        "verified_decode_stats": {
+          "reference_proposals": 56,
+          "verified_batches": 414,
+          "proposed_tokens": 25078,
+          "extra_tokens": 24196,
+          "lag_proposals": 587,
+          "serial_rechecks": 14,
+          "no_free_slots": 229
+        }
+      }
+    },
+    "pairs": {
+      "gpu/kvflow": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "gpu/hmm": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "gpu/graph": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "kvflow/hmm": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "kvflow/graph": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "hmm/graph": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      }
+    },
+    "pending": [],
+    "failed": {}
+  },
+  "fig4-4096-256-b2": {
+    "device": 1,
+    "host_decimal_gb": 15,
+    "gpu_slots": 13920,
+    "file_sha256": "fe4d659716d945b810ca26d82d0b131e0f4b2dae9776f11fe9d72bdf074b3311",
+    "content_sha256": "1c243ca32863099c023ed342651696a43c8ef169f61e262567e9b5e671d3ffce",
+    "requests": 100,
+    "output_count": 25600,
+    "arms": {
+      "gpu": {
+        "seconds": 526.3236608440202,
+        "raw_sha256": "d7b587722f44344a275df19b2ffa74d8623937d3e807bc488e29ad529e68261b",
+        "source_dir": "long4096-b2-delivery63/gpu",
+        "round_s": [
+          52.92423432499345,
+          52.46546539700648,
+          52.4993950240023,
+          52.500647592009045,
+          52.627228457000456,
+          52.45429474300181,
+          52.7101924210001,
+          52.69091144599952,
+          52.62301982899953,
+          52.828271610007505
+        ]
+      },
+      "kvflow": {
+        "seconds": 486.41191081897705,
+        "raw_sha256": "bc37e31c2407dc569130a239af71c8020e9e2842058ea144f74077ec76dadc82",
+        "source_dir": "long4096-b2-delivery63/kvflow",
+        "round_s": [
+          51.53156612800376,
+          48.60805076498946,
+          48.52777914500621,
+          48.13927576599235,
+          48.357224621999194,
+          48.25713656000153,
+          48.246955394002725,
+          48.290976147996844,
+          48.26785672499682,
+          48.185089565988164
+        ]
+      },
+      "hmm": {
+        "seconds": 35.80443181100418,
+        "raw_sha256": "675582e2613ec9809fa81f83a4bb08fc0ff6f9eea93e083d1b6281409c85c150",
+        "source_dir": "long4096-b2-delivery63/hmm-adaptive-refresh",
+        "round_s": [
+          3.762477129988838,
+          3.56328872400627,
+          3.440500520009664,
+          3.5175643200054765,
+          3.2624536149960477,
+          3.706715656997403,
+          3.936442619000445,
+          3.490231345000211,
+          3.5256026499992004,
+          3.5991552310006227
+        ],
+        "verified_decode_stats": {
+          "reference_proposals": 55,
+          "verified_batches": 420,
+          "proposed_tokens": 25607,
+          "extra_tokens": 24348,
+          "lag_proposals": 365,
+          "serial_rechecks": 18,
+          "serial_refreshes": 2,
+          "refreshed_positions": 5
+        },
+        "hmm_cache_stats": {
+          "observations": 100,
+          "bounded_admissions": 100,
+          "prefetches": 180,
+          "prefetch_tokens": 522240,
+          "confident": 6
+        },
+        "training": {
+          "training_sha256": "b42aad71c29d6170d4bb63578aba4500640a4ed17ed9887c10cde1936d11a1b1",
+          "training_seeds": [
+            380000,
+            380031
+          ],
+          "observations": 3200,
+          "sequences": 320,
+          "clones": 2,
+          "iterations": 20,
+          "generator": "scripts/make_traces.py:workflow",
+          "test_files_read": false,
+          "model_sha256": "8dab150d3aa461e7628be5e921a08d98a7813918b872b13e983c077570e4f604"
+        }
+      },
+      "graph": {
+        "seconds": 45.29107096600637,
+        "raw_sha256": "b5b2f19c8c8992941ac9c8c10176d7e9060eee115db5f35cdb69a195953011cb",
+        "source_dir": "long4096-b2-delivery63/kvflow-adaptive-refresh",
+        "round_s": [
+          4.1927824830054305,
+          3.9837301049992675,
+          4.188631665005232,
+          4.617945878999308,
+          3.401422099006595,
+          4.335202201997163,
+          4.411318432001281,
+          4.682337453996297,
+          5.550482525999541,
+          5.927218120996258
+        ],
+        "verified_decode_stats": {
+          "reference_proposals": 55,
+          "verified_batches": 420,
+          "proposed_tokens": 25231,
+          "extra_tokens": 23972,
+          "lag_proposals": 741,
+          "serial_rechecks": 18,
+          "no_free_slots": 376,
+          "serial_refreshes": 2,
+          "refreshed_positions": 5
+        }
+      }
+    },
+    "pairs": {
+      "gpu/kvflow": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "gpu/hmm": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "gpu/graph": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "kvflow/hmm": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "kvflow/graph": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "hmm/graph": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      }
+    },
+    "pending": [],
+    "failed": {}
+  },
+  "fig4-8192-32-b1": {
+    "device": 0,
+    "host_decimal_gb": 15,
+    "gpu_slots": 24864,
+    "file_sha256": "2b9f844f3d444cf12887e2d1001a864663a8d518e5b1e971b10efdd1869b30e6",
+    "content_sha256": "d290b03a815629edca48b67511b0d4234534453432a0d3c06cf8a705a576a3db",
+    "requests": 100,
+    "output_count": 3200,
+    "arms": {
+      "gpu": {
+        "seconds": 168.9045831170224,
+        "raw_sha256": "5ff92fc94d1552a38f34ab6edf6643ba94dfa8ec04ff671bdf1a478fa65a3e13",
+        "source_dir": "short8192-b1-delivery63/gpu",
+        "round_s": [
+          16.77975982800126,
+          16.84974097200029,
+          16.803089793000254,
+          17.01030632700713,
+          16.96804035700916,
+          16.911942342005204,
+          16.87756970099872,
+          16.907770406993222,
+          16.88889291700616,
+          16.907470473001013
+        ]
+      },
+      "kvflow": {
+        "seconds": 69.17447853200429,
+        "raw_sha256": "cefdf0be3224695a90275b28c3b3cef8d88c5876c56b84faebd332214f9cd47f",
+        "source_dir": "short8192-b1-delivery63/kvflow",
+        "round_s": [
+          7.744559002996539,
+          6.901651217005565,
+          6.852758414999698,
+          6.857655990999774,
+          6.851881159003824,
+          6.82813859199814,
+          6.847873213002458,
+          6.8020295269961935,
+          6.759865337997326,
+          6.728066077004769
+        ]
+      },
+      "hmm": {
+        "seconds": 28.314387338017696,
+        "raw_sha256": "3d5b8c8bdd5c049c0b0eec1fbfbcc2e0ba984b85193ecbfeb405f391825841b9",
+        "source_dir": "short8192-b1-delivery63/hmm-adaptive-refresh",
+        "round_s": [
+          2.9432155990070896,
+          3.094768593000481,
+          2.618309698009398,
+          2.8030126960074995,
+          2.8415271319972817,
+          3.1601247639919166,
+          2.6337652299989713,
+          2.4137789480009815,
+          2.837640737008769,
+          2.9682439409953076
+        ],
+        "verified_decode_stats": {
+          "reference_proposals": 55,
+          "verified_batches": 110,
+          "proposed_tokens": 2460,
+          "extra_tokens": 2277,
+          "lag_proposals": 55,
+          "serial_rechecks": 7,
+          "serial_refreshes": 2,
+          "refreshed_positions": 8
+        },
+        "hmm_cache_stats": {
+          "observations": 100,
+          "confident": 90,
+          "bounded_admissions": 100,
+          "prefetches": 80,
+          "prefetch_tokens": 655360
+        },
+        "training": {
+          "training_sha256": "ccedcd9f14a250dd30c64ef46baecd3fb253ec4d1fbe0e883b9304d8033d98d6",
+          "training_seeds": [
+            380000,
+            380031
+          ],
+          "observations": 3200,
+          "sequences": 320,
+          "clones": 2,
+          "iterations": 20,
+          "generator": "scripts/make_traces.py:workflow",
+          "test_files_read": false,
+          "model_sha256": "cc43628969cdb13bca5f5fab35d6ee663e724a307ab56dff58e971df1a934cd4"
+        }
+      },
+      "graph": {
+        "seconds": 27.85208550200332,
+        "raw_sha256": "4f950602580b50dbb05ee28781d150a7e86aa461b1c7337e5b75d74810ffc568",
+        "source_dir": "short8192-b1-delivery63/kvflow-adaptive-refresh",
+        "round_s": [
+          3.5570843530003913,
+          2.9686142319987994,
+          2.5110843290021876,
+          2.696964811999351,
+          2.713486484004534,
+          2.9504224710108247,
+          2.549426087003667,
+          2.292017339990707,
+          2.7359009979991242,
+          2.877084395993734
+        ],
+        "verified_decode_stats": {
+          "reference_proposals": 55,
+          "verified_batches": 110,
+          "proposed_tokens": 2460,
+          "extra_tokens": 2277,
+          "lag_proposals": 55,
+          "serial_rechecks": 7,
+          "serial_refreshes": 2,
+          "refreshed_positions": 8
+        }
+      }
+    },
+    "pairs": {
+      "gpu/kvflow": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "gpu/hmm": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "gpu/graph": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "kvflow/hmm": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "kvflow/graph": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "hmm/graph": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      }
+    },
+    "pending": [],
+    "failed": {}
+  },
+  "fig4-8192-32-b2": {
+    "device": 0,
+    "host_decimal_gb": 30,
+    "gpu_slots": 24864,
+    "file_sha256": "ac2e3ba4d9b06a6603d56466fd760197fa62738570728a3a746363b8c6ef49cd",
+    "content_sha256": "563cea902cc1f9d6ed1128a249942996b3ca766a590e8f52321e90e006f2c80d",
+    "requests": 100,
+    "output_count": 3200,
+    "arms": {
+      "gpu": {
+        "seconds": 169.38419655099278,
+        "raw_sha256": "ac4adea44acb8ea129837826a126327d9c18d7b1ca3d26d23613ddc9f0d029fb",
+        "source_dir": "short8192-b2-delivery63/gpu",
+        "round_s": [
+          17.00012912999955,
+          16.808898885006784,
+          16.92381740998826,
+          16.941933345995494,
+          16.926916239011916,
+          16.91649405899807,
+          17.004845528994338,
+          16.966758028996992,
+          16.936430241999915,
+          16.957973682001466
+        ]
+      },
+      "kvflow": {
+        "seconds": 71.56805674800125,
+        "raw_sha256": "633f9e7ce4328e9ec4f230afdb0e692dedf9ebf2715683a61029c35899bc86b4",
+        "source_dir": "short8192-b2-delivery63/kvflow",
+        "round_s": [
+          7.772881573007908,
+          7.480460794002283,
+          7.145029562001582,
+          6.9302296380046755,
+          6.97397518499929,
+          6.93253002500569,
+          7.01741168499575,
+          7.227884096995695,
+          7.055614735989366,
+          7.032039452999015
+        ]
+      },
+      "hmm": {
+        "seconds": 28.022847775995615,
+        "raw_sha256": "7e49d33e96b3307436199675e68bf662a1b527d9cb872d9b46c1f7941450af9a",
+        "source_dir": "short8192-b2-delivery63/hmm-adaptive-refresh",
+        "round_s": [
+          2.941519416999654,
+          3.058648186008213,
+          2.8729535470047267,
+          2.639934505990823,
+          2.6643629600002896,
+          2.8062797879974823,
+          2.6058303150057327,
+          2.6505158829968423,
+          2.9500709419953637,
+          2.832732231996488
+        ],
+        "verified_decode_stats": {
+          "reference_proposals": 55,
+          "verified_batches": 106,
+          "proposed_tokens": 2474,
+          "extra_tokens": 2340,
+          "lag_proposals": 51,
+          "serial_rechecks": 6
+        },
+        "hmm_cache_stats": {
+          "observations": 100,
+          "bounded_admissions": 100,
+          "prefetches": 180,
+          "prefetch_tokens": 1097728,
+          "confident": 8
+        },
+        "training": {
+          "training_sha256": "b42aad71c29d6170d4bb63578aba4500640a4ed17ed9887c10cde1936d11a1b1",
+          "training_seeds": [
+            380000,
+            380031
+          ],
+          "observations": 3200,
+          "sequences": 320,
+          "clones": 2,
+          "iterations": 20,
+          "generator": "scripts/make_traces.py:workflow",
+          "test_files_read": false,
+          "model_sha256": "8dab150d3aa461e7628be5e921a08d98a7813918b872b13e983c077570e4f604"
+        }
+      },
+      "graph": {
+        "seconds": 29.800330842015683,
+        "raw_sha256": "408d8dae165a585ce7e89a0afa49b3ab2654c2374584d030df16cca528b2f2af",
+        "source_dir": "short8192-b2-delivery63/kvflow-adaptive-refresh",
+        "round_s": [
+          3.633921774002374,
+          3.318600743994466,
+          3.3556623909971677,
+          2.522711910001817,
+          2.9514082230016356,
+          2.539375710010063,
+          2.566789296004572,
+          2.873482013004832,
+          2.981346587999724,
+          3.0570321929990314
+        ],
+        "verified_decode_stats": {
+          "reference_proposals": 55,
+          "verified_batches": 106,
+          "proposed_tokens": 2474,
+          "extra_tokens": 2340,
+          "lag_proposals": 51,
+          "serial_rechecks": 6
+        }
+      }
+    },
+    "pairs": {
+      "gpu/kvflow": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "gpu/hmm": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "gpu/graph": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "kvflow/hmm": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "kvflow/graph": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      },
+      "hmm/graph": {
+        "identical": 100,
+        "positions": 3200,
+        "first_differences": []
+      }
+    },
+    "pending": [],
+    "failed": {}
+  },
+  "fig4-8192-256-b1": {
+    "device": 2,
+    "host_decimal_gb": 15,
+    "gpu_slots": 26208,
+    "file_sha256": "963142d592536ea580d7cc07c02aad78f766708864717868a5c2f8abe2828bd4",
+    "content_sha256": "7cfca581b36c1529975c1c98cffa011963dcc06b595e45892b91f8750968e74e",
+    "requests": 100,
+    "output_count": 25600,
+    "arms": {
+      "gpu": {
+        "seconds": 587.4086932800128,
+        "raw_sha256": "b64946d597b37862b6a3814018f42553eef218b40ae057d5c103010d87755bdd",
+        "source_dir": "long8192-b1-delivery63/gpu",
+        "round_s": [
+          58.698572464010795,
+          58.548279713999364,
+          58.49880041299912,
+          58.745298631998594,
+          59.24985568301054,
+          58.79771137199714,
+          58.77245298799244,
+          58.668075235007564,
+          58.77595404800377,
+          58.6536927309935
+        ]
+      },
+      "hmm": {
+        "seconds": 41.21417974597716,
+        "raw_sha256": "81fbfadd728c8ee76c44706c4696dd2248cc7dc1db34646c7df993301301b315",
+        "source_dir": "long8192-b1-delivery63/hmm-adaptive-refresh",
+        "round_s": [
+          4.059575815990684,
+          4.846737359999679,
+          4.342205726003158,
+          4.013687693994143,
+          4.073403859001701,
+          3.9917717229982372,
+          3.8820032289950177,
+          3.9045079829957103,
+          4.227805973001523,
+          3.87248038299731
+        ],
+        "verified_decode_stats": {
+          "lag_proposals": 353,
+          "verified_batches": 410,
+          "proposed_tokens": 24986,
+          "extra_tokens": 24374,
+          "reference_proposals": 57,
+          "serial_rechecks": 7,
+          "serial_refreshes": 2,
+          "refreshed_positions": 31
+        },
+        "hmm_cache_stats": {
+          "observations": 100,
+          "confident": 90,
+          "bounded_admissions": 100,
+          "prefetches": 80,
+          "prefetch_tokens": 645120
+        },
+        "training": {
+          "training_sha256": "ccedcd9f14a250dd30c64ef46baecd3fb253ec4d1fbe0e883b9304d8033d98d6",
+          "training_seeds": [
+            380000,
+            380031
+          ],
+          "observations": 3200,
+          "sequences": 320,
+          "clones": 2,
+          "iterations": 20,
+          "generator": "scripts/make_traces.py:workflow",
+          "test_files_read": false,
+          "model_sha256": "cc43628969cdb13bca5f5fab35d6ee663e724a307ab56dff58e971df1a934cd4"
+        }
+      },
+      "graph": {
+        "seconds": 51.20683260401711,
+        "raw_sha256": "d2982ccdbf986da3df638f11bc94b0ee432d80abe6ee2fee3c823995f18a94d8",
+        "source_dir": "long8192-b1-delivery63/kvflow-adaptive-refresh",
+        "round_s": [
+          4.754236691005644,
+          9.16190007601108,
+          4.192894551000791,
+          5.909946838000906,
+          5.41731977899326,
+          4.270547413005261,
+          3.9278811020049034,
+          3.9166888529871358,
+          4.832325876006507,
+          4.823091425001621
+        ],
+        "verified_decode_stats": {
+          "lag_proposals": 609,
+          "verified_batches": 409,
+          "proposed_tokens": 24665,
+          "extra_tokens": 24090,
+          "reference_proposals": 85,
+          "serial_rechecks": 7,
+          "no_free_slots": 285,
+          "serial_refreshes": 2,
+          "refreshed_positions": 31
+        }
+      }
+    },
+    "pairs": {
+      "gpu/hmm": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "gpu/graph": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "hmm/graph": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      }
+    },
+    "pending": [],
+    "failed": {
+      "kvflow": {
+        "arm": "kvflow",
+        "status": "terminated before full protocol completed",
+        "error_category": "decode retraction exhausted device KV at final request",
+        "finished_heldout_requests": 99,
+        "durable_full_output_records": 90,
+        "real_completed_http_200": 99,
+        "measured_graph_update_http_200": 100,
+        "warmup_http_200": 20,
+        "total_generation_http_200": 119,
+        "requested": 100,
+        "allocation_error": "AssertionError: No space left for only one request, self.token_to_kv_pool_allocator.available_size()=0",
+        "allocated_device_and_host_slots": [
+          26208,
+          114440
+        ],
+        "free_slots": 0,
+        "reported_evictable_slots_at_last_graph_update": 16128,
+        "full_series_time_s": null,
+        "terminal_oom_line": 5842,
+        "native_log_sha256": "7ae3020b4b3db7b44fefd0df3410f7c7d707518f3871c073f4169eb12757e543",
+        "kernel_cgroup_memory_events_after": {
+          "low": "0",
+          "high": "0",
+          "max": "0",
+          "oom": "0",
+          "oom_kill": "0",
+          "oom_group_kill": "0"
+        },
+        "recovered_rids": [
+          "fig4-8192-256-b1-invocation-1-stage-1",
+          "fig4-8192-256-b1-invocation-1-stage-2",
+          "fig4-8192-256-b1-invocation-1-stage-3",
+          "fig4-8192-256-b1-invocation-1-stage-4",
+          "fig4-8192-256-b1-invocation-1-stage-5",
+          "fig4-8192-256-b1-invocation-1-stage-6",
+          "fig4-8192-256-b1-invocation-1-stage-7",
+          "fig4-8192-256-b1-invocation-1-stage-8",
+          "fig4-8192-256-b1-invocation-1-stage-9",
+          "fig4-8192-256-b1-invocation-1-stage-10",
+          "fig4-8192-256-b1-invocation-2-stage-1",
+          "fig4-8192-256-b1-invocation-2-stage-2",
+          "fig4-8192-256-b1-invocation-2-stage-3",
+          "fig4-8192-256-b1-invocation-2-stage-4",
+          "fig4-8192-256-b1-invocation-2-stage-5",
+          "fig4-8192-256-b1-invocation-2-stage-6",
+          "fig4-8192-256-b1-invocation-2-stage-7",
+          "fig4-8192-256-b1-invocation-2-stage-8",
+          "fig4-8192-256-b1-invocation-2-stage-9",
+          "fig4-8192-256-b1-invocation-2-stage-10",
+          "fig4-8192-256-b1-invocation-3-stage-1",
+          "fig4-8192-256-b1-invocation-3-stage-2",
+          "fig4-8192-256-b1-invocation-3-stage-3",
+          "fig4-8192-256-b1-invocation-3-stage-4",
+          "fig4-8192-256-b1-invocation-3-stage-5",
+          "fig4-8192-256-b1-invocation-3-stage-6",
+          "fig4-8192-256-b1-invocation-3-stage-7",
+          "fig4-8192-256-b1-invocation-3-stage-8",
+          "fig4-8192-256-b1-invocation-3-stage-9",
+          "fig4-8192-256-b1-invocation-3-stage-10",
+          "fig4-8192-256-b1-invocation-4-stage-1",
+          "fig4-8192-256-b1-invocation-4-stage-2",
+          "fig4-8192-256-b1-invocation-4-stage-3",
+          "fig4-8192-256-b1-invocation-4-stage-4",
+          "fig4-8192-256-b1-invocation-4-stage-5",
+          "fig4-8192-256-b1-invocation-4-stage-6",
+          "fig4-8192-256-b1-invocation-4-stage-7",
+          "fig4-8192-256-b1-invocation-4-stage-8",
+          "fig4-8192-256-b1-invocation-4-stage-9",
+          "fig4-8192-256-b1-invocation-4-stage-10",
+          "fig4-8192-256-b1-invocation-5-stage-1",
+          "fig4-8192-256-b1-invocation-5-stage-2",
+          "fig4-8192-256-b1-invocation-5-stage-3",
+          "fig4-8192-256-b1-invocation-5-stage-4",
+          "fig4-8192-256-b1-invocation-5-stage-5",
+          "fig4-8192-256-b1-invocation-5-stage-6",
+          "fig4-8192-256-b1-invocation-5-stage-7",
+          "fig4-8192-256-b1-invocation-5-stage-8",
+          "fig4-8192-256-b1-invocation-5-stage-9",
+          "fig4-8192-256-b1-invocation-5-stage-10",
+          "fig4-8192-256-b1-invocation-6-stage-1",
+          "fig4-8192-256-b1-invocation-6-stage-2",
+          "fig4-8192-256-b1-invocation-6-stage-3",
+          "fig4-8192-256-b1-invocation-6-stage-4",
+          "fig4-8192-256-b1-invocation-6-stage-5",
+          "fig4-8192-256-b1-invocation-6-stage-6",
+          "fig4-8192-256-b1-invocation-6-stage-7",
+          "fig4-8192-256-b1-invocation-6-stage-8",
+          "fig4-8192-256-b1-invocation-6-stage-9",
+          "fig4-8192-256-b1-invocation-6-stage-10",
+          "fig4-8192-256-b1-invocation-7-stage-1",
+          "fig4-8192-256-b1-invocation-7-stage-2",
+          "fig4-8192-256-b1-invocation-7-stage-3",
+          "fig4-8192-256-b1-invocation-7-stage-4",
+          "fig4-8192-256-b1-invocation-7-stage-5",
+          "fig4-8192-256-b1-invocation-7-stage-6",
+          "fig4-8192-256-b1-invocation-7-stage-7",
+          "fig4-8192-256-b1-invocation-7-stage-8",
+          "fig4-8192-256-b1-invocation-7-stage-9",
+          "fig4-8192-256-b1-invocation-7-stage-10",
+          "fig4-8192-256-b1-invocation-8-stage-1",
+          "fig4-8192-256-b1-invocation-8-stage-2",
+          "fig4-8192-256-b1-invocation-8-stage-3",
+          "fig4-8192-256-b1-invocation-8-stage-4",
+          "fig4-8192-256-b1-invocation-8-stage-5",
+          "fig4-8192-256-b1-invocation-8-stage-6",
+          "fig4-8192-256-b1-invocation-8-stage-7",
+          "fig4-8192-256-b1-invocation-8-stage-8",
+          "fig4-8192-256-b1-invocation-8-stage-9",
+          "fig4-8192-256-b1-invocation-8-stage-10",
+          "fig4-8192-256-b1-invocation-9-stage-1",
+          "fig4-8192-256-b1-invocation-9-stage-2",
+          "fig4-8192-256-b1-invocation-9-stage-3",
+          "fig4-8192-256-b1-invocation-9-stage-4",
+          "fig4-8192-256-b1-invocation-9-stage-5",
+          "fig4-8192-256-b1-invocation-9-stage-6",
+          "fig4-8192-256-b1-invocation-9-stage-7",
+          "fig4-8192-256-b1-invocation-9-stage-8",
+          "fig4-8192-256-b1-invocation-9-stage-9",
+          "fig4-8192-256-b1-invocation-9-stage-10"
+        ],
+        "recovered_outputs_equal_to_hmm": 90,
+        "returned_http_200_no_durable_output_ids": [
+          "fig4-8192-256-b1-invocation-10-stage-1",
+          "fig4-8192-256-b1-invocation-10-stage-2",
+          "fig4-8192-256-b1-invocation-10-stage-3",
+          "fig4-8192-256-b1-invocation-10-stage-4",
+          "fig4-8192-256-b1-invocation-10-stage-5",
+          "fig4-8192-256-b1-invocation-10-stage-6",
+          "fig4-8192-256-b1-invocation-10-stage-7",
+          "fig4-8192-256-b1-invocation-10-stage-8",
+          "fig4-8192-256-b1-invocation-10-stage-9"
+        ],
+        "failed_rid": "fig4-8192-256-b1-invocation-10-stage-10",
+        "error_in": "kvflow-ab-baseline/schedule_batch.py:1472",
+        "last_request_times": "19:59:27 final prefill cached 8192, new 256; 19:59:29 both holding priorities exhausted and single-sequence retraction asserted; local server clock UTC+8.",
+        "capacity_evidence": {
+          "token_bytes": 131072,
+          "host_budget_decimal_gb": 15,
+          "warm_templates_slots": 81920,
+          "unique_cached_tokens_per_complete_request": 511,
+          "max_reachable_full_trace_tokens": 133020,
+          "first_full_retention_over_budget": 64,
+          "max_reachable_full_trace_bytes": 17435197440,
+          "min_integer_gb_for_all_unique_tokens": 18,
+          "configured_device_slots": 26208,
+          "estimated_device_slots_if_4x_context": 34944,
+          "qualification": "Uniform 18GB host, unchanged device budget would permit full unique content if backed once with no extra temporary buffers. This protocol has not been rerun with 18 GB. The 15GB log lacks host free/lock/reachability snapshots. The held-off and held-on eviction searches both exhausted during last decode. A prefetch of a detached and unreachable host leaf is independently reproducible on this revision; whether this request took this path is unobserved."
+        },
+        "host_stale_probe": "cpu-stale-probe.json",
+        "source_commit": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+        "same_budget_gpu_runs": 1
+      }
+    }
+  },
+  "fig4-8192-256-b2": {
+    "device": 2,
+    "host_decimal_gb": 30,
+    "gpu_slots": 26208,
+    "file_sha256": "03b23fa4186ce2fd9be42a7b051b3754e22d05fe83fdf4dee7cab655c9528dc1",
+    "content_sha256": "295997969a3e05d339f0f0be22dde026ef090fbbcc3feaaa6b4619e4080aa261",
+    "requests": 100,
+    "output_count": 25600,
+    "arms": {
+      "gpu": {
+        "seconds": 589.2833096850227,
+        "raw_sha256": "f3b5fb299ea2e357dbd80ee705830fdc5057bfb084982df44aff37efe2a2688a",
+        "source_dir": "long8192-b2/gpu",
+        "round_s": [
+          59.09408815500501,
+          58.638414313987596,
+          59.505385938013205,
+          59.427244204998715,
+          58.55440789699787,
+          58.60331435401167,
+          58.77947877699626,
+          59.272400280999136,
+          58.605870452011004,
+          58.80270531200222
+        ]
+      },
+      "kvflow": {
+        "seconds": 491.81200727402756,
+        "raw_sha256": "55f9ef64330aa199a16f0f9a232b0de6a040f4f8a27145791ec2bbc36f4a7a43",
+        "source_dir": "long8192-b2/kvflow",
+        "round_s": [
+          50.245279345006566,
+          49.359193750002305,
+          48.89980307499354,
+          49.08637834500405,
+          49.17802625100012,
+          48.73179274600989,
+          48.96616768500826,
+          48.893874311004765,
+          49.20054489199538,
+          49.25094687400269
+        ]
+      },
+      "hmm": {
+        "seconds": 42.04751253503491,
+        "raw_sha256": "2a3e9e70e89a615d20686b758230e874fabc5bfe04d953db5c2ad84d644c6597",
+        "source_dir": "long8192-delivery63/hmm-adaptive-refresh",
+        "round_s": [
+          5.315001202005078,
+          4.373336596996523,
+          4.116626928007463,
+          4.096723310998641,
+          4.167038515006425,
+          4.187744427006692,
+          3.9396613700082526,
+          3.7925629740057047,
+          4.092803911000374,
+          3.9660132999997586
+        ],
+        "verified_decode_stats": {
+          "reference_proposals": 61,
+          "verified_batches": 410,
+          "proposed_tokens": 25061,
+          "extra_tokens": 24435,
+          "lag_proposals": 349,
+          "serial_rechecks": 9,
+          "serial_refreshes": 1,
+          "refreshed_positions": 6
+        },
+        "hmm_cache_stats": {
+          "observations": 100,
+          "bounded_admissions": 100,
+          "prefetches": 180,
+          "prefetch_tokens": 1067008,
+          "confident": 11
+        },
+        "training": {
+          "training_sha256": "b42aad71c29d6170d4bb63578aba4500640a4ed17ed9887c10cde1936d11a1b1",
+          "training_seeds": [
+            380000,
+            380031
+          ],
+          "observations": 3200,
+          "sequences": 320,
+          "clones": 2,
+          "iterations": 20,
+          "generator": "scripts/make_traces.py:workflow",
+          "test_files_read": false,
+          "model_sha256": "8dab150d3aa461e7628be5e921a08d98a7813918b872b13e983c077570e4f604"
+        }
+      },
+      "graph": {
+        "seconds": 50.06509569600166,
+        "raw_sha256": "2673adadcff8643a4bed47190e31c2fdfd2e5d2472e2e4b573c4e69526238127",
+        "source_dir": "long8192-delivery63/kvflow-adaptive-refresh",
+        "round_s": [
+          4.761486465999042,
+          4.826074301992776,
+          4.328249040001538,
+          4.084405043002334,
+          4.534300429993891,
+          5.730965101000038,
+          4.2947620100021595,
+          5.066546753005241,
+          6.802394005993847,
+          5.635912545010797
+        ],
+        "verified_decode_stats": {
+          "reference_proposals": 61,
+          "verified_batches": 410,
+          "proposed_tokens": 24853,
+          "extra_tokens": 24227,
+          "lag_proposals": 557,
+          "serial_rechecks": 9,
+          "no_free_slots": 208,
+          "serial_refreshes": 1,
+          "refreshed_positions": 6
+        }
+      }
+    },
+    "pairs": {
+      "gpu/kvflow": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "gpu/hmm": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "gpu/graph": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "kvflow/hmm": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "kvflow/graph": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      },
+      "hmm/graph": {
+        "identical": 100,
+        "positions": 25600,
+        "first_differences": []
+      }
+    },
+    "pending": [],
+    "failed": {}
+  }
+}

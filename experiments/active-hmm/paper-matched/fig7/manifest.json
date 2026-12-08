@@ -1,0 +1,100 @@
+{
+  "dataset_repository": "https://github.com/agentuniverse-ai/agentUniverse",
+  "dataset_revision": "f3d87c7eec2adf10a799a815e76f18965224e54d",
+  "source_file_sha256": {
+    "v20240704/FinQA.jsonl": "e59b552851b17527ba2003654f3b0918962a5d46058342852f2978d654e366c8",
+    "templates/planning.yaml": "661e825427c538a25a6c0397ad2170ccf8d7bb6a843d1e541a69f68b9c1d19ac",
+    "templates/executing.yaml": "3e1b771f184804ecded8f28787b55b056ce5e79da53179ca2815dbe1dcc5933f",
+    "templates/expressing.yaml": "72cfb527304eed1bf4c0f3931b6cf961e46d3c6f223a8ae10ea9a7ef58abea72",
+    "templates/reviewing.yaml": "a6718abf1cf3ec3111dd0457812238013f997cb25326f0aa44add14410e8abd4"
+  },
+  "renderer_sha256": "2719e5097bcf66f1de8d2893b611d61f5bbb77e889d66adcfe07c97a1848e205",
+  "paired_input_output_sources": {
+    "experiments/active-hmm/peer/01-kvflow/client/requests.jsonl": "47903534494bef3555998cccf6fe554a6cbbd2650c9a07077409b487038633e1",
+    "experiments/active-hmm/peer/02-hmm/client/requests.jsonl": "a04f02c391d2ba2b375a56b31632c4814f36b8ae8f9e673654f66b8acf0ffcc3",
+    "experiments/active-hmm/peer/keep-tails/fresh-015-020/01-kvflow/client/requests.jsonl": "35a6e08e2c95d39a4ae10803121afb2f0d41d7e0e100c181f55bbeefbbceb81e",
+    "experiments/active-hmm/peer/keep-tails/fresh-015-020/02-hmm/client/requests.jsonl": "f69b1aaea5c6a3d20c4a781bd9e16a12a2ae649b26cef72ebf407daf02679a46",
+    "experiments/active-hmm/confirmed-boundary/peer-021-026/01-kvflow/client/requests.jsonl": "74581fd798c5b0f86e01f14074eca3441d0558db17578cd48b7e3fe094391a08",
+    "experiments/active-hmm/confirmed-boundary/peer-021-026/02-hmm/client/requests.jsonl": "9cdc9644c723b6056b9925a8dcf93c94b4ed0da95a28a68e9db73726db0a0256"
+  },
+  "roles": [
+    "planning",
+    "executing",
+    "expressing",
+    "reviewing"
+  ],
+  "tokenizer": {
+    "tokenizer.json": "76e48799b099d43365bd24ccd8ecc5aedac831718da780552f03b0a6eb4412aa",
+    "tokenizer_config.json": "8004530facf809ac432114de2a4dcc65fcb632da5ec16d666091aeb6a2ee444a"
+  },
+  "natural_questions": 18,
+  "natural_requests": 72,
+  "natural_finqa_lines": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "all_18_sha256": "b5a1f9b1946ebb154a202bb1f448864733ba7914f7a90bda53efa274027f5b78",
+  "measured_16_sha256": "1218a8441d1e6655142f18045283f9db2cde914b25a3325960c7baed3cd33de2",
+  "measured_lines": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24
+  ],
+  "reserved_unused_lines": [
+    25,
+    26
+  ],
+  "workflow_count": 16,
+  "measured_requests": 64,
+  "measured_input_tokens": 23363,
+  "reference_output_tokens": 3898,
+  "largest_request_including_max_output": 539,
+  "worst_case_simultaneous_private_prompt_plus_output_tokens": 8369,
+  "train_lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "role_model_sha256": "7e6630f66e00f0fe082b0cafa13d8041b969244583f6b2ea5ea22f1ed45ddd0b",
+  "role_training_log_sha256": "19def889474be5614564286afac0553209373ae2a9066db9469aa3e401d9b078",
+  "decoding": {
+    "temperature": 0,
+    "max_new_tokens": 64,
+    "ignore_eos": false
+  },
+  "scope": "Local 8B Llama, 16 distinct FinQA items, four original AgentUniverse role templates, date frozen to 2024-07-04, no retrieval. Prompts include natural earlier role completions from the archived 8B run. This is fixed-input replay of those runs; fresh replies do not alter later archived prompts. The paper used LLM-instantiated roles/instructions and H100 at Qwen 16 or Llama 128; its prompts and request traces were not published here."
+}

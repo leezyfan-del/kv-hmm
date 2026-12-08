@@ -1,0 +1,66 @@
+{
+  "settings": {
+    "model_path": "/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B",
+    "dtype": "bfloat16",
+    "context_length": 4192,
+    "max_total_tokens": 12576,
+    "max_running_requests": 32,
+    "chunked_prefill_size": 1024,
+    "page_size": 1,
+    "disable_overlap_schedule": true,
+    "disable_cuda_graph": true,
+    "attention_backend": "triton",
+    "prefill_attention_backend": "triton",
+    "decode_attention_backend": "flashinfer",
+    "sampling_backend": "pytorch",
+    "random_seed": 2025,
+    "tp_size": 1,
+    "pp_size": 1,
+    "source_jsonl_sha256": "e234762775dfea6f84576fcfcf3c0a9f31811ee0f60472f28e639a8de0a8b99b",
+    "device": 2,
+    "profile": {
+      "profile": "fig4-4096-32-b2",
+      "file": "fig4-4096-32-b2.jsonl.gz",
+      "seed": 2025,
+      "workflows": 1,
+      "stages": 10,
+      "branches": 2,
+      "fixed_tokens": 4096,
+      "dynamic_tokens": 32,
+      "new_tokens": 32,
+      "rounds": 10,
+      "requests": 100,
+      "sha256": "7bd764d56786930ef1b05e62946f5ec32c03d990451a2e7b613e3f0c82f5ad1f"
+    },
+    "rounds": 1,
+    "warmup_per_role": 2
+  },
+  "arms": {
+    "hmm-verify": {
+      "series_s": 3.872686770002474,
+      "round_s": [
+        3.872686770002474
+      ],
+      "requests": 10,
+      "tokens": 320,
+      "cached": 40960,
+      "verified_decode": {
+        "verified_batches": 25,
+        "proposed_tokens": 334,
+        "extra_tokens": 156
+      },
+      "hmm": {
+        "observations": 10,
+        "bounded_admissions": 10,
+        "prefetches": 18,
+        "prefetch_tokens": 53248,
+        "confident": 1
+      },
+      "backend": "a962654632a675f6d147807ab2c5fc2882e156db",
+      "speedup_over": {
+        "hmm-verify": 1.0
+      }
+    }
+  },
+  "pairwise": {}
+}

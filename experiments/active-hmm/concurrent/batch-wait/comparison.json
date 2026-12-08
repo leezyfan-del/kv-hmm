@@ -1,0 +1,916 @@
+{
+  "config": {
+    "context_length": 1536,
+    "max_total_tokens": 3072,
+    "hicache_size": 2,
+    "pp_size": 1,
+    "attention_backend": "triton",
+    "dtype": "bfloat16",
+    "prefill_attention_backend": "triton",
+    "decode_attention_backend": "flashinfer",
+    "random_seed": 2025,
+    "max_running_requests": 8
+  },
+  "all_40_prompt_ids_fingerprint_and_cached_lengths_match": true,
+  "metrics": {
+    "dag/01-kvflow": {
+      "requests": 40,
+      "req_s": 8.358125434839923,
+      "output_tokens_s": 66.86500347871939,
+      "ttft_p50_ms": 75.05259000026854,
+      "ttft_p95_ms": 105.16947299765889,
+      "e2e_p50_ms": 205.24276750074932,
+      "e2e_p95_ms": 227.44396099005826,
+      "step_ttft_p50_ms": 79.84685099654598,
+      "step_ttft_p95_ms": 110.41106899210718,
+      "cached_tokens": 20480,
+      "batched_prefills": 6,
+      "prefills_alongside_running": 12
+    },
+    "dag/04-kvflow": {
+      "requests": 40,
+      "req_s": 8.652696559702587,
+      "output_tokens_s": 69.2215724776207,
+      "ttft_p50_ms": 70.17174400243675,
+      "ttft_p95_ms": 99.64040500926785,
+      "e2e_p50_ms": 199.55054450110765,
+      "e2e_p95_ms": 225.40376101096626,
+      "step_ttft_p50_ms": 74.47995250549866,
+      "step_ttft_p95_ms": 104.18794400175102,
+      "cached_tokens": 20480,
+      "batched_prefills": 7,
+      "prefills_alongside_running": 11
+    },
+    "01-hmm-wait": {
+      "requests": 40,
+      "req_s": 8.592818826928678,
+      "output_tokens_s": 68.74255061542942,
+      "ttft_p50_ms": 64.91962449217681,
+      "ttft_p95_ms": 109.42186600004788,
+      "e2e_p50_ms": 196.79481899220264,
+      "e2e_p95_ms": 242.0200540072983,
+      "step_ttft_p50_ms": 65.73250400833786,
+      "step_ttft_p95_ms": 109.58524500892963,
+      "cached_tokens": 20480,
+      "batched_prefills": 16,
+      "prefills_alongside_running": 2
+    },
+    "02-hmm-control": {
+      "requests": 40,
+      "req_s": 8.127437681571118,
+      "output_tokens_s": 65.01950145256895,
+      "ttft_p50_ms": 69.38785500096856,
+      "ttft_p95_ms": 106.7341300076805,
+      "e2e_p50_ms": 215.65939149149926,
+      "e2e_p95_ms": 274.69712900347076,
+      "step_ttft_p50_ms": 70.7829120074166,
+      "step_ttft_p95_ms": 108.13769500236958,
+      "cached_tokens": 20480,
+      "batched_prefills": 0,
+      "prefills_alongside_running": 18
+    },
+    "03-hmm-control": {
+      "requests": 40,
+      "req_s": 8.086548036757229,
+      "output_tokens_s": 64.69238429405783,
+      "ttft_p50_ms": 75.99934850441059,
+      "ttft_p95_ms": 132.3865060112439,
+      "e2e_p50_ms": 214.97043550334638,
+      "e2e_p95_ms": 265.9617869940121,
+      "step_ttft_p50_ms": 76.3802264991682,
+      "step_ttft_p95_ms": 133.58868201612495,
+      "cached_tokens": 20480,
+      "batched_prefills": 0,
+      "prefills_alongside_running": 18
+    },
+    "04-hmm-wait": {
+      "requests": 40,
+      "req_s": 9.030613706870561,
+      "output_tokens_s": 72.24490965496449,
+      "ttft_p50_ms": 60.16800250654342,
+      "ttft_p95_ms": 93.57193700270727,
+      "e2e_p50_ms": 194.24347749736626,
+      "e2e_p95_ms": 222.30488499917556,
+      "step_ttft_p50_ms": 60.879661003127694,
+      "step_ttft_p95_ms": 93.96767600264866,
+      "cached_tokens": 20480,
+      "batched_prefills": 18,
+      "prefills_alongside_running": 0
+    }
+  },
+  "parity": {
+    "dag/01-kvflow vs dag/04-kvflow": {
+      "changed_sequences": 0,
+      "changed_token_positions": 0,
+      "differences": []
+    },
+    "dag/01-kvflow vs 01-hmm-wait": {
+      "changed_sequences": 1,
+      "changed_token_positions": 1,
+      "differences": [
+        {
+          "rid": "branch-heldout-concurrent-v1-3-8",
+          "indices_one_based": [
+            8
+          ],
+          "left_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            605
+          ],
+          "right_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            2148
+          ],
+          "left_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "dag/01-kvflow vs 02-hmm-control": {
+      "changed_sequences": 1,
+      "changed_token_positions": 2,
+      "differences": [
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "indices_one_based": [
+            3,
+            6
+          ],
+          "left_ids": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ],
+          "right_ids": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ],
+          "left_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "dag/01-kvflow vs 03-hmm-control": {
+      "changed_sequences": 1,
+      "changed_token_positions": 2,
+      "differences": [
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "indices_one_based": [
+            3,
+            6
+          ],
+          "left_ids": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ],
+          "right_ids": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ],
+          "left_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "dag/01-kvflow vs 04-hmm-wait": {
+      "changed_sequences": 1,
+      "changed_token_positions": 1,
+      "differences": [
+        {
+          "rid": "branch-heldout-concurrent-v1-3-8",
+          "indices_one_based": [
+            8
+          ],
+          "left_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            605
+          ],
+          "right_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            2148
+          ],
+          "left_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "dag/04-kvflow vs 01-hmm-wait": {
+      "changed_sequences": 1,
+      "changed_token_positions": 1,
+      "differences": [
+        {
+          "rid": "branch-heldout-concurrent-v1-3-8",
+          "indices_one_based": [
+            8
+          ],
+          "left_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            605
+          ],
+          "right_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            2148
+          ],
+          "left_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "dag/04-kvflow vs 02-hmm-control": {
+      "changed_sequences": 1,
+      "changed_token_positions": 2,
+      "differences": [
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "indices_one_based": [
+            3,
+            6
+          ],
+          "left_ids": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ],
+          "right_ids": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ],
+          "left_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "dag/04-kvflow vs 03-hmm-control": {
+      "changed_sequences": 1,
+      "changed_token_positions": 2,
+      "differences": [
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "indices_one_based": [
+            3,
+            6
+          ],
+          "left_ids": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ],
+          "right_ids": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ],
+          "left_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "dag/04-kvflow vs 04-hmm-wait": {
+      "changed_sequences": 1,
+      "changed_token_positions": 1,
+      "differences": [
+        {
+          "rid": "branch-heldout-concurrent-v1-3-8",
+          "indices_one_based": [
+            8
+          ],
+          "left_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            605
+          ],
+          "right_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            2148
+          ],
+          "left_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "01-hmm-wait vs 02-hmm-control": {
+      "changed_sequences": 2,
+      "changed_token_positions": 3,
+      "differences": [
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "indices_one_based": [
+            3,
+            6
+          ],
+          "left_ids": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ],
+          "right_ids": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ],
+          "left_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "rid": "branch-heldout-concurrent-v1-3-8",
+          "indices_one_based": [
+            8
+          ],
+          "left_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            2148
+          ],
+          "right_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            605
+          ],
+          "left_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "01-hmm-wait vs 03-hmm-control": {
+      "changed_sequences": 2,
+      "changed_token_positions": 3,
+      "differences": [
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "indices_one_based": [
+            3,
+            6
+          ],
+          "left_ids": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ],
+          "right_ids": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ],
+          "left_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "rid": "branch-heldout-concurrent-v1-3-8",
+          "indices_one_based": [
+            8
+          ],
+          "left_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            2148
+          ],
+          "right_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            605
+          ],
+          "left_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "01-hmm-wait vs 04-hmm-wait": {
+      "changed_sequences": 0,
+      "changed_token_positions": 0,
+      "differences": []
+    },
+    "02-hmm-control vs 03-hmm-control": {
+      "changed_sequences": 0,
+      "changed_token_positions": 0,
+      "differences": []
+    },
+    "02-hmm-control vs 04-hmm-wait": {
+      "changed_sequences": 2,
+      "changed_token_positions": 3,
+      "differences": [
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "indices_one_based": [
+            3,
+            6
+          ],
+          "left_ids": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ],
+          "right_ids": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ],
+          "left_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "rid": "branch-heldout-concurrent-v1-3-8",
+          "indices_one_based": [
+            8
+          ],
+          "left_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            605
+          ],
+          "right_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            2148
+          ],
+          "left_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "03-hmm-control vs 04-hmm-wait": {
+      "changed_sequences": 2,
+      "changed_token_positions": 3,
+      "differences": [
+        {
+          "rid": "branch-heldout-concurrent-v1-0-2",
+          "indices_one_based": [
+            3,
+            6
+          ],
+          "left_ids": [
+            197,
+            197,
+            92,
+            197,
+            197,
+            92,
+            197,
+            197
+          ],
+          "right_ids": [
+            197,
+            197,
+            11,
+            197,
+            197,
+            11,
+            197,
+            197
+          ],
+          "left_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "rid": "branch-heldout-concurrent-v1-3-8",
+          "indices_one_based": [
+            8
+          ],
+          "left_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            605
+          ],
+          "right_ids": [
+            596,
+            220,
+            679,
+            22,
+            12,
+            605,
+            12,
+            2148
+          ],
+          "left_wave_prefills": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "right_wave_prefills": [
+            [
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "two_run_means": {
+    "baseline": {
+      "requests": 40,
+      "req_s": 8.505410997271255,
+      "output_tokens_s": 68.04328797817004,
+      "ttft_p50_ms": 72.61216700135265,
+      "ttft_p95_ms": 102.40493900346337,
+      "e2e_p50_ms": 202.3966560009285,
+      "e2e_p95_ms": 226.42386100051226,
+      "step_ttft_p50_ms": 77.16340175102232,
+      "step_ttft_p95_ms": 107.2995064969291,
+      "cached_tokens": 20480,
+      "batched_prefills": 6.5,
+      "prefills_alongside_running": 11.5
+    },
+    "wait_on": {
+      "requests": 40,
+      "req_s": 8.81171626689962,
+      "output_tokens_s": 70.49373013519696,
+      "ttft_p50_ms": 62.54381349936011,
+      "ttft_p95_ms": 101.49690150137758,
+      "e2e_p50_ms": 195.51914824478445,
+      "e2e_p95_ms": 232.16246950323693,
+      "step_ttft_p50_ms": 63.306082505732775,
+      "step_ttft_p95_ms": 101.77646050578915,
+      "cached_tokens": 20480,
+      "batched_prefills": 17,
+      "prefills_alongside_running": 1
+    },
+    "wait_off": {
+      "requests": 40,
+      "req_s": 8.106992859164173,
+      "output_tokens_s": 64.85594287331338,
+      "ttft_p50_ms": 72.69360175268957,
+      "ttft_p95_ms": 119.56031800946221,
+      "e2e_p50_ms": 215.31491349742282,
+      "e2e_p95_ms": 270.3294579987414,
+      "step_ttft_p50_ms": 73.5815692532924,
+      "step_ttft_p95_ms": 120.86318850924727,
+      "cached_tokens": 20480,
+      "batched_prefills": 0,
+      "prefills_alongside_running": 18
+    }
+  },
+  "reqs_per_second_ratio_on_over_off": 1.0869278436502907,
+  "reqs_per_second_ratio_on_over_original": 1.0360129886406
+}

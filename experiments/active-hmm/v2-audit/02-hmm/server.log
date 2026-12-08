@@ -1,0 +1,1704 @@
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1208 16:40:32.859000 76880 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1208 16:40:32.859000 76880 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+[2026-12-08 16:40:33] INFO server_args=ServerArgs(model_path='/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B', tokenizer_path='/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B', tokenizer_mode='auto', tokenizer_worker_num=1, skip_tokenizer_init=False, load_format='auto', model_loader_extra_config='{}', trust_remote_code=False, context_length=1536, is_embedding=False, enable_multimodal=None, revision=None, model_impl='auto', host='127.0.0.1', port=53303, skip_server_warmup=True, warmups=None, nccl_port=None, dtype='bfloat16', quantization=None, quantization_param_path=None, kv_cache_dtype='auto', mem_fraction_static=0.94, max_running_requests=8, max_queued_requests=9223372036854775807, max_total_tokens=3072, chunked_prefill_size=1024, max_prefill_tokens=16384, schedule_policy='fcfs', schedule_conservativeness=1.0, page_size=1, hybrid_kvcache_ratio=None, swa_full_tokens_ratio=0.8, disable_hybrid_swa_memory=False, device='cuda', tp_size=1, pp_size=1, max_micro_batch_size=None, stream_interval=1, stream_output=False, random_seed=2025, constrained_json_whitespace_pattern=None, watchdog_timeout=300, dist_timeout=None, download_dir=None, base_gpu_id=0, gpu_id_step=1, sleep_on_idle=False, log_level='debug', log_level_http=None, log_requests=False, log_requests_level=2, crash_dump_folder=None, show_time_cost=False, enable_metrics=False, enable_metrics_for_all_schedulers=False, bucket_time_to_first_token=None, bucket_inter_token_latency=None, bucket_e2e_request_latency=None, collect_tokens_histogram=False, decode_log_interval=40, enable_request_time_stats_logging=False, kv_events_config=None, gc_warning_threshold_secs=0.0, api_key=None, served_model_name='/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B', weight_version='default', chat_template=None, completion_template=None, file_storage_path='sglang_storage', enable_cache_report=False, reasoning_parser=None, tool_call_parser=None, tool_server=None, dp_size=1, load_balance_method='round_robin', dist_init_addr=None, nnodes=1, node_rank=0, json_model_override_args='{}', preferred_sampling_params=None, enable_lora=None, max_lora_rank=None, lora_target_modules=None, lora_paths=None, max_loaded_loras=None, max_loras_per_batch=8, lora_backend='triton', attention_backend='triton', decode_attention_backend='flashinfer', prefill_attention_backend='triton', sampling_backend='pytorch', grammar_backend='none', mm_attention_backend=None, speculative_algorithm=None, speculative_draft_model_path=None, speculative_num_steps=None, speculative_eagle_topk=None, speculative_num_draft_tokens=None, speculative_accept_threshold_single=1.0, speculative_accept_threshold_acc=1.0, speculative_token_map=None, ep_size=1, moe_a2a_backend='none', moe_runner_backend='auto', flashinfer_mxfp4_moe_precision='default', enable_flashinfer_allreduce_fusion=False, deepep_mode='auto', ep_num_redundant_experts=0, ep_dispatch_algorithm='static', init_expert_location='trivial', enable_eplb=False, eplb_algorithm='auto', eplb_rebalance_num_iterations=1000, eplb_rebalance_layers_per_chunk=None, eplb_min_rebalancing_utilization_threshold=1.0, expert_distribution_recorder_mode=None, expert_distribution_recorder_buffer_size=1000, enable_expert_distribution_metrics=False, deepep_config=None, moe_dense_tp_size=None, enable_hierarchical_cache=True, hicache_ratio=2.0, hicache_size=2, hicache_write_policy='write_through', hicache_io_backend='kernel', hicache_bulk_load=False, hicache_mem_layout='layer_first', hicache_storage_backend=None, hicache_storage_prefetch_policy='best_effort', hicache_storage_backend_extra_config=None, enable_double_sparsity=False, ds_channel_config_path=None, ds_heavy_channel_num=32, ds_heavy_token_num=256, ds_heavy_channel_type='qk', ds_sparse_decode_threshold=4096, cpu_offload_gb=0, offload_group_size=-1, offload_num_in_group=1, offload_prefetch_step=1, offload_mode='cpu', disable_radix_cache=False, cuda_graph_max_bs=8, cuda_graph_bs=None, disable_cuda_graph=True, disable_cuda_graph_padding=False, enable_profile_cuda_graph=False, enable_cudagraph_gc=False, enable_nccl_nvls=False, enable_symm_mem=False, disable_flashinfer_cutlass_moe_fp4_allgather=False, enable_tokenizer_batch_encode=False, disable_outlines_disk_cache=False, disable_custom_all_reduce=False, enable_mscclpp=False, disable_overlap_schedule=False, enable_mixed_chunk=False, enable_dp_attention=False, enable_dp_lm_head=False, enable_two_batch_overlap=False, tbo_token_distribution_threshold=0.48, enable_torch_compile=False, torch_compile_max_bs=32, torchao_config='', enable_nan_detection=False, enable_p2p_check=False, triton_attention_reduce_in_fp32=False, triton_attention_num_kv_splits=8, num_continuous_decode_steps=1, delete_ckpt_after_loading=False, enable_memory_saver=False, allow_auto_truncate=False, enable_custom_logit_processor=False, flashinfer_mla_disable_ragged=False, disable_shared_experts_fusion=False, disable_chunked_prefix_cache=False, disable_fast_image_processor=False, enable_return_hidden_states=False, scheduler_recv_interval=1, debug_tensor_dump_output_folder=None, debug_tensor_dump_input_file=None, debug_tensor_dump_inject=False, debug_tensor_dump_prefill_only=False, disaggregation_mode='null', disaggregation_transfer_backend='mooncake', disaggregation_bootstrap_port=8998, disaggregation_decode_tp=None, disaggregation_decode_dp=None, disaggregation_prefill_pp=1, disaggregation_ib_device=None, num_reserved_decode_tokens=512, pdlb_url=None, custom_weight_loader=[], weight_loader_disable_mmap=False, enable_pdmux=False, sm_group_num=3, enable_ep_moe=False, enable_deepep_moe=False, enable_flashinfer_cutlass_moe=False, enable_flashinfer_trtllm_moe=False, enable_triton_kernel_moe=False, enable_flashinfer_mxfp4_moe=False, load_ahead_step=1, evict_pri_level=4, enable_holding=True, enable_interrupt=False, self_debug=False, disable_prefetch=False, disable_lr_pf=True, disable_kv_pf=False, hmm_shadow_log='/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/v2-audit/02-hmm/shadow.jsonl', hmm_shadow_model=None, hmm_cache_model='/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/active-agent.json', hmm_cache_confidence=0.6, hmm_cache_keep_tails=False, hmm_cache_prefix_lookahead=True)
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-08 16:40:33] DEBUG No HuggingFace chat template found
+[2026-12-08 16:40:33] INFO No chat template found, defaulting to 'string' content format
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1208 16:40:40.482000 77342 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1208 16:40:40.482000 77342 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+`torch_dtype` is deprecated! Use `dtype` instead!
+W1208 16:40:41.005000 77343 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1208 16:40:41.005000 77343 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+[2026-12-08 16:40:41] INFO Init torch distributed begin.
+[2026-12-08 16:40:41] DEBUG world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:54138 backend=nccl
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[2026-12-08 16:40:41] INFO Init torch distributed ends. mem usage=0.00 GB
+[2026-12-08 16:40:41] WARNING MOE_RUNNER_BACKEND is not initialized, using triton backend
+[2026-12-08 16:40:42] INFO Load weight begin. avail mem=23.12 GB
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:01<00:04,  1.42s/it]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:01<00:01,  1.16it/s]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:03<00:01,  1.15s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:04<00:00,  1.31s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:04<00:00,  1.24s/it]
+
+[2026-12-08 16:40:47] INFO Load weight end. type=LlamaForCausalLM, dtype=torch.bfloat16, avail mem=8.04 GB, mem usage=15.08 GB.
+[2026-12-08 16:40:47] INFO KV Cache is allocated. #tokens: 3072, K size: 0.19 GB, V size: 0.19 GB
+[2026-12-08 16:40:47] INFO Memory pool end. avail mem=7.59 GB
+[2026-12-08 16:40:47] INFO Using hybrid attention backend for decode and prefill: decode_backend=flashinfer, prefill_backend=triton.
+[2026-12-08 16:40:47] WARNING Warning: Attention backend specified by --attention-backend or default backend might be overridden.The feature of hybrid attention backend is experimental and unstable. Please raise an issue if you encounter any problem.
+[2026-12-08 16:40:48] INFO max_total_num_tokens=3072, chunked_prefill_size=1024, max_prefill_tokens=16384, max_running_requests=8, context_len=1536, available_gpu_mem=7.10 GB
+[2026-12-08 16:40:48] WARNING device size: 3072, host size: 15258
+[2026-12-08 16:40:48] INFO Allocating 2.00 GB host memory for hierarchical KV cache.
+[2026-12-08 16:40:50] INFO HiRadixCache initialized with write_policy = write_through, write_through_threshold = 1, io_backend = kernel, storage_backend = None, layout = layer_first
+[2026-12-08 16:40:50] WARNING tree cache: <sglang.srt.mem_cache.hiradix_cache.HiRadixCache object at 0x74f2806f6f30>
+[2026-12-08 16:40:50] INFO:     Started server process [76880]
+[2026-12-08 16:40:50] INFO:     Waiting for application startup.
+[2026-12-08 16:40:50] CRITICAL The server is fired up and ready to roll!
+[2026-12-08 16:40:50] INFO:     Application startup complete.
+[2026-12-08 16:40:50] INFO:     Uvicorn running on http://127.0.0.1:53303 (Press CTRL+C to quit)
+[2026-12-08 16:40:50] INFO:     127.0.0.1:55810 - "GET /get_model_info HTTP/1.1" 200 OK
+[2026-12-08 16:40:51] INFO:     127.0.0.1:55816 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-08 16:40:51] DEBUG [aid: 0] Request c85a9cbdc8674e3784ea8b8403fcfe83 Node 0 evicted False loading False loading status: 2
+[2026-12-08 16:40:51] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:51] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-08 16:40:52] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 16:40:52] DEBUG Attempting to acquire lock 128584580864080 on /root/autodl-tmp/KVFlow-NeurIPS2025/runtime/.cache/flashinfer/89/cached_ops/tmp/batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_bf16_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_False_use_logits_cap_False_f16qk_False.lock
+[2026-12-08 16:40:52] DEBUG Lock 128584580864080 acquired on /root/autodl-tmp/KVFlow-NeurIPS2025/runtime/.cache/flashinfer/89/cached_ops/tmp/batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_bf16_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_False_use_logits_cap_False_f16qk_False.lock
+[2026-12-08 16:40:52] DEBUG Attempting to release lock 128584580864080 on /root/autodl-tmp/KVFlow-NeurIPS2025/runtime/.cache/flashinfer/89/cached_ops/tmp/batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_bf16_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_False_use_logits_cap_False_f16qk_False.lock
+[2026-12-08 16:40:52] DEBUG Lock 128584580864080 released on /root/autodl-tmp/KVFlow-NeurIPS2025/runtime/.cache/flashinfer/89/cached_ops/tmp/batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_bf16_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_False_use_logits_cap_False_f16qk_False.lock
+[2026-12-08 16:40:52] DEBUG Write back node 2 to host, len 512
+[2026-12-08 16:40:52] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:52] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:52] DEBUG [aid: 0] Request 9f00f0b2003448c68a65459b128b3a2c Node 3 evicted False loading False loading status: 2
+[2026-12-08 16:40:52] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:52] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:52] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:52] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:52] DEBUG [aid: 1] Request 79588f2f41d3471cb2a256961b55334d Node 4 evicted False loading False loading status: 2
+[2026-12-08 16:40:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:52] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 16:40:52] DEBUG Write back node 5 to host, len 256
+[2026-12-08 16:40:52] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:52] DEBUG [91m [status] node id: 4, evicted: False, loading: False[0m
+[2026-12-08 16:40:52] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:52] DEBUG [aid: 1] Request b41a10a7333f462b9c8504eeb9c3b236 Node 6 evicted False loading False loading status: 2
+[2026-12-08 16:40:52] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:52] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:52] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:52] DEBUG [aid: 2] Request 44636321d6144bc584fecab03cd57f1b Node 0 evicted False loading False loading status: 2
+[2026-12-08 16:40:52] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:52] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 16:40:52] DEBUG Write back node 7 to host, len 512
+[2026-12-08 16:40:52] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:52] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:52] DEBUG [aid: 2] Request 89ab06f8f3744fb59de0865056de748e Node 8 evicted False loading False loading status: 2
+[2026-12-08 16:40:52] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:52] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [aid: 3] Request 8814bb7cff3f421e9b91aec7c069486c Node 9 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 16:40:53] DEBUG Write back node 10 to host, len 256
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 9, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [aid: 3] Request 508fa0ebb9c74399b0fd006d9fd052de Node 11 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [aid: 4] Request 6ebcb60b55f344a7b73ba068897bfe71 Node 0 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 16:40:53] DEBUG Write back node 12 to host, len 512
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [aid: 4] Request 7c483b50e2204ffbbe69444f1e332067 Node 13 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [aid: 5] Request fefbe9a9ae77459f8c140e8a64835cb5 Node 14 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 16:40:53] DEBUG Write back node 15 to host, len 256
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 14, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [aid: 5] Request 85fc43851b1f40bf8399dfb13ec7bf05 Node 16 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [aid: 6] Request 5684993109134f4bb183c9b306b6a29b Node 0 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 16:40:53] DEBUG Write back node 17 to host, len 512
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [aid: 6] Request d27f81ae62614a488b873756b64d3e51 Node 18 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [aid: 7] Request 0a48a8aa93444df98e4646978fc1b9c0 Node 19 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [33m [Evict][backuped]    node: 2[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict] evict len = 1 [0m
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 16:40:53] DEBUG Write back node 20 to host, len 256
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 19, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [aid: 7] Request ef10e2dea0b54085b1864539b8098f8f Node 21 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict][backuped]    node: 3[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict] evict len = 255 [0m
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [aid: 8] Request 6951927fc45a4f149fab824d6bf30650 Node 0 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict][backuped]    node: 5[0m
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 1 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict][backuped]    node: 6[0m
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 1 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict][backuped]    node: 4[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 16:40:53] DEBUG Write back node 22 to host, len 512
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [aid: 8] Request a9c5c97dab4f4dc2b2cab8b4e00c883a Node 23 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [aid: 9] Request 372c18914806441d85eed004395e71d3 Node 24 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict][backuped]    node: 7[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict] evict len = 1 [0m
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 16:40:53] DEBUG Write back node 25 to host, len 256
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 24, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [aid: 9] Request a32e27a1986d44b5b6bed63dd0ebf8fe Node 26 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict][backuped]    node: 8[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict] evict len = 255 [0m
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [aid: 10] Request 3e1cae96c7774f588c705d248df95ade Node 0 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict][backuped]    node: 10[0m
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 3 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict][backuped]    node: 11[0m
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 3 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict][backuped]    node: 9[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 16:40:53] DEBUG Write back node 27 to host, len 512
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [aid: 10] Request e0ad4771419c4e728bf4837d56013b27 Node 28 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [aid: 11] Request 9abe906ddd0b431dad4a98e5240a819c Node 29 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict][backuped]    node: 12[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict] evict len = 1 [0m
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 16:40:53] DEBUG Write back node 30 to host, len 256
+[2026-12-08 16:40:53] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 29, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:53] DEBUG [aid: 11] Request 5b1d295e5c514a7a9a81701d8a01e827 Node 31 evicted False loading False loading status: 2
+[2026-12-08 16:40:53] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict][backuped]    node: 13[0m
+[2026-12-08 16:40:53] DEBUG [33m [Evict] evict len = 255 [0m
+[2026-12-08 16:40:53] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [aid: 12] Request a550ac876063408880dc9f7024df3b14 Node 0 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 15[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 5 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 16[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 5 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 14[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 16:40:54] DEBUG Write back node 32 to host, len 512
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [aid: 12] Request a6e664e9c7264777a0f2f08b1e5efcf2 Node 33 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [aid: 13] Request 5cb4d35e8a7341709503fd5213bd4e02 Node 34 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 17[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict] evict len = 1 [0m
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 16:40:54] DEBUG Write back node 35 to host, len 256
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 34, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [aid: 13] Request 827a0866c2a64b10960103d7529063ad Node 36 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 18[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict] evict len = 255 [0m
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [aid: 14] Request c647d56de2bf42988f1f3b036dc9751c Node 0 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 20[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 7 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 21[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 7 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 19[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 16:40:54] DEBUG Write back node 37 to host, len 512
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [aid: 14] Request d9ed5eabfa954717be68a3437bae8051 Node 38 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [aid: 15] Request 7665e7f09c3346a298cca8f2d7121995 Node 39 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 22[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict] evict len = 1 [0m
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 16:40:54] DEBUG Write back node 40 to host, len 256
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 39, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [aid: 15] Request 9bd39d6e4a274cac808fb8edc80da0fc Node 41 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 23[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict] evict len = 255 [0m
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [aid: 16] Request 6500025cd66c4c30ad1fa744ebe9f168 Node 0 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 25[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 9 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 26[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 9 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 24[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 16:40:54] DEBUG Write back node 42 to host, len 512
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [aid: 16] Request fc7648a5abd14d1bb3c159b4a3a3dc56 Node 43 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [aid: 17] Request 214f82d1eada4052b716d49731d64632 Node 44 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 27[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict] evict len = 1 [0m
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 16:40:54] DEBUG Write back node 45 to host, len 256
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 44, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [aid: 17] Request 0f8b1c27e43549cba6e5b685a6ba749a Node 46 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 28[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict] evict len = 255 [0m
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [aid: 18] Request 3beb8d4562864814a304522af0f51798 Node 0 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 30[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 11 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 31[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 11 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 29[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 16:40:54] DEBUG Write back node 47 to host, len 512
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [aid: 18] Request dc8cf16b1480451ab6f45c9adfbe907c Node 48 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [aid: 19] Request b4305a9137b34071880389bdfe5f4bc5 Node 49 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 32[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict] evict len = 1 [0m
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 16:40:54] DEBUG Write back node 50 to host, len 256
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 49, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [aid: 19] Request 12def0c394874f278d5b507ce220709e Node 51 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 33[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict] evict len = 255 [0m
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] INFO Decode batch. #running-req: 1, #token: 0, token usage: 0.00, cuda graph: False, gen throughput (token/s): 9.07, #queue-req: 0, 
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] INFO:     127.0.0.1:55816 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:54] DEBUG [status]   evicted id: 5
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted True loading False loading status: 0
+[2026-12-08 16:40:54] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 35[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 36[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 34[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:54] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=5 [0m
+[2026-12-08 16:40:54] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:54] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:54] WARNING available size: 256
+[2026-12-08 16:40:54] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:54] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:54] WARNING available size: 256
+[2026-12-08 16:40:54] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:54] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:54] WARNING available size: 256
+[2026-12-08 16:40:54] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:54] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:54] WARNING available size: 256
+[2026-12-08 16:40:54] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:54] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:54] WARNING available size: 256
+[2026-12-08 16:40:54] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:54] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:54] WARNING available size: 256
+[2026-12-08 16:40:54] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:54] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:54] WARNING available size: 256
+[2026-12-08 16:40:54] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:54] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:54] WARNING available size: 256
+[2026-12-08 16:40:54] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:54] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:54] WARNING available size: 256
+[2026-12-08 16:40:54] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:54] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:54] WARNING available size: 256
+[2026-12-08 16:40:54] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:54] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:54] WARNING available size: 256
+[2026-12-08 16:40:54] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:54] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:54] WARNING available size: 256
+[2026-12-08 16:40:54] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:54] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:54] WARNING available size: 256
+[2026-12-08 16:40:54] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:54] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:54] WARNING available size: 256
+[2026-12-08 16:40:54] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:54] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:54] WARNING available size: 256
+[2026-12-08 16:40:54] DEBUG [Load][Result] Node 5 loading successfully
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 6, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 4, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:54] DEBUG [aid: 1] Request branch-heldout-0-0 Node 5 evicted False loading False loading status: 2
+[2026-12-08 16:40:54] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:54] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:54] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 37[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 38[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 40[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict][backuped]    node: 41[0m
+[2026-12-08 16:40:54] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:54] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=10 [0m
+[2026-12-08 16:40:54] DEBUG [HMM] prefetch role=3 node=10 tokens=512
+[2026-12-08 16:40:55] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 39[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:40:55] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=7 [0m
+[2026-12-08 16:40:55] DEBUG [HMM] prefetch role=2 node=7 tokens=256
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 58[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 60[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 284[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:55] INFO:     127.0.0.1:55824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:55] DEBUG [Load][Result] Node 10 loading successfully
+[2026-12-08 16:40:55] DEBUG [Load][Result] Node 7 loading successfully
+[2026-12-08 16:40:55] DEBUG [91m [status] node id: 11, evicted: False, loading: False[0m
+[2026-12-08 16:40:55] DEBUG [91m [status] node id: 9, evicted: False, loading: False[0m
+[2026-12-08 16:40:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:55] DEBUG [aid: 3] Request branch-heldout-0-1 Node 10 evicted False loading False loading status: 2
+[2026-12-08 16:40:55] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:55] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:55] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 5[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 6[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 4[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:55] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=15 [0m
+[2026-12-08 16:40:55] DEBUG [HMM] prefetch role=5 node=15 tokens=512
+[2026-12-08 16:40:55] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 7[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 8[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:40:55] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=12 [0m
+[2026-12-08 16:40:55] DEBUG [HMM] prefetch role=4 node=12 tokens=256
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 16[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:55] INFO:     127.0.0.1:55832 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:55] DEBUG [Load][Result] Node 15 loading successfully
+[2026-12-08 16:40:55] DEBUG [Load][Result] Node 12 loading successfully
+[2026-12-08 16:40:55] DEBUG [91m [status] node id: 16, evicted: False, loading: False[0m
+[2026-12-08 16:40:55] DEBUG [91m [status] node id: 14, evicted: False, loading: False[0m
+[2026-12-08 16:40:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:55] DEBUG [aid: 5] Request branch-heldout-0-2 Node 15 evicted False loading False loading status: 2
+[2026-12-08 16:40:55] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:55] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:55] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 10[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 11[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 9[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:55] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=20 [0m
+[2026-12-08 16:40:55] DEBUG [HMM] prefetch role=7 node=20 tokens=512
+[2026-12-08 16:40:55] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 12[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 13[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:40:55] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=17 [0m
+[2026-12-08 16:40:55] DEBUG [HMM] prefetch role=6 node=17 tokens=256
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 198[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 322[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 322[0m
+[2026-12-08 16:40:55] INFO:     127.0.0.1:55834 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:55] DEBUG [Load][Result] Node 20 loading successfully
+[2026-12-08 16:40:55] DEBUG [Load][Result] Node 17 loading successfully
+[2026-12-08 16:40:55] DEBUG [91m [status] node id: 21, evicted: False, loading: False[0m
+[2026-12-08 16:40:55] DEBUG [91m [status] node id: 19, evicted: False, loading: False[0m
+[2026-12-08 16:40:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:55] DEBUG [aid: 7] Request branch-heldout-0-3 Node 20 evicted False loading False loading status: 2
+[2026-12-08 16:40:55] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:55] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:55] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 15[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 16[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 14[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:55] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=25 [0m
+[2026-12-08 16:40:55] DEBUG [HMM] prefetch role=9 node=25 tokens=512
+[2026-12-08 16:40:55] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 17[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 18[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:40:55] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=22 [0m
+[2026-12-08 16:40:55] DEBUG [HMM] prefetch role=8 node=22 tokens=256
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 16[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:55] INFO:     127.0.0.1:55840 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:55] DEBUG [Load][Result] Node 25 loading successfully
+[2026-12-08 16:40:55] DEBUG [Load][Result] Node 22 loading successfully
+[2026-12-08 16:40:55] DEBUG [91m [status] node id: 26, evicted: False, loading: False[0m
+[2026-12-08 16:40:55] DEBUG [91m [status] node id: 24, evicted: False, loading: False[0m
+[2026-12-08 16:40:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:55] DEBUG [aid: 9] Request branch-heldout-0-4 Node 25 evicted False loading False loading status: 2
+[2026-12-08 16:40:55] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:55] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:55] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 20[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 21[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 19[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:55] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=30 [0m
+[2026-12-08 16:40:55] DEBUG [HMM] prefetch role=11 node=30 tokens=512
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 16[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:55] INFO Decode batch. #running-req: 1, #token: 512, token usage: 0.17, cuda graph: False, gen throughput (token/s): 43.08, #queue-req: 0, 
+[2026-12-08 16:40:55] INFO:     127.0.0.1:55848 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:55] DEBUG [Load][Result] Node 30 loading successfully
+[2026-12-08 16:40:55] DEBUG [91m [status] node id: 31, evicted: False, loading: False[0m
+[2026-12-08 16:40:55] DEBUG [91m [status] node id: 29, evicted: False, loading: False[0m
+[2026-12-08 16:40:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:55] DEBUG [aid: 11] Request branch-heldout-0-5 Node 30 evicted False loading False loading status: 2
+[2026-12-08 16:40:55] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:55] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:55] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 22[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 23[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 25[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 26[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:55] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=35 [0m
+[2026-12-08 16:40:55] DEBUG [HMM] prefetch role=13 node=35 tokens=512
+[2026-12-08 16:40:55] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict][backuped]    node: 24[0m
+[2026-12-08 16:40:55] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:40:55] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=32 [0m
+[2026-12-08 16:40:55] DEBUG [HMM] prefetch role=12 node=32 tokens=256
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 16[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:55] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] INFO:     127.0.0.1:55862 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:56] DEBUG [Load][Result] Node 35 loading successfully
+[2026-12-08 16:40:56] DEBUG [Load][Result] Node 32 loading successfully
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 36, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 34, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [aid: 13] Request branch-heldout-0-6 Node 35 evicted False loading False loading status: 2
+[2026-12-08 16:40:56] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:56] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:56] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 30[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 31[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 29[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:56] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=40 [0m
+[2026-12-08 16:40:56] DEBUG [HMM] prefetch role=15 node=40 tokens=512
+[2026-12-08 16:40:56] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 32[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 33[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:40:56] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=37 [0m
+[2026-12-08 16:40:56] DEBUG [HMM] prefetch role=14 node=37 tokens=256
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 16[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] INFO:     127.0.0.1:55870 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:56] DEBUG [Load][Result] Node 40 loading successfully
+[2026-12-08 16:40:56] DEBUG [Load][Result] Node 37 loading successfully
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 41, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 39, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [aid: 15] Request branch-heldout-0-7 Node 40 evicted False loading False loading status: 2
+[2026-12-08 16:40:56] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:56] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 16[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] INFO:     127.0.0.1:55874 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 46, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 44, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [aid: 17] Request branch-heldout-0-8 Node 45 evicted False loading False loading status: 2
+[2026-12-08 16:40:56] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:56] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] INFO:     127.0.0.1:55888 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 48, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 49, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [aid: 18] Request branch-heldout-0-9 Node 47 evicted False loading False loading status: 2
+[2026-12-08 16:40:56] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:56] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:56] DEBUG Write back node 52 to host, len 32
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] DEBUG Write back node 53 to host, len 7
+[2026-12-08 16:40:56] INFO Decode batch. #running-req: 1, #token: 551, token usage: 0.18, cuda graph: False, gen throughput (token/s): 47.31, #queue-req: 0, 
+[2026-12-08 16:40:56] INFO:     127.0.0.1:55892 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:56] DEBUG [status]   evicted id: 2
+[2026-12-08 16:40:56] DEBUG [aid: 0] Request branch-heldout-1-0 Node 2 evicted True loading False loading status: 0
+[2026-12-08 16:40:56] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 16:40:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 16:40:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 16:40:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 35[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 36[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 34[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:56] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=2 [0m
+[2026-12-08 16:40:56] DEBUG [status]   loading id: 2
+[2026-12-08 16:40:56] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:56] WARNING available size: 217
+[2026-12-08 16:40:56] DEBUG [status]   loading id: 2
+[2026-12-08 16:40:56] DEBUG [aid: 0] Request branch-heldout-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 16:40:56] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:56] WARNING available size: 217
+[2026-12-08 16:40:56] DEBUG [status]   loading id: 2
+[2026-12-08 16:40:56] DEBUG [aid: 0] Request branch-heldout-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 16:40:56] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:56] WARNING available size: 217
+[2026-12-08 16:40:56] DEBUG [status]   loading id: 2
+[2026-12-08 16:40:56] DEBUG [aid: 0] Request branch-heldout-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 16:40:56] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:56] WARNING available size: 217
+[2026-12-08 16:40:56] DEBUG [status]   loading id: 2
+[2026-12-08 16:40:56] DEBUG [aid: 0] Request branch-heldout-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 16:40:56] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:56] WARNING available size: 217
+[2026-12-08 16:40:56] DEBUG [status]   loading id: 2
+[2026-12-08 16:40:56] DEBUG [aid: 0] Request branch-heldout-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 16:40:56] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:56] WARNING available size: 217
+[2026-12-08 16:40:56] DEBUG [status]   loading id: 2
+[2026-12-08 16:40:56] DEBUG [aid: 0] Request branch-heldout-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 16:40:56] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:56] WARNING available size: 217
+[2026-12-08 16:40:56] DEBUG [status]   loading id: 2
+[2026-12-08 16:40:56] DEBUG [aid: 0] Request branch-heldout-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 16:40:56] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:56] WARNING available size: 217
+[2026-12-08 16:40:56] DEBUG [status]   loading id: 2
+[2026-12-08 16:40:56] DEBUG [aid: 0] Request branch-heldout-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 16:40:56] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:56] WARNING available size: 217
+[2026-12-08 16:40:56] DEBUG [status]   loading id: 2
+[2026-12-08 16:40:56] DEBUG [aid: 0] Request branch-heldout-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 16:40:56] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:56] WARNING available size: 217
+[2026-12-08 16:40:56] DEBUG [status]   loading id: 2
+[2026-12-08 16:40:56] DEBUG [aid: 0] Request branch-heldout-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 16:40:56] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:56] WARNING available size: 217
+[2026-12-08 16:40:56] DEBUG [status]   loading id: 2
+[2026-12-08 16:40:56] DEBUG [aid: 0] Request branch-heldout-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 16:40:56] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:56] WARNING available size: 217
+[2026-12-08 16:40:56] DEBUG [status]   loading id: 2
+[2026-12-08 16:40:56] DEBUG [aid: 0] Request branch-heldout-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 16:40:56] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:56] WARNING available size: 217
+[2026-12-08 16:40:56] DEBUG [status]   loading id: 2
+[2026-12-08 16:40:56] DEBUG [aid: 0] Request branch-heldout-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 16:40:56] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:56] WARNING available size: 217
+[2026-12-08 16:40:56] DEBUG [Load][Result] Node 2 loading successfully
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 3, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 4, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [aid: 0] Request branch-heldout-1-0 Node 2 evicted False loading False loading status: 2
+[2026-12-08 16:40:56] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:56] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:56] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 16:40:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 16:40:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 37[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 38[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 40[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 41[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:56] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=7 [0m
+[2026-12-08 16:40:56] DEBUG [HMM] prefetch role=2 node=7 tokens=512
+[2026-12-08 16:40:56] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:40:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 16:40:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 16:40:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 39[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:40:56] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=10 [0m
+[2026-12-08 16:40:56] DEBUG [HMM] prefetch role=3 node=10 tokens=256
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:56] INFO:     127.0.0.1:55902 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:56] DEBUG [Load][Result] Node 7 loading successfully
+[2026-12-08 16:40:56] DEBUG [Load][Result] Node 10 loading successfully
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 8, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 9, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:56] DEBUG [aid: 2] Request branch-heldout-1-1 Node 7 evicted False loading False loading status: 2
+[2026-12-08 16:40:56] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:56] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:56] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 2[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 3[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict][backuped]    node: 4[0m
+[2026-12-08 16:40:56] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:56] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=12 [0m
+[2026-12-08 16:40:56] DEBUG [HMM] prefetch role=4 node=12 tokens=512
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 6[0m
+[2026-12-08 16:40:56] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 6[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:57] INFO:     127.0.0.1:55910 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:57] DEBUG [Load][Result] Node 12 loading successfully
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 13, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 14, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [aid: 4] Request branch-heldout-1-2 Node 12 evicted False loading False loading status: 2
+[2026-12-08 16:40:57] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:57] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:57] DEBUG Write back node 54 to host, len 32
+[2026-12-08 16:40:57] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 7[0m
+[2026-12-08 16:40:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 8[0m
+[2026-12-08 16:40:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:57] DEBUG [91m hold agent_id: 3 not in update_dict_agent[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 10[0m
+[2026-12-08 16:40:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:57] DEBUG [91m hold agent_id: 3 not in update_dict_agent[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 11[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:57] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=17 [0m
+[2026-12-08 16:40:57] DEBUG [HMM] prefetch role=6 node=17 tokens=512
+[2026-12-08 16:40:57] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:40:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 16:40:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 16:40:57] DEBUG [91m hold agent_id: 3 not in update_dict_agent[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 9[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:40:57] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=20 [0m
+[2026-12-08 16:40:57] DEBUG [HMM] prefetch role=7 node=20 tokens=256
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:57] DEBUG Write back node 55 to host, len 7
+[2026-12-08 16:40:57] INFO:     127.0.0.1:55916 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:57] DEBUG [Load][Result] Node 17 loading successfully
+[2026-12-08 16:40:57] DEBUG [Load][Result] Node 20 loading successfully
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 18, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 19, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [aid: 6] Request branch-heldout-1-3 Node 17 evicted False loading False loading status: 2
+[2026-12-08 16:40:57] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:57] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:57] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 55[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 54[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 12[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 13[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 14[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict] evict len = 551 [0m
+[2026-12-08 16:40:57] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=22 [0m
+[2026-12-08 16:40:57] DEBUG [HMM] prefetch role=8 node=22 tokens=512
+[2026-12-08 16:40:57] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:40:57] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 16:40:57] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 16:40:57] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 20[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 21[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:40:57] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=25 [0m
+[2026-12-08 16:40:57] DEBUG [HMM] prefetch role=9 node=25 tokens=256
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:57] INFO:     127.0.0.1:55930 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:57] DEBUG [Load][Result] Node 22 loading successfully
+[2026-12-08 16:40:57] DEBUG [Load][Result] Node 25 loading successfully
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 23, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 24, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [aid: 8] Request branch-heldout-1-4 Node 22 evicted False loading False loading status: 2
+[2026-12-08 16:40:57] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:57] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:57] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 17[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 18[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 19[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:57] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=27 [0m
+[2026-12-08 16:40:57] DEBUG [HMM] prefetch role=10 node=27 tokens=512
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 371[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 1752[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 14[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 524[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 614[0m
+[2026-12-08 16:40:57] INFO Decode batch. #running-req: 1, #token: 512, token usage: 0.17, cuda graph: False, gen throughput (token/s): 43.68, #queue-req: 0, 
+[2026-12-08 16:40:57] INFO:     127.0.0.1:55944 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:57] DEBUG [Load][Result] Node 27 loading successfully
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 28, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 29, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [aid: 10] Request branch-heldout-1-5 Node 27 evicted False loading False loading status: 2
+[2026-12-08 16:40:57] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:57] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:57] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 22[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 23[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 25[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 26[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:57] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=32 [0m
+[2026-12-08 16:40:57] DEBUG [HMM] prefetch role=12 node=32 tokens=512
+[2026-12-08 16:40:57] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 24[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:40:57] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=35 [0m
+[2026-12-08 16:40:57] DEBUG [HMM] prefetch role=13 node=35 tokens=256
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 1100[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 472[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 552[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 87[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 931[0m
+[2026-12-08 16:40:57] INFO:     127.0.0.1:55952 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:57] DEBUG [Load][Result] Node 32 loading successfully
+[2026-12-08 16:40:57] DEBUG [Load][Result] Node 35 loading successfully
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 33, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 34, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [aid: 12] Request branch-heldout-1-6 Node 32 evicted False loading False loading status: 2
+[2026-12-08 16:40:57] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:57] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:57] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 27[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 28[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 29[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:57] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=37 [0m
+[2026-12-08 16:40:57] DEBUG [HMM] prefetch role=14 node=37 tokens=512
+[2026-12-08 16:40:57] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:40:57] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 16:40:57] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 16:40:57] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 35[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict][backuped]    node: 36[0m
+[2026-12-08 16:40:57] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:40:57] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=40 [0m
+[2026-12-08 16:40:57] DEBUG [HMM] prefetch role=15 node=40 tokens=256
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 16[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:57] INFO:     127.0.0.1:55960 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:57] DEBUG [Load][Result] Node 37 loading successfully
+[2026-12-08 16:40:57] DEBUG [Load][Result] Node 40 loading successfully
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 38, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 39, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:57] DEBUG [aid: 14] Request branch-heldout-1-7 Node 37 evicted False loading False loading status: 2
+[2026-12-08 16:40:57] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:57] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 87[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 931[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 931[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 410[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:58] INFO:     127.0.0.1:55970 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 43, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 44, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [aid: 16] Request branch-heldout-1-8 Node 42 evicted False loading False loading status: 2
+[2026-12-08 16:40:58] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:58] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 679[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 20[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 12[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 679[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 21[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 679[0m
+[2026-12-08 16:40:58] INFO:     127.0.0.1:55982 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 48, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 49, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [aid: 18] Request branch-heldout-1-9 Node 47 evicted False loading False loading status: 2
+[2026-12-08 16:40:58] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:58] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:58] DEBUG Write back node 56 to host, len 32
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 82[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 198[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 58[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:58] DEBUG Write back node 57 to host, len 7
+[2026-12-08 16:40:58] INFO Decode batch. #running-req: 1, #token: 551, token usage: 0.18, cuda graph: False, gen throughput (token/s): 47.37, #queue-req: 0, 
+[2026-12-08 16:40:58] INFO:     127.0.0.1:55992 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:58] DEBUG [status]   evicted id: 5
+[2026-12-08 16:40:58] DEBUG [aid: 1] Request branch-heldout-2-0 Node 5 evicted True loading False loading status: 0
+[2026-12-08 16:40:58] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 32[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 33[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 34[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:58] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=5 [0m
+[2026-12-08 16:40:58] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:58] WARNING available size: 178
+[2026-12-08 16:40:58] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:58] DEBUG [aid: 1] Request branch-heldout-2-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:58] WARNING available size: 178
+[2026-12-08 16:40:58] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:58] DEBUG [aid: 1] Request branch-heldout-2-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:58] WARNING available size: 178
+[2026-12-08 16:40:58] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:58] DEBUG [aid: 1] Request branch-heldout-2-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:58] WARNING available size: 178
+[2026-12-08 16:40:58] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:58] DEBUG [aid: 1] Request branch-heldout-2-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:58] WARNING available size: 178
+[2026-12-08 16:40:58] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:58] DEBUG [aid: 1] Request branch-heldout-2-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:58] WARNING available size: 178
+[2026-12-08 16:40:58] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:58] DEBUG [aid: 1] Request branch-heldout-2-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:58] WARNING available size: 178
+[2026-12-08 16:40:58] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:58] DEBUG [aid: 1] Request branch-heldout-2-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:58] WARNING available size: 178
+[2026-12-08 16:40:58] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:58] DEBUG [aid: 1] Request branch-heldout-2-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:58] WARNING available size: 178
+[2026-12-08 16:40:58] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:58] DEBUG [aid: 1] Request branch-heldout-2-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:58] WARNING available size: 178
+[2026-12-08 16:40:58] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:58] DEBUG [aid: 1] Request branch-heldout-2-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:58] WARNING available size: 178
+[2026-12-08 16:40:58] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:58] DEBUG [aid: 1] Request branch-heldout-2-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:58] WARNING available size: 178
+[2026-12-08 16:40:58] DEBUG [status]   loading id: 5
+[2026-12-08 16:40:58] DEBUG [aid: 1] Request branch-heldout-2-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:40:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:40:58] WARNING available size: 178
+[2026-12-08 16:40:58] DEBUG [Load][Result] Node 5 loading successfully
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 6, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 4, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [aid: 1] Request branch-heldout-2-0 Node 5 evicted False loading False loading status: 2
+[2026-12-08 16:40:58] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:58] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:58] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 37[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 38[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 40[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 41[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:58] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=10 [0m
+[2026-12-08 16:40:58] DEBUG [HMM] prefetch role=3 node=10 tokens=512
+[2026-12-08 16:40:58] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 39[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:40:58] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=7 [0m
+[2026-12-08 16:40:58] DEBUG [HMM] prefetch role=2 node=7 tokens=256
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:58] INFO:     127.0.0.1:55994 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:58] DEBUG [Load][Result] Node 10 loading successfully
+[2026-12-08 16:40:58] DEBUG [Load][Result] Node 7 loading successfully
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 11, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 9, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [aid: 3] Request branch-heldout-2-1 Node 10 evicted False loading False loading status: 2
+[2026-12-08 16:40:58] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:58] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:58] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 5[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 6[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 4[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:58] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=15 [0m
+[2026-12-08 16:40:58] DEBUG [HMM] prefetch role=5 node=15 tokens=512
+[2026-12-08 16:40:58] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 7[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 8[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:40:58] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=12 [0m
+[2026-12-08 16:40:58] DEBUG [HMM] prefetch role=4 node=12 tokens=256
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 16[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:58] INFO:     127.0.0.1:56006 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:58] DEBUG [Load][Result] Node 15 loading successfully
+[2026-12-08 16:40:58] DEBUG [Load][Result] Node 12 loading successfully
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 16, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 14, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [aid: 5] Request branch-heldout-2-2 Node 15 evicted False loading False loading status: 2
+[2026-12-08 16:40:58] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:58] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:58] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 10[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 11[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 9[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:58] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=20 [0m
+[2026-12-08 16:40:58] DEBUG [HMM] prefetch role=7 node=20 tokens=512
+[2026-12-08 16:40:58] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 12[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict][backuped]    node: 13[0m
+[2026-12-08 16:40:58] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:40:58] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=17 [0m
+[2026-12-08 16:40:58] DEBUG [HMM] prefetch role=6 node=17 tokens=256
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 198[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 92[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:40:58] DEBUG [95m[Decode] 92[0m
+[2026-12-08 16:40:58] INFO:     127.0.0.1:56008 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:58] DEBUG [Load][Result] Node 20 loading successfully
+[2026-12-08 16:40:58] DEBUG [Load][Result] Node 17 loading successfully
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 18, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 19, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:58] DEBUG [aid: 6] Request branch-heldout-2-3 Node 17 evicted False loading False loading status: 2
+[2026-12-08 16:40:58] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:58] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:59] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict][backuped]    node: 15[0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict][backuped]    node: 16[0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict][backuped]    node: 14[0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:59] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=22 [0m
+[2026-12-08 16:40:59] DEBUG [HMM] prefetch role=8 node=22 tokens=512
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 1245[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 2136[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 25[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:59] INFO:     127.0.0.1:56022 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:59] DEBUG [Load][Result] Node 22 loading successfully
+[2026-12-08 16:40:59] DEBUG [91m [status] node id: 23, evicted: False, loading: False[0m
+[2026-12-08 16:40:59] DEBUG [91m [status] node id: 24, evicted: False, loading: False[0m
+[2026-12-08 16:40:59] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:59] DEBUG [aid: 8] Request branch-heldout-2-4 Node 22 evicted False loading False loading status: 2
+[2026-12-08 16:40:59] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:59] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:59] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict][backuped]    node: 17[0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict][backuped]    node: 18[0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict][backuped]    node: 20[0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict][backuped]    node: 21[0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:59] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=27 [0m
+[2026-12-08 16:40:59] DEBUG [HMM] prefetch role=10 node=27 tokens=512
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 16[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:59] INFO Decode batch. #running-req: 1, #token: 512, token usage: 0.17, cuda graph: False, gen throughput (token/s): 45.05, #queue-req: 0, 
+[2026-12-08 16:40:59] INFO:     127.0.0.1:56026 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:59] DEBUG [Load][Result] Node 27 loading successfully
+[2026-12-08 16:40:59] DEBUG [91m [status] node id: 28, evicted: False, loading: False[0m
+[2026-12-08 16:40:59] DEBUG [91m [status] node id: 29, evicted: False, loading: False[0m
+[2026-12-08 16:40:59] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:59] DEBUG [aid: 10] Request branch-heldout-2-5 Node 27 evicted False loading False loading status: 2
+[2026-12-08 16:40:59] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:59] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:59] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict][backuped]    node: 19[0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict][backuped]    node: 22[0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict][backuped]    node: 23[0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:59] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=32 [0m
+[2026-12-08 16:40:59] DEBUG [HMM] prefetch role=12 node=32 tokens=512
+[2026-12-08 16:40:59] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict][backuped]    node: 24[0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:40:59] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=35 [0m
+[2026-12-08 16:40:59] DEBUG [HMM] prefetch role=13 node=35 tokens=256
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 87[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 931[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 931[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 410[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:59] INFO:     127.0.0.1:56030 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:59] DEBUG [Load][Result] Node 32 loading successfully
+[2026-12-08 16:40:59] DEBUG [Load][Result] Node 35 loading successfully
+[2026-12-08 16:40:59] DEBUG [91m [status] node id: 36, evicted: False, loading: False[0m
+[2026-12-08 16:40:59] DEBUG [91m [status] node id: 34, evicted: False, loading: False[0m
+[2026-12-08 16:40:59] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:59] DEBUG [aid: 13] Request branch-heldout-2-6 Node 35 evicted False loading False loading status: 2
+[2026-12-08 16:40:59] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:59] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:59] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict][backuped]    node: 27[0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict][backuped]    node: 28[0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict][backuped]    node: 29[0m
+[2026-12-08 16:40:59] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:40:59] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=40 [0m
+[2026-12-08 16:40:59] DEBUG [HMM] prefetch role=15 node=40 tokens=512
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 16[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:59] INFO:     127.0.0.1:56036 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:59] DEBUG [Load][Result] Node 40 loading successfully
+[2026-12-08 16:40:59] DEBUG [91m [status] node id: 41, evicted: False, loading: False[0m
+[2026-12-08 16:40:59] DEBUG [91m [status] node id: 39, evicted: False, loading: False[0m
+[2026-12-08 16:40:59] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:59] DEBUG [aid: 15] Request branch-heldout-2-7 Node 40 evicted False loading False loading status: 2
+[2026-12-08 16:40:59] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:59] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 128001[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 128000[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 9944[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 1372[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 18977[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 50[0m
+[2026-12-08 16:40:59] INFO:     127.0.0.1:56050 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:40:59] DEBUG [91m [status] node id: 46, evicted: False, loading: False[0m
+[2026-12-08 16:40:59] DEBUG [91m [status] node id: 44, evicted: False, loading: False[0m
+[2026-12-08 16:40:59] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:40:59] DEBUG [aid: 17] Request branch-heldout-2-8 Node 45 evicted False loading False loading status: 2
+[2026-12-08 16:40:59] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:40:59] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:40:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:00] INFO:     127.0.0.1:56064 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 51, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 49, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [aid: 19] Request branch-heldout-2-9 Node 50 evicted False loading False loading status: 2
+[2026-12-08 16:41:00] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:41:00] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:41:00] DEBUG Write back node 58 to host, len 32
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:00] DEBUG Write back node 59 to host, len 7
+[2026-12-08 16:41:00] INFO Decode batch. #running-req: 1, #token: 551, token usage: 0.18, cuda graph: False, gen throughput (token/s): 47.58, #queue-req: 0, 
+[2026-12-08 16:41:00] INFO:     127.0.0.1:56068 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:41:00] DEBUG [status]   evicted id: 5
+[2026-12-08 16:41:00] DEBUG [aid: 1] Request branch-heldout-3-0 Node 5 evicted True loading False loading status: 0
+[2026-12-08 16:41:00] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 32[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 33[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 35[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 36[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:41:00] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=5 [0m
+[2026-12-08 16:41:00] DEBUG [status]   loading id: 5
+[2026-12-08 16:41:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:41:00] WARNING available size: 139
+[2026-12-08 16:41:00] DEBUG [status]   loading id: 5
+[2026-12-08 16:41:00] DEBUG [aid: 1] Request branch-heldout-3-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:41:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:41:00] WARNING available size: 139
+[2026-12-08 16:41:00] DEBUG [status]   loading id: 5
+[2026-12-08 16:41:00] DEBUG [aid: 1] Request branch-heldout-3-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:41:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:41:00] WARNING available size: 139
+[2026-12-08 16:41:00] DEBUG [status]   loading id: 5
+[2026-12-08 16:41:00] DEBUG [aid: 1] Request branch-heldout-3-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:41:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:41:00] WARNING available size: 139
+[2026-12-08 16:41:00] DEBUG [status]   loading id: 5
+[2026-12-08 16:41:00] DEBUG [aid: 1] Request branch-heldout-3-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:41:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:41:00] WARNING available size: 139
+[2026-12-08 16:41:00] DEBUG [status]   loading id: 5
+[2026-12-08 16:41:00] DEBUG [aid: 1] Request branch-heldout-3-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:41:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:41:00] WARNING available size: 139
+[2026-12-08 16:41:00] DEBUG [status]   loading id: 5
+[2026-12-08 16:41:00] DEBUG [aid: 1] Request branch-heldout-3-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:41:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:41:00] WARNING available size: 139
+[2026-12-08 16:41:00] DEBUG [status]   loading id: 5
+[2026-12-08 16:41:00] DEBUG [aid: 1] Request branch-heldout-3-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:41:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:41:00] WARNING available size: 139
+[2026-12-08 16:41:00] DEBUG [status]   loading id: 5
+[2026-12-08 16:41:00] DEBUG [aid: 1] Request branch-heldout-3-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:41:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:41:00] WARNING available size: 139
+[2026-12-08 16:41:00] DEBUG [status]   loading id: 5
+[2026-12-08 16:41:00] DEBUG [aid: 1] Request branch-heldout-3-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:41:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:41:00] WARNING available size: 139
+[2026-12-08 16:41:00] DEBUG [status]   loading id: 5
+[2026-12-08 16:41:00] DEBUG [aid: 1] Request branch-heldout-3-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:41:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:41:00] WARNING available size: 139
+[2026-12-08 16:41:00] DEBUG [status]   loading id: 5
+[2026-12-08 16:41:00] DEBUG [aid: 1] Request branch-heldout-3-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:41:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:41:00] WARNING available size: 139
+[2026-12-08 16:41:00] DEBUG [status]   loading id: 5
+[2026-12-08 16:41:00] DEBUG [aid: 1] Request branch-heldout-3-0 Node 5 evicted False loading True loading status: 1
+[2026-12-08 16:41:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 16:41:00] WARNING available size: 139
+[2026-12-08 16:41:00] DEBUG [Load][Result] Node 5 loading successfully
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 6, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 4, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [aid: 1] Request branch-heldout-3-0 Node 5 evicted False loading False loading status: 2
+[2026-12-08 16:41:00] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:41:00] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:41:00] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 34[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 40[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 41[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:41:00] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=10 [0m
+[2026-12-08 16:41:00] DEBUG [HMM] prefetch role=3 node=10 tokens=512
+[2026-12-08 16:41:00] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 39[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:41:00] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=7 [0m
+[2026-12-08 16:41:00] DEBUG [HMM] prefetch role=2 node=7 tokens=256
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 367[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 87[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 931[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 931[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 410[0m
+[2026-12-08 16:41:00] INFO:     127.0.0.1:56082 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:41:00] DEBUG [Load][Result] Node 10 loading successfully
+[2026-12-08 16:41:00] DEBUG [Load][Result] Node 7 loading successfully
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 11, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 9, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [aid: 3] Request branch-heldout-3-1 Node 10 evicted False loading False loading status: 2
+[2026-12-08 16:41:00] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:41:00] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:41:00] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 5[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 6[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 4[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:41:00] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=15 [0m
+[2026-12-08 16:41:00] DEBUG [HMM] prefetch role=5 node=15 tokens=512
+[2026-12-08 16:41:00] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 7[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 8[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:41:00] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=12 [0m
+[2026-12-08 16:41:00] DEBUG [HMM] prefetch role=4 node=12 tokens=256
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 60[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 58[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 58[0m
+[2026-12-08 16:41:00] INFO:     127.0.0.1:56094 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:41:00] DEBUG [Load][Result] Node 15 loading successfully
+[2026-12-08 16:41:00] DEBUG [Load][Result] Node 12 loading successfully
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 16, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 14, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [aid: 5] Request branch-heldout-3-2 Node 15 evicted False loading False loading status: 2
+[2026-12-08 16:41:00] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:41:00] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:41:00] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 10[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 11[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 9[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:41:00] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=20 [0m
+[2026-12-08 16:41:00] DEBUG [HMM] prefetch role=7 node=20 tokens=512
+[2026-12-08 16:41:00] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 12[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 13[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:41:00] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=17 [0m
+[2026-12-08 16:41:00] DEBUG [HMM] prefetch role=6 node=17 tokens=256
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 198[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 1[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 1[0m
+[2026-12-08 16:41:00] INFO:     127.0.0.1:56102 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:41:00] DEBUG [Load][Result] Node 20 loading successfully
+[2026-12-08 16:41:00] DEBUG [Load][Result] Node 17 loading successfully
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 21, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 19, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [aid: 7] Request branch-heldout-3-3 Node 20 evicted False loading False loading status: 2
+[2026-12-08 16:41:00] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:41:00] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:41:00] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 15[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 16[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 14[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:41:00] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=25 [0m
+[2026-12-08 16:41:00] DEBUG [HMM] prefetch role=9 node=25 tokens=512
+[2026-12-08 16:41:00] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 17[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 18[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:41:00] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=22 [0m
+[2026-12-08 16:41:00] DEBUG [HMM] prefetch role=8 node=22 tokens=256
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 679[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 24[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 12[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 2371[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 12[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 868[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 51[0m
+[2026-12-08 16:41:00] INFO:     127.0.0.1:35596 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:41:00] DEBUG [Load][Result] Node 25 loading successfully
+[2026-12-08 16:41:00] DEBUG [Load][Result] Node 22 loading successfully
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 26, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 24, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:41:00] DEBUG [aid: 9] Request branch-heldout-3-4 Node 25 evicted False loading False loading status: 2
+[2026-12-08 16:41:00] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:41:00] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:41:00] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 20[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 21[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict][backuped]    node: 19[0m
+[2026-12-08 16:41:00] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:41:00] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=30 [0m
+[2026-12-08 16:41:00] DEBUG [HMM] prefetch role=11 node=30 tokens=512
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 16[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:00] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:01] INFO Decode batch. #running-req: 1, #token: 512, token usage: 0.17, cuda graph: False, gen throughput (token/s): 45.34, #queue-req: 0, 
+[2026-12-08 16:41:01] INFO:     127.0.0.1:35602 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:41:01] DEBUG [Load][Result] Node 30 loading successfully
+[2026-12-08 16:41:01] DEBUG [91m [status] node id: 31, evicted: False, loading: False[0m
+[2026-12-08 16:41:01] DEBUG [91m [status] node id: 29, evicted: False, loading: False[0m
+[2026-12-08 16:41:01] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:41:01] DEBUG [aid: 11] Request branch-heldout-3-5 Node 30 evicted False loading False loading status: 2
+[2026-12-08 16:41:01] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:41:01] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:41:01] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:41:01] DEBUG [33m [Evict][backuped]    node: 22[0m
+[2026-12-08 16:41:01] DEBUG [33m [Evict][backuped]    node: 23[0m
+[2026-12-08 16:41:01] DEBUG [33m [Evict][backuped]    node: 25[0m
+[2026-12-08 16:41:01] DEBUG [33m [Evict][backuped]    node: 26[0m
+[2026-12-08 16:41:01] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:41:01] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=35 [0m
+[2026-12-08 16:41:01] DEBUG [HMM] prefetch role=13 node=35 tokens=512
+[2026-12-08 16:41:01] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:41:01] DEBUG [33m [Evict][backuped]    node: 24[0m
+[2026-12-08 16:41:01] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:41:01] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=32 [0m
+[2026-12-08 16:41:01] DEBUG [HMM] prefetch role=12 node=32 tokens=256
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 16[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:41:01] INFO:     127.0.0.1:35606 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:41:01] DEBUG [Load][Result] Node 35 loading successfully
+[2026-12-08 16:41:01] DEBUG [Load][Result] Node 32 loading successfully
+[2026-12-08 16:41:01] DEBUG [91m [status] node id: 36, evicted: False, loading: False[0m
+[2026-12-08 16:41:01] DEBUG [91m [status] node id: 34, evicted: False, loading: False[0m
+[2026-12-08 16:41:01] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:41:01] DEBUG [aid: 13] Request branch-heldout-3-6 Node 35 evicted False loading False loading status: 2
+[2026-12-08 16:41:01] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:41:01] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:41:01] DEBUG [94m [Load][init] back priority=2 total_len=512 [0m
+[2026-12-08 16:41:01] DEBUG [33m [Evict][backuped]    node: 30[0m
+[2026-12-08 16:41:01] DEBUG [33m [Evict][backuped]    node: 31[0m
+[2026-12-08 16:41:01] DEBUG [33m [Evict][backuped]    node: 29[0m
+[2026-12-08 16:41:01] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 16:41:01] DEBUG [94m [Load][submit] back priority=2 total_len=512 node=40 [0m
+[2026-12-08 16:41:01] DEBUG [HMM] prefetch role=15 node=40 tokens=512
+[2026-12-08 16:41:01] DEBUG [94m [Load][init] back priority=2 total_len=256 [0m
+[2026-12-08 16:41:01] DEBUG [33m [Evict][backuped]    node: 32[0m
+[2026-12-08 16:41:01] DEBUG [33m [Evict][backuped]    node: 33[0m
+[2026-12-08 16:41:01] DEBUG [33m [Evict] evict len = 256 [0m
+[2026-12-08 16:41:01] DEBUG [94m [Load][submit] back priority=2 total_len=256 node=37 [0m
+[2026-12-08 16:41:01] DEBUG [HMM] prefetch role=14 node=37 tokens=256
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 79[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 29[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 81923[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 81923[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 81923[0m
+[2026-12-08 16:41:01] INFO:     127.0.0.1:35614 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:41:01] DEBUG [Load][Result] Node 40 loading successfully
+[2026-12-08 16:41:01] DEBUG [Load][Result] Node 37 loading successfully
+[2026-12-08 16:41:01] DEBUG [91m [status] node id: 41, evicted: False, loading: False[0m
+[2026-12-08 16:41:01] DEBUG [91m [status] node id: 39, evicted: False, loading: False[0m
+[2026-12-08 16:41:01] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:41:01] DEBUG [aid: 15] Request branch-heldout-3-7 Node 40 evicted False loading False loading status: 2
+[2026-12-08 16:41:01] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:41:01] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 16[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 13[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:01] INFO:     127.0.0.1:35630 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:41:01] DEBUG [91m [status] node id: 46, evicted: False, loading: False[0m
+[2026-12-08 16:41:01] DEBUG [91m [status] node id: 44, evicted: False, loading: False[0m
+[2026-12-08 16:41:01] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:41:01] DEBUG [aid: 17] Request branch-heldout-3-8 Node 45 evicted False loading False loading status: 2
+[2026-12-08 16:41:01] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:41:01] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 2050[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 220[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 87[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 931[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 931[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 410[0m
+[2026-12-08 16:41:01] INFO:     127.0.0.1:35636 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 16:41:01] DEBUG [91m [status] node id: 51, evicted: False, loading: False[0m
+[2026-12-08 16:41:01] DEBUG [91m [status] node id: 49, evicted: False, loading: False[0m
+[2026-12-08 16:41:01] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 16:41:01] DEBUG [aid: 19] Request branch-heldout-3-9 Node 50 evicted False loading False loading status: 2
+[2026-12-08 16:41:01] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 16:41:01] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 16:41:01] DEBUG Write back node 60 to host, len 32
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 87[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 931[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 931[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 410[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 62[0m
+[2026-12-08 16:41:01] DEBUG [95m[Decode] 15[0m
+[2026-12-08 16:41:01] DEBUG Write back node 61 to host, len 7
+[2026-12-08 16:41:01] INFO Decode batch. #running-req: 1, #token: 551, token usage: 0.18, cuda graph: False, gen throughput (token/s): 47.64, #queue-req: 0, 
+[2026-12-08 16:41:01] INFO:     127.0.0.1:35646 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-08 16:41:01] WARNING SIGTERM received. signum=None frame=None. Draining requests and shutting down...
+[2026-12-08 16:41:06] INFO Gracefully exiting... remaining number of requests 0

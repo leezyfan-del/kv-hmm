@@ -1,0 +1,3 @@
+kvflow-adaptive-refresh 50.06509569600166
+hmm-adaptive-refresh 42.04751253503491
+long8192-delivery63 [('hmm-adaptive-refresh', 42.048, {'reference_proposals': 61, 'verified_batches': 410, 'proposed_tokens': 25061, 'extra_tokens': 24435, 'lag_proposals': 349, 'serial_rechecks': 9, 'serial_refreshes': 1, 'refreshed_positions': 6}), ('kvflow-adaptive-refresh', 50.065, {'reference_proposals': 61, 'verified_batches': 410, 'proposed_tokens': 24853, 'extra_tokens': 24227, 'lag_proposals': 557, 'serial_rechecks': 9, 'no_free_slots': 208, 'serial_refreshes': 1, 'refreshed_positions': 6})] {'hmm-adaptive-refresh/kvflow-adaptive-refresh': 100}

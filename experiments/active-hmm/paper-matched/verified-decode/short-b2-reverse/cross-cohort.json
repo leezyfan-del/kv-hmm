@@ -1,0 +1,173 @@
+{
+  "orders": [
+    [
+      "kvflow-period",
+      "hmm-period"
+    ],
+    [
+      "hmm-period",
+      "kvflow-period"
+    ]
+  ],
+  "original_intervening_arms": [
+    "hmm",
+    "kvflow-verify",
+    "hmm-reference",
+    "kvflow-reference"
+  ],
+  "elapsed_s": {
+    "hmm-period": [
+      19.819364967974252,
+      20.181114514998626
+    ],
+    "kvflow-period": [
+      20.31090477699763,
+      21.302042823983356
+    ]
+  },
+  "paired_hmm_over_kvflow": [
+    1.0248009868034444,
+    1.0555434293855106
+  ],
+  "median_elapsed_ratio": 1.0403112197366158,
+  "complete_runs_per_period_policy": 2,
+  "complete_runs_for_each_other_policy": 1,
+  "cross_cohort": {
+    "hmm-period_reverse_vs_gpu": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "hmm-period_reverse_vs_hmm": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "hmm-period_reverse_vs_hmm-period": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "hmm-period_reverse_vs_hmm-reference": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "hmm-period_reverse_vs_hmm-verify": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "hmm-period_reverse_vs_kvflow": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "hmm-period_reverse_vs_kvflow-period": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "hmm-period_reverse_vs_kvflow-reference": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "hmm-period_reverse_vs_kvflow-verify": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "kvflow-period_reverse_vs_gpu": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "kvflow-period_reverse_vs_hmm": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "kvflow-period_reverse_vs_hmm-period": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "kvflow-period_reverse_vs_hmm-reference": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "kvflow-period_reverse_vs_hmm-verify": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "kvflow-period_reverse_vs_kvflow": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "kvflow-period_reverse_vs_kvflow-period": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "kvflow-period_reverse_vs_kvflow-reference": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    },
+    "kvflow-period_reverse_vs_kvflow-verify": {
+      "exact": 100,
+      "requests": 100,
+      "same_positions": 3200,
+      "positions": 3200,
+      "mismatches": []
+    }
+  },
+  "reverse_within": {
+    "hmm-period/kvflow-period": {
+      "exact": 100,
+      "requests": 100,
+      "mismatches": [],
+      "same_positions": 3200
+    }
+  },
+  "initial_pair_count": 36,
+  "all_unique_pairs": 55
+}

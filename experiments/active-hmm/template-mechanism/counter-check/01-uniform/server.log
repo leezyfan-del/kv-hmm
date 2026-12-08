@@ -1,0 +1,2025 @@
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1208 17:05:35.496000 120006 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1208 17:05:35.496000 120006 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+[2026-12-08 17:05:35] INFO server_args=ServerArgs(model_path='/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B', tokenizer_path='/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B', tokenizer_mode='auto', tokenizer_worker_num=1, skip_tokenizer_init=False, load_format='auto', model_loader_extra_config='{}', trust_remote_code=False, context_length=1536, is_embedding=False, enable_multimodal=None, revision=None, model_impl='auto', host='127.0.0.1', port=51857, skip_server_warmup=True, warmups=None, nccl_port=None, dtype='bfloat16', quantization=None, quantization_param_path=None, kv_cache_dtype='auto', mem_fraction_static=0.94, max_running_requests=8, max_queued_requests=9223372036854775807, max_total_tokens=3072, chunked_prefill_size=1024, max_prefill_tokens=16384, schedule_policy='fcfs', schedule_conservativeness=1.0, page_size=1, hybrid_kvcache_ratio=None, swa_full_tokens_ratio=0.8, disable_hybrid_swa_memory=False, device='cuda', tp_size=1, pp_size=1, max_micro_batch_size=None, stream_interval=1, stream_output=False, random_seed=2025, constrained_json_whitespace_pattern=None, watchdog_timeout=300, dist_timeout=None, download_dir=None, base_gpu_id=0, gpu_id_step=1, sleep_on_idle=False, log_level='debug', log_level_http=None, log_requests=False, log_requests_level=2, crash_dump_folder=None, show_time_cost=False, enable_metrics=False, enable_metrics_for_all_schedulers=False, bucket_time_to_first_token=None, bucket_inter_token_latency=None, bucket_e2e_request_latency=None, collect_tokens_histogram=False, decode_log_interval=40, enable_request_time_stats_logging=False, kv_events_config=None, gc_warning_threshold_secs=0.0, api_key=None, served_model_name='/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B', weight_version='default', chat_template=None, completion_template=None, file_storage_path='sglang_storage', enable_cache_report=False, reasoning_parser=None, tool_call_parser=None, tool_server=None, dp_size=1, load_balance_method='round_robin', dist_init_addr=None, nnodes=1, node_rank=0, json_model_override_args='{}', preferred_sampling_params=None, enable_lora=None, max_lora_rank=None, lora_target_modules=None, lora_paths=None, max_loaded_loras=None, max_loras_per_batch=8, lora_backend='triton', attention_backend='triton', decode_attention_backend='flashinfer', prefill_attention_backend='triton', sampling_backend='pytorch', grammar_backend='none', mm_attention_backend=None, speculative_algorithm=None, speculative_draft_model_path=None, speculative_num_steps=None, speculative_eagle_topk=None, speculative_num_draft_tokens=None, speculative_accept_threshold_single=1.0, speculative_accept_threshold_acc=1.0, speculative_token_map=None, ep_size=1, moe_a2a_backend='none', moe_runner_backend='auto', flashinfer_mxfp4_moe_precision='default', enable_flashinfer_allreduce_fusion=False, deepep_mode='auto', ep_num_redundant_experts=0, ep_dispatch_algorithm='static', init_expert_location='trivial', enable_eplb=False, eplb_algorithm='auto', eplb_rebalance_num_iterations=1000, eplb_rebalance_layers_per_chunk=None, eplb_min_rebalancing_utilization_threshold=1.0, expert_distribution_recorder_mode=None, expert_distribution_recorder_buffer_size=1000, enable_expert_distribution_metrics=False, deepep_config=None, moe_dense_tp_size=None, enable_hierarchical_cache=True, hicache_ratio=2.0, hicache_size=2, hicache_write_policy='write_through', hicache_io_backend='kernel', hicache_bulk_load=False, hicache_mem_layout='layer_first', hicache_storage_backend=None, hicache_storage_prefetch_policy='best_effort', hicache_storage_backend_extra_config=None, enable_double_sparsity=False, ds_channel_config_path=None, ds_heavy_channel_num=32, ds_heavy_token_num=256, ds_heavy_channel_type='qk', ds_sparse_decode_threshold=4096, cpu_offload_gb=0, offload_group_size=-1, offload_num_in_group=1, offload_prefetch_step=1, offload_mode='cpu', disable_radix_cache=False, cuda_graph_max_bs=8, cuda_graph_bs=None, disable_cuda_graph=True, disable_cuda_graph_padding=False, enable_profile_cuda_graph=False, enable_cudagraph_gc=False, enable_nccl_nvls=False, enable_symm_mem=False, disable_flashinfer_cutlass_moe_fp4_allgather=False, enable_tokenizer_batch_encode=False, disable_outlines_disk_cache=False, disable_custom_all_reduce=False, enable_mscclpp=False, disable_overlap_schedule=False, enable_mixed_chunk=False, enable_dp_attention=False, enable_dp_lm_head=False, enable_two_batch_overlap=False, tbo_token_distribution_threshold=0.48, enable_torch_compile=False, torch_compile_max_bs=32, torchao_config='', enable_nan_detection=False, enable_p2p_check=False, triton_attention_reduce_in_fp32=False, triton_attention_num_kv_splits=8, num_continuous_decode_steps=1, delete_ckpt_after_loading=False, enable_memory_saver=False, allow_auto_truncate=False, enable_custom_logit_processor=False, flashinfer_mla_disable_ragged=False, disable_shared_experts_fusion=False, disable_chunked_prefix_cache=False, disable_fast_image_processor=False, enable_return_hidden_states=False, scheduler_recv_interval=1, debug_tensor_dump_output_folder=None, debug_tensor_dump_input_file=None, debug_tensor_dump_inject=False, debug_tensor_dump_prefill_only=False, disaggregation_mode='null', disaggregation_transfer_backend='mooncake', disaggregation_bootstrap_port=8998, disaggregation_decode_tp=None, disaggregation_decode_dp=None, disaggregation_prefill_pp=1, disaggregation_ib_device=None, num_reserved_decode_tokens=512, pdlb_url=None, custom_weight_loader=[], weight_loader_disable_mmap=False, enable_pdmux=False, sm_group_num=3, enable_ep_moe=False, enable_deepep_moe=False, enable_flashinfer_cutlass_moe=False, enable_flashinfer_trtllm_moe=False, enable_triton_kernel_moe=False, enable_flashinfer_mxfp4_moe=False, load_ahead_step=1, evict_pri_level=4, enable_holding=True, enable_interrupt=False, self_debug=False, disable_prefetch=False, disable_lr_pf=True, disable_kv_pf=False, hmm_shadow_log='/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/template-mechanism/counter-check/01-uniform/shadow.jsonl', hmm_shadow_model=None, hmm_cache_model='/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/template-mechanism/uniform.json', hmm_cache_confidence=0.6, hmm_cache_keep_tails=False, hmm_cache_prefix_lookahead=True)
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-08 17:05:36] DEBUG No HuggingFace chat template found
+[2026-12-08 17:05:36] INFO No chat template found, defaulting to 'string' content format
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1208 17:05:42.697000 120171 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1208 17:05:42.697000 120171 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+W1208 17:05:43.103000 120170 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1208 17:05:43.103000 120170 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-08 17:05:43] INFO Init torch distributed begin.
+[2026-12-08 17:05:43] DEBUG world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:52676 backend=nccl
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[2026-12-08 17:05:44] INFO Init torch distributed ends. mem usage=0.00 GB
+[2026-12-08 17:05:44] WARNING MOE_RUNNER_BACKEND is not initialized, using triton backend
+[2026-12-08 17:05:45] INFO Load weight begin. avail mem=23.12 GB
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:01<00:04,  1.46s/it]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:01<00:01,  1.13it/s]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:03<00:01,  1.17s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.34s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.26s/it]
+
+[2026-12-08 17:05:50] INFO Load weight end. type=LlamaForCausalLM, dtype=torch.bfloat16, avail mem=8.04 GB, mem usage=15.08 GB.
+[2026-12-08 17:05:50] INFO KV Cache is allocated. #tokens: 3072, K size: 0.19 GB, V size: 0.19 GB
+[2026-12-08 17:05:50] INFO Memory pool end. avail mem=7.59 GB
+[2026-12-08 17:05:50] INFO Using hybrid attention backend for decode and prefill: decode_backend=flashinfer, prefill_backend=triton.
+[2026-12-08 17:05:50] WARNING Warning: Attention backend specified by --attention-backend or default backend might be overridden.The feature of hybrid attention backend is experimental and unstable. Please raise an issue if you encounter any problem.
+[2026-12-08 17:05:51] INFO max_total_num_tokens=3072, chunked_prefill_size=1024, max_prefill_tokens=16384, max_running_requests=8, context_len=1536, available_gpu_mem=7.10 GB
+[2026-12-08 17:05:51] WARNING device size: 3072, host size: 15258
+[2026-12-08 17:05:51] INFO Allocating 2.00 GB host memory for hierarchical KV cache.
+[2026-12-08 17:05:53] INFO HiRadixCache initialized with write_policy = write_through, write_through_threshold = 1, io_backend = kernel, storage_backend = None, layout = layer_first
+[2026-12-08 17:05:53] WARNING tree cache: <sglang.srt.mem_cache.hiradix_cache.HiRadixCache object at 0x7e304fe45b80>
+[2026-12-08 17:05:53] INFO:     Started server process [120006]
+[2026-12-08 17:05:53] INFO:     Waiting for application startup.
+[2026-12-08 17:05:53] CRITICAL The server is fired up and ready to roll!
+[2026-12-08 17:05:53] INFO:     Application startup complete.
+[2026-12-08 17:05:53] INFO:     Uvicorn running on http://127.0.0.1:51857 (Press CTRL+C to quit)
+[2026-12-08 17:05:53] INFO:     127.0.0.1:42822 - "GET /get_model_info HTTP/1.1" 200 OK
+[2026-12-08 17:05:53] INFO:     127.0.0.1:42824 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-08 17:05:53] DEBUG [aid: 0] Request 5337fd155d314135834b9e33cf6274cb Node 0 evicted False loading False loading status: 2
+[2026-12-08 17:05:53] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:54] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-08 17:05:54] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 17:05:54] DEBUG Attempting to acquire lock 138741247201440 on /root/autodl-tmp/KVFlow-NeurIPS2025/runtime/.cache/flashinfer/89/cached_ops/tmp/batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_bf16_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_False_use_logits_cap_False_f16qk_False.lock
+[2026-12-08 17:05:54] DEBUG Lock 138741247201440 acquired on /root/autodl-tmp/KVFlow-NeurIPS2025/runtime/.cache/flashinfer/89/cached_ops/tmp/batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_bf16_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_False_use_logits_cap_False_f16qk_False.lock
+[2026-12-08 17:05:54] DEBUG Attempting to release lock 138741247201440 on /root/autodl-tmp/KVFlow-NeurIPS2025/runtime/.cache/flashinfer/89/cached_ops/tmp/batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_bf16_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_False_use_logits_cap_False_f16qk_False.lock
+[2026-12-08 17:05:54] DEBUG Lock 138741247201440 released on /root/autodl-tmp/KVFlow-NeurIPS2025/runtime/.cache/flashinfer/89/cached_ops/tmp/batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_bf16_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_False_use_logits_cap_False_f16qk_False.lock
+[2026-12-08 17:05:54] DEBUG Write back node 2 to host, len 512
+[2026-12-08 17:05:54] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:54] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:54] DEBUG [aid: 0] Request 4727441717c2453e89480d5a1c030fe4 Node 3 evicted False loading False loading status: 2
+[2026-12-08 17:05:54] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:54] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:54] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:54] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:54] DEBUG [aid: 1] Request da5cf1451697474f9c72de1444c4696f Node 4 evicted False loading False loading status: 2
+[2026-12-08 17:05:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:54] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 17:05:55] DEBUG Write back node 5 to host, len 256
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 4, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [aid: 1] Request 6889526387de46a3b4dd1a3ca6d9d40f Node 6 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [aid: 2] Request 8cc0bf2475294b4fa8a4cd819cc479c5 Node 0 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 17:05:55] DEBUG Write back node 7 to host, len 512
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [aid: 2] Request 23baca27399e4accbd6a20d916e49769 Node 8 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [aid: 3] Request ef980036f1e04a66aea67801d3951c54 Node 9 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 17:05:55] DEBUG Write back node 10 to host, len 256
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 9, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [aid: 3] Request aec847a1d9f34cd99483423c386d1a16 Node 11 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [aid: 4] Request 6df34778d1b64be68546ee4e52dd9586 Node 0 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 17:05:55] DEBUG Write back node 12 to host, len 512
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [aid: 4] Request bef748a9d6814fbc91e72cf09323b595 Node 13 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [aid: 5] Request cc3942becaa74b28bc54666d3f42d8df Node 14 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 17:05:55] DEBUG Write back node 15 to host, len 256
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 14, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [aid: 5] Request 07c6f01346274cbfa50cc4907d74a14f Node 16 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [aid: 6] Request 82bfced63a5e43ee90a881c61226a928 Node 0 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 17:05:55] DEBUG Write back node 17 to host, len 512
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [aid: 6] Request cb7f5956806045f8a9fcb96ff0d1ed69 Node 18 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [aid: 7] Request b0dde71c6e6e43a2af6dc409a5105c14 Node 19 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [33m [Evict][backuped]    node: 2[0m
+[2026-12-08 17:05:55] DEBUG [33m [Evict] evict len = 1 [0m
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 17:05:55] DEBUG Write back node 20 to host, len 256
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 19, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [aid: 7] Request 6994267b32054488bf4f17408e4abad7 Node 21 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [33m [Evict][backuped]    node: 3[0m
+[2026-12-08 17:05:55] DEBUG [33m [Evict] evict len = 255 [0m
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [aid: 8] Request dcddd609ee364d7abf4054b13dba6727 Node 0 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [33m [Evict][backuped]    node: 5[0m
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 1 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [33m [Evict][backuped]    node: 6[0m
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 1 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [33m [Evict][backuped]    node: 4[0m
+[2026-12-08 17:05:55] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 17:05:55] DEBUG Write back node 22 to host, len 512
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [aid: 8] Request 154b4bae61344339bbd0d2655e43c784 Node 23 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [aid: 9] Request 1a0a36e8cf4c49bc9005b67354d783ef Node 24 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [33m [Evict][backuped]    node: 7[0m
+[2026-12-08 17:05:55] DEBUG [33m [Evict] evict len = 1 [0m
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 17:05:55] DEBUG Write back node 25 to host, len 256
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 24, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:55] DEBUG [aid: 9] Request 47086acd6d4a4cf994c3c10b497caf1e Node 26 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [33m [Evict][backuped]    node: 8[0m
+[2026-12-08 17:05:55] DEBUG [33m [Evict] evict len = 255 [0m
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:55] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:55] DEBUG [aid: 10] Request 185026d10ab14328984baf53fd550552 Node 0 evicted False loading False loading status: 2
+[2026-12-08 17:05:55] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [33m [Evict][backuped]    node: 10[0m
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 3 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [33m [Evict][backuped]    node: 11[0m
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [91m hold agent_id: 3 not in update_dict_agent[0m
+[2026-12-08 17:05:55] DEBUG [33m [Evict][backuped]    node: 9[0m
+[2026-12-08 17:05:55] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:55] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 17:05:56] DEBUG Write back node 27 to host, len 512
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [aid: 10] Request f433814d3720411cba5b2e8dd0dc6860 Node 28 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [aid: 11] Request 74544c92cfa44722b9ad383f16142fc2 Node 29 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 12[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict] evict len = 1 [0m
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 17:05:56] DEBUG Write back node 30 to host, len 256
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 29, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [aid: 11] Request 0c9f0a577b5846aca32e204a7a724e7f Node 31 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 13[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict] evict len = 255 [0m
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [aid: 12] Request 324e6926194e44879909be0ea6615a3c Node 0 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 15[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 5 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 16[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 5 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 14[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 17:05:56] DEBUG Write back node 32 to host, len 512
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [aid: 12] Request 5a57131a3a2a460bbaa0c72ae7eed57b Node 33 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [aid: 13] Request 9855e819042d41ff99efecd2988b4825 Node 34 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 17[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict] evict len = 1 [0m
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 17:05:56] DEBUG Write back node 35 to host, len 256
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 34, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [aid: 13] Request cd64f23f6d56422cb338eb4414ad2429 Node 36 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 18[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict] evict len = 255 [0m
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [aid: 14] Request d9af426d829c409dbee8bfd6b377db55 Node 0 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 20[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 7 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 21[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 7 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 19[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 17:05:56] DEBUG Write back node 37 to host, len 512
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [aid: 14] Request c2292417ecfb42edbcae0f75358f50be Node 38 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [aid: 15] Request 79bd3ae1699e43928a4955751567e0f9 Node 39 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 22[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict] evict len = 1 [0m
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 17:05:56] DEBUG Write back node 40 to host, len 256
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 39, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [aid: 15] Request 2a1a90dec70e4227b598f8eddf908526 Node 41 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 23[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict] evict len = 255 [0m
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [aid: 16] Request 5de12080b6004fe7a85e539d2d50bbad Node 0 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 25[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 9 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 26[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 9 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 24[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 17:05:56] DEBUG Write back node 42 to host, len 512
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [aid: 16] Request 3056bfe21027435988d3325194b81f36 Node 43 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [aid: 17] Request 5773cfdb1ac94721a5c6d3aeace88ce9 Node 44 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 27[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict] evict len = 1 [0m
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 17:05:56] DEBUG Write back node 45 to host, len 256
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 44, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [aid: 17] Request 082212b717014b9e9d0fdc4fe8e69b56 Node 46 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 28[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict] evict len = 255 [0m
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [aid: 18] Request a01ffabe025344fda0d3835043f93089 Node 0 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 512, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 30[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 11 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 31[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 11 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 29[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 512[0m
+[2026-12-08 17:05:56] DEBUG Write back node 47 to host, len 512
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [aid: 18] Request 777900b9861b4f8ebb7ba22ca7265950 Node 48 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:56] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:56] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:56] DEBUG [aid: 19] Request c23ec2bd709c4fbc915a3f07bf595c51 Node 49 evicted False loading False loading status: 2
+[2026-12-08 17:05:56] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 256, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict][backuped]    node: 32[0m
+[2026-12-08 17:05:56] DEBUG [33m [Evict] evict len = 1 [0m
+[2026-12-08 17:05:56] DEBUG [95m [Prefill] 256[0m
+[2026-12-08 17:05:57] DEBUG Write back node 50 to host, len 256
+[2026-12-08 17:05:57] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 49, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [aid: 19] Request a6e45488ce71411b9a7de487b98452ef Node 51 evicted False loading False loading status: 2
+[2026-12-08 17:05:57] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 511, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 33[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict] evict len = 255 [0m
+[2026-12-08 17:05:57] DEBUG [95m [Prefill] 1[0m
+[2026-12-08 17:05:57] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:57] INFO Decode batch. #running-req: 1, #token: 0, token usage: 0.00, cuda graph: False, gen throughput (token/s): 10.24, #queue-req: 0, 
+[2026-12-08 17:05:57] INFO:     127.0.0.1:42824 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-08 17:05:57] INFO:     127.0.0.1:42824 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:57] DEBUG [status]   evicted id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted True loading False loading status: 0
+[2026-12-08 17:05:57] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 14 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 14 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 14 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 16 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 14 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 16 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 14 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 16 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 18 not in update_dict_agent[0m
+[2026-12-08 17:05:57] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 17:05:57] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 17:05:57] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 35[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 36[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 34[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:57] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=2 [0m
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [Load][Result] Node 2 loading successfully
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 3, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 4, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [aid: 0] Request branch-active-shadow-inspection-0-0 Node 2 evicted False loading False loading status: 2
+[2026-12-08 17:05:57] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:57] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 220[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:57] INFO:     127.0.0.1:42838 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:57] DEBUG [status]   evicted id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted True loading False loading status: 0
+[2026-12-08 17:05:57] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 2[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 3[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 1 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 4[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:57] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=7 [0m
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [Load][Result] Node 7 loading successfully
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 8, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 9, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [aid: 2] Request branch-active-shadow-inspection-0-1 Node 7 evicted False loading False loading status: 2
+[2026-12-08 17:05:57] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:57] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 220[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 87[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 931[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 931[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 410[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 220[0m
+[2026-12-08 17:05:57] INFO:     127.0.0.1:42844 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:57] DEBUG [status]   evicted id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted True loading False loading status: 0
+[2026-12-08 17:05:57] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 7[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 8[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 3 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 9[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:57] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=12 [0m
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [Load][Result] Node 12 loading successfully
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 13, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 14, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [aid: 4] Request branch-active-shadow-inspection-0-2 Node 12 evicted False loading False loading status: 2
+[2026-12-08 17:05:57] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:57] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 92[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 92[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:05:57] INFO:     127.0.0.1:42856 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:57] DEBUG [status]   evicted id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted True loading False loading status: 0
+[2026-12-08 17:05:57] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 12[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 13[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 5 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 14[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:57] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=17 [0m
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [Load][Result] Node 17 loading successfully
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 18, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 19, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [aid: 6] Request branch-active-shadow-inspection-0-3 Node 17 evicted False loading False loading status: 2
+[2026-12-08 17:05:57] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:57] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:57] INFO:     127.0.0.1:42868 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:57] DEBUG [status]   evicted id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted True loading False loading status: 0
+[2026-12-08 17:05:57] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 17[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 18[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [91m hold agent_id: 7 not in update_dict_agent[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict][backuped]    node: 19[0m
+[2026-12-08 17:05:57] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:57] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=22 [0m
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [status]   loading id: 22
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading True loading status: 1
+[2026-12-08 17:05:57] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:57] WARNING available size: 256
+[2026-12-08 17:05:57] DEBUG [Load][Result] Node 22 loading successfully
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 23, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 24, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:57] DEBUG [aid: 8] Request branch-active-shadow-inspection-0-4 Node 22 evicted False loading False loading status: 2
+[2026-12-08 17:05:57] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:57] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 524[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 64[0m
+[2026-12-08 17:05:57] DEBUG [95m[Decode] 29[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 81923[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:05:58] INFO Decode batch. #running-req: 1, #token: 0, token usage: 0.00, cuda graph: False, gen throughput (token/s): 40.47, #queue-req: 0, 
+[2026-12-08 17:05:58] INFO:     127.0.0.1:42876 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:58] DEBUG [status]   evicted id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted True loading False loading status: 0
+[2026-12-08 17:05:58] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [33m [Evict][backuped]    node: 22[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [33m [Evict][backuped]    node: 23[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 9 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [33m [Evict][backuped]    node: 24[0m
+[2026-12-08 17:05:58] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:58] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=27 [0m
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 27
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [Load][Result] Node 27 loading successfully
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 28, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 29, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [aid: 10] Request branch-active-shadow-inspection-0-5 Node 27 evicted False loading False loading status: 2
+[2026-12-08 17:05:58] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:58] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 87[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 931[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 931[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 410[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 220[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:58] INFO:     127.0.0.1:42884 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:58] DEBUG [status]   evicted id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted True loading False loading status: 0
+[2026-12-08 17:05:58] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [33m [Evict][backuped]    node: 27[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [33m [Evict][backuped]    node: 28[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 11 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [33m [Evict][backuped]    node: 29[0m
+[2026-12-08 17:05:58] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:58] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=32 [0m
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 32
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [Load][Result] Node 32 loading successfully
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 33, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 34, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [aid: 12] Request branch-active-shadow-inspection-0-6 Node 32 evicted False loading False loading status: 2
+[2026-12-08 17:05:58] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:58] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 287[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 220[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 16[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:58] INFO:     127.0.0.1:42888 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 38, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 39, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [aid: 14] Request branch-active-shadow-inspection-0-7 Node 37 evicted False loading False loading status: 2
+[2026-12-08 17:05:58] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:58] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 220[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:58] INFO:     127.0.0.1:42898 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 43, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 44, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [aid: 16] Request branch-active-shadow-inspection-0-8 Node 42 evicted False loading False loading status: 2
+[2026-12-08 17:05:58] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:58] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 220[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 679[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 20[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 12[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 717[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 12[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 868[0m
+[2026-12-08 17:05:58] INFO:     127.0.0.1:42912 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 48, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 49, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [aid: 18] Request branch-active-shadow-inspection-0-9 Node 47 evicted False loading False loading status: 2
+[2026-12-08 17:05:58] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:58] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 11[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 220[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 11[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 220[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:58] DEBUG [95m[Decode] 11[0m
+[2026-12-08 17:05:58] INFO Decode batch. #running-req: 1, #token: 0, token usage: 0.00, cuda graph: False, gen throughput (token/s): 44.64, #queue-req: 0, 
+[2026-12-08 17:05:58] INFO:     127.0.0.1:42924 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:58] DEBUG [status]   evicted id: 2
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted True loading False loading status: 0
+[2026-12-08 17:05:58] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 14 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 14 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 14 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 16 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 14 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 16 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 14 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 16 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 18 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 12 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 14 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 16 not in update_dict_agent[0m
+[2026-12-08 17:05:58] DEBUG [91m hold agent_id: 18 not in update_dict_agent[0m
+[2026-12-08 17:05:58] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 17:05:58] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 17:05:58] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 17:05:58] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 17:05:58] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-08 17:05:58] DEBUG [33m [Evict] evict len = 0 [0m
+[2026-12-08 17:05:58] DEBUG [33m [Evict][backuped]    node: 32[0m
+[2026-12-08 17:05:58] DEBUG [33m [Evict][backuped]    node: 33[0m
+[2026-12-08 17:05:58] DEBUG [33m [Evict][backuped]    node: 34[0m
+[2026-12-08 17:05:58] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:58] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=2 [0m
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [status]   loading id: 2
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted False loading True loading status: 1
+[2026-12-08 17:05:58] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:58] WARNING available size: 256
+[2026-12-08 17:05:58] DEBUG [Load][Result] Node 2 loading successfully
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 3, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 4, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:58] DEBUG [aid: 0] Request branch-active-shadow-inspection-1-0 Node 2 evicted False loading False loading status: 2
+[2026-12-08 17:05:58] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:58] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 220[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:59] INFO:     127.0.0.1:42934 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:59] DEBUG [status]   evicted id: 7
+[2026-12-08 17:05:59] DEBUG [aid: 2] Request branch-active-shadow-inspection-1-1 Node 7 evicted True loading False loading status: 0
+[2026-12-08 17:05:59] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict][backuped]    node: 2[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict][backuped]    node: 3[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 1 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict][backuped]    node: 4[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:59] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=7 [0m
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:59] DEBUG [aid: 2] Request branch-active-shadow-inspection-1-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:59] DEBUG [aid: 2] Request branch-active-shadow-inspection-1-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:59] DEBUG [aid: 2] Request branch-active-shadow-inspection-1-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:59] DEBUG [aid: 2] Request branch-active-shadow-inspection-1-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:59] DEBUG [aid: 2] Request branch-active-shadow-inspection-1-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:59] DEBUG [aid: 2] Request branch-active-shadow-inspection-1-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:59] DEBUG [aid: 2] Request branch-active-shadow-inspection-1-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:59] DEBUG [aid: 2] Request branch-active-shadow-inspection-1-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:59] DEBUG [aid: 2] Request branch-active-shadow-inspection-1-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:59] DEBUG [aid: 2] Request branch-active-shadow-inspection-1-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:59] DEBUG [aid: 2] Request branch-active-shadow-inspection-1-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:59] DEBUG [aid: 2] Request branch-active-shadow-inspection-1-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 7
+[2026-12-08 17:05:59] DEBUG [aid: 2] Request branch-active-shadow-inspection-1-1 Node 7 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [Load][Result] Node 7 loading successfully
+[2026-12-08 17:05:59] DEBUG [91m [status] node id: 8, evicted: False, loading: False[0m
+[2026-12-08 17:05:59] DEBUG [91m [status] node id: 9, evicted: False, loading: False[0m
+[2026-12-08 17:05:59] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:59] DEBUG [aid: 2] Request branch-active-shadow-inspection-1-1 Node 7 evicted False loading False loading status: 2
+[2026-12-08 17:05:59] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:59] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 28[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 28[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:05:59] INFO:     127.0.0.1:42936 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:59] DEBUG [status]   evicted id: 12
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted True loading False loading status: 0
+[2026-12-08 17:05:59] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict][backuped]    node: 7[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict][backuped]    node: 8[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 3 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict][backuped]    node: 9[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:59] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=12 [0m
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 12
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [Load][Result] Node 12 loading successfully
+[2026-12-08 17:05:59] DEBUG [91m [status] node id: 13, evicted: False, loading: False[0m
+[2026-12-08 17:05:59] DEBUG [91m [status] node id: 14, evicted: False, loading: False[0m
+[2026-12-08 17:05:59] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:59] DEBUG [aid: 4] Request branch-active-shadow-inspection-1-2 Node 12 evicted False loading False loading status: 2
+[2026-12-08 17:05:59] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:59] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:59] INFO:     127.0.0.1:42940 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:59] DEBUG [status]   evicted id: 17
+[2026-12-08 17:05:59] DEBUG [aid: 6] Request branch-active-shadow-inspection-1-3 Node 17 evicted True loading False loading status: 0
+[2026-12-08 17:05:59] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict][backuped]    node: 12[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict][backuped]    node: 13[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 5 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict][backuped]    node: 14[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:59] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=17 [0m
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:59] DEBUG [aid: 6] Request branch-active-shadow-inspection-1-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:59] DEBUG [aid: 6] Request branch-active-shadow-inspection-1-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:59] DEBUG [aid: 6] Request branch-active-shadow-inspection-1-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:59] DEBUG [aid: 6] Request branch-active-shadow-inspection-1-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:59] DEBUG [aid: 6] Request branch-active-shadow-inspection-1-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:59] DEBUG [aid: 6] Request branch-active-shadow-inspection-1-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:59] DEBUG [aid: 6] Request branch-active-shadow-inspection-1-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:59] DEBUG [aid: 6] Request branch-active-shadow-inspection-1-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:59] DEBUG [aid: 6] Request branch-active-shadow-inspection-1-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:59] DEBUG [aid: 6] Request branch-active-shadow-inspection-1-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:59] DEBUG [aid: 6] Request branch-active-shadow-inspection-1-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:59] DEBUG [aid: 6] Request branch-active-shadow-inspection-1-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 17
+[2026-12-08 17:05:59] DEBUG [aid: 6] Request branch-active-shadow-inspection-1-3 Node 17 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [Load][Result] Node 17 loading successfully
+[2026-12-08 17:05:59] DEBUG [91m [status] node id: 18, evicted: False, loading: False[0m
+[2026-12-08 17:05:59] DEBUG [91m [status] node id: 19, evicted: False, loading: False[0m
+[2026-12-08 17:05:59] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:59] DEBUG [aid: 6] Request branch-active-shadow-inspection-1-3 Node 17 evicted False loading False loading status: 2
+[2026-12-08 17:05:59] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:59] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 220[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:05:59] INFO:     127.0.0.1:42942 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:59] DEBUG [status]   evicted id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted True loading False loading status: 0
+[2026-12-08 17:05:59] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict][backuped]    node: 17[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict][backuped]    node: 18[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 7 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict][backuped]    node: 19[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:59] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=25 [0m
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 25
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [Load][Result] Node 25 loading successfully
+[2026-12-08 17:05:59] DEBUG [91m [status] node id: 26, evicted: False, loading: False[0m
+[2026-12-08 17:05:59] DEBUG [91m [status] node id: 24, evicted: False, loading: False[0m
+[2026-12-08 17:05:59] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:59] DEBUG [aid: 9] Request branch-active-shadow-inspection-1-4 Node 25 evicted False loading False loading status: 2
+[2026-12-08 17:05:59] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:59] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 220[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 679[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 20[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 12[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 717[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 12[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 868[0m
+[2026-12-08 17:05:59] INFO Decode batch. #running-req: 1, #token: 0, token usage: 0.00, cuda graph: False, gen throughput (token/s): 42.65, #queue-req: 0, 
+[2026-12-08 17:05:59] INFO:     127.0.0.1:42948 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:05:59] DEBUG [status]   evicted id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted True loading False loading status: 0
+[2026-12-08 17:05:59] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 9 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict][backuped]    node: 25[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 9 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict][backuped]    node: 26[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [91m hold agent_id: 9 not in update_dict_agent[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict][backuped]    node: 24[0m
+[2026-12-08 17:05:59] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:05:59] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=30 [0m
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [status]   loading id: 30
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading True loading status: 1
+[2026-12-08 17:05:59] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:05:59] WARNING available size: 256
+[2026-12-08 17:05:59] DEBUG [Load][Result] Node 30 loading successfully
+[2026-12-08 17:05:59] DEBUG [91m [status] node id: 31, evicted: False, loading: False[0m
+[2026-12-08 17:05:59] DEBUG [91m [status] node id: 29, evicted: False, loading: False[0m
+[2026-12-08 17:05:59] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:05:59] DEBUG [aid: 11] Request branch-active-shadow-inspection-1-5 Node 30 evicted False loading False loading status: 2
+[2026-12-08 17:05:59] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:05:59] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 287[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 220[0m
+[2026-12-08 17:05:59] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:06:00] INFO:     127.0.0.1:42956 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:06:00] DEBUG [status]   evicted id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted True loading False loading status: 0
+[2026-12-08 17:06:00] DEBUG [94m [Load][init] back priority=0 total_len=512 [0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 11 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [33m [Evict][backuped]    node: 30[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 11 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [33m [Evict][backuped]    node: 31[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 0 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 2 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 4 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 6 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 8 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 10 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [91m hold agent_id: 11 not in update_dict_agent[0m
+[2026-12-08 17:06:00] DEBUG [33m [Evict][backuped]    node: 29[0m
+[2026-12-08 17:06:00] DEBUG [33m [Evict] evict len = 512 [0m
+[2026-12-08 17:06:00] DEBUG [94m [Load][submit] back priority=0 total_len=512 node=35 [0m
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [status]   loading id: 35
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading True loading status: 1
+[2026-12-08 17:06:00] WARNING can run list is 0, batch is full = False
+[2026-12-08 17:06:00] WARNING available size: 256
+[2026-12-08 17:06:00] DEBUG [Load][Result] Node 35 loading successfully
+[2026-12-08 17:06:00] DEBUG [91m [status] node id: 36, evicted: False, loading: False[0m
+[2026-12-08 17:06:00] DEBUG [91m [status] node id: 34, evicted: False, loading: False[0m
+[2026-12-08 17:06:00] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:06:00] DEBUG [aid: 13] Request branch-active-shadow-inspection-1-6 Node 35 evicted False loading False loading status: 2
+[2026-12-08 17:06:00] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:06:00] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 16[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:06:00] INFO:     127.0.0.1:42968 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:06:00] DEBUG [91m [status] node id: 41, evicted: False, loading: False[0m
+[2026-12-08 17:06:00] DEBUG [91m [status] node id: 39, evicted: False, loading: False[0m
+[2026-12-08 17:06:00] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:06:00] DEBUG [aid: 15] Request branch-active-shadow-inspection-1-7 Node 40 evicted False loading False loading status: 2
+[2026-12-08 17:06:00] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:06:00] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 82[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 8[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 1[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:06:00] INFO:     127.0.0.1:42980 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:06:00] DEBUG [91m [status] node id: 46, evicted: False, loading: False[0m
+[2026-12-08 17:06:00] DEBUG [91m [status] node id: 44, evicted: False, loading: False[0m
+[2026-12-08 17:06:00] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:06:00] DEBUG [aid: 17] Request branch-active-shadow-inspection-1-8 Node 45 evicted False loading False loading status: 2
+[2026-12-08 17:06:00] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:06:00] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 1[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 1[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 197[0m
+[2026-12-08 17:06:00] INFO:     127.0.0.1:42996 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-08 17:06:00] DEBUG [91m [status] node id: 51, evicted: False, loading: False[0m
+[2026-12-08 17:06:00] DEBUG [91m [status] node id: 49, evicted: False, loading: False[0m
+[2026-12-08 17:06:00] DEBUG [91m [status] node id: 0, evicted: False, loading: False[0m
+[2026-12-08 17:06:00] DEBUG [aid: 19] Request branch-active-shadow-inspection-1-9 Node 50 evicted False loading False loading status: 2
+[2026-12-08 17:06:00] INFO Prefill batch. #new-seq: 1, #new-token: 32, #cached-token: 512, token usage: 0.17, #running-req: 0, #queue-req: 0, 
+[2026-12-08 17:06:00] DEBUG [95m [Prefill] 32[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 220[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 16[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 15[0m
+[2026-12-08 17:06:00] DEBUG [95m[Decode] 13[0m
+[2026-12-08 17:06:00] INFO Decode batch. #running-req: 1, #token: 0, token usage: 0.00, cuda graph: False, gen throughput (token/s): 44.70, #queue-req: 0, 
+[2026-12-08 17:06:00] INFO:     127.0.0.1:58384 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-08 17:06:00] WARNING SIGTERM received. signum=None frame=None. Draining requests and shutting down...
+[2026-12-08 17:06:03] INFO Gracefully exiting... remaining number of requests 0

@@ -1,0 +1,16 @@
+{
+  "tree": "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/peer-parity/bf16-cpu/worktrees/graph",
+  "revision": "63263b9018e7ae8f4e1c74f938cfb7877d897b4a",
+  "cmd": [
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/serve.sh",
+    "Meta-Llama-3.1-8B",
+    "kvflow",
+    "--max-running-requests",
+    "128",
+    "--decode-log-interval",
+    "1"
+  ],
+  "device": "2",
+  "gpu_token_budget": 32768,
+  "host_decimal_gb": 6
+}

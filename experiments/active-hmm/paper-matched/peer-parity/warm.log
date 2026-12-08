@@ -1,0 +1,2 @@
+fp16-static-warm kvflow 6.398728410000331 16 {}
+fp16-static-warm hmm 6.494658704003086 16 {'01-kvflow/02-hmm': 64}

@@ -1,0 +1,51 @@
+{
+  "observations": [
+    {
+      "step": 1,
+      "output_tokens": 1,
+      "stop_reason": "length",
+      "gap_seconds": null,
+      "output_bin": 1,
+      "gap_bin": 0,
+      "stop_bin": 1,
+      "posterior": [
+        0.9999985233597761,
+        7.385526781713651e-07,
+        7.380875456560519e-07
+      ]
+    },
+    {
+      "step": 2,
+      "output_tokens": 17,
+      "stop_reason": "length",
+      "gap_seconds": 0.20635652542114258,
+      "output_bin": 2,
+      "gap_bin": 2,
+      "stop_bin": 1,
+      "posterior": [
+        0.32265290499989474,
+        0.0027994423019826065,
+        0.6745476526981227
+      ]
+    },
+    {
+      "step": 3,
+      "output_tokens": 1,
+      "stop_reason": "stop",
+      "gap_seconds": 1.104616403579712,
+      "output_bin": 1,
+      "gap_bin": 3,
+      "stop_bin": 0,
+      "posterior": [
+        0.17982769546711136,
+        0.5544617219360357,
+        0.2657105825968529
+      ]
+    }
+  ],
+  "matched_stop_token": 9173,
+  "training_stop_vocabulary": [
+    "<unknown>",
+    "length"
+  ]
+}

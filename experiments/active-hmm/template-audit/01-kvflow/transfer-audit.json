@@ -1,0 +1,15 @@
+{
+  "requests": 80,
+  "device_first_match_tokens": 32752,
+  "host_first_match_tokens": 8208,
+  "kv_bytes_per_token": 131072,
+  "h2d_submitted_operations": 341,
+  "h2d_submitted_tokens": 69195,
+  "h2d_logical_bytes": 9069527040,
+  "d2h_write_requests": 160,
+  "d2h_requested_tokens": 3120,
+  "d2h_requested_logical_bytes": 408944640,
+  "h2d_priority0_operations": 45,
+  "h2d_priority1_operations": 1,
+  "h2d_lookahead_operations": 295
+}

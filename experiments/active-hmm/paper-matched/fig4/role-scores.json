@@ -1,0 +1,130 @@
+{
+  "fig4-4096-256-b1": {
+    "first_order": {
+      "mean_negative_log_probability_nats": 0.0002812016703161384,
+      "top_one": 90,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "hmm": {
+      "mean_negative_log_probability_nats": 0.00029682660372305227,
+      "top_one": 90,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "trace_sha256": "078e01c5283d8c4171777cbacc534bd5f0de93dd5cee1acdc82e1e276e1dc11a",
+    "training_sha256": "ccedcd9f14a250dd30c64ef46baecd3fb253ec4d1fbe0e883b9304d8033d98d6"
+  },
+  "fig4-4096-256-b2": {
+    "first_order": {
+      "mean_negative_log_probability_nats": 0.682959666843188,
+      "top_one": 49,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "hmm": {
+      "mean_negative_log_probability_nats": 0.6943301921985011,
+      "top_one": 47,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "trace_sha256": "fe4d659716d945b810ca26d82d0b131e0f4b2dae9776f11fe9d72bdf074b3311",
+    "training_sha256": "b42aad71c29d6170d4bb63578aba4500640a4ed17ed9887c10cde1936d11a1b1"
+  },
+  "fig4-4096-32-b1": {
+    "first_order": {
+      "mean_negative_log_probability_nats": 0.0002812016703161384,
+      "top_one": 90,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "hmm": {
+      "mean_negative_log_probability_nats": 0.00029682660372305227,
+      "top_one": 90,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "trace_sha256": "47679a0f52e1a147288cc0108310be8cb566178fc840bfa0d96b5c73a464135f",
+    "training_sha256": "ccedcd9f14a250dd30c64ef46baecd3fb253ec4d1fbe0e883b9304d8033d98d6"
+  },
+  "fig4-4096-32-b2": {
+    "first_order": {
+      "mean_negative_log_probability_nats": 0.7004917833419927,
+      "top_one": 44,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "hmm": {
+      "mean_negative_log_probability_nats": 0.70283882193991,
+      "top_one": 42,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "trace_sha256": "7bd764d56786930ef1b05e62946f5ec32c03d990451a2e7b613e3f0c82f5ad1f",
+    "training_sha256": "b42aad71c29d6170d4bb63578aba4500640a4ed17ed9887c10cde1936d11a1b1"
+  },
+  "fig4-8192-256-b1": {
+    "first_order": {
+      "mean_negative_log_probability_nats": 0.0002812016703161384,
+      "top_one": 90,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "hmm": {
+      "mean_negative_log_probability_nats": 0.00029682660372305227,
+      "top_one": 90,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "trace_sha256": "963142d592536ea580d7cc07c02aad78f766708864717868a5c2f8abe2828bd4",
+    "training_sha256": "ccedcd9f14a250dd30c64ef46baecd3fb253ec4d1fbe0e883b9304d8033d98d6"
+  },
+  "fig4-8192-256-b2": {
+    "first_order": {
+      "mean_negative_log_probability_nats": 0.7072567419354608,
+      "top_one": 44,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "hmm": {
+      "mean_negative_log_probability_nats": 0.7183925288157612,
+      "top_one": 45,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "trace_sha256": "03b23fa4186ce2fd9be42a7b051b3754e22d05fe83fdf4dee7cab655c9528dc1",
+    "training_sha256": "b42aad71c29d6170d4bb63578aba4500640a4ed17ed9887c10cde1936d11a1b1"
+  },
+  "fig4-8192-32-b1": {
+    "first_order": {
+      "mean_negative_log_probability_nats": 0.0002812016703161384,
+      "top_one": 90,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "hmm": {
+      "mean_negative_log_probability_nats": 0.00029682660372305227,
+      "top_one": 90,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "trace_sha256": "2b9f844f3d444cf12887e2d1001a864663a8d518e5b1e971b10efdd1869b30e6",
+    "training_sha256": "ccedcd9f14a250dd30c64ef46baecd3fb253ec4d1fbe0e883b9304d8033d98d6"
+  },
+  "fig4-8192-32-b2": {
+    "first_order": {
+      "mean_negative_log_probability_nats": 0.6987103953368988,
+      "top_one": 42,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "hmm": {
+      "mean_negative_log_probability_nats": 0.7073318117833747,
+      "top_one": 40,
+      "top_two": 90,
+      "transitions": 90
+    },
+    "trace_sha256": "ac2e3ba4d9b06a6603d56466fd760197fa62738570728a3a746363b8c6ef49cd",
+    "training_sha256": "b42aad71c29d6170d4bb63578aba4500640a4ed17ed9887c10cde1936d11a1b1"
+  }
+}

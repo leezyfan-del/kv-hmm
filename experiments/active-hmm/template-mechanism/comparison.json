@@ -1,0 +1,57 @@
+{
+  "compared_runs": [
+    "experiments/active-hmm/template-mechanism/trials/01-kvflow-no-graph",
+    "experiments/active-hmm/template-mechanism/trials/02-uniform",
+    "experiments/active-hmm/template-mechanism/trials/03-hmm",
+    "experiments/active-hmm/template-mechanism/trials/04-hmm",
+    "experiments/active-hmm/template-mechanism/trials/05-uniform",
+    "experiments/active-hmm/template-mechanism/trials/06-kvflow-no-graph"
+  ],
+  "requests_per_run": 80,
+  "verified_output_tokens_per_run": 640,
+  "equal_requests_outputs_finish_reasons_and_budgets": true,
+  "median_of_run_metrics": {
+    "kvflow-no-graph": {
+      "req_s": 5.57736893101958,
+      "output_tokens_s": 44.61895144815664,
+      "step_p50_ms": 180.78762974619167,
+      "step_p95_ms": 187.63701349962503,
+      "step_ttft_p50_ms": 58.49784025122062,
+      "step_ttft_p95_ms": 63.146360000246204,
+      "graph_mean_ms": 0.0,
+      "ttft_p50_ms": 58.49784025122062,
+      "ttft_p95_ms": 63.146360000246204,
+      "e2e_p50_ms": 180.75096724714967,
+      "e2e_p95_ms": 187.59684699762147,
+      "cached_tokens": 40960.0
+    },
+    "uniform": {
+      "req_s": 5.5930458462416075,
+      "output_tokens_s": 44.74436676993286,
+      "step_p50_ms": 181.75563649856485,
+      "step_p95_ms": 186.72904299455695,
+      "step_ttft_p50_ms": 59.93442700491869,
+      "step_ttft_p95_ms": 63.13916599901859,
+      "graph_mean_ms": 0.0,
+      "ttft_p50_ms": 59.93442700491869,
+      "ttft_p95_ms": 63.13916599901859,
+      "e2e_p50_ms": 181.72037250042195,
+      "e2e_p95_ms": 186.68029249965912,
+      "cached_tokens": 40960.0
+    },
+    "hmm": {
+      "req_s": 5.763168839654083,
+      "output_tokens_s": 46.10535071723267,
+      "step_p50_ms": 171.28259099990828,
+      "step_p95_ms": 188.34828949911753,
+      "step_ttft_p50_ms": 46.45038949456648,
+      "step_ttft_p95_ms": 62.525957997422665,
+      "graph_mean_ms": 0.0,
+      "ttft_p50_ms": 46.45038949456648,
+      "ttft_p95_ms": 62.525957997422665,
+      "e2e_p50_ms": 171.24816599971382,
+      "e2e_p95_ms": 188.31214800593443,
+      "cached_tokens": 40960.0
+    }
+  }
+}

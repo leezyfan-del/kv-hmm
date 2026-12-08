@@ -1,0 +1,52 @@
+{
+  "checked_requests": 268,
+  "max_abs_error": {
+    "posterior": 0.0,
+    "forecast": 0.0
+  },
+  "shared_executor": {
+    "hmm": {
+      "next_observations": 122,
+      "next_matched_prefixes": 122,
+      "unseen_targets": 0,
+      "top1_hits": 98,
+      "exact_prefix_top1": 0.8032786885245902,
+      "exact_prefix_top3": 1.0,
+      "next_class_nll_nats": 0.3328231098754643
+    },
+    "markov": {
+      "next_observations": 122,
+      "next_matched_prefixes": 122,
+      "unseen_targets": 0,
+      "top1_hits": 88,
+      "exact_prefix_top1": 0.7213114754098361,
+      "exact_prefix_top3": 1.0,
+      "next_class_nll_nats": 0.6068351265068069
+    }
+  },
+  "executor_by_client_phase": {
+    "planning": {
+      "map_states": {
+        "0": 58
+      },
+      "actual_next_agents": {
+        "0": 34,
+        "2": 24
+      },
+      "predicted_next_agents": {
+        "0": 58
+      }
+    },
+    "reflection": {
+      "map_states": {
+        "4": 64
+      },
+      "actual_next_agents": {
+        "2": 64
+      },
+      "predicted_next_agents": {
+        "2": 64
+      }
+    }
+  }
+}

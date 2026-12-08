@@ -1,0 +1,47 @@
+{
+  "kvflow_requests_sha256": "1855f83749e17ee0c34a2203240d41a5798cd9394e6e7a38578314a804a09c33",
+  "input_prompt_prefixes": 35262,
+  "distinct_decode_contexts": 24985,
+  "distinct_decode_contexts_outside_prompts": 24985,
+  "dense_ops_per_token": 13957267456,
+  "gemm_shapes_per_layer": [
+    [
+      4096,
+      4096
+    ],
+    [
+      4096,
+      1024
+    ],
+    [
+      4096,
+      1024
+    ],
+    [
+      4096,
+      4096
+    ],
+    [
+      4096,
+      14336
+    ],
+    [
+      4096,
+      14336
+    ],
+    [
+      14336,
+      4096
+    ]
+  ],
+  "layers": 32,
+  "required_trillion_ops": 348.72232738816,
+  "rated_bf16_fp32_dense_tflops": 165.2,
+  "reference_boost_mhz": 2520,
+  "reported_max_sm_mhz": 3105,
+  "optimistic_peak_tflops": 203.54999999999998,
+  "conditional_minimum_dense_s": 1.7132022961835425,
+  "measured_original_s": 11.921097266007564,
+  "time_for_10x_s": 1.1921097266007563,
+  "conditional_max_speedup": 6.958371053181455
+}

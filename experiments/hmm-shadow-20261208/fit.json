@@ -1,0 +1,9 @@
+{
+  "training_sha256": "d0fc584560816bf90c2b7bec1416a9e8b89d839bb6cf5aa2de8c56f22ba663b6",
+  "instances": 24,
+  "segments": 24,
+  "observations": 262,
+  "states": 3,
+  "iterations": 40,
+  "seed": 0
+}

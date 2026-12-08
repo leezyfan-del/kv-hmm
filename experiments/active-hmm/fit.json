@@ -1,0 +1,10 @@
+{
+  "training_sha256": "8e27221451db325a9557a11c5662e82dc46646c1af3319fef7fa2daef6ed183e",
+  "observed_instances": 18,
+  "excluded_overlap_instances": 0,
+  "sequences": 18,
+  "observations": 180,
+  "iterations": 20,
+  "clones": 2,
+  "agents": 20
+}

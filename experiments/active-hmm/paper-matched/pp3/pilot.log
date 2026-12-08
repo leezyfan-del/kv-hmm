@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/pp3/run_pp.py", line 140, in <module>
+    run_arm(args,arm)
+  File "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/pp3/run_pp.py", line 86, in run_arm
+    raise RuntimeError(f'GPU KV budget capped during allocation: {device_slots}; requested {args.tokens}')
+RuntimeError: GPU KV budget capped during allocation: [12245, 12245, 11688]; requested 12288

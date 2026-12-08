@@ -1,0 +1,27 @@
+{
+  "arm": "kvflow-reference",
+  "finqa_lines": [
+    39,
+    40,
+    41,
+    42,
+    43,
+    44
+  ],
+  "elapsed_s": 26.573226382999565,
+  "finish_counts": {
+    "length": 21,
+    "stop": 3
+  },
+  "stop_details": {
+    "{'type': 'stop', 'matched': 128001}": 3
+  },
+  "graph_updates": 24,
+  "graph_seconds": 0.06946532604342792,
+  "prompt_tokens": 8827,
+  "output_tokens": 1437,
+  "requests": 24,
+  "cached_tokens": 5691,
+  "hmm_cache_stats": {},
+  "verified_decode_stats": {}
+}

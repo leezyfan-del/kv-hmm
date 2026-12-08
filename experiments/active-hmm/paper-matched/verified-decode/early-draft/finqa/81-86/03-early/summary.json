@@ -1,0 +1,45 @@
+{
+  "arm": "03-early",
+  "finqa_lines": [
+    81,
+    82,
+    83,
+    84,
+    85,
+    86
+  ],
+  "elapsed_s": 18.808378789006383,
+  "finish_counts": {
+    "length": 23,
+    "stop": 1
+  },
+  "stop_details": {
+    "{'type': 'stop', 'matched': 128001}": 1
+  },
+  "graph_updates": 0,
+  "graph_seconds": 0,
+  "prompt_tokens": 8777,
+  "output_tokens": 1476,
+  "requests": 24,
+  "cached_tokens": 5655,
+  "hmm_cache_stats": {
+    "observations": 24,
+    "confident": 18,
+    "prefetches": 10,
+    "prefetch_tokens": 2225,
+    "bounded_admissions": 6
+  },
+  "verified_decode_stats": {
+    "reference_proposals": 229,
+    "verified_batches": 91,
+    "proposed_tokens": 2313,
+    "extra_tokens": 866,
+    "serial_refreshes": 32,
+    "refreshed_positions": 342,
+    "serial_rechecks": 23,
+    "early_proposals": 24,
+    "early_ref_proposals": 24,
+    "no_free_slots": 164,
+    "lag_proposals": 2
+  }
+}
