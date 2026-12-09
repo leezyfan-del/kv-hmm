@@ -15,13 +15,12 @@
   "completed_arms": [
     "gpu",
     "hmm-adaptive-refresh",
-    "kvflow"
-  ],
-  "failures": {},
-  "missing": [
+    "kvflow",
     "kvflow-adaptive-refresh"
   ],
+  "failures": {},
+  "missing": [],
   "gpu_over_hmm": 14.15181787319581,
   "original_over_hmm": 12.000173388292843,
-  "same_decoder_graph_over_hmm": null
+  "same_decoder_graph_over_hmm": 1.2198120435449165
 }

@@ -15,3 +15,9 @@ kvflow 18.039697295011138 128
 hmm-delivery63 18.113255853997543 128
 /root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
   import pynvml  # type: ignore[import]
+kvflow-delivery63 18.927744165994227 128
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+natural-hmm 17.938203249999788 128
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]

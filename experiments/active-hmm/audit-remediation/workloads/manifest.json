@@ -1,0 +1,55 @@
+{
+  "finqa_sha256": "e59b552851b17527ba2003654f3b0918962a5d46058342852f2978d654e366c8",
+  "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "split_indices": {
+    "train": "0..29",
+    "val": "30..44",
+    "test": "45..99"
+  },
+  "suites": {
+    "nat-qwen3-b4-8192-12": {
+      "trainval_file": "nat-qwen3-b4-8192-12.trainval.json.gz",
+      "trainval_sha256": "e417fe74708ef28fc8cc9596d25549ff5e80bb0812867cfb19d7a32c56348c21",
+      "full_file": "nat-qwen3-b4-8192-12.full.json.gz",
+      "full_sha256": "c401cd69536c9eafd31dfe41042e7f34546f48923540643b49a0689ba0005b22",
+      "fixed_tokens": 8192,
+      "max_new_tokens": 12,
+      "context": 8460,
+      "agents": 25,
+      "max_common_prefix_tokens": 8
+    },
+    "nat-qwen3-b4-8192-32": {
+      "trainval_file": "nat-qwen3-b4-8192-32.trainval.json.gz",
+      "trainval_sha256": "5eddc4c7f2371c7a3a35e7d40c90bf12c3ff6859e126fb0c00057c6dce8d313a",
+      "full_file": "nat-qwen3-b4-8192-32.full.json.gz",
+      "full_sha256": "0a046f1951fd48d157f5be89c6579377cb61d876d8e9c2d226278c17c7526c9c",
+      "fixed_tokens": 8192,
+      "max_new_tokens": 32,
+      "context": 8480,
+      "agents": 25,
+      "max_common_prefix_tokens": 8
+    },
+    "nat-qwen3-b4-4096-64": {
+      "trainval_file": "nat-qwen3-b4-4096-64.trainval.json.gz",
+      "trainval_sha256": "e1161142277c21bde21613b1b21624937817b7170a25ab1953f7cca6fa663829",
+      "full_file": "nat-qwen3-b4-4096-64.full.json.gz",
+      "full_sha256": "cfcee03b861896a5d4658dc3989610feb2937c49875b550c615d252b42d03c6e",
+      "fixed_tokens": 4096,
+      "max_new_tokens": 64,
+      "context": 4416,
+      "agents": 25,
+      "max_common_prefix_tokens": 8
+    },
+    "nat-peer-qwen3-c32": {
+      "trainval_file": "nat-peer-qwen3-c32.trainval.json.gz",
+      "trainval_sha256": "612a095cfe1bce8d1c0ff3f4f9ca6642397dd0897512029c8ccac3cb82a1552b",
+      "full_file": "nat-peer-qwen3-c32.full.json.gz",
+      "full_sha256": "a4c612cee6b00125e0e224c9553de2f289142a0135e576682a59ada1156e14e1",
+      "fixed_tokens": 1536,
+      "max_new_tokens": 48,
+      "context": 1840,
+      "agents": 48,
+      "max_common_prefix_tokens": 14
+    }
+  }
+}

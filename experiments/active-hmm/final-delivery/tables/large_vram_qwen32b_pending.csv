@@ -1,0 +1,6 @@
+workload,hardware,paper_h100_kvflow_vs_gpu,archived_3x4090_gpu_s,archived_3x4090_kvflow_s,archived_codex_reference,our_opt_hsmm_pure_s,our_opt_hsmm_verified_s,status
+Fig.4 4096/32/32 b1 (Qwen2.5-32B),3x RTX 4090 PP=3 (or 1x H100),1.41598879,337.047,247.709,HMM-pure 250.555s; Codex-verified 80.707s (4.18x GPU),PENDING (run --mode pp3),PENDING (run --mode pp3),PENDING_LARGE_VRAM
+Fig.4 Remaining 7 Shapes (Qwen2.5-32B),3x RTX 4090 PP=3 (or 1x H100),1.05x–1.52x,,,Not run on 3x4090,PENDING (--mode pp3 --all-fig4),PENDING (--mode pp3 --all-fig4),PENDING_LARGE_VRAM
+Fig.5 Qwen 512/20-Task (Qwen2.5-32B),1x H100 80GB / H200 (TP=1),1.13568782,,,20-lane exceeds 3x4090 10240-slot PP=3 budget,PENDING (--mode h100),PENDING (--mode h100),PENDING_LARGE_VRAM
+Fig.5 Qwen 1024/10-Task (Qwen2.5-32B),1x H100 80GB / H200 (TP=1),1.14972216,,,10-lane exceeds 3x4090 10240-slot PP=3 budget,PENDING (--mode h100),PENDING (--mode h100),PENDING_LARGE_VRAM
+Fig.7 Qwen/16-Task PEER (Qwen2.5-32B),3x RTX 4090 PP=3 or 1x H100,1.12010187,24.436,23.848,3x4090 PP=3 kvflow 23.848s vs gpu 24.436s (1.025x),PENDING (--mode h100),N/A (Pure-Cache preferred at B=16 PEER),PENDING_LARGE_VRAM

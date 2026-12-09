@@ -26,11 +26,27 @@ def estimate_end_probabilities(model, complete_trajectories):
 class WorkflowStartForecaster:
     def __init__(self, model, idle_seconds):
         n = len(model.agents)
-        endings = np.asarray(model.metadata["workflow_end_probabilities"], dtype=float)
-        if (endings.shape != (n * model.clones,) or not np.isfinite(endings).all()
-                or (endings < 0).any() or (endings > 1).any()):
-            raise ValueError("Invalid per-clone workflow end probabilities")
-        self.endings = dict(zip(model.agents, endings.reshape(n, model.clones)))
+        meta = getattr(model, "metadata", None) or {}
+        if "workflow_end_probabilities" in meta:
+            endings = np.asarray(meta["workflow_end_probabilities"], dtype=float)
+            if (endings.shape != (n * model.clones,) or not np.isfinite(endings).all()
+                    or (endings < 0).any() or (endings > 1).any()):
+                raise ValueError("Invalid per-clone workflow end probabilities")
+            self.endings = dict(zip(model.agents, endings.reshape(n, model.clones)))
+            self.min_handoffs = 2
+        elif n >= 3 and hasattr(model, "transition"):
+            tr = (
+                np.asarray(model.transition, dtype=float)
+                .reshape(n * model.clones, n, model.clones)
+                .sum(axis=2)
+            )
+            thresh = min(0.35, 1.5 / n)
+            endings = (tr.max(axis=1) <= thresh).astype(float).reshape(n, model.clones)
+            self.endings = dict(zip(model.agents, endings))
+            self.min_handoffs = 1
+        else:
+            self.endings = {}
+            self.min_handoffs = 2
         self.idle_seconds = idle_seconds
         initial = model.initial.reshape(n, model.clones).sum(axis=1)
         ranked = np.argsort(-initial,kind="stable")
@@ -53,7 +69,7 @@ class WorkflowStartForecaster:
                 self.handoffs = 0
             elif old_owner != owner:
                 if old_terminal and role in self.targets:
-                    self.handoffs = min(2,self.handoffs + 1)
+                    self.handoffs = min(self.min_handoffs, self.handoffs + 1)
                 else:
                     self.handoffs = 0
             elif old_terminal:
@@ -61,4 +77,4 @@ class WorkflowStartForecaster:
                 # instance (e.g. a reflection loop). Re-establish serial evidence.
                 self.handoffs = 0
         self.previous = owner, terminal, timestamp
-        return self.targets if self.handoffs >= 2 and terminal else ()
+        return self.targets if self.handoffs >= self.min_handoffs and terminal else ()

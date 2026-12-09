@@ -1,5 +1,7 @@
 import abc
+import atexit
 import logging
+import math
 import threading
 from enum import IntEnum
 from functools import wraps
@@ -320,6 +322,39 @@ class MHATokenToKVPoolHost(HostKVCache):
             raise ValueError(f"Unsupported layout: {self.layout}")
         self.token_stride_size = self.head_num * self.head_dim * self.dtype.itemsize
         self.layout_dim = self.token_stride_size * self.layer_num
+        nbytes = math.prod(dims) * self.dtype.itemsize
+        # PyTorch's CachingHostAllocator rounds pinned allocations up to powers of two
+        # (e.g. 96 GB -> 128 GiB). Registering exact pages avoids container cgroup OOM.
+        if (
+            self.pin_memory
+            and self.device == "cpu"
+            and nbytes > 64 * (1 << 30)
+            and (nbytes & (nbytes - 1)) != 0
+            and torch.cuda.is_available()
+        ):
+            buf = torch.empty(dims, dtype=self.dtype, device=self.device, pin_memory=False)
+            buf.zero_()
+            ptr = buf.data_ptr()
+            cudart = torch.cuda.cudart()
+            try:
+                err = cudart.cudaHostRegister(ptr, buf.nbytes, 0)
+            except Exception:
+                err = -1
+            if int(err) == 0 and buf.is_pinned():
+                self._registered_host_buf = (ptr, buf)
+
+                def _unregister(registered_ptr=ptr, api=cudart):
+                    try:
+                        api.cudaHostUnregister(registered_ptr)
+                    except Exception:
+                        pass
+
+                atexit.register(_unregister)
+                logger.info(
+                    f"Pinned {buf.nbytes / 1e9:.2f} GB host KV buffer via exact cudaHostRegister"
+                )
+                return buf
+            del buf
         return torch.empty(
             dims,
             dtype=self.dtype,
@@ -388,12 +423,23 @@ class MHATokenToKVPoolHost(HostKVCache):
     def supports_short_load(self):
         return self.token_stride_size % 4 == 0 and self.token_stride_size <= 8192
 
-    def load_to_device_all_layer(self, device_pool, host_indices, device_indices):
-        if len(host_indices) <= 8 and self.supports_short_load():
+    def load_to_device_all_layer(self, device_pool, host_indices, device_indices, priority=0):
+        count = len(host_indices)
+        if count <= 8 and self.supports_short_load():
             from sglang.srt.mem_cache.kv_load import load_short_prefix
 
             load_short_prefix(self, device_pool, host_indices, device_indices)
             return
+        if priority is not None and priority >= 1:
+            # Background prefetch: higher quota (2 blocks) balances H2D bandwidth and decode GEMMs.
+            block_quota = 2
+            num_warps = 32
+        elif count <= 128:
+            block_quota = 4
+            num_warps = 32
+        else:
+            block_quota = 2
+            num_warps = 32
         # The pointer-table kernel accepts pinned host or device layer buffers
         # on either side. Scatter into the allocated GPU token slots in one call.
         transfer_kv_all_layer(
@@ -405,11 +451,18 @@ class MHATokenToKVPoolHost(HostKVCache):
             dst_indices=device_indices,
             item_size=self.token_stride_size,
             num_layers=self.layer_num,
-            block_quota=16,
+            block_quota=block_quota,
+            num_warps_per_block=num_warps,
         )
 
     def backup_from_device_all_layer(
-        self, device_pool, host_indices, device_indices, io_backend
+        self,
+        device_pool,
+        host_indices,
+        device_indices,
+        io_backend,
+        block_quota: int = 2,
+        num_warps_per_block: int = 32,
     ):
         if io_backend == "kernel":
             if self.layout == "layer_first":
@@ -422,6 +475,8 @@ class MHATokenToKVPoolHost(HostKVCache):
                     dst_indices=host_indices,
                     item_size=self.token_stride_size,
                     num_layers=self.layer_num,
+                    block_quota=block_quota,
+                    num_warps_per_block=num_warps_per_block,
                 )
             elif self.layout == "page_first":
                 transfer_kv_all_layer_lf_pf(

@@ -11,8 +11,8 @@ import json
 import math
 import os
 import time
-from collections import Counter, OrderedDict
-from dataclasses import dataclass
+from collections import Counter, OrderedDict, defaultdict
+from dataclasses import dataclass, field
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -155,22 +155,31 @@ class DistanceDecision:
     next_probabilities: dict
     abstained: bool
     clone_posterior: np.ndarray | None = None
+    reuse_scores: dict = field(default_factory=dict)
 
 
 @dataclass
 class _Instance:
     updated: float
-    posterior: np.ndarray
+    posterior: np.ndarray | None
     distances: dict
+    sparse_scores: dict
+    last_agent: str
+    sojourn_steps: int
 
 
 class AgentReusePlanner:
     """Synchronous, single-scheduler-thread planner using only arrivals seen so far.
 
-    next_probabilities describes this instance. Distances are conservative
-    minima of per-instance *local* steps and any supplied graph distances.
-    A distance of horizon+1 denotes no confident visit inside the horizon.
+    Combines offline Cloned-HMM posteriors with explicit semi-Markov dwell-time
+    hazards (HSMM), exponential-decay online transition adaptation, and O(k)
+    incremental multi-instance reuse demand aggregation.
     """
+
+    MAX_DURATION = 16
+    ONLINE_DECAY = 0.985
+    SOJOURN_DECAY = 0.98
+    DISCOUNT_GAMMA = 0.75
 
     def __init__(self, model, horizon=12, confidence=0.7, max_instances=256, idle_seconds=60):
         if (not 0 < confidence <= 1 or max_instances < 1 or not math.isfinite(idle_seconds)
@@ -182,13 +191,178 @@ class AgentReusePlanner:
         self.max_instances = max_instances
         self.idle_seconds = idle_seconds
         self._hit = model.first_hit_tables(horizon)
+        # Precompute discounted expected first-visit score per (state, agent):
+        # sum_{h=1..H} gamma^(h-1) * P(first visit to a is at step h | z_t = s).
+        pmf = np.empty_like(self._hit)
+        pmf[0] = self._hit[0]
+        if horizon > 1:
+            pmf[1:] = np.maximum(0.0, self._hit[1:] - self._hit[:-1])
+        discounts = self.DISCOUNT_GAMMA ** np.arange(horizon, dtype=np.float64)
+        self._value_table = np.einsum("h,hsa->sa", discounts, pmf)
+        # Sparse reachable agent indices per current agent to keep observe() O(k)
+        # even when there are hundreds of agents across concurrent workflows.
+        c = model.clones
+        n_agents = len(model.agents)
+        self._sparse_cols = []
+        for a in range(n_agents):
+            block = self._value_table[a * c : (a + 1) * c]
+            cols = np.flatnonzero(block.max(axis=0) > 1e-4)
+            self._sparse_cols.append(cols)
+        self._dense_distances = n_agents <= 32
         self._instances = OrderedDict()
+        self._confident_instances = 0
+        self._agent_demand = {}
+        self._agent_dist_counts = defaultdict(Counter)
+        self._online_trans = defaultdict(dict)
+        self._online_total = {}
+        self._online_stay = defaultdict(lambda: defaultdict(float))
+        self._online_leave = defaultdict(lambda: defaultdict(float))
+        self._ema_step_gap = {}
 
     def reset(self):
         self._instances.clear()
+        self._confident_instances = 0
+        self._agent_demand.clear()
+        self._agent_dist_counts.clear()
+        self._online_trans.clear()
+        self._online_total.clear()
+        self._online_stay.clear()
+        self._online_leave.clear()
+        self._ema_step_gap.clear()
+
+    def _unlink_instance(self, instance: _Instance):
+        if instance.distances:
+            self._confident_instances -= 1
+        for name, val in instance.sparse_scores.items():
+            updated = self._agent_demand.get(name, 0.0) - val
+            if updated <= 1e-9:
+                self._agent_demand.pop(name, None)
+            else:
+                self._agent_demand[name] = updated
+        for name, dist in instance.distances.items():
+            if dist <= self.horizon:
+                counts = self._agent_dist_counts.get(name)
+                if counts is not None:
+                    left = counts.get(dist, 0) - 1
+                    if left <= 0:
+                        counts.pop(dist, None)
+                        if not counts:
+                            self._agent_dist_counts.pop(name, None)
+                    else:
+                        counts[dist] = left
+
+    def _link_instance(self, instance: _Instance):
+        if instance.distances:
+            self._confident_instances += 1
+        for name, val in instance.sparse_scores.items():
+            self._agent_demand[name] = self._agent_demand.get(name, 0.0) + val
+        for name, dist in instance.distances.items():
+            if dist <= self.horizon:
+                self._agent_dist_counts[name][dist] += 1
 
     def forget(self, workflow_id):
-        self._instances.pop(workflow_id, None)
+        old = self._instances.pop(workflow_id, None)
+        if old is not None:
+            self._unlink_instance(old)
+        return old
+
+    def agent_demand(self, agent_id: str) -> float:
+        return self._agent_demand.get(agent_id, 0.0)
+
+    def all_demands(self) -> dict:
+        return self._agent_demand
+
+    def estimated_step_gap(self, agent_id: str) -> float | None:
+        return self._ema_step_gap.get(agent_id)
+
+    def _record_online_transition(self, prev_agent: str, prev_sojourn: int, next_agent: str, gap: float):
+        # Update HSMM dwell-time stay/leave counts with per-agent exponential decay.
+        d = min(self.MAX_DURATION, max(1, prev_sojourn))
+        stay_map = self._online_stay[prev_agent]
+        leave_map = self._online_leave[prev_agent]
+        stay_val = stay_map[d] * self.SOJOURN_DECAY
+        leave_val = leave_map[d] * self.SOJOURN_DECAY
+        if next_agent == prev_agent:
+            stay_map[d] = stay_val + 1.0
+            leave_map[d] = leave_val
+        else:
+            stay_map[d] = stay_val
+            leave_map[d] = leave_val + 1.0
+
+        # Update online transition table with per-row exponential decay.
+        row = self._online_trans[prev_agent]
+        decayed_total = 0.0
+        for k in list(row.keys()):
+            v = row[k] * self.ONLINE_DECAY
+            if v < 1e-4:
+                del row[k]
+            else:
+                row[k] = v
+                decayed_total += v
+        row[next_agent] = row.get(next_agent, 0.0) + 1.0
+        self._online_total[prev_agent] = decayed_total + 1.0
+
+        if 0.0 <= gap <= self.idle_seconds:
+            old_gap = self._ema_step_gap.get(prev_agent)
+            self._ema_step_gap[prev_agent] = gap if old_gap is None else (0.8 * old_gap + 0.2 * gap)
+
+    def _apply_hsmm_and_online(self, agent_id: str, idx: int, sojourn_steps: int, base_next: np.ndarray) -> np.ndarray:
+        adjusted = base_next.copy()
+        d = min(self.MAX_DURATION, max(1, sojourn_steps))
+        stay_cnt = self._online_stay.get(agent_id, {}).get(d, 0.0)
+        leave_cnt = self._online_leave.get(agent_id, {}).get(d, 0.0)
+        dwell_total = stay_cnt + leave_cnt
+        if dwell_total >= 3.0:
+            base_self = float(adjusted[idx])
+            emp_self = (stay_cnt + 0.5 * base_self) / (dwell_total + 0.5)
+            alpha = min(0.7, dwell_total / (dwell_total + 8.0))
+            new_self = min(0.999, max(1e-6, (1.0 - alpha) * base_self + alpha * emp_self))
+            rem_old = 1.0 - base_self
+            if rem_old > 1e-9:
+                scale = (1.0 - new_self) / rem_old
+                adjusted *= scale
+                adjusted[idx] = new_self
+
+        trans_total = self._online_total.get(agent_id, 0.0)
+        if trans_total >= 4.0:
+            row = self._online_trans[agent_id]
+            w = min(0.35, trans_total / (trans_total + 16.0))
+            adjusted *= (1.0 - w)
+            known_mass = 0.0
+            for nxt, cnt in row.items():
+                nxt_idx = self.model._ids.get(nxt)
+                if nxt_idx is not None:
+                    frac = cnt / trans_total
+                    adjusted[nxt_idx] += w * frac
+                    known_mass += frac
+            # If OOV targets appeared in online transitions, renormalize known mass cleanly.
+            s = float(adjusted.sum())
+            if s > 0.0:
+                adjusted /= s
+        return adjusted
+
+    def _merged_distances(self, graph: dict, agent_id: str | None) -> dict:
+        merged = {}
+        for name, counts in self._agent_dist_counts.items():
+            if counts:
+                merged[name] = min(counts)
+        if self._dense_distances and self._confident_instances > 0:
+            beyond = self.horizon + 1
+            for name in self.model.agents:
+                if name not in merged:
+                    merged[name] = beyond
+        for name, distance in graph.items():
+            merged[name] = min(distance, merged.get(name, distance))
+        if agent_id is not None:
+            merged[agent_id] = 0
+        return merged
+
+    def _register_instance(self, workflow_id: str, inst: _Instance):
+        self._instances[workflow_id] = inst
+        self._link_instance(inst)
+        if len(self._instances) > self.max_instances:
+            _, evicted = self._instances.popitem(last=False)
+            self._unlink_instance(evicted)
 
     def observe(self, workflow_id, agent_id, graph_distances=None, *, arrival=None):
         now = time.monotonic() if arrival is None else arrival
@@ -197,31 +371,109 @@ class AgentReusePlanner:
             if now - self._instances[oldest].updated <= self.idle_seconds:
                 break
             self.forget(oldest)
-        prior = self._instances.pop(workflow_id, None)
+        prior = self.forget(workflow_id)
         graph = dict(graph_distances or {})
-        if not workflow_id or agent_id not in self.model._ids:
+        sojourn_steps = 1
+        if prior is not None and agent_id is not None:
+            gap = now - prior.updated
+            if 0.0 <= gap <= self.idle_seconds:
+                self._record_online_transition(prior.last_agent, prior.sojourn_steps, agent_id, gap)
+                if prior.last_agent == agent_id:
+                    sojourn_steps = min(self.MAX_DURATION, prior.sojourn_steps + 1)
+
+        if not workflow_id or agent_id is None:
+            merged = self._merged_distances(graph, agent_id)
+            return DistanceDecision(merged, {}, True, None, dict(self._agent_demand))
+
+        idx_agent = self.model._ids.get(agent_id)
+        if idx_agent is None:
+            # OOV agent: preserve conservative abstention until sufficient online transitions accrue.
+            trans_total = self._online_total.get(agent_id, 0.0)
+            if trans_total >= 3.0:
+                row = self._online_trans[agent_id]
+                probs = {k: v / trans_total for k, v in row.items()}
+                best_p = max(probs.values(), default=0.0)
+                confident = best_p >= self.confidence
+                distances = {}
+                if confident:
+                    best_role = max(probs, key=probs.get)
+                    distances[best_role] = 1
+                sparse_scores = {k: p for k, p in probs.items() if p > 1e-4}
+                self._register_instance(
+                    workflow_id, _Instance(now, None, distances, sparse_scores, agent_id, sojourn_steps)
+                )
+                merged = self._merged_distances(graph, agent_id)
+                return DistanceDecision(merged, probs, not confident, None, dict(self._agent_demand))
+            self._register_instance(
+                workflow_id, _Instance(now, None, {}, {}, agent_id, sojourn_steps)
+            )
             if agent_id is not None:
                 graph[agent_id] = 0
-            return DistanceDecision(graph, {}, True)
+            return DistanceDecision(graph, {}, True, None, dict(self._agent_demand))
+
         posterior = self.model.update(prior.posterior if prior else None, agent_id)
-        idx = self.model._ids[agent_id] * self.model.clones
-        cl = slice(idx, idx + self.model.clones)
-        cdf = np.einsum("c,hca->ha", posterior[cl], self._hit[:, cl, :])
-        probabilities = dict(zip(self.model.agents, cdf[0].tolist()))
-        confident = max(probabilities.values()) >= self.confidence
+        c = self.model.clones
+        idx = idx_agent * c
+        cl = slice(idx, idx + c)
+        post_cl = posterior[cl]
+        cdf = np.einsum("c,hca->ha", post_cl, self._hit[:, cl, :])
+        raw_step1 = cdf[0].copy()
+        next_vec = self._apply_hsmm_and_online(agent_id, idx_agent, sojourn_steps, cdf[0])
+        cdf[0] = next_vec
+        if self.horizon > 1:
+            cdf[1:] = np.maximum(cdf[1:], next_vec[None, :])
+        probabilities = dict(zip(self.model.agents, next_vec.tolist()))
+        meta = self.model.metadata or {}
+        explicit_strict = (
+            self.confidence >= 0.85
+            and "distance_cdf_threshold" not in meta
+            and "prefetch_threshold" not in meta
+        )
+        prefetch_thresh = (
+            self.confidence
+            if explicit_strict
+            else float(meta.get("prefetch_threshold", min(self.confidence, 0.35)))
+        )
+        dist_thresh = (
+            self.confidence
+            if explicit_strict
+            else min(self.confidence, float(meta.get("distance_cdf_threshold", 0.22)))
+        )
+        trans_total = self._online_total.get(agent_id, 0.0)
+        is_informative = float(next_vec.max() - next_vec.min()) > 0.02 or trans_total >= 4.0
+        confident = is_informative and float(next_vec.max()) >= prefetch_thresh
         distances = {}
-        if confident:
-            reached = cdf >= self.confidence
-            quantiles = np.where(reached.any(axis=0), reached.argmax(axis=0) + 1, self.horizon + 1)
-            distances = dict(zip(self.model.agents, quantiles.tolist()))
-        self._instances[workflow_id] = _Instance(now, posterior, distances)
-        if len(self._instances) > self.max_instances:
-            self._instances.popitem(last=False)
-        merged = {}
-        for instance in self._instances.values():
-            for name, distance in instance.distances.items():
-                merged[name] = min(distance, merged.get(name, distance))
-        for name, distance in graph.items():
-            merged[name] = min(distance, merged.get(name, distance))
-        merged[agent_id] = 0
-        return DistanceDecision(merged, probabilities, not confident, posterior[cl])
+        if is_informative and (confident or not explicit_strict):
+            reached = cdf >= dist_thresh
+            any_hit = reached.any(axis=0)
+            if any_hit.any():
+                quantiles = np.where(any_hit, reached.argmax(axis=0) + 1, self.horizon + 1)
+                if self._dense_distances:
+                    distances = dict(zip(self.model.agents, quantiles.tolist()))
+                else:
+                    for col in np.flatnonzero(any_hit):
+                        distances[self.model.agents[col]] = int(quantiles[col])
+
+        # Always compute sparse discounted reuse scores for informative (non-terminal) states.
+        sparse_scores = {}
+        if is_informative:
+            cols = self._sparse_cols[idx_agent]
+            if len(cols):
+                vals = post_cl @ self._value_table[cl, cols]
+                for col, val in zip(cols.tolist(), vals.tolist()):
+                    val_adj = max(0.0, float(val) + float(next_vec[col] - raw_step1[col]))
+                    if val_adj >= 0.01:
+                        sparse_scores[self.model.agents[col]] = val_adj
+            # Boost direct next-step mass from HSMM/online adjustments.
+            if trans_total >= 4.0:
+                for nxt in self._online_trans[agent_id]:
+                    nxt_i = self.model._ids.get(nxt)
+                    if nxt_i is not None and next_vec[nxt_i] >= 0.01:
+                        sparse_scores[nxt] = max(sparse_scores.get(nxt, 0.0), float(next_vec[nxt_i]))
+
+        self._register_instance(
+            workflow_id, _Instance(now, posterior, distances, sparse_scores, agent_id, sojourn_steps)
+        )
+
+        merged = self._merged_distances(graph, agent_id)
+        return DistanceDecision(merged, probabilities, not confident, post_cl, dict(self._agent_demand))

@@ -59,7 +59,8 @@
       "speedup_over": {
         "gpu": 1.0,
         "hmm-adaptive-refresh": 0.07066229999285432,
-        "kvflow": 0.847959851929816
+        "kvflow": 0.847959851929816,
+        "kvflow-adaptive-refresh": 0.08619472455586757
       }
     },
     "hmm-adaptive-refresh": {
@@ -100,7 +101,8 @@
       "speedup_over": {
         "gpu": 14.15181787319581,
         "hmm-adaptive-refresh": 1.0,
-        "kvflow": 12.000173388292843
+        "kvflow": 12.000173388292843,
+        "kvflow-adaptive-refresh": 1.2198120435449165
       }
     },
     "kvflow": {
@@ -126,7 +128,45 @@
       "speedup_over": {
         "gpu": 1.1793011163490414,
         "hmm-adaptive-refresh": 0.08333212926536397,
-        "kvflow": 1.0
+        "kvflow": 1.0,
+        "kvflow-adaptive-refresh": 0.10164953489213277
+      }
+    },
+    "kvflow-adaptive-refresh": {
+      "series_s": 50.631530518992804,
+      "round_s": [
+        4.9732741359912325,
+        9.095597667008406,
+        4.631920339001226,
+        6.0011703859927366,
+        4.538551883000764,
+        4.176295837998623,
+        4.166626452992205,
+        4.052025375000085,
+        4.614909327006899,
+        4.381159115000628
+      ],
+      "requests": 100,
+      "tokens": 25600,
+      "cached": 819200,
+      "verified_decode": {
+        "lag_proposals": 658,
+        "verified_batches": 409,
+        "proposed_tokens": 24616,
+        "extra_tokens": 24041,
+        "reference_proposals": 85,
+        "serial_rechecks": 7,
+        "no_free_slots": 334,
+        "serial_refreshes": 2,
+        "refreshed_positions": 31
+      },
+      "hmm": null,
+      "backend": "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c",
+      "speedup_over": {
+        "gpu": 11.60163809505354,
+        "hmm-adaptive-refresh": 0.8197984314812001,
+        "kvflow": 9.837723321224912,
+        "kvflow-adaptive-refresh": 1.0
       }
     }
   },
@@ -143,7 +183,25 @@
       "mismatches": [],
       "same_positions": 25600
     },
+    "gpu/kvflow-adaptive-refresh": {
+      "exact": 100,
+      "requests": 100,
+      "mismatches": [],
+      "same_positions": 25600
+    },
     "hmm-adaptive-refresh/kvflow": {
+      "exact": 100,
+      "requests": 100,
+      "mismatches": [],
+      "same_positions": 25600
+    },
+    "hmm-adaptive-refresh/kvflow-adaptive-refresh": {
+      "exact": 100,
+      "requests": 100,
+      "mismatches": [],
+      "same_positions": 25600
+    },
+    "kvflow/kvflow-adaptive-refresh": {
       "exact": 100,
       "requests": 100,
       "mismatches": [],

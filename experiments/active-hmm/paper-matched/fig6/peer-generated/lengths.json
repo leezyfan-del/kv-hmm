@@ -290,7 +290,56 @@
       }
     }
   },
-  "frozen_arms": {},
+  "frozen_arms": {
+    "gpu": {
+      "identical_inputs": 512,
+      "identical_output_and_stop_as_capture": 437,
+      "output_length": {
+        "min": 1,
+        "median": 64.0,
+        "mean": 54.01171875,
+        "max": 64,
+        "total": 27654
+      },
+      "sha256": "3f08b4b535ed68c6d8bbfd227371912b8a40730c80ed066e0e9ed99f74179311"
+    },
+    "kvflow": {
+      "identical_inputs": 512,
+      "identical_output_and_stop_as_capture": 437,
+      "output_length": {
+        "min": 1,
+        "median": 64.0,
+        "mean": 54.474609375,
+        "max": 64,
+        "total": 27891
+      },
+      "sha256": "75ea704a7ed1e22b0df0df3cd4a1156852f16712585efa75acb08dc581c1c911"
+    },
+    "hmm-delivery63": {
+      "identical_inputs": 512,
+      "identical_output_and_stop_as_capture": 433,
+      "output_length": {
+        "min": 1,
+        "median": 64.0,
+        "mean": 54.1015625,
+        "max": 64,
+        "total": 27700
+      },
+      "sha256": "67ae89a2f46d2fdbeca553c41fc9f15f6a61dad7d0418438613187611ccfd616"
+    },
+    "kvflow-delivery63": {
+      "identical_inputs": 512,
+      "identical_output_and_stop_as_capture": 439,
+      "output_length": {
+        "min": 1,
+        "median": 64.0,
+        "mean": 53.953125,
+        "max": 64,
+        "total": 27624
+      },
+      "sha256": "3073225d7cebbebf495357ccd4152615ca7b8d457bab3bbbe8eadd3210d10b3c"
+    }
+  },
   "rows": [
     {
       "rid": "peer-gen-test-001-planning",

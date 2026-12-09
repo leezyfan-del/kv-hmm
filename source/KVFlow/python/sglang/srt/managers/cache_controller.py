@@ -92,6 +92,7 @@ class CacheOperation:
         self.device_indices = device_indices
         self.node_ids = [node_id]
         self.data = None
+        self.ready_events = []
 
         self.id = CacheOperation.counter
         CacheOperation.counter += 1
@@ -104,6 +105,7 @@ class CacheOperation:
         self.device_indices = torch.cat([self.device_indices, other.device_indices])
         self.priority = min(self.priority, other.priority)
         self.node_ids.extend(other.node_ids)
+        self.ready_events.extend(other.ready_events)
 
     def split(self, factor) -> List["CacheOperation"]:
         # split an operation into smaller operations to reduce the size of intermediate buffers
@@ -245,6 +247,7 @@ class HiCacheController:
         storage_backend_extra_config: Optional[str] = None,
         enable_interrupt: bool = False,
         bulk_load: bool = False,
+        fast_async_io: bool = False,
     ):
         self.mem_pool_device_allocator = token_to_kv_pool_allocator
         self.mem_pool_device = token_to_kv_pool_allocator.get_kvcache()
@@ -254,16 +257,17 @@ class HiCacheController:
         self.io_backend = io_backend
         self.enable_storage = False
         self.enable_interrupt = enable_interrupt
-        self.bulk_load = (
-            bulk_load
-            and not enable_interrupt
+        all_layer_capable = (
+            not enable_interrupt
             and io_backend == "kernel"
             and mem_pool_host.layout == "layer_first"
             and mem_pool_host.pin_memory
             and torch.version.cuda is not None
             and isinstance(self.mem_pool_device, MHATokenToKVPool)
         )
-        if self.bulk_load and mem_pool_host.supports_short_load():
+        self.bulk_load = bulk_load and all_layer_capable
+        self.fast_async_io = fast_async_io and all_layer_capable
+        if (self.bulk_load or self.fast_async_io) and mem_pool_host.supports_short_load():
             # Compile before accepting traffic. This only specializes the kernel;
             # it never launches a transfer or changes a KV slot.
             from sglang.srt.mem_cache.kv_load import load_short_prefix
@@ -488,10 +492,16 @@ class HiCacheController:
         if host_indices is None:
             return None
         self.mem_pool_host.protect_write(host_indices)
-        torch.cuda.current_stream().synchronize()
-        self.write_queue.put(
-            CacheOperation(host_indices, device_indices, node_id, priority)
-        )
+        op = CacheOperation(host_indices, device_indices, node_id, priority)
+        if device_indices.is_cuda:
+            if self.fast_async_io:
+                ready_event = torch.cuda.Event()
+                ready_event.record(torch.cuda.current_stream())
+                device_indices.record_stream(self.write_stream)
+                op.ready_events.append(ready_event)
+            else:
+                torch.cuda.current_stream().synchronize()
+        self.write_queue.put(op)
         return host_indices
 
     # [SS][Load]
@@ -508,21 +518,28 @@ class HiCacheController:
         if device_indices is None:
             return None
         self.mem_pool_host.protect_load(host_indices)
-        # to ensure the device indices are ready before accessed by another CUDA stream
-        torch.cuda.current_stream().synchronize()
         op = CacheOperation(host_indices, device_indices, node_id, priority)
+        if device_indices.is_cuda:
+            if self.fast_async_io:
+                ready_event = torch.cuda.Event()
+                ready_event.record(torch.cuda.current_stream())
+                device_indices.record_stream(self.load_stream)
+                op.ready_events.append(ready_event)
+            else:
+                # to ensure the device indices are ready before accessed by another CUDA stream
+                torch.cuda.current_stream().synchronize()
         duplicated = self._check_load_queue(op)
         # if duplicated == 2:
         #     return device_indices
         self.load_queue.put(op)
-        if priority < 1 and self.enable_interrupt is True:
+        if priority is not None and priority < 1 and self.enable_interrupt is True:
             self.interrupt_queue.put({"type": "interrupt", "priority": priority})
         return device_indices
 
     def move_indices(self, host_indices, device_indices):
         # move indices to GPU if using kernels, to host if using direct indexing
         if self.io_backend == "kernel":
-            return host_indices.to(self.mem_pool_device.device), device_indices
+            return host_indices.to(self.mem_pool_device.device, non_blocking=self.fast_async_io), device_indices
         elif self.io_backend == "direct":
             device_indices = device_indices.cpu()
             host_indices, idx = host_indices.sort()
@@ -535,24 +552,37 @@ class HiCacheController:
         Directly write through KV caches to host memory without buffering.
         """
         torch.cuda.set_stream(self.write_stream)
-        while not self.stop_event.is_set():
-            try:
-                operation = self.write_queue.get(block=True, timeout=1)
-                host_indices, device_indices = self.move_indices(
-                    operation.host_indices, operation.device_indices
-                )
-                self.mem_pool_host.backup_from_device_all_layer(
-                    self.mem_pool_device, host_indices, device_indices, self.io_backend
-                )
-                self.write_stream.synchronize()
-                self.mem_pool_host.complete_io(operation.host_indices)
-                for node_id in operation.node_ids:
-                    if node_id != 0:
-                        self.ack_write_queue.put(node_id)
-            except Empty:
-                continue
-            except Exception as e:
-                logger.error(e)
+        with self.write_stream:
+            while not self.stop_event.is_set():
+                try:
+                    operation = self.write_queue.get(block=True, timeout=1)
+                    for ev in operation.ready_events:
+                        self.write_stream.wait_event(ev)
+                    host_indices, device_indices = self.move_indices(
+                        operation.host_indices, operation.device_indices
+                    )
+                    if self.fast_async_io and self.io_backend == "kernel" and self.mem_pool_host.layout == "layer_first":
+                        self.mem_pool_host.backup_from_device_all_layer(
+                            self.mem_pool_device,
+                            host_indices,
+                            device_indices,
+                            self.io_backend,
+                            block_quota=1,
+                            num_warps_per_block=32,
+                        )
+                    else:
+                        self.mem_pool_host.backup_from_device_all_layer(
+                            self.mem_pool_device, host_indices, device_indices, self.io_backend
+                        )
+                    self.write_stream.synchronize()
+                    self.mem_pool_host.complete_io(operation.host_indices)
+                    for node_id in operation.node_ids:
+                        if node_id != 0:
+                            self.ack_write_queue.put(node_id)
+                except Empty:
+                    continue
+                except Exception as e:
+                    logger.error(e)
 
     # [SS][Load layer by layer]
     def load_thread_func_layer_by_layer(self):
@@ -599,13 +629,18 @@ class HiCacheController:
 
                     is_interrupt = False
                     self.layer_done_counter.reset()
+                    for ev in operation.ready_events:
+                        self.load_stream.wait_event(ev)
                     host_indices, device_indices = self.move_indices(operation.host_indices, operation.device_indices)
 
-                    # Short loads are launch/fence bound. The legacy layer-wise
-                    # kernel had higher throughput for large scatter transfers.
-                    if self.bulk_load and 0 < len(host_indices) <= 128:
+                    # Short loads are launch/fence bound. In fast_async_io mode,
+                    # use single-launch all-layer loads with priority-tuned SM quota.
+                    if self.fast_async_io or (self.bulk_load and 0 < len(host_indices) <= 128):
                         self.mem_pool_host.load_to_device_all_layer(
-                            self.mem_pool_device, host_indices, device_indices
+                            self.mem_pool_device,
+                            host_indices,
+                            device_indices,
+                            priority=operation.priority,
                         )
                         # Publish slots for use and acknowledge the node only after
                         # every destination layer has finished on the transfer stream.

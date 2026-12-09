@@ -1,0 +1,35 @@
+{
+  "label": "kvflow-b4",
+  "captured_only_4": true,
+  "rounds": {
+    "1": {
+      "log_prefills": {
+        "(1, 256, 1024)": 40
+      },
+      "sampled_decode": {
+        "(4, 'True')": 64
+      },
+      "measured_peak_client_inflight": 4,
+      "real_decode_peak": 4,
+      "expected_prefill_and_decode_verified": true,
+      "inclusive_round_s": 47.405272538002464,
+      "cached_tokens": 40960
+    },
+    "2": {
+      "log_prefills": {
+        "(1, 256, 1024)": 40
+      },
+      "sampled_decode": {
+        "(4, 'True')": 57,
+        "(1, 'True')": 13,
+        "(2, 'True')": 7
+      },
+      "measured_peak_client_inflight": 4,
+      "real_decode_peak": 4,
+      "expected_prefill_and_decode_verified": true,
+      "inclusive_round_s": 56.50874128099531,
+      "cached_tokens": 40960
+    }
+  },
+  "launch_matches": true
+}

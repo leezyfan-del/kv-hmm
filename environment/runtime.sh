@@ -1,7 +1,9 @@
 # Source from bash to activate the project environment with local caches.
 KVFLOW_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 export KVFLOW_ROOT
-source "$KVFLOW_ROOT/environment/venv/bin/activate"
+if [[ -f "${KVFLOW_VENV:-$KVFLOW_ROOT/environment/venv}/bin/activate" ]]; then
+    source "${KVFLOW_VENV:-$KVFLOW_ROOT/environment/venv}/bin/activate"
+fi
 export CUDA_HOME=${CUDA_HOME:-/usr/local/cuda}
 export PATH="$CUDA_HOME/bin:$PATH"
 export XDG_CACHE_HOME="$KVFLOW_ROOT/runtime/cache"

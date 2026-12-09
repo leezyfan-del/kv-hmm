@@ -1,0 +1,539 @@
+{
+  "arms": {
+    "capture": {
+      "mode": "natural-closed-loop",
+      "group_makespan_s": 24.5069191139919,
+      "mean_workflow_s": 23.893998782496055,
+      "workflow_completion_from_release_barrier_s": {
+        "peer-gen-test-001": 24.5069191139919,
+        "peer-gen-test-002": 23.953129045999958,
+        "peer-gen-test-003": 24.35506787399936,
+        "peer-gen-test-004": 24.04081690098974,
+        "peer-gen-test-005": 24.174031189992093,
+        "peer-gen-test-006": 23.985405150000588,
+        "peer-gen-test-007": 24.354088677995605,
+        "peer-gen-test-008": 23.983348713998566,
+        "peer-gen-test-009": 24.352527442999417,
+        "peer-gen-test-010": 24.04232393098937,
+        "peer-gen-test-011": 20.351553386994055,
+        "peer-gen-test-012": 24.10293978799018,
+        "peer-gen-test-013": 24.175694521996775,
+        "peer-gen-test-014": 23.98638131399639,
+        "peer-gen-test-015": 23.95520359100192,
+        "peer-gen-test-016": 23.984549877000973
+      },
+      "concurrent_inflight_http_peak": 16,
+      "input_tokens": 9679,
+      "output_tokens": 4044,
+      "cached_tokens": 2418,
+      "graph_updates": 65,
+      "graph_http_s": 0.2602659439580748,
+      "max_observed_decode_batch": 6,
+      "max_observed_prefill_batch": 6,
+      "native_device_slots": [
+        "10240",
+        "10240",
+        "10240"
+      ],
+      "native_device_host_pairs": [
+        [
+          "10240",
+          "93005"
+        ],
+        [
+          "10240",
+          "88778"
+        ],
+        [
+          "10240",
+          "93005"
+        ]
+      ],
+      "host_decimal_gb": 8,
+      "hmm_cache_stats": {},
+      "verified_decode_stats": {},
+      "time_normalized_to_gpu": 1.0029104933431423,
+      "speed_over_gpu_only": 0.9970979530452011
+    },
+    "gpu": {
+      "mode": "frozen-input-closed-loop",
+      "group_makespan_s": 24.435798884005635,
+      "mean_workflow_s": 23.627276301251186,
+      "workflow_completion_from_release_barrier_s": {
+        "peer-gen-test-001": 23.955475153998123,
+        "peer-gen-test-002": 23.819479038997088,
+        "peer-gen-test-003": 23.688964058004785,
+        "peer-gen-test-004": 23.984034915003576,
+        "peer-gen-test-005": 23.68764529499458,
+        "peer-gen-test-006": 23.981997958006104,
+        "peer-gen-test-007": 24.435798884005635,
+        "peer-gen-test-008": 23.69354106800165,
+        "peer-gen-test-009": 23.69014177400095,
+        "peer-gen-test-010": 23.983018056998844,
+        "peer-gen-test-011": 19.9980011729931,
+        "peer-gen-test-012": 23.69130889000371,
+        "peer-gen-test-013": 23.69251946899749,
+        "peer-gen-test-014": 23.956548685004236,
+        "peer-gen-test-015": 23.820409096006188,
+        "peer-gen-test-016": 23.957537305002916
+      },
+      "concurrent_inflight_http_peak": 16,
+      "input_tokens": 9679,
+      "output_tokens": 4044,
+      "cached_tokens": 2362,
+      "graph_updates": 0,
+      "graph_http_s": 0,
+      "max_observed_decode_batch": 6,
+      "max_observed_prefill_batch": 6,
+      "native_device_slots": [
+        "10240",
+        "10240",
+        "10240"
+      ],
+      "native_device_host_pairs": [],
+      "host_decimal_gb": 0,
+      "hmm_cache_stats": {},
+      "verified_decode_stats": {},
+      "time_normalized_to_gpu": 1.0,
+      "speed_over_gpu_only": 1.0
+    },
+    "kvflow": {
+      "mode": "frozen-input-closed-loop",
+      "group_makespan_s": 23.84819864500605,
+      "mean_workflow_s": 23.465783634881518,
+      "workflow_completion_from_release_barrier_s": {
+        "peer-gen-test-001": 23.56622580101248,
+        "peer-gen-test-002": 23.56238982701325,
+        "peer-gen-test-003": 23.84720338000625,
+        "peer-gen-test-004": 23.84606266800256,
+        "peer-gen-test-005": 23.84409489200334,
+        "peer-gen-test-006": 23.614109134010505,
+        "peer-gen-test-007": 23.791287013998954,
+        "peer-gen-test-008": 23.564625783008523,
+        "peer-gen-test-009": 23.79223046300467,
+        "peer-gen-test-010": 23.56724818800285,
+        "peer-gen-test-011": 20.100040306002484,
+        "peer-gen-test-012": 23.84819864500605,
+        "peer-gen-test-013": 23.568285723013105,
+        "peer-gen-test-014": 23.789351764004095,
+        "peer-gen-test-015": 23.58585099200718,
+        "peer-gen-test-016": 23.565333578007994
+      },
+      "concurrent_inflight_http_peak": 16,
+      "input_tokens": 9679,
+      "output_tokens": 4044,
+      "cached_tokens": 2378,
+      "graph_updates": 65,
+      "graph_http_s": 0.27328684105305,
+      "max_observed_decode_batch": 6,
+      "max_observed_prefill_batch": 6,
+      "native_device_slots": [
+        "10240",
+        "10240",
+        "10240"
+      ],
+      "native_device_host_pairs": [
+        [
+          "10240",
+          "93005"
+        ],
+        [
+          "10240",
+          "88778"
+        ],
+        [
+          "10240",
+          "93005"
+        ]
+      ],
+      "host_decimal_gb": 8,
+      "hmm_cache_stats": {},
+      "verified_decode_stats": {},
+      "time_normalized_to_gpu": 0.9759533035204265,
+      "speed_over_gpu_only": 1.024639187543946
+    }
+  },
+  "pairs": {
+    "capture/gpu": {
+      "requests": 64,
+      "inputs_equal": 64,
+      "outputs_and_stops_equal": 44,
+      "observed_time_ratio": 1.0029104933431423,
+      "identical_work_speed_ratio": null,
+      "mismatch": [
+        {
+          "rid": "peer-gen-test-001-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 28
+        },
+        {
+          "rid": "peer-gen-test-003-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 41
+        },
+        {
+          "rid": "peer-gen-test-005-expressing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 27
+        },
+        {
+          "rid": "peer-gen-test-005-reviewing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 53
+        },
+        {
+          "rid": "peer-gen-test-006-reviewing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 0
+        },
+        {
+          "rid": "peer-gen-test-007-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 0
+        },
+        {
+          "rid": "peer-gen-test-008-reviewing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 32
+        },
+        {
+          "rid": "peer-gen-test-009-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 55
+        },
+        {
+          "rid": "peer-gen-test-009-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 49
+        },
+        {
+          "rid": "peer-gen-test-010-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 43
+        },
+        {
+          "rid": "peer-gen-test-011-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 39
+        },
+        {
+          "rid": "peer-gen-test-012-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 0
+        },
+        {
+          "rid": "peer-gen-test-012-expressing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 34
+        },
+        {
+          "rid": "peer-gen-test-012-reviewing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 63
+        },
+        {
+          "rid": "peer-gen-test-013-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 8
+        },
+        {
+          "rid": "peer-gen-test-013-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 29
+        },
+        {
+          "rid": "peer-gen-test-014-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 4
+        },
+        {
+          "rid": "peer-gen-test-015-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 10
+        },
+        {
+          "rid": "peer-gen-test-016-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 19
+        },
+        {
+          "rid": "peer-gen-test-016-reviewing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 60
+        }
+      ]
+    },
+    "capture/kvflow": {
+      "requests": 64,
+      "inputs_equal": 64,
+      "outputs_and_stops_equal": 47,
+      "observed_time_ratio": 1.0276213930784155,
+      "identical_work_speed_ratio": null,
+      "mismatch": [
+        {
+          "rid": "peer-gen-test-001-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 28
+        },
+        {
+          "rid": "peer-gen-test-003-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 41
+        },
+        {
+          "rid": "peer-gen-test-005-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 35
+        },
+        {
+          "rid": "peer-gen-test-005-expressing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 23
+        },
+        {
+          "rid": "peer-gen-test-005-reviewing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 53
+        },
+        {
+          "rid": "peer-gen-test-006-reviewing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 0
+        },
+        {
+          "rid": "peer-gen-test-009-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 1
+        },
+        {
+          "rid": "peer-gen-test-010-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 32
+        },
+        {
+          "rid": "peer-gen-test-012-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 0
+        },
+        {
+          "rid": "peer-gen-test-012-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 35
+        },
+        {
+          "rid": "peer-gen-test-012-expressing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 38
+        },
+        {
+          "rid": "peer-gen-test-012-reviewing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 48
+        },
+        {
+          "rid": "peer-gen-test-013-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 29
+        },
+        {
+          "rid": "peer-gen-test-013-expressing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 43
+        },
+        {
+          "rid": "peer-gen-test-014-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 27
+        },
+        {
+          "rid": "peer-gen-test-015-reviewing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 60
+        },
+        {
+          "rid": "peer-gen-test-016-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 19
+        }
+      ]
+    },
+    "gpu/kvflow": {
+      "requests": 64,
+      "inputs_equal": 64,
+      "outputs_and_stops_equal": 42,
+      "observed_time_ratio": 1.024639187543946,
+      "identical_work_speed_ratio": null,
+      "mismatch": [
+        {
+          "rid": "peer-gen-test-001-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 59
+        },
+        {
+          "rid": "peer-gen-test-005-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 35
+        },
+        {
+          "rid": "peer-gen-test-005-expressing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 23
+        },
+        {
+          "rid": "peer-gen-test-006-reviewing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 61
+        },
+        {
+          "rid": "peer-gen-test-007-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 0
+        },
+        {
+          "rid": "peer-gen-test-008-reviewing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 32
+        },
+        {
+          "rid": "peer-gen-test-009-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 1
+        },
+        {
+          "rid": "peer-gen-test-009-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 49
+        },
+        {
+          "rid": "peer-gen-test-010-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 32
+        },
+        {
+          "rid": "peer-gen-test-011-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 39
+        },
+        {
+          "rid": "peer-gen-test-012-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 35
+        },
+        {
+          "rid": "peer-gen-test-012-expressing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 34
+        },
+        {
+          "rid": "peer-gen-test-012-reviewing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 48
+        },
+        {
+          "rid": "peer-gen-test-013-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 8
+        },
+        {
+          "rid": "peer-gen-test-013-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 48
+        },
+        {
+          "rid": "peer-gen-test-013-expressing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 43
+        },
+        {
+          "rid": "peer-gen-test-014-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 4
+        },
+        {
+          "rid": "peer-gen-test-014-executing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 27
+        },
+        {
+          "rid": "peer-gen-test-015-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 10
+        },
+        {
+          "rid": "peer-gen-test-015-reviewing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 60
+        },
+        {
+          "rid": "peer-gen-test-016-planning",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 38
+        },
+        {
+          "rid": "peer-gen-test-016-reviewing",
+          "inputs_equal": true,
+          "stop_equal": true,
+          "first_output_difference": 60
+        }
+      ]
+    }
+  }
+}

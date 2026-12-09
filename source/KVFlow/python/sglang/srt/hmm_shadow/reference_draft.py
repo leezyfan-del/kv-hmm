@@ -1,5 +1,44 @@
 """Request-local suffix lookup for proposing text already present in available context."""
-from collections import deque
+from collections import OrderedDict, deque
+
+_PROMPT_INDEX_CACHE: OrderedDict = OrderedDict()
+_PROMPT_CACHE_MAX = 64
+
+
+def _pair_key(a: int, b: int):
+    if 0 <= a < 2097152 and 0 <= b < 2097152:
+        return (a << 21) | b
+    return (a, b)
+
+
+def _get_prompt_index(prompt_tail):
+    key = tuple(prompt_tail)
+    cached = _PROMPT_INDEX_CACHE.get(key)
+    if cached is not None:
+        _PROMPT_INDEX_CACHE.move_to_end(key)
+        return cached
+    positions = {}
+    n = len(key)
+    if n >= 2:
+        prev = key[0]
+        for idx in range(1, n):
+            cur = key[idx]
+            pk = _pair_key(prev, cur)
+            bucket = positions.get(pk)
+            if bucket is None:
+                positions[pk] = [idx]
+            else:
+                if len(bucket) == 8:
+                    del bucket[0]
+                bucket.append(idx)
+            prev = cur
+        for pk, bucket in positions.items():
+            positions[pk] = tuple(bucket)
+    entry = (key, positions)
+    _PROMPT_INDEX_CACHE[key] = entry
+    if len(_PROMPT_INDEX_CACHE) > _PROMPT_CACHE_MAX:
+        _PROMPT_INDEX_CACHE.popitem(last=False)
+    return entry
 
 
 def filter_repetition(probability, match):
@@ -13,22 +52,23 @@ def filter_repetition(probability, match):
 
 class ReferenceDraft:
     def __init__(self, prompt):
-        self.tokens = []
-        self.positions = {}
+        prompt_tuple, prompt_positions = _get_prompt_index(prompt[-8192:] if prompt else ())
+        self.tokens = list(prompt_tuple)
+        self._prompt_positions = prompt_positions
+        self._out_positions = {}
         self.seen_output = 0
         self.repetitive = 0.02
         self.next_guess = None
-        for token in prompt[-8192:]:
-            self._append(token)
 
     def _append(self, token):
-        if self.tokens:
-            pair = (self.tokens[-1], token)
-            matches = self.positions.get(pair)
+        tokens = self.tokens
+        if tokens:
+            pk = _pair_key(tokens[-1], token)
+            matches = self._out_positions.get(pk)
             if matches is None:
-                matches = self.positions[pair] = deque(maxlen=8)
-            matches.append(len(self.tokens))
-        self.tokens.append(token)
+                matches = self._out_positions[pk] = deque(maxlen=8)
+            matches.append(len(tokens))
+        tokens.append(token)
 
     def block(self, width):
         tokens = self.tokens
@@ -36,14 +76,22 @@ class ReferenceDraft:
             return []
         last = len(tokens) - 1
         best, best_len = 0, 0
-        for pos in reversed(self.positions.get((tokens[-2], tokens[-1]), ())):
-            if pos == last:
-                continue
-            matched = 2
-            while matched < min(pos + 1, 32) and tokens[pos - matched] == tokens[last - matched]:
-                matched += 1
-            if matched > best_len:
-                best, best_len = pos, matched
+        pk = _pair_key(tokens[-2], tokens[-1])
+        remaining = 8
+        for source in (self._out_positions.get(pk, ()), self._prompt_positions.get(pk, ())):
+            for pos in reversed(source):
+                remaining -= 1
+                if pos != last:
+                    matched = 2
+                    limit = min(pos + 1, 32)
+                    while matched < limit and tokens[pos - matched] == tokens[last - matched]:
+                        matched += 1
+                    if matched > best_len:
+                        best, best_len = pos, matched
+                if remaining == 0:
+                    break
+            if remaining == 0:
+                break
         if not best_len:
             return []
         # A source overlapping the current suffix repeats with period last-best.

@@ -1,0 +1,399 @@
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1209 09:55:26.799000 131131 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1209 09:55:26.799000 131131 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+[2026-12-09 09:55:27] INFO server_args=ServerArgs(model_path='/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B', tokenizer_path='/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B', tokenizer_mode='auto', tokenizer_worker_num=1, skip_tokenizer_init=False, load_format='auto', model_loader_extra_config='{}', trust_remote_code=False, context_length=1536, is_embedding=False, enable_multimodal=None, revision=None, model_impl='auto', host='127.0.0.1', port=43987, skip_server_warmup=True, warmups=None, nccl_port=None, dtype='bfloat16', quantization=None, quantization_param_path=None, kv_cache_dtype='auto', mem_fraction_static=0.94, max_running_requests=32, max_queued_requests=9223372036854775807, max_total_tokens=1536, chunked_prefill_size=1024, max_prefill_tokens=16384, schedule_policy='fcfs', schedule_conservativeness=1.0, page_size=1, hybrid_kvcache_ratio=None, swa_full_tokens_ratio=0.8, disable_hybrid_swa_memory=False, device='cuda', tp_size=1, pp_size=1, max_micro_batch_size=None, stream_interval=1, stream_output=False, random_seed=2025, constrained_json_whitespace_pattern=None, watchdog_timeout=300, dist_timeout=None, download_dir=None, base_gpu_id=0, gpu_id_step=1, sleep_on_idle=False, log_level='info', log_level_http=None, log_requests=False, log_requests_level=2, crash_dump_folder=None, show_time_cost=False, enable_metrics=False, enable_metrics_for_all_schedulers=False, bucket_time_to_first_token=None, bucket_inter_token_latency=None, bucket_e2e_request_latency=None, collect_tokens_histogram=False, decode_log_interval=40, enable_request_time_stats_logging=False, kv_events_config=None, gc_warning_threshold_secs=0.0, api_key=None, served_model_name='/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B', weight_version='default', chat_template=None, completion_template=None, file_storage_path='sglang_storage', enable_cache_report=False, reasoning_parser=None, tool_call_parser=None, tool_server=None, dp_size=1, load_balance_method='round_robin', dist_init_addr=None, nnodes=1, node_rank=0, json_model_override_args='{}', preferred_sampling_params=None, enable_lora=None, max_lora_rank=None, lora_target_modules=None, lora_paths=None, max_loaded_loras=None, max_loras_per_batch=8, lora_backend='triton', attention_backend='triton', decode_attention_backend='flashinfer', prefill_attention_backend='triton', sampling_backend='pytorch', grammar_backend='none', mm_attention_backend=None, speculative_algorithm=None, speculative_draft_model_path=None, speculative_num_steps=None, speculative_eagle_topk=None, speculative_num_draft_tokens=None, speculative_accept_threshold_single=1.0, speculative_accept_threshold_acc=1.0, speculative_token_map=None, ep_size=1, moe_a2a_backend='none', moe_runner_backend='auto', flashinfer_mxfp4_moe_precision='default', enable_flashinfer_allreduce_fusion=False, deepep_mode='auto', ep_num_redundant_experts=0, ep_dispatch_algorithm='static', init_expert_location='trivial', enable_eplb=False, eplb_algorithm='auto', eplb_rebalance_num_iterations=1000, eplb_rebalance_layers_per_chunk=None, eplb_min_rebalancing_utilization_threshold=1.0, expert_distribution_recorder_mode=None, expert_distribution_recorder_buffer_size=1000, enable_expert_distribution_metrics=False, deepep_config=None, moe_dense_tp_size=None, enable_hierarchical_cache=True, hicache_ratio=2.0, hicache_size=2, hicache_write_policy='write_through', hicache_io_backend='kernel', hicache_bulk_load=False, hicache_mem_layout='layer_first', hicache_storage_backend=None, hicache_storage_prefetch_policy='best_effort', hicache_storage_backend_extra_config=None, enable_double_sparsity=False, ds_channel_config_path=None, ds_heavy_channel_num=32, ds_heavy_token_num=256, ds_heavy_channel_type='qk', ds_sparse_decode_threshold=4096, cpu_offload_gb=0, offload_group_size=-1, offload_num_in_group=1, offload_prefetch_step=1, offload_mode='cpu', disable_radix_cache=False, cuda_graph_max_bs=8, cuda_graph_bs=None, disable_cuda_graph=True, disable_cuda_graph_padding=False, enable_profile_cuda_graph=False, enable_cudagraph_gc=False, enable_nccl_nvls=False, enable_symm_mem=False, disable_flashinfer_cutlass_moe_fp4_allgather=False, enable_tokenizer_batch_encode=False, disable_outlines_disk_cache=False, disable_custom_all_reduce=False, enable_mscclpp=False, disable_overlap_schedule=True, enable_mixed_chunk=False, enable_dp_attention=False, enable_dp_lm_head=False, enable_two_batch_overlap=False, tbo_token_distribution_threshold=0.48, enable_torch_compile=False, torch_compile_max_bs=32, torchao_config='', enable_nan_detection=False, enable_p2p_check=False, triton_attention_reduce_in_fp32=False, triton_attention_num_kv_splits=8, num_continuous_decode_steps=1, delete_ckpt_after_loading=False, enable_memory_saver=False, allow_auto_truncate=False, enable_custom_logit_processor=False, flashinfer_mla_disable_ragged=False, disable_shared_experts_fusion=False, disable_chunked_prefix_cache=False, disable_fast_image_processor=False, enable_return_hidden_states=False, scheduler_recv_interval=1, debug_tensor_dump_output_folder=None, debug_tensor_dump_input_file=None, debug_tensor_dump_inject=False, debug_tensor_dump_prefill_only=False, disaggregation_mode='null', disaggregation_transfer_backend='mooncake', disaggregation_bootstrap_port=8998, disaggregation_decode_tp=None, disaggregation_decode_dp=None, disaggregation_prefill_pp=1, disaggregation_ib_device=None, num_reserved_decode_tokens=512, pdlb_url=None, custom_weight_loader=[], weight_loader_disable_mmap=False, enable_pdmux=False, sm_group_num=3, enable_ep_moe=False, enable_deepep_moe=False, enable_flashinfer_cutlass_moe=False, enable_flashinfer_trtllm_moe=False, enable_triton_kernel_moe=False, enable_flashinfer_mxfp4_moe=False, load_ahead_step=1, evict_pri_level=4, enable_holding=True, enable_interrupt=False, self_debug=False, disable_prefetch=False, disable_lr_pf=True, disable_kv_pf=False, hmm_shadow_log=None, hmm_shadow_model=None, verified_repeat_refresh=True, verified_repeat_tokens=31, verified_repeat_gate='reference', verified_repeat_max_rows=512, hmm_cache_model=None, hmm_cache_batch_wait_ms=0, hmm_cache_confidence=0.6, hmm_cache_idle_seconds=60, hmm_cache_keep_tails=False, hmm_cache_prefix_lookahead=False, hmm_cache_host_lookahead=False, hicache_wait_metrics=False)
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-09 09:55:27] INFO No chat template found, defaulting to 'string' content format
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1209 09:55:34.197000 131221 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1209 09:55:34.197000 131221 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+W1209 09:55:34.210000 131220 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1209 09:55:34.210000 131220 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-09 09:55:34] INFO Init torch distributed begin.
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[2026-12-09 09:55:35] INFO Init torch distributed ends. mem usage=0.00 GB
+[2026-12-09 09:55:35] WARNING MOE_RUNNER_BACKEND is not initialized, using triton backend
+[2026-12-09 09:55:36] INFO Load weight begin. avail mem=23.12 GB
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:01<00:04,  1.46s/it]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:01<00:01,  1.13it/s]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:03<00:01,  1.18s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.35s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.27s/it]
+
+[2026-12-09 09:55:41] INFO Load weight end. type=LlamaForCausalLM, dtype=torch.bfloat16, avail mem=8.04 GB, mem usage=15.08 GB.
+[2026-12-09 09:55:41] INFO KV Cache is allocated. #tokens: 1536, K size: 0.09 GB, V size: 0.09 GB
+[2026-12-09 09:55:41] INFO Memory pool end. avail mem=7.80 GB
+[2026-12-09 09:55:41] INFO Using hybrid attention backend for decode and prefill: decode_backend=flashinfer, prefill_backend=triton.
+[2026-12-09 09:55:41] WARNING Warning: Attention backend specified by --attention-backend or default backend might be overridden.The feature of hybrid attention backend is experimental and unstable. Please raise an issue if you encounter any problem.
+[2026-12-09 09:55:42] INFO max_total_num_tokens=1536, chunked_prefill_size=1024, max_prefill_tokens=16384, max_running_requests=32, context_len=1536, available_gpu_mem=7.29 GB
+[2026-12-09 09:55:42] WARNING device size: 1536, host size: 15258
+[2026-12-09 09:55:42] INFO Allocating 2.00 GB host memory for hierarchical KV cache.
+[2026-12-09 09:55:44] INFO HiRadixCache initialized with write_policy = write_through, write_through_threshold = 1, io_backend = kernel, storage_backend = None, layout = layer_first
+[2026-12-09 09:55:44] WARNING tree cache: <sglang.srt.mem_cache.hiradix_cache.HiRadixCache object at 0x78872468aff0>
+[2026-12-09 09:55:44] CRITICAL [91m   Using normal event loop[0m
+[2026-12-09 09:55:44] INFO:     Started server process [131131]
+[2026-12-09 09:55:44] INFO:     Waiting for application startup.
+[2026-12-09 09:55:44] CRITICAL The server is fired up and ready to roll!
+[2026-12-09 09:55:44] INFO:     Application startup complete.
+[2026-12-09 09:55:44] INFO:     Uvicorn running on http://127.0.0.1:43987 (Press CTRL+C to quit)
+[2026-12-09 09:55:44] INFO:     127.0.0.1:47694 - "GET /get_model_info HTTP/1.1" 200 OK
+[2026-12-09 09:55:45] INFO:     127.0.0.1:47706 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-09 09:55:45] INFO Prefill batch. #new-seq: 1, #new-token: 2, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:46] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:46] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:46] INFO:     127.0.0.1:47706 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-09 09:55:46] INFO Received agent timestep update request: {'planning': 0, 'executing': 1, 'expressing': 2, 'reviewing': 3}, {0: ['planning'], 1: ['executing'], 2: ['expressing'], 3: ['reviewing']}, 0
+[2026-12-09 09:55:46] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:46] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:46] INFO [94m [0 Ts][Statistic] [0m: [Activate Agent (1)] ['warmup']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:46] INFO [95m [Prefetch] step: 0, agent_id: planning, no last_nodes found [0m
+[2026-12-09 09:55:46] INFO [95m [Prefetch] step: 1, agent_id: executing, no last_nodes found [0m
+[2026-12-09 09:55:46] INFO [94m [0 Ts][Statistic] [0m:  [Prefill Token: 2][Decode Token: 0][rate: 0.0000]
+[2026-12-09 09:55:46] INFO [94m [0 Ts][Statistic] [0m:  [0.3439s][1 req][1 bs] Updated timestep data: {0: ['planning'], 1: ['executing'], 2: ['expressing'], 3: ['reviewing']}, Updated agent data: {'planning': 0, 'executing': 1, 'expressing': 2, 'reviewing': 3} evict: 2
+[2026-12-09 09:55:46] INFO Prefill batch. #new-seq: 1, #new-token: 391, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:46] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:47] INFO Decode batch. #running-req: 1, #token: 435, token usage: 0.28, cuda graph: False, gen throughput (token/s): 12.47, #queue-req: 0, 
+[2026-12-09 09:55:48] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:48] INFO Received agent timestep update request: {'planning': 4, 'executing': 0, 'expressing': 1, 'reviewing': 2}, {4: ['planning'], 0: ['executing'], 1: ['expressing'], 2: ['reviewing']}, 1
+[2026-12-09 09:55:48] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:48] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:48] INFO [94m [1 Ts][Statistic] [0m: [Activate Agent (1)] ['planning']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:48] INFO [95m [Prefetch] step: 0, agent_id: executing, no last_nodes found [0m
+[2026-12-09 09:55:48] INFO [95m [Prefetch] step: 1, agent_id: expressing, no last_nodes found [0m
+[2026-12-09 09:55:48] INFO [94m [1 Ts][Statistic] [0m:  [Prefill Token: 393][Decode Token: 63][rate: 0.1603]
+[2026-12-09 09:55:48] INFO [94m [1 Ts][Statistic] [0m:  [1.7205s][1 req][58 bs] Updated timestep data: {4: ['planning'], 0: ['executing'], 1: ['expressing'], 2: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 0, 'expressing': 1, 'reviewing': 2} evict: 456
+[2026-12-09 09:55:48] INFO Prefill batch. #new-seq: 1, #new-token: 358, #cached-token: 16, token usage: 0.01, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:48] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:48] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:48] INFO Received agent timestep update request: {'planning': 4, 'executing': 4, 'expressing': 0, 'reviewing': 1}, {4: ['planning', 'executing'], 0: ['expressing'], 1: ['reviewing']}, 2
+[2026-12-09 09:55:48] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:48] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:48] INFO [94m [2 Ts][Statistic] [0m: [Activate Agent (1)] ['executing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:48] INFO [95m [Prefetch] step: 0, agent_id: expressing, no last_nodes found [0m
+[2026-12-09 09:55:48] INFO [95m [Prefetch] step: 1, agent_id: reviewing, no last_nodes found [0m
+[2026-12-09 09:55:48] INFO [94m [2 Ts][Statistic] [0m:  [Prefill Token: 751][Decode Token: 126][rate: 0.1678]
+[2026-12-09 09:55:48] INFO [94m [2 Ts][Statistic] [0m:  [0.2323s][1 req][10 bs] Updated timestep data: {4: ['planning', 'executing'], 0: ['expressing'], 1: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 4, 'expressing': 0, 'reviewing': 1} evict: 877
+[2026-12-09 09:55:48] INFO Prefill batch. #new-seq: 1, #new-token: 484, #cached-token: 2, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:48] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:48] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:48] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:48] INFO Received agent timestep update request: {'planning': 4, 'executing': 4, 'expressing': 4, 'reviewing': 0}, {4: ['planning', 'executing', 'expressing'], 0: ['reviewing']}, 3
+[2026-12-09 09:55:48] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:48] INFO [94m [3 Ts][Statistic] [0m: [Activate Agent (1)] ['expressing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:48] INFO [95m [Prefetch] step: 0, agent_id: reviewing, no last_nodes found [0m
+[2026-12-09 09:55:48] INFO [95m [Prefetch] step: 1, no agent_ids found[0m
+[2026-12-09 09:55:48] INFO [94m [3 Ts][Statistic] [0m:  [Prefill Token: 1235][Decode Token: 189][rate: 0.1530]
+[2026-12-09 09:55:48] INFO [94m [3 Ts][Statistic] [0m:  [0.2054s][1 req][8 bs] Updated timestep data: {4: ['planning', 'executing', 'expressing'], 0: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 4, 'expressing': 4, 'reviewing': 0} evict: 1424
+[2026-12-09 09:55:48] INFO Prefill batch. #new-seq: 1, #new-token: 313, #cached-token: 16, token usage: 0.01, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:48] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:49] INFO Decode batch. #running-req: 1, #token: 338, token usage: 0.22, cuda graph: False, gen throughput (token/s): 113.39, #queue-req: 0, 
+[2026-12-09 09:55:49] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:49] INFO Received agent timestep update request: {'planning': 0, 'executing': 1, 'expressing': 2, 'reviewing': 3}, {0: ['planning'], 1: ['executing'], 2: ['expressing'], 3: ['reviewing']}, 4
+[2026-12-09 09:55:49] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:49] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:49] INFO [94m [4 Ts][Statistic] [0m: [Activate Agent (1)] ['reviewing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:49] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:49] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:49] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:49] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:49] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:49] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:49] INFO [94m [4 Ts][Statistic] [0m:  [Prefill Token: 1548][Decode Token: 252][rate: 0.1628]
+[2026-12-09 09:55:49] INFO [94m [4 Ts][Statistic] [0m:  [0.3265s][1 req][10 bs] Updated timestep data: {0: ['planning'], 1: ['executing'], 2: ['expressing'], 3: ['reviewing']}, Updated agent data: {'planning': 0, 'executing': 1, 'expressing': 2, 'reviewing': 3} evict: 547
+[2026-12-09 09:55:49] INFO Prefill batch. #new-seq: 1, #new-token: 20, #cached-token: 344, token usage: 0.46, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:49] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:50] INFO Decode batch. #running-req: 1, #token: 764, token usage: 0.50, cuda graph: False, gen throughput (token/s): 103.62, #queue-req: 0, 
+[2026-12-09 09:55:50] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:50] INFO Received agent timestep update request: {'planning': 4, 'executing': 0, 'expressing': 1, 'reviewing': 2}, {4: ['planning'], 0: ['executing'], 1: ['expressing'], 2: ['reviewing']}, 5
+[2026-12-09 09:55:50] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:50] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:50] INFO [94m [5 Ts][Statistic] [0m: [Activate Agent (1)] ['planning']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:50] INFO [94m [5 Ts][Statistic] [0m:  [Prefill Token: 1568][Decode Token: 315][rate: 0.2009]
+[2026-12-09 09:55:50] INFO [94m [5 Ts][Statistic] [0m:  [1.2677s][1 req][60 bs] Updated timestep data: {4: ['planning'], 0: ['executing'], 1: ['expressing'], 2: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 0, 'expressing': 1, 'reviewing': 2} evict: 1379
+[2026-12-09 09:55:50] INFO Prefill batch. #new-seq: 1, #new-token: 124, #cached-token: 223, token usage: 0.15, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:50] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:50] INFO Decode batch. #running-req: 1, #token: 366, token usage: 0.24, cuda graph: False, gen throughput (token/s): 50.35, #queue-req: 0, 
+[2026-12-09 09:55:51] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:51] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:51] INFO Received agent timestep update request: {'planning': 4, 'executing': 4, 'expressing': 0, 'reviewing': 1}, {4: ['planning', 'executing'], 0: ['expressing'], 1: ['reviewing']}, 6
+[2026-12-09 09:55:51] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:51] INFO [94m [6 Ts][Statistic] [0m: [Activate Agent (1)] ['executing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:51] INFO [94m [6 Ts][Statistic] [0m:  [Prefill Token: 1692][Decode Token: 378][rate: 0.2234]
+[2026-12-09 09:55:51] INFO [94m [6 Ts][Statistic] [0m:  [0.6775s][1 req][35 bs] Updated timestep data: {4: ['planning', 'executing'], 0: ['expressing'], 1: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 4, 'expressing': 0, 'reviewing': 1} evict: 1092
+[2026-12-09 09:55:51] INFO Prefill batch. #new-seq: 1, #new-token: 114, #cached-token: 345, token usage: 0.44, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:51] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:51] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:51] INFO Received agent timestep update request: {'planning': 4, 'executing': 4, 'expressing': 4, 'reviewing': 0}, {4: ['planning', 'executing', 'expressing'], 0: ['reviewing']}, 7
+[2026-12-09 09:55:51] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:51] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:51] INFO [94m [7 Ts][Statistic] [0m: [Activate Agent (1)] ['expressing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:51] INFO [95m [Prefetch] step: 1, no agent_ids found[0m
+[2026-12-09 09:55:51] INFO [94m [7 Ts][Statistic] [0m:  [Prefill Token: 1806][Decode Token: 383][rate: 0.2121]
+[2026-12-09 09:55:51] INFO [94m [7 Ts][Statistic] [0m:  [0.1271s][1 req][6 bs] Updated timestep data: {4: ['planning', 'executing', 'expressing'], 0: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 4, 'expressing': 4, 'reviewing': 0} evict: 1389
+[2026-12-09 09:55:51] INFO Prefill batch. #new-seq: 1, #new-token: 30, #cached-token: 212, token usage: 0.14, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:51] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:51] INFO Decode batch. #running-req: 1, #token: 267, token usage: 0.17, cuda graph: False, gen throughput (token/s): 76.62, #queue-req: 0, 
+[2026-12-09 09:55:52] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:52] INFO Received agent timestep update request: {'planning': 0, 'executing': 1, 'expressing': 2, 'reviewing': 3}, {0: ['planning'], 1: ['executing'], 2: ['expressing'], 3: ['reviewing']}, 8
+[2026-12-09 09:55:52] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:52] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:52] INFO [94m [8 Ts][Statistic] [0m: [Activate Agent (1)] ['reviewing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:52] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:52] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:52] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:52] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:52] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:52] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:52] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:52] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:52] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:52] INFO [94m [8 Ts][Statistic] [0m:  [Prefill Token: 1836][Decode Token: 446][rate: 0.2429]
+[2026-12-09 09:55:52] INFO [94m [8 Ts][Statistic] [0m:  [1.0127s][1 req][31 bs] Updated timestep data: {0: ['planning'], 1: ['executing'], 2: ['expressing'], 3: ['reviewing']}, Updated agent data: {'planning': 0, 'executing': 1, 'expressing': 2, 'reviewing': 3} evict: 462
+[2026-12-09 09:55:52] INFO Prefill batch. #new-seq: 1, #new-token: 24, #cached-token: 344, token usage: 0.55, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:52] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:53] INFO Decode batch. #running-req: 1, #token: 905, token usage: 0.59, cuda graph: False, gen throughput (token/s): 56.98, #queue-req: 0, 
+[2026-12-09 09:55:53] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:53] INFO Received agent timestep update request: {'planning': 4, 'executing': 0, 'expressing': 1, 'reviewing': 2}, {4: ['planning'], 0: ['executing'], 1: ['expressing'], 2: ['reviewing']}, 9
+[2026-12-09 09:55:53] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:53] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:53] INFO [94m [9 Ts][Statistic] [0m: [Activate Agent (1)] ['planning']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:53] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:53] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:53] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:53] INFO [94m [9 Ts][Statistic] [0m:  [Prefill Token: 1860][Decode Token: 509][rate: 0.2737]
+[2026-12-09 09:55:53] INFO [94m [9 Ts][Statistic] [0m:  [1.3385s][1 req][59 bs] Updated timestep data: {4: ['planning'], 0: ['executing'], 1: ['expressing'], 2: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 0, 'expressing': 1, 'reviewing': 2} evict: 450
+[2026-12-09 09:55:53] INFO Prefill batch. #new-seq: 1, #new-token: 126, #cached-token: 225, token usage: 0.15, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:53] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:54] INFO Decode batch. #running-req: 1, #token: 382, token usage: 0.25, cuda graph: False, gen throughput (token/s): 47.03, #queue-req: 0, 
+[2026-12-09 09:55:55] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:55] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:55] INFO Received agent timestep update request: {'planning': 4, 'executing': 4, 'expressing': 0, 'reviewing': 1}, {4: ['planning', 'executing'], 0: ['expressing'], 1: ['reviewing']}, 10
+[2026-12-09 09:55:55] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:55] INFO [94m [10 Ts][Statistic] [0m: [Activate Agent (1)] ['executing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:55] INFO [94m [10 Ts][Statistic] [0m:  [Prefill Token: 1986][Decode Token: 572][rate: 0.2880]
+[2026-12-09 09:55:55] INFO [94m [10 Ts][Statistic] [0m:  [1.3934s][1 req][42 bs] Updated timestep data: {4: ['planning', 'executing'], 0: ['expressing'], 1: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 4, 'expressing': 0, 'reviewing': 1} evict: 1125
+[2026-12-09 09:55:55] INFO Prefill batch. #new-seq: 1, #new-token: 120, #cached-token: 342, token usage: 0.46, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:55] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:55] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:55] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:55] INFO Received agent timestep update request: {'planning': 4, 'executing': 4, 'expressing': 4, 'reviewing': 0}, {4: ['planning', 'executing', 'expressing'], 0: ['reviewing']}, 11
+[2026-12-09 09:55:55] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:55] INFO [94m [11 Ts][Statistic] [0m: [Activate Agent (1)] ['expressing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:55] INFO [95m [Prefetch] step: 1, no agent_ids found[0m
+[2026-12-09 09:55:55] INFO [94m [11 Ts][Statistic] [0m:  [Prefill Token: 2106][Decode Token: 573][rate: 0.2721]
+[2026-12-09 09:55:55] INFO [94m [11 Ts][Statistic] [0m:  [0.0599s][1 req][2 bs] Updated timestep data: {4: ['planning', 'executing', 'expressing'], 0: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 4, 'expressing': 4, 'reviewing': 0} evict: 1416
+[2026-12-09 09:55:55] INFO Prefill batch. #new-seq: 1, #new-token: 30, #cached-token: 212, token usage: 0.14, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:55] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:55] INFO Decode batch. #running-req: 1, #token: 257, token usage: 0.17, cuda graph: False, gen throughput (token/s): 43.05, #queue-req: 0, 
+[2026-12-09 09:55:56] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:56] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:56] INFO Received agent timestep update request: {'planning': 0, 'executing': 1, 'expressing': 2, 'reviewing': 3}, {0: ['planning'], 1: ['executing'], 2: ['expressing'], 3: ['reviewing']}, 12
+[2026-12-09 09:55:56] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:56] INFO [94m [12 Ts][Statistic] [0m: [Activate Agent (1)] ['reviewing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:56] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:56] INFO [94m [12 Ts][Statistic] [0m:  [Prefill Token: 2136][Decode Token: 627][rate: 0.2935]
+[2026-12-09 09:55:56] INFO [94m [12 Ts][Statistic] [0m:  [1.2472s][1 req][47 bs] Updated timestep data: {0: ['planning'], 1: ['executing'], 2: ['expressing'], 3: ['reviewing']}, Updated agent data: {'planning': 0, 'executing': 1, 'expressing': 2, 'reviewing': 3} evict: 340
+[2026-12-09 09:55:56] INFO Prefill batch. #new-seq: 1, #new-token: 26, #cached-token: 344, token usage: 0.65, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:56] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:56] INFO Decode batch. #running-req: 1, #token: 1026, token usage: 0.67, cuda graph: False, gen throughput (token/s): 42.33, #queue-req: 0, 
+[2026-12-09 09:55:57] INFO Decode batch. #running-req: 1, #token: 1070, token usage: 0.70, cuda graph: False, gen throughput (token/s): 50.39, #queue-req: 0, 
+[2026-12-09 09:55:57] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:57] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:57] INFO Received agent timestep update request: {'planning': 4, 'executing': 0, 'expressing': 1, 'reviewing': 2}, {4: ['planning'], 0: ['executing'], 1: ['expressing'], 2: ['reviewing']}, 13
+[2026-12-09 09:55:57] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:57] INFO [94m [13 Ts][Statistic] [0m: [Activate Agent (1)] ['planning']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:57] INFO [94m [13 Ts][Statistic] [0m:  [Prefill Token: 2162][Decode Token: 690][rate: 0.3191]
+[2026-12-09 09:55:57] INFO [94m [13 Ts][Statistic] [0m:  [1.2810s][1 req][60 bs] Updated timestep data: {4: ['planning'], 0: ['executing'], 1: ['expressing'], 2: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 0, 'expressing': 1, 'reviewing': 2} evict: 622
+[2026-12-09 09:55:57] INFO Prefill batch. #new-seq: 1, #new-token: 125, #cached-token: 227, token usage: 0.62, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:57] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:59] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:59] INFO Received agent timestep update request: {'planning': 4, 'executing': 4, 'expressing': 0, 'reviewing': 1}, {4: ['planning', 'executing'], 0: ['expressing'], 1: ['reviewing']}, 14
+[2026-12-09 09:55:59] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:59] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:59] INFO [94m [14 Ts][Statistic] [0m: [Activate Agent (1)] ['executing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:59] INFO [94m [14 Ts][Statistic] [0m:  [Prefill Token: 2287][Decode Token: 753][rate: 0.3293]
+[2026-12-09 09:55:59] INFO [94m [14 Ts][Statistic] [0m:  [1.2924s][1 req][8 bs] Updated timestep data: {4: ['planning', 'executing'], 0: ['expressing'], 1: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 4, 'expressing': 0, 'reviewing': 1} evict: 1053
+[2026-12-09 09:55:59] INFO Prefill batch. #new-seq: 1, #new-token: 112, #cached-token: 353, token usage: 0.48, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:59] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:59] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:59] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:59] INFO Received agent timestep update request: {'planning': 4, 'executing': 4, 'expressing': 4, 'reviewing': 0}, {4: ['planning', 'executing', 'expressing'], 0: ['reviewing']}, 15
+[2026-12-09 09:55:59] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:59] INFO [94m [15 Ts][Statistic] [0m: [Activate Agent (1)] ['expressing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:59] INFO [95m [Prefetch] step: 1, no agent_ids found[0m
+[2026-12-09 09:55:59] INFO [94m [15 Ts][Statistic] [0m:  [Prefill Token: 2399][Decode Token: 816][rate: 0.3401]
+[2026-12-09 09:55:59] INFO [94m [15 Ts][Statistic] [0m:  [0.2229s][1 req][10 bs] Updated timestep data: {4: ['planning', 'executing', 'expressing'], 0: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 4, 'expressing': 4, 'reviewing': 0} evict: 961
+[2026-12-09 09:55:59] INFO Prefill batch. #new-seq: 1, #new-token: 96, #cached-token: 212, token usage: 0.14, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:59] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:55:59] INFO Decode batch. #running-req: 1, #token: 371, token usage: 0.24, cuda graph: False, gen throughput (token/s): 95.90, #queue-req: 0, 
+[2026-12-09 09:55:59] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:55:59] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:55:59] INFO Received agent timestep update request: {'planning': 0, 'executing': 1, 'expressing': 2, 'reviewing': 3}, {0: ['planning'], 1: ['executing'], 2: ['expressing'], 3: ['reviewing']}, 16
+[2026-12-09 09:55:59] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:55:59] INFO [94m [16 Ts][Statistic] [0m: [Activate Agent (1)] ['reviewing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:55:59] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:59] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:59] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:59] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:59] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:59] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:59] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:59] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:59] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:55:59] INFO [33m [Evict][holding=False] No more leaves to evict [0m
+[2026-12-09 09:55:59] INFO [94m [16 Ts][Statistic] [0m:  [Prefill Token: 2495][Decode Token: 879][rate: 0.3523]
+[2026-12-09 09:55:59] INFO [94m [16 Ts][Statistic] [0m:  [0.3121s][1 req][10 bs] Updated timestep data: {0: ['planning'], 1: ['executing'], 2: ['expressing'], 3: ['reviewing']}, Updated agent data: {'planning': 0, 'executing': 1, 'expressing': 2, 'reviewing': 3} evict: 0
+[2026-12-09 09:55:59] INFO Prefill batch. #new-seq: 1, #new-token: 29, #cached-token: 344, token usage: 0.70, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:55:59] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:56:00] INFO Decode batch. #running-req: 1, #token: 1152, token usage: 0.75, cuda graph: False, gen throughput (token/s): 44.34, #queue-req: 0, 
+[2026-12-09 09:56:00] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:56:00] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:56:00] INFO Received agent timestep update request: {'planning': 4, 'executing': 0, 'expressing': 1, 'reviewing': 2}, {4: ['planning'], 0: ['executing'], 1: ['expressing'], 2: ['reviewing']}, 17
+[2026-12-09 09:56:00] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:56:00] INFO [94m [17 Ts][Statistic] [0m: [Activate Agent (1)] ['planning']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:56:00] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:00] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:00] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:00] INFO [94m [17 Ts][Statistic] [0m:  [Prefill Token: 2524][Decode Token: 942][rate: 0.3732]
+[2026-12-09 09:56:00] INFO [94m [17 Ts][Statistic] [0m:  [1.3514s][1 req][58 bs] Updated timestep data: {4: ['planning'], 0: ['executing'], 1: ['expressing'], 2: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 0, 'expressing': 1, 'reviewing': 2} evict: 598
+[2026-12-09 09:56:00] INFO Prefill batch. #new-seq: 1, #new-token: 127, #cached-token: 229, token usage: 0.69, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:56:00] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:00] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:00] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:00] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:56:01] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:56:01] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:56:01] INFO Received agent timestep update request: {'planning': 4, 'executing': 4, 'expressing': 0, 'reviewing': 1}, {4: ['planning', 'executing'], 0: ['expressing'], 1: ['reviewing']}, 18
+[2026-12-09 09:56:01] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:56:01] INFO [94m [18 Ts][Statistic] [0m: [Activate Agent (1)] ['executing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:56:01] INFO [94m [18 Ts][Statistic] [0m:  [Prefill Token: 2651][Decode Token: 1005][rate: 0.3791]
+[2026-12-09 09:56:01] INFO [94m [18 Ts][Statistic] [0m:  [0.1554s][1 req][7 bs] Updated timestep data: {4: ['planning', 'executing'], 0: ['expressing'], 1: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 4, 'expressing': 0, 'reviewing': 1} evict: 1037
+[2026-12-09 09:56:01] INFO Prefill batch. #new-seq: 1, #new-token: 111, #cached-token: 357, token usage: 0.55, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:56:01] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:56:01] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:56:01] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:56:01] INFO Received agent timestep update request: {'planning': 4, 'executing': 4, 'expressing': 4, 'reviewing': 0}, {4: ['planning', 'executing', 'expressing'], 0: ['reviewing']}, 19
+[2026-12-09 09:56:01] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:56:01] INFO [94m [19 Ts][Statistic] [0m: [Activate Agent (1)] ['expressing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:56:01] INFO [95m [Prefetch] step: 1, no agent_ids found[0m
+[2026-12-09 09:56:01] INFO [94m [19 Ts][Statistic] [0m:  [Prefill Token: 2762][Decode Token: 1068][rate: 0.3867]
+[2026-12-09 09:56:01] INFO [94m [19 Ts][Statistic] [0m:  [0.2167s][1 req][10 bs] Updated timestep data: {4: ['planning', 'executing', 'expressing'], 0: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 4, 'expressing': 4, 'reviewing': 0} evict: 1489
+[2026-12-09 09:56:01] INFO Prefill batch. #new-seq: 1, #new-token: 99, #cached-token: 212, token usage: 0.14, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:56:01] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:56:01] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:56:01] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:56:01] INFO Received agent timestep update request: {'planning': 0, 'executing': 1, 'expressing': 2, 'reviewing': 3}, {0: ['planning'], 1: ['executing'], 2: ['expressing'], 3: ['reviewing']}, 20
+[2026-12-09 09:56:01] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:56:01] INFO [94m [20 Ts][Statistic] [0m: [Activate Agent (1)] ['reviewing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:56:01] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:01] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:01] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:01] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:01] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:01] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:01] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:01] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:01] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:01] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:01] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:01] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:01] INFO [33m [Evict][holding=False] No more leaves to evict [0m
+[2026-12-09 09:56:01] INFO [94m [20 Ts][Statistic] [0m:  [Prefill Token: 2861][Decode Token: 1131][rate: 0.3953]
+[2026-12-09 09:56:01] INFO [94m [20 Ts][Statistic] [0m:  [0.1782s][1 req][8 bs] Updated timestep data: {0: ['planning'], 1: ['executing'], 2: ['expressing'], 3: ['reviewing']}, Updated agent data: {'planning': 0, 'executing': 1, 'expressing': 2, 'reviewing': 3} evict: 0
+[2026-12-09 09:56:01] INFO Prefill batch. #new-seq: 1, #new-token: 21, #cached-token: 344, token usage: 0.78, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:56:01] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:56:01] INFO Decode batch. #running-req: 1, #token: 1226, token usage: 0.80, cuda graph: False, gen throughput (token/s): 216.83, #queue-req: 0, 
+[2026-12-09 09:56:02] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:56:02] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:56:02] INFO Received agent timestep update request: {'planning': 4, 'executing': 0, 'expressing': 1, 'reviewing': 2}, {4: ['planning'], 0: ['executing'], 1: ['expressing'], 2: ['reviewing']}, 21
+[2026-12-09 09:56:02] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:56:02] INFO [94m [21 Ts][Statistic] [0m: [Activate Agent (1)] ['planning']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:56:02] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:02] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:02] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:02] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:02] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:02] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:02] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:02] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:02] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:02] INFO [94m [21 Ts][Statistic] [0m:  [Prefill Token: 2882][Decode Token: 1194][rate: 0.4143]
+[2026-12-09 09:56:02] INFO [94m [21 Ts][Statistic] [0m:  [0.9240s][1 req][41 bs] Updated timestep data: {4: ['planning'], 0: ['executing'], 1: ['expressing'], 2: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 0, 'expressing': 1, 'reviewing': 2} evict: 476
+[2026-12-09 09:56:02] INFO Prefill batch. #new-seq: 1, #new-token: 125, #cached-token: 223, token usage: 0.76, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:56:02] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:02] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:02] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:02] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:56:02] INFO Decode batch. #running-req: 1, #token: 1290, token usage: 0.84, cuda graph: False, gen throughput (token/s): 67.96, #queue-req: 0, 
+[2026-12-09 09:56:02] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:56:02] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:56:02] INFO Received agent timestep update request: {'planning': 4, 'executing': 4, 'expressing': 0, 'reviewing': 1}, {4: ['planning', 'executing'], 0: ['expressing'], 1: ['reviewing']}, 22
+[2026-12-09 09:56:02] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:56:02] INFO [94m [22 Ts][Statistic] [0m: [Activate Agent (1)] ['executing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:56:02] INFO [94m [22 Ts][Statistic] [0m:  [Prefill Token: 3007][Decode Token: 1257][rate: 0.4180]
+[2026-12-09 09:56:02] INFO [94m [22 Ts][Statistic] [0m:  [0.1973s][1 req][9 bs] Updated timestep data: {4: ['planning', 'executing'], 0: ['expressing'], 1: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 4, 'expressing': 0, 'reviewing': 1} evict: 941
+[2026-12-09 09:56:02] INFO Prefill batch. #new-seq: 1, #new-token: 116, #cached-token: 344, token usage: 0.60, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:56:02] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:02] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:02] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:02] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:56:03] INFO Decode batch. #running-req: 1, #token: 1075, token usage: 0.70, cuda graph: False, gen throughput (token/s): 116.76, #queue-req: 0, 
+[2026-12-09 09:56:03] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:03] INFO [33m [Evict][holding=True] No more leaves to evict [0m
+[2026-12-09 09:56:03] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:56:03] INFO:     127.0.0.1:47706 - "POST /v1/update HTTP/1.1" 200 OK
+[2026-12-09 09:56:03] INFO Received agent timestep update request: {'planning': 4, 'executing': 4, 'expressing': 4, 'reviewing': 0}, {4: ['planning', 'executing', 'expressing'], 0: ['reviewing']}, 23
+[2026-12-09 09:56:03] INFO [Hold][Update] Leaf node priorities updated.
+[2026-12-09 09:56:03] INFO [94m [23 Ts][Statistic] [0m: [Activate Agent (1)] ['expressing']
+[95m [Prefetch] Start prefetching up to step: 1 [0m
+[2026-12-09 09:56:03] INFO [95m [Prefetch] step: 1, no agent_ids found[0m
+[2026-12-09 09:56:03] INFO [94m [23 Ts][Statistic] [0m:  [Prefill Token: 3123][Decode Token: 1320][rate: 0.4227]
+[2026-12-09 09:56:03] INFO [94m [23 Ts][Statistic] [0m:  [1.0046s][1 req][42 bs] Updated timestep data: {4: ['planning', 'executing', 'expressing'], 0: ['reviewing']}, Updated agent data: {'planning': 4, 'executing': 4, 'expressing': 4, 'reviewing': 0} evict: 499
+[2026-12-09 09:56:03] INFO Prefill batch. #new-seq: 1, #new-token: 91, #cached-token: 212, token usage: 0.21, #running-req: 0, #queue-req: 0, 
+[2026-12-09 09:56:03] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 09:56:04] INFO:     127.0.0.1:47706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 09:56:04] INFO:     127.0.0.1:47706 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-09 09:56:04] WARNING SIGTERM received. signum=None frame=None. Draining requests and shutting down...
+[2026-12-09 09:56:05] INFO Gracefully exiting... remaining number of requests 0

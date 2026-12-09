@@ -1,0 +1,14 @@
+{
+  "requests": 1280,
+  "generated": 1280,
+  "cached_tokens": 21,
+  "peak_client_inflight": 128,
+  "inclusive_group_s": 206.95203074099845,
+  "last_completion_s": 206.9363240719831,
+  "mean_workflow_s": 196.07251106133708,
+  "median_workflow_s": 196.15037088749523,
+  "workflow_p95_s": 205.96506220300216,
+  "output_tokens_per_s": 6.185008165500568,
+  "graph_updates": 1281,
+  "graph_http_s": 8.190371380362194
+}

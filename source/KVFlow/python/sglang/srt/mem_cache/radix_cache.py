@@ -217,6 +217,7 @@ class RadixCache(BasePrefixCache):
         if self.agent_manager is not None:
             self.agent_manager.agent_to_last_nodes.clear()
             self.agent_manager.agent_last_node_id = None
+        self._node_to_agents = defaultdict(set)
         self.root_node = TreeNode(cache=self)
         self.root_node.key = []
         self.root_node.value = []
@@ -224,6 +225,9 @@ class RadixCache(BasePrefixCache):
         self.root_node.lock_ref = 1
         self.evictable_size_ = 0
         self.protected_size_ = 0
+        self._eviction_count = 0
+        self._backed_eviction_count = 0
+        self._mut_version = 0
         self._record_all_cleared_event()
 
     def match_prefix(self, key: List[int], **kwargs) -> MatchResult:
@@ -523,7 +527,7 @@ class RadixCache(BasePrefixCache):
             new_node.value = value
             node.children[child_key] = new_node
             self.evictable_size_ += len(value)
-            new_node.agents = copy.deepcopy(node.agents)
+            new_node.agents = {} if node is self.root_node else node.agents.copy()
             new_node.hold_priority_version = -1
             self._record_store_event(new_node)
         return total_prefix_length
@@ -557,6 +561,15 @@ class RadixCache(BasePrefixCache):
                 break
         del node.parent.children[k]
         self.evictable_size_ -= len(node.key)
+        if self.agent_manager is not None:
+            hints = self.agent_manager.agent_to_last_nodes
+            tracked = getattr(self, "_node_to_agents", None)
+            agents = tracked.pop(node.id, None) if tracked is not None else None
+            if agents:
+                for agent_id in agents:
+                    remembered = hints.get(agent_id)
+                    if remembered and node in remembered:
+                        hints[agent_id] = remembered - {node}
 
     def _total_size_helper(self):
         total_size = 0
@@ -649,12 +662,17 @@ class RadixCache(BasePrefixCache):
             self.agent_manager.agent_to_last_nodes[agent_id] = set()
             
         current_last_nodes = self.agent_manager.agent_to_last_nodes[agent_id]
+        tracked = getattr(self, "_node_to_agents", None)
         n = last_node
-        # if(n == self.root_node):
-        #     print("damn here's the bug")
         while n != self.root_node:
             if n in current_last_nodes and n != last_node:
                 current_last_nodes.remove(n)
+                if tracked is not None:
+                    agents = tracked.get(n.id)
+                    if agents is not None:
+                        agents.discard(agent_id)
+                        if not agents:
+                            tracked.pop(n.id, None)
                 break
             n = n.parent
         should_add = True
@@ -668,14 +686,20 @@ class RadixCache(BasePrefixCache):
                 break
         if should_add:
             current_last_nodes.add(last_node)
+            if tracked is not None:
+                tracked[last_node.id].add(agent_id)
 
     def _update_leaf_node_priority(self, req: Req, last_node: TreeNode):
         agent_id = req.agent_id
+        if last_node is None or last_node is self.root_node:
+            return
         self._update_agent_to_last_nodes(req, last_node)
         n = last_node
-        if agent_id not in n.agents:
-            n.agents[agent_id] = str(agent_id)
-            n.hold_priority_version = -1
+        while n is not None and n is not self.root_node:
+            if agent_id not in n.agents:
+                n.agents[agent_id] = str(agent_id)
+                n.hold_priority_version = -1
+            n = n.parent
             # n.agents[agent_id] = AgentInfo(
             #     agent_id=agent_id,
             #     priority=0.0,

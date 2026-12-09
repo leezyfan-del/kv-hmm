@@ -1772,7 +1772,8 @@ class ModelRunner:
         split_forward_count: int = 1,
     ) -> Tuple[Union[LogitsProcessorOutput, PPProxyTensors], bool]:
         can_run_cuda_graph = bool(
-            forward_batch.forward_mode.is_cuda_graph()
+            not forward_batch.skip_cuda_graph
+            and forward_batch.forward_mode.is_cuda_graph()
             and self.graph_runner
             and self.graph_runner.can_run(forward_batch)
         )

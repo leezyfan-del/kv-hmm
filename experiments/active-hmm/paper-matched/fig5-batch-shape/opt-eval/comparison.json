@@ -1,0 +1,29 @@
+{
+  "arms": {
+    "kvflow-b4": {
+      "native_shapes": true,
+      "historical_same_policy_equal_outputs": 69,
+      "makespan_s": 51.95700690949889
+    },
+    "hmm-b4": {
+      "native_shapes": true,
+      "historical_same_policy_equal_outputs": 70,
+      "makespan_s": 47.4532636520089
+    }
+  },
+  "pairs": {
+    "kvflow-b4 / hmm-b4": {
+      "ratio": 1.094909030715305,
+      "unchanged": 79,
+      "identical_token_positions": 20228,
+      "changed": [
+        {
+          "rid": "fig5-heldout-w3-r1-s1",
+          "first_different_token": 5
+        }
+      ],
+      "equal_outputs": false,
+      "both_layout_checks_pass": true
+    }
+  }
+}

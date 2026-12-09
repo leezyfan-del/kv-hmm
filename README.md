@@ -2,11 +2,22 @@
 
 论文研究多智能体工作流中的前缀 KV 缓存管理。工作流告知推理引擎各 agent 距下一次调用还有几步，引擎据此选择驱逐对象，并把即将复用的 KV 从主机内存预取到显卡。实验对象是推理服务与缓存策略，可直接使用已有模型权重。[会议论文](https://proceedings.neurips.cc/paper_files/paper/2025/hash/b7971d31a7d5eb0f1eed2f8f6f368195-Abstract-Conference.html) · [作者实现](https://github.com/PanZaifeng/KVFlow/tree/7ef897eaedc16626a281ccfe0d453fae80251e8f)
 
+## A800 80GB 服务器快速部署与待跑实验
+
+详见 **[A800 80GB 一键部署与运行指南](A800_SETUP_AND_RUN.md)**，包含环境创建、ModelScope 模型下载、对照分支还原与待跑实验清单：
+
+```bash
+git clone https://github.com/leezyfan-del/kv-hmm.git && cd kv-hmm
+bash scripts/setup_a800_env.sh --conda kvflow-a800
+python scripts/download_models_modelscope.py --model all --verify
+bash scripts/run_a800_experiments.sh --suite all --device 0 --reps 10
+```
+
 ## 从仓库检出
 
-`source/KVFlow/` 包含当前源码，`experiments/` 保留报告、逐请求记录和日志。用 Python 3 运行 `python3 scripts/restore_source_worktrees.py`，可从随仓库保存的 Git bundle 恢复源码历史和实验锁定的工作树。每个工作树的版本见 [源码版本清单](source/kvflow-worktrees.tsv)。
+`source/KVFlow/` 包含最新 `audit/hsmm-v2` 源码，`source/kvflow-branches.bundle` 保存全部 5 个实验对照分支/提交的完整 Git 历史，`experiments/` 保留已完成报告与待跑实验脚本/数据集/拟合模型。运行 `bash scripts/setup_worktrees.sh` 即可在 `runtime/` 下还原所有精确提交的工作树。
 
-模型目录由 `scripts/weights.py` 按锁定清单补齐。复跑还需要在 `environment/` 下准备 Python、虚拟环境及轮包，具体版本见 [Python 包清单](environment/python-explicit.txt)、[依赖锁文件](environment/requirements.lock) 和 [轮包哈希](environment/wheels.sha256)。下文的绝对路径指原实验机器。
+模型权重通过 ModelScope 下载脚本 `scripts/download_models_modelscope.py`（或离线直连脚本 `scripts/weights.py`）按 `configs/models.lock.json` 固定版本下载并校验 SHA-256。环境依赖见 [依赖锁文件](environment/requirements.lock) 和 [一键安装脚本](scripts/setup_a800_env.sh)。
 
 ## 在这台机器上运行
 

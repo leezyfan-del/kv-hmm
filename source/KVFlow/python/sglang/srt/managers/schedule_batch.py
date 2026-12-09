@@ -415,6 +415,10 @@ class Req:
     hmm_observation = None
     hmm_batch_eligible = False
     hmm_next_agent = None
+    hmm_alternate_agent = None
+    hmm_alternate_prob = 0.0
+    hmm_inferred_agent = None
+    hmm_jit_prefetch = None
     hmm_retain_tokens = None
     hicache_wait_start_ns = None
 
@@ -773,6 +777,7 @@ class Req:
     def reset_for_retract(self):
         # Rescheduled prefills establish new ownership and a fresh KV suffix.
         self.verify_dirty_start = None
+        self.hmm_jit_prefetch = None
         self.prefix_indices = []
         self.last_node = None
         self.swa_uuid_for_lock = None
@@ -1945,6 +1950,7 @@ class ModelWorkerBatch:
 
     # Overlap event
     launch_done: Optional[threading.Event] = None
+    skip_cuda_graph: bool = False
 
 
 @triton.jit

@@ -399,6 +399,8 @@ class ServerArgs:
     verified_repeat_refresh: Optional[bool] = None
     verified_repeat_tokens: int = 0
     verified_repeat_gate: str = "hmm"
+    verified_repeat_max_rows: int = 512
+    role_spec_model: Optional[str] = None
     hmm_cache_model: Optional[str] = None
     hmm_cache_batch_wait_ms: float = 0.0
     hmm_cache_confidence: float = 0.6
@@ -416,6 +418,8 @@ class ServerArgs:
             raise ValueError("--hmm-cache-batch-wait-ms requires --hmm-cache-model")
         if self.hmm_cache_host_lookahead and not (self.hmm_cache_prefix_lookahead and self.hmm_cache_model):
             raise ValueError("--hmm-cache-host-lookahead requires an active model and prefix lookahead")
+        if self.verified_repeat_tokens and self.verified_repeat_gate == "rolespec" and not self.role_spec_model:
+            raise ValueError("--verified-repeat-gate rolespec requires --role-spec-model")
         # Check deprecated arguments
         if self.enable_ep_moe:
             self.ep_size = self.tp_size
@@ -2157,7 +2161,9 @@ class ServerArgs:
             help="Rebuild private KV at an ambiguous greedy decision. Defaults to on for a single GPU. Requires a single GPU.",
         )
         parser.add_argument("--verified-repeat-tokens", type=int, default=0, help="Maximum number of cyclic suffix tokens verified per decode.")
-        parser.add_argument("--verified-repeat-gate", choices=["hmm", "period", "reference", "adaptive"], default="hmm")
+        parser.add_argument("--verified-repeat-gate", choices=["hmm", "period", "reference", "adaptive", "pld", "rolespec"], default="hmm")
+        parser.add_argument("--verified-repeat-max-rows", type=int, default=512, help="Maximum combined batch rows during verified repeat decode.")
+        parser.add_argument("--role-spec-model", help="Path to EM-trained RoleSpecModel JSON for --verified-repeat-gate rolespec.")
         parser.add_argument("--hmm-cache-model", help="Use the fitted agent HMM for active KV cache decisions.")
         parser.add_argument(
             "--hmm-cache-batch-wait-ms", type=float, default=0,

@@ -1,0 +1,82 @@
+{
+  "mode": "frozen-input-closed-loop",
+  "arm": "kvflow",
+  "workflows": 16,
+  "requests": 64,
+  "concurrent_inflight_http_peak": 16,
+  "group_makespan_s": 23.84819864500605,
+  "mean_workflow_s": 23.465783634881518,
+  "median_workflow_s": 23.599980063008843,
+  "workflow_completion_from_release_barrier_s": {
+    "peer-gen-test-001": 23.56622580101248,
+    "peer-gen-test-002": 23.56238982701325,
+    "peer-gen-test-003": 23.84720338000625,
+    "peer-gen-test-004": 23.84606266800256,
+    "peer-gen-test-005": 23.84409489200334,
+    "peer-gen-test-006": 23.614109134010505,
+    "peer-gen-test-007": 23.791287013998954,
+    "peer-gen-test-008": 23.564625783008523,
+    "peer-gen-test-009": 23.79223046300467,
+    "peer-gen-test-010": 23.56724818800285,
+    "peer-gen-test-011": 20.100040306002484,
+    "peer-gen-test-012": 23.84819864500605,
+    "peer-gen-test-013": 23.568285723013105,
+    "peer-gen-test-014": 23.789351764004095,
+    "peer-gen-test-015": 23.58585099200718,
+    "peer-gen-test-016": 23.565333578007994
+  },
+  "input_tokens": 9679,
+  "output_tokens": 4044,
+  "cached_tokens": 2378,
+  "graph_updates": 65,
+  "graph_http_s": 0.27328684105305,
+  "test_settings": {
+    "templates_sha256": "d4e788853495925dccb49e468a07b775a15543de87d703fc9389a82981e5774b",
+    "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "model_dir": "/root/autodl-tmp/KVFlow-NeurIPS2025/models/Qwen2.5-32B",
+    "instances": [
+      "peer-gen-test-001",
+      "peer-gen-test-002",
+      "peer-gen-test-003",
+      "peer-gen-test-004",
+      "peer-gen-test-005",
+      "peer-gen-test-006",
+      "peer-gen-test-007",
+      "peer-gen-test-008",
+      "peer-gen-test-009",
+      "peer-gen-test-010",
+      "peer-gen-test-011",
+      "peer-gen-test-012",
+      "peer-gen-test-013",
+      "peer-gen-test-014",
+      "peer-gen-test-015",
+      "peer-gen-test-016"
+    ],
+    "context": 1536,
+    "cap": 64,
+    "finqa_sha256": "e59b552851b17527ba2003654f3b0918962a5d46058342852f2978d654e366c8"
+  },
+  "captured_sha256": "bc5c253956b078be22873c07674a1e4436630d5e05e0cd005b5769a6390ae2d2",
+  "original_template_agents": 64,
+  "max_observed_decode_batch": 6,
+  "max_observed_prefill_batch": 6,
+  "native_device_slots": [
+    "10240",
+    "10240",
+    "10240"
+  ],
+  "native_device_host_pairs": [
+    [
+      "10240",
+      "93005"
+    ],
+    [
+      "10240",
+      "88778"
+    ],
+    [
+      "10240",
+      "93005"
+    ]
+  ]
+}

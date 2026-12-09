@@ -1,0 +1,60 @@
+{
+  "requests": 1280,
+  "generated": 327680,
+  "cached_tokens": 655360,
+  "peak_client_inflight": 128,
+  "inclusive_group_s": 120.39622978700208,
+  "last_completion_s": 120.38739939001971,
+  "mean_workflow_s": 111.28251052869018,
+  "median_workflow_s": 111.35711609901045,
+  "workflow_p95_s": 117.14636442202027,
+  "output_tokens_per_s": 2721.6799112373546,
+  "graph_updates": 0,
+  "graph_http_s": 0,
+  "arm": "hmm-verified",
+  "host_gb": 90,
+  "verified": true,
+  "warmup_s": 121.490298721008,
+  "ready_cgroup_gib": 90.738,
+  "peak_cgroup_gib": 90.885,
+  "retraction_log_entries": 0,
+  "decode_periodic_samples": {
+    "(15, 'False')": 16,
+    "(16, 'False')": 16,
+    "(13, 'False')": 1,
+    "(12, 'False')": 2,
+    "(14, 'False')": 6,
+    "(2, 'True')": 1,
+    "(1, 'True')": 3
+  },
+  "scheduler_peak_sampled_real_decode": 16,
+  "prefill_shapes": {
+    "(1, 256, 512)": 1280
+  },
+  "actual_pool_slots": [
+    [
+      "32768",
+      "686645"
+    ]
+  ],
+  "cuda_host_register_used": true,
+  "verified_decode_stats": {
+    "lag_proposals": 10140,
+    "verified_batches": 1684,
+    "batched_verified_batches": 1678,
+    "proposed_tokens": 335201,
+    "extra_tokens": 301428,
+    "reference_proposals": 1108,
+    "serial_rechecks": 308,
+    "serial_refreshes": 4,
+    "refreshed_positions": 17
+  },
+  "hmm_cache_stats": {
+    "observations": 2560,
+    "confident": 2304,
+    "bounded_admissions": 1280,
+    "prefetches": 3,
+    "prefetch_tokens": 554544,
+    "queued_prefetches": 1135
+  }
+}

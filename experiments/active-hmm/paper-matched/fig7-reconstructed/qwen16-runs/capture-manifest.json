@@ -1,0 +1,32 @@
+{
+  "settings": {
+    "templates_sha256": "d4e788853495925dccb49e468a07b775a15543de87d703fc9389a82981e5774b",
+    "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "model_dir": "/root/autodl-tmp/KVFlow-NeurIPS2025/models/Qwen2.5-32B",
+    "instances": [
+      "peer-gen-test-001",
+      "peer-gen-test-002",
+      "peer-gen-test-003",
+      "peer-gen-test-004",
+      "peer-gen-test-005",
+      "peer-gen-test-006",
+      "peer-gen-test-007",
+      "peer-gen-test-008",
+      "peer-gen-test-009",
+      "peer-gen-test-010",
+      "peer-gen-test-011",
+      "peer-gen-test-012",
+      "peer-gen-test-013",
+      "peer-gen-test-014",
+      "peer-gen-test-015",
+      "peer-gen-test-016"
+    ],
+    "context": 1536,
+    "cap": 64,
+    "finqa_sha256": "e59b552851b17527ba2003654f3b0918962a5d46058342852f2978d654e366c8"
+  },
+  "captured_sha256": "bc5c253956b078be22873c07674a1e4436630d5e05e0cd005b5769a6390ae2d2",
+  "trained_model_sha256": "3b1c201b08e2fcd63f6663a8205a2a2f82090193d4be64165c6838661f88b882",
+  "mode": "natural original graph",
+  "requests": 64
+}

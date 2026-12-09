@@ -1,0 +1,27 @@
+{
+  "tree": "/root/autodl-tmp/KVFlow-NeurIPS2025/source/KVFlow",
+  "revision": "68e6c1816594bdac1add294a02380b1ecc2048e4",
+  "cmd": [
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/serve.sh",
+    "Meta-Llama-3.1-8B",
+    "kvflow",
+    "--max-running-requests",
+    "128",
+    "--decode-log-interval",
+    "1",
+    "--hmm-cache-model",
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/fig7-128/runs-opt-verified/agent-hmm.json",
+    "--hmm-cache-prefix-lookahead",
+    "--hmm-cache-host-lookahead",
+    "--disable-overlap-schedule",
+    "--verified-repeat-tokens",
+    "31",
+    "--verified-repeat-gate",
+    "adaptive",
+    "--verified-repeat-max-rows",
+    "512"
+  ],
+  "device": "1",
+  "gpu_token_budget": 32768,
+  "host_decimal_gb": 6
+}

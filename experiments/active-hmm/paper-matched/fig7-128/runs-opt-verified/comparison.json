@@ -1,0 +1,68 @@
+{
+  "commit": "68e6c1816594bdac1add294a02380b1ecc2048e4",
+  "baselines_runs_opt": {
+    "gpu_makespan_s": 11.226906095980667,
+    "kvflow_makespan_s": 12.13594069701503,
+    "hmm_pure_makespan_s": 11.824776755005587
+  },
+  "verified_arms": {
+    "hmm-verified-r512": {
+      "group_makespan_s": 15.210732385981828,
+      "mean_workflow_s": 12.276185793464492,
+      "output_tokens": 30939,
+      "cached_tokens": 148363,
+      "concurrent_inflight_http_peak": 128,
+      "max_observed_decode_batch": 128,
+      "retraction_log_entries": 0,
+      "speedup_vs_kvflow": 0.7978538040810896,
+      "speedup_vs_gpu": 0.7380910932551383,
+      "speedup_vs_hmm_pure": 0.7773969362516213,
+      "parity_vs_kvflow": "366/512",
+      "parity_vs_gpu": "365/512",
+      "parity_vs_hmm_pure": "362/512",
+      "verified_decode_stats": {
+        "reference_proposals": 1707,
+        "verified_batches": 102,
+        "batched_verified_batches": 102,
+        "proposed_tokens": 23162,
+        "extra_tokens": 9807,
+        "serial_rechecks": 321,
+        "lag_proposals": 114
+      },
+      "hmm_cache_stats": {
+        "observations": 512,
+        "confident": 384,
+        "bounded_admissions": 103
+      }
+    },
+    "hmm-verified-r1024": {
+      "group_makespan_s": 15.737847584998235,
+      "mean_workflow_s": 12.749301365159909,
+      "output_tokens": 30847,
+      "cached_tokens": 147032,
+      "concurrent_inflight_http_peak": 128,
+      "max_observed_decode_batch": 128,
+      "retraction_log_entries": 0,
+      "speedup_vs_kvflow": 0.77113090792564,
+      "speedup_vs_gpu": 0.7133698579393076,
+      "speedup_vs_hmm_pure": 0.7513592116800839,
+      "parity_vs_kvflow": "374/512",
+      "parity_vs_gpu": "360/512",
+      "parity_vs_hmm_pure": "372/512",
+      "verified_decode_stats": {
+        "reference_proposals": 1387,
+        "verified_batches": 90,
+        "batched_verified_batches": 88,
+        "proposed_tokens": 23922,
+        "extra_tokens": 9561,
+        "serial_rechecks": 288,
+        "lag_proposals": 91
+      },
+      "hmm_cache_stats": {
+        "observations": 512,
+        "confident": 384,
+        "bounded_admissions": 81
+      }
+    }
+  }
+}

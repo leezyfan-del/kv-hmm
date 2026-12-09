@@ -1,0 +1,43 @@
+{
+  "mode": "heldout",
+  "round": 1,
+  "makespan_s": 47.405272538002464,
+  "workflows": [
+    {
+      "workflow": 0,
+      "round": 1,
+      "release_offset_s": 0.0035351219994481653,
+      "end_s": 47.39380491898919,
+      "e2e_s": 47.39380491898919,
+      "lane_execution_s": 47.39026979698974
+    },
+    {
+      "workflow": 1,
+      "round": 1,
+      "release_offset_s": 0.00743311399128288,
+      "end_s": 47.38982748700073,
+      "e2e_s": 47.38982748700073,
+      "lane_execution_s": 47.38239437300945
+    },
+    {
+      "workflow": 2,
+      "round": 1,
+      "release_offset_s": 0.004371522998553701,
+      "end_s": 47.39579518800019,
+      "e2e_s": 47.39579518800019,
+      "lane_execution_s": 47.39142366500164
+    },
+    {
+      "workflow": 3,
+      "round": 1,
+      "release_offset_s": 0.00598415698914323,
+      "end_s": 47.391338604997145,
+      "e2e_s": 47.391338604997145,
+      "lane_execution_s": 47.385354448008
+    }
+  ],
+  "graph_calls": 41,
+  "graph_seconds": 0.23158050506026484,
+  "cached_tokens": 40960,
+  "observed_peak_client_inflight": 4
+}

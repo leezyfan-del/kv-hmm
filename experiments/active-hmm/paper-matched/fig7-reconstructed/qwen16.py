@@ -16,9 +16,9 @@ import workflows as wf
 ROOT = wf.ROOT
 MODEL = ROOT / "models/Qwen2.5-32B"
 BASELINE = ROOT / "runtime/kvflow-ab-baseline"
-DELIVERY = ROOT / "runtime/kvflow-hmm-delivery"
+DELIVERY = ROOT / "runtime/kvflow-hmm-pp3-multi"
 CHECKOUTS = {BASELINE: "1224da8efbd4c75ee84d20815ac171ccb25939d8",
-             DELIVERY: "c97fc50b9fa01a24f488b80db6ca5bd957a4d84c"}
+             DELIVERY: "e66c0b4e98eea51714d58c8889787671864856a6"}
 CONTEXT, SLOTS, HOST = 1536, 10240, 8
 sys.path.insert(0, str(ROOT/"scripts"))
 from run_active_hmm import record_policy_launch
@@ -40,7 +40,7 @@ def service(arm, out, trained, candidate, revision):
                "--max-running-requests","16","--max-micro-batch-size","6","--page-size","1",
                "--watchdog-timeout","90","--dist-timeout","120","--decode-log-interval","1"]
     if arm == "hmm":
-        command += ["--hmm-cache-model",str(trained),"--hmm-cache-prefix-lookahead"]
+        command += ["--hmm-cache-model",str(trained),"--hmm-cache-prefix-lookahead","--hmm-cache-pp-sync"]
     wf.old.dump(out/"spec.json", dict(backend=expected_revision, arm=arm, model="Qwen2.5-32B", pp_layers=[21,22,21],
                                       device_tokens_per_stage=SLOTS, host_decimal_gb_per_stage=0 if arm=="gpu" else HOST,
                                       command=command, role_hmm_sha256=wf.old.digest(trained.read_bytes()) if arm=="hmm" else None))

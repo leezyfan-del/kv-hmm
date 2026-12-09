@@ -1,0 +1,27 @@
+{
+  "source_tree": "/root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-repaired-baseline",
+  "source_commit": "921212422b54869a9f25e2d85abe3769488fceb2",
+  "model": "Qwen3-8B",
+  "mode": "kvflow",
+  "device": 1,
+  "ctx": 4416,
+  "gpu_slots": 13248,
+  "host_gb": 10,
+  "max_running": 32,
+  "cuda_graph_max_bs": 32,
+  "command": [
+    "/root/autodl-tmp/KVFlow-NeurIPS2025/scripts/serve.sh",
+    "Qwen3-8B",
+    "kvflow",
+    "--mem-fraction-static",
+    "0.90",
+    "--max-running-requests",
+    "32",
+    "--chunked-prefill-size",
+    "1024",
+    "--decode-log-interval",
+    "1",
+    "--disable-overlap-schedule",
+    "--hicache-wait-metrics"
+  ]
+}

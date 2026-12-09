@@ -51,6 +51,7 @@ class HiRadixCache(RadixCache):
         enable_interrupt: Optional[bool] = False,
         enable_holding: Optional[bool] = False,
         hicache_bulk_load: bool = False,
+        hicache_fast_async_io: bool = False,
     ):
 
         if hicache_io_backend == "direct":
@@ -100,6 +101,7 @@ class HiRadixCache(RadixCache):
             self.tp_group,
             load_cache_event=self.load_cache_event,
             bulk_load=hicache_bulk_load,
+            fast_async_io=hicache_fast_async_io,
             write_policy=hicache_write_policy,
             io_backend=hicache_io_backend,
             storage_backend=hicache_storage_backend,
@@ -108,6 +110,7 @@ class HiRadixCache(RadixCache):
             storage_backend_extra_config=storage_backend_extra_config,
             enable_interrupt=self.enable_interrupt,
         )
+        self._write_through_locked = set()
 
         # todo: dynamically adjust the threshold
         self.write_through_threshold = (
@@ -130,6 +133,7 @@ class HiRadixCache(RadixCache):
         self.ongoing_load_back = {}
         self.ongoing_prefetch = {}
         self.ongoing_backup = {}
+        self._write_through_locked = set()
         if self.enable_storage:
             self.cache_controller.prefetch_tokens_occupied = 0
         super().reset()
@@ -169,6 +173,11 @@ class HiRadixCache(RadixCache):
             if not write_back:
                 # no need to lock nodes if write back
                 self.inc_lock_ref(node)
+                locked = getattr(self, "_write_through_locked", None)
+                if locked is None:
+                    self._write_through_locked = {node.id}
+                else:
+                    locked.add(node.id)
         else:
             return 0
 
@@ -189,16 +198,29 @@ class HiRadixCache(RadixCache):
 
         if not node.backuped:
             if node.hit_count >= self.write_through_threshold:
-                # write to host if the node is not backuped
-                self.write_backup(node)
+                should_write = getattr(self, "should_write_backup", None)
+                if should_write is None or should_write(node, self):
+                    # write to host if the node is not backuped
+                    self.write_backup(node)
 
     def writing_check(self, write_back=False):
+        locked = getattr(self, "_write_through_locked", None)
         if write_back:
             # blocking till all write back complete
             while len(self.ongoing_write_through) > 0:
                 ack_id = self.cache_controller.ack_write_queue.get()
-                del self.ongoing_write_through[ack_id]
+                backuped_node = self.ongoing_write_through.pop(ack_id)
+                if locked is not None and ack_id in locked:
+                    locked.discard(ack_id)
+                    self.dec_lock_ref(backuped_node)
+                    if self.enable_storage:
+                        self.write_backup_storage(backuped_node)
             return
+        if self.tp_world_size == 1:
+            if not getattr(self, "ongoing_write_through", None):
+                return
+            if self.cache_controller.ack_write_queue.empty():
+                return
         queue_size = torch.tensor(
             self.cache_controller.ack_write_queue.qsize(), dtype=torch.int
         )
@@ -211,13 +233,17 @@ class HiRadixCache(RadixCache):
             )
         for _ in range(queue_size.item()):
             ack_id = self.cache_controller.ack_write_queue.get()
-            backuped_node = self.ongoing_write_through[ack_id]
-            self.dec_lock_ref(backuped_node)
-            del self.ongoing_write_through[ack_id]
+            backuped_node = self.ongoing_write_through.pop(ack_id)
+            if locked is None or ack_id in locked:
+                if locked is not None:
+                    locked.discard(ack_id)
+                self.dec_lock_ref(backuped_node)
             if self.enable_storage:
                 self.write_backup_storage(backuped_node)
 
     def loading_check(self):
+        if not getattr(self, "ongoing_load_back", None):
+            return
         while not self.cache_controller.ack_load_queue.empty():
             try:
                 ack_msg = self.cache_controller.ack_load_queue.get_nowait()
@@ -248,6 +274,7 @@ class HiRadixCache(RadixCache):
                         logger.error(f"[Load][Result] Node {end_node.id} loading failed")
 
                     del self.ongoing_load_back[node_id]
+                    self._mut_version = getattr(self, "_mut_version", 0) + 1
                 else:
                     logger.error(f"[Check][Load] Node {node_id} loading not in progress")
                     # raise ValueError("Node loading not in progress")
@@ -268,14 +295,81 @@ class HiRadixCache(RadixCache):
         return self.evictable_size_
 
     def evict(self, num_tokens: int):
+        if num_tokens <= 0:
+            return
+        if isinstance(getattr(self, "ongoing_write_through", None), dict) and (
+            self.ongoing_write_through or self.ongoing_load_back
+        ):
+            self.check_hicache_events()
+        score_fn = getattr(self, "device_retention_score", None)
+        if score_fn is not None:
+            self._evict_priority(num_tokens, score_fn)
+            return
         num_evicted = 0
         if self.enable_holding:
             steps = self.agent_manager.hold_step - 1
             while num_evicted < num_tokens and steps > 0:
-                num_evicted += self._evict_helper(num_tokens, ignore_holding=False, steps=steps)
+                num_evicted += self._evict_helper(num_tokens - num_evicted, ignore_holding=False, steps=steps)
                 steps -= 1
         if num_evicted < num_tokens:
-            num_evicted += self._evict_helper(num_tokens, ignore_holding=True)
+            num_evicted += self._evict_helper(num_tokens - num_evicted, ignore_holding=True)
+
+    def _evict_priority(self, num_tokens: int, score_fn):
+        leaves = self._collect_leaves_device()
+        heap = [(score_fn(node, self), node.last_access_time, node.id, node) for node in leaves]
+        heapq.heapify(heap)
+        should_backup_fn = getattr(self, "should_backup_on_evict", None)
+        write_back_nodes = []
+        write_back_set = set()
+        num_evicted = 0
+        while num_evicted < num_tokens and heap:
+            score, _, _, x = heapq.heappop(heap)
+            if x.lock_ref > 0 or x.loading or x.evicted:
+                continue
+            if not x.backuped:
+                has_host_children = len(x.children) > 0
+                need_backup = (
+                    has_host_children
+                    or self.cache_controller.write_policy == "write_back"
+                    or (should_backup_fn is not None and should_backup_fn(x, score))
+                )
+                if need_backup:
+                    written = self.write_backup(x, write_back=True)
+                    if written > 0:
+                        num_evicted += written
+                        write_back_nodes.append(x)
+                        write_back_set.add(x.id)
+                    elif has_host_children:
+                        continue
+                    else:
+                        num_evicted += self._evict_regular(x)
+                else:
+                    num_evicted += self._evict_regular(x)
+            else:
+                num_evicted += self._evict_backuped(x)
+
+            parent = x.parent
+            if parent is not None and parent != self.root_node and not parent.evicted:
+                for child in parent.children.values():
+                    if child.id in write_back_set:
+                        continue
+                    if not child.evicted:
+                        break
+                else:
+                    heapq.heappush(
+                        heap,
+                        (score_fn(parent, self), parent.last_access_time, parent.id, parent),
+                    )
+
+        if write_back_nodes:
+            self.writing_check(write_back=True)
+            for node in write_back_nodes:
+                if not node.evicted:
+                    assert node.backuped
+                    self._evict_backuped(node)
+        if num_evicted > 0:
+            self._eviction_count = getattr(self, "_eviction_count", 0) + 1
+            self._mut_version = getattr(self, "_mut_version", 0) + 1
 
     def _evict_helper(self, num_tokens: int, ignore_holding: bool = False, steps: int = 1):
         leaves = self._collect_leaves_device()
@@ -325,7 +419,10 @@ class HiRadixCache(RadixCache):
             for node in write_back_nodes:
                 assert node.backuped
                 self._evict_backuped(node)
-        
+
+        if num_evicted > 0:
+            self._eviction_count = getattr(self, "_eviction_count", 0) + 1
+            self._mut_version = getattr(self, "_mut_version", 0) + 1
         return num_evicted
 
 
@@ -335,6 +432,7 @@ class HiRadixCache(RadixCache):
         num_evicted = self.cache_controller.evict_device(node.value, node.host_value)
         node.parent.hold_priority = max(node.parent.hold_priority, node.hold_priority)
         assert num_evicted > 0
+        self._backed_eviction_count = getattr(self, "_backed_eviction_count", 0) + 1
         self.evictable_size_ -= num_evicted
         node.value = None
         return num_evicted
@@ -346,6 +444,7 @@ class HiRadixCache(RadixCache):
         node.parent.hold_priority = max(node.parent.hold_priority, node.hold_priority)
         num_evicted = len(node.value)
         self._delete_leaf(node)
+        node.value = None
         return num_evicted
 
     def evict_host(self, num_tokens: int):
@@ -377,13 +476,24 @@ class HiRadixCache(RadixCache):
             x.host_value = None
             if self.agent_manager is not None:
                 hints = self.agent_manager.agent_to_last_nodes
-                for agent_id, remembered in hints.items():
-                    if x in remembered:
-                        # An outer prefetch loop may be iterating this set.
-                        hints[agent_id] = remembered - {x}
+                tracked = getattr(self, "_node_to_agents", None)
+                agents = tracked.pop(x.id, None) if tracked is not None else None
+                if agents:
+                    for agent_id in agents:
+                        remembered = hints.get(agent_id)
+                        if remembered and x in remembered:
+                            # An outer prefetch loop may be iterating this set.
+                            hints[agent_id] = remembered - {x}
+                else:
+                    for agent_id, remembered in hints.items():
+                        if x in remembered:
+                            # An outer prefetch loop may be iterating this set.
+                            hints[agent_id] = remembered - {x}
 
             if len(x.parent.children) == 0 and x.parent.evicted:
                 heapq.heappush(leaves, (scores.get(x.parent.id, 0), x.parent))
+        if num_evicted > 0:
+            self._mut_version = getattr(self, "_mut_version", 0) + 1
 
     def load_back(
         self, node: TreeNode, mem_quota: Optional[int] = None, priority: Optional[int] = None, check_reserve: Optional[bool] = False
@@ -482,6 +592,7 @@ class HiRadixCache(RadixCache):
             node.loading = True
         self.evictable_size_ += len(device_indices)
         self.inc_lock_ref(last_hit_node)
+        self._mut_version = getattr(self, "_mut_version", 0) + 1
         logger.debug(f"\033[94m [Load][submit] back priority={priority} total_len={total_len} node={last_hit_node.id} \033[0m")
 
         return device_indices
@@ -768,7 +879,7 @@ class HiRadixCache(RadixCache):
             new_node.host_value = host_value
             new_node.hash_value = hash_value
             node.children[child_key] = new_node
-            new_node.agents = copy.deepcopy(node.agents)
+            new_node.agents = {} if node is self.root_node else node.agents.copy()
         return matched_length
 
     def _match_prefix_helper(self, node: TreeNode, key: List):
@@ -806,7 +917,7 @@ class HiRadixCache(RadixCache):
         new_node.key = child.key[:split_len]
         new_node.loading = child.loading
         new_node.hit_count = child.hit_count
-        new_node.agents = copy.deepcopy(child.agents)
+        new_node.agents = child.agents.copy()
 
         # split value and host value if exists
         if child.evicted:
@@ -833,6 +944,7 @@ class HiRadixCache(RadixCache):
         node = self.root_node
         child_key = self.get_child_key_fn(key)
         total_prefix_length = 0
+        mutated = False
 
         while len(key) > 0 and child_key in node.children.keys():
             node = node.children[child_key]
@@ -846,6 +958,7 @@ class HiRadixCache(RadixCache):
                     node.value = value[:prefix_len]
                     self.token_to_kv_pool_host.update_synced(node.host_value)
                     self.evictable_size_ += len(node.value)
+                    mutated = True
                 else:
                     self._inc_hit_count(node, chunked)
                     total_prefix_length += prefix_len
@@ -856,6 +969,7 @@ class HiRadixCache(RadixCache):
                     new_node.value = value[:prefix_len]
                     self.token_to_kv_pool_host.update_synced(new_node.host_value)
                     self.evictable_size_ += len(new_node.value)
+                    mutated = True
                 else:
                     self._inc_hit_count(new_node, chunked)
                     total_prefix_length += prefix_len
@@ -868,13 +982,14 @@ class HiRadixCache(RadixCache):
                 child_key = self.get_child_key_fn(key)
 
         if len(key):
+            mutated = True
             new_node = TreeNode(cache=self, ignore_holding=False)
             new_node.parent = node
             new_node.key = key
             new_node.value = value
             node.children[child_key] = new_node
             self.evictable_size_ += len(value)
-            new_node.agents = copy.deepcopy(node.agents)
+            new_node.agents = {} if node is self.root_node else node.agents.copy()
 
             if self.enable_storage:
                 last_hash = node.get_last_hash_value()
@@ -893,6 +1008,8 @@ class HiRadixCache(RadixCache):
 
             if self.cache_controller.write_policy != "write_back":
                 self._inc_hit_count(new_node, chunked)
+        if mutated:
+            self._mut_version = getattr(self, "_mut_version", 0) + 1
         return total_prefix_length
 
     def _collect_leaves_device(self):

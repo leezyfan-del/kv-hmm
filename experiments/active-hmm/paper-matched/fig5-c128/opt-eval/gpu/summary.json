@@ -1,0 +1,35 @@
+{
+  "requests": 1280,
+  "generated": 327680,
+  "cached_tokens": 2,
+  "peak_client_inflight": 128,
+  "inclusive_group_s": 507.02153541502776,
+  "last_completion_s": 507.0080048260279,
+  "mean_workflow_s": 484.78394910098336,
+  "median_workflow_s": 484.7678319460101,
+  "workflow_p95_s": 507.00273039902095,
+  "output_tokens_per_s": 646.2841854079711,
+  "graph_updates": 0,
+  "graph_http_s": 0,
+  "arm": "gpu",
+  "host_gb": 0,
+  "verified": false,
+  "warmup_s": 172.98245117999613,
+  "ready_cgroup_gib": 6.116,
+  "peak_cgroup_gib": 6.457,
+  "retraction_log_entries": 0,
+  "decode_periodic_samples": {
+    "(16, 'True')": 512
+  },
+  "scheduler_peak_sampled_real_decode": 16,
+  "prefill_shapes": {
+    "(1, 256, 0)": 3815,
+    "(1, 256, 1)": 2,
+    "(2, 256, 0)": 21,
+    "(1, 255, 0)": 2
+  },
+  "actual_pool_slots": [],
+  "cuda_host_register_used": false,
+  "verified_decode_stats": {},
+  "hmm_cache_stats": {}
+}

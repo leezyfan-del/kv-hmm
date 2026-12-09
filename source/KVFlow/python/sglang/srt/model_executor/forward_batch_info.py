@@ -297,6 +297,7 @@ class ForwardBatch:
     # For padding
     padded_static_len: int = -1  # -1 if not padded
     num_token_non_padded: Optional[torch.Tensor] = None  # scalar tensor
+    skip_cuda_graph: bool = False
 
     # For Qwen2-VL
     mrope_positions: torch.Tensor = None
@@ -346,6 +347,7 @@ class ForwardBatch:
             input_embeds=batch.input_embeds,
             token_type_ids=batch.token_type_ids,
             tbo_split_seq_index=batch.tbo_split_seq_index,
+            skip_cuda_graph=getattr(batch, "skip_cuda_graph", False),
         )
         device = model_runner.device
 

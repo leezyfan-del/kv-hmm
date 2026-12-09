@@ -1,0 +1,47 @@
+{
+  "requests": 1280,
+  "generated": 327680,
+  "cached_tokens": 655360,
+  "peak_client_inflight": 128,
+  "inclusive_group_s": 452.7722957560036,
+  "last_completion_s": 452.76206682101474,
+  "mean_workflow_s": 433.4071142627672,
+  "median_workflow_s": 433.4575359640003,
+  "workflow_p95_s": 452.6239343790221,
+  "output_tokens_per_s": 723.7191919016725,
+  "graph_updates": 0,
+  "graph_http_s": 0,
+  "arm": "hmm-pure",
+  "host_gb": 90,
+  "verified": false,
+  "warmup_s": 191.39439511700766,
+  "ready_cgroup_gib": 90.705,
+  "peak_cgroup_gib": 90.823,
+  "retraction_log_entries": 0,
+  "decode_periodic_samples": {
+    "(16, 'True')": 487,
+    "(15, 'True')": 15,
+    "(13, 'True')": 2,
+    "(14, 'True')": 10
+  },
+  "scheduler_peak_sampled_real_decode": 16,
+  "prefill_shapes": {
+    "(1, 256, 512)": 1280
+  },
+  "actual_pool_slots": [
+    [
+      "32768",
+      "686645"
+    ]
+  ],
+  "cuda_host_register_used": true,
+  "verified_decode_stats": {},
+  "hmm_cache_stats": {
+    "observations": 2560,
+    "confident": 2304,
+    "bounded_admissions": 1280,
+    "prefetches": 2,
+    "prefetch_tokens": 513850,
+    "queued_prefetches": 1317
+  }
+}

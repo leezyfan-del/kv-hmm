@@ -136,7 +136,8 @@ class FlashInferAttnBackend(AttentionBackend):
         # Size the decode metadata independently from real-request admission.
         max_bs = model_runner.req_to_token_pool.size
         verify_width = model_runner.server_args.verified_repeat_tokens
-        decode_bs = max(max_bs, 1 + verify_width) if verify_width else max_bs
+        verify_max_rows = getattr(model_runner.server_args, "verified_repeat_max_rows", 512)
+        decode_bs = max(max_bs, 1 + verify_width, verify_max_rows) if verify_width else max_bs
         if kv_indptr_buf is None:
             self.kv_indptr = [
                 torch.zeros(

@@ -1,0 +1,594 @@
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1209 12:00:21.027000 151743 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1209 12:00:21.027000 151743 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+[2026-12-09 12:00:21] INFO server_args=ServerArgs(model_path='/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B', tokenizer_path='/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B', tokenizer_mode='auto', tokenizer_worker_num=1, skip_tokenizer_init=False, load_format='auto', model_loader_extra_config='{}', trust_remote_code=False, context_length=2048, is_embedding=False, enable_multimodal=None, revision=None, model_impl='auto', host='127.0.0.1', port=41781, skip_server_warmup=True, warmups=None, nccl_port=None, dtype='bfloat16', quantization=None, quantization_param_path=None, kv_cache_dtype='auto', mem_fraction_static=0.94, max_running_requests=8, max_queued_requests=9223372036854775807, max_total_tokens=12288, chunked_prefill_size=256, max_prefill_tokens=16384, schedule_policy='fcfs', schedule_conservativeness=1.0, page_size=1, hybrid_kvcache_ratio=None, swa_full_tokens_ratio=0.8, disable_hybrid_swa_memory=False, device='cuda', tp_size=1, pp_size=1, max_micro_batch_size=None, stream_interval=1, stream_output=False, random_seed=2025, constrained_json_whitespace_pattern=None, watchdog_timeout=300, dist_timeout=None, download_dir=None, base_gpu_id=0, gpu_id_step=1, sleep_on_idle=False, log_level='info', log_level_http=None, log_requests=False, log_requests_level=2, crash_dump_folder=None, show_time_cost=False, enable_metrics=False, enable_metrics_for_all_schedulers=False, bucket_time_to_first_token=None, bucket_inter_token_latency=None, bucket_e2e_request_latency=None, collect_tokens_histogram=False, decode_log_interval=40, enable_request_time_stats_logging=False, kv_events_config=None, gc_warning_threshold_secs=0.0, api_key=None, served_model_name='/root/autodl-tmp/KVFlow-NeurIPS2025/models/Meta-Llama-3.1-8B', weight_version='default', chat_template=None, completion_template=None, file_storage_path='sglang_storage', enable_cache_report=False, reasoning_parser=None, tool_call_parser=None, tool_server=None, dp_size=1, load_balance_method='round_robin', dist_init_addr=None, nnodes=1, node_rank=0, json_model_override_args='{}', preferred_sampling_params=None, enable_lora=None, max_lora_rank=None, lora_target_modules=None, lora_paths=None, max_loaded_loras=None, max_loras_per_batch=8, lora_backend='triton', attention_backend='triton', decode_attention_backend='flashinfer', prefill_attention_backend='triton', sampling_backend='pytorch', grammar_backend='none', mm_attention_backend=None, speculative_algorithm=None, speculative_draft_model_path=None, speculative_num_steps=None, speculative_eagle_topk=None, speculative_num_draft_tokens=None, speculative_accept_threshold_single=1.0, speculative_accept_threshold_acc=1.0, speculative_token_map=None, ep_size=1, moe_a2a_backend='none', moe_runner_backend='auto', flashinfer_mxfp4_moe_precision='default', enable_flashinfer_allreduce_fusion=False, deepep_mode='auto', ep_num_redundant_experts=0, ep_dispatch_algorithm='static', init_expert_location='trivial', enable_eplb=False, eplb_algorithm='auto', eplb_rebalance_num_iterations=1000, eplb_rebalance_layers_per_chunk=None, eplb_min_rebalancing_utilization_threshold=1.0, expert_distribution_recorder_mode=None, expert_distribution_recorder_buffer_size=1000, enable_expert_distribution_metrics=False, deepep_config=None, moe_dense_tp_size=None, enable_hierarchical_cache=True, hicache_ratio=2.0, hicache_size=12, hicache_write_policy='write_through', hicache_io_backend='kernel', hicache_bulk_load=False, hicache_mem_layout='layer_first', hicache_storage_backend=None, hicache_storage_prefetch_policy='best_effort', hicache_storage_backend_extra_config=None, enable_double_sparsity=False, ds_channel_config_path=None, ds_heavy_channel_num=32, ds_heavy_token_num=256, ds_heavy_channel_type='qk', ds_sparse_decode_threshold=4096, cpu_offload_gb=0, offload_group_size=-1, offload_num_in_group=1, offload_prefetch_step=1, offload_mode='cpu', disable_radix_cache=False, cuda_graph_max_bs=4, cuda_graph_bs=[4], disable_cuda_graph=False, disable_cuda_graph_padding=False, enable_profile_cuda_graph=False, enable_cudagraph_gc=False, enable_nccl_nvls=False, enable_symm_mem=False, disable_flashinfer_cutlass_moe_fp4_allgather=False, enable_tokenizer_batch_encode=False, disable_outlines_disk_cache=False, disable_custom_all_reduce=False, enable_mscclpp=False, disable_overlap_schedule=True, enable_mixed_chunk=False, enable_dp_attention=False, enable_dp_lm_head=False, enable_two_batch_overlap=False, tbo_token_distribution_threshold=0.48, enable_torch_compile=False, torch_compile_max_bs=32, torchao_config='', enable_nan_detection=False, enable_p2p_check=False, triton_attention_reduce_in_fp32=False, triton_attention_num_kv_splits=8, num_continuous_decode_steps=1, delete_ckpt_after_loading=False, enable_memory_saver=False, allow_auto_truncate=False, enable_custom_logit_processor=False, flashinfer_mla_disable_ragged=False, disable_shared_experts_fusion=False, disable_chunked_prefix_cache=False, disable_fast_image_processor=False, enable_return_hidden_states=False, scheduler_recv_interval=1, debug_tensor_dump_output_folder=None, debug_tensor_dump_input_file=None, debug_tensor_dump_inject=False, debug_tensor_dump_prefill_only=False, disaggregation_mode='null', disaggregation_transfer_backend='mooncake', disaggregation_bootstrap_port=8998, disaggregation_decode_tp=None, disaggregation_decode_dp=None, disaggregation_prefill_pp=1, disaggregation_ib_device=None, num_reserved_decode_tokens=512, pdlb_url=None, custom_weight_loader=[], weight_loader_disable_mmap=False, enable_pdmux=False, sm_group_num=3, enable_ep_moe=False, enable_deepep_moe=False, enable_flashinfer_cutlass_moe=False, enable_flashinfer_trtllm_moe=False, enable_triton_kernel_moe=False, enable_flashinfer_mxfp4_moe=False, load_ahead_step=1, evict_pri_level=4, enable_holding=True, enable_interrupt=False, self_debug=False, disable_prefetch=False, disable_lr_pf=True, disable_kv_pf=False, hmm_shadow_log=None, hmm_shadow_model=None, verified_repeat_refresh=None, verified_repeat_tokens=63, verified_repeat_gate='adaptive', verified_repeat_max_rows=512, hmm_cache_model='/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/paper-matched/fig5/fig5-hmm.json', hmm_cache_batch_wait_ms=0, hmm_cache_confidence=0.6, hmm_cache_idle_seconds=60, hmm_cache_keep_tails=False, hmm_cache_prefix_lookahead=True, hmm_cache_host_lookahead=True, hicache_wait_metrics=False)
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-09 12:00:21] INFO No chat template found, defaulting to 'string' content format
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+W1209 12:00:28.798000 151831 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1209 12:00:28.798000 151831 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+W1209 12:00:28.802000 151832 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1209 12:00:28.802000 151832 environment/venv/lib/python3.12/site-packages/torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+`torch_dtype` is deprecated! Use `dtype` instead!
+[2026-12-09 12:00:29] INFO Init torch distributed begin.
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[2026-12-09 12:00:30] INFO Init torch distributed ends. mem usage=0.00 GB
+[2026-12-09 12:00:30] WARNING MOE_RUNNER_BACKEND is not initialized, using triton backend
+[2026-12-09 12:00:30] INFO Load weight begin. avail mem=23.12 GB
+Loading safetensors checkpoint shards:   0% Completed | 0/4 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards:  25% Completed | 1/4 [00:01<00:04,  1.52s/it]
+Loading safetensors checkpoint shards:  50% Completed | 2/4 [00:02<00:01,  1.10it/s]
+Loading safetensors checkpoint shards:  75% Completed | 3/4 [00:03<00:01,  1.21s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.38s/it]
+Loading safetensors checkpoint shards: 100% Completed | 4/4 [00:05<00:00,  1.30s/it]
+
+[2026-12-09 12:00:36] INFO Load weight end. type=LlamaForCausalLM, dtype=torch.bfloat16, avail mem=8.04 GB, mem usage=15.08 GB.
+[2026-12-09 12:00:36] INFO KV Cache is allocated. #tokens: 12288, K size: 0.75 GB, V size: 0.75 GB
+[2026-12-09 12:00:36] INFO Memory pool end. avail mem=6.39 GB
+[2026-12-09 12:00:36] INFO Using hybrid attention backend for decode and prefill: decode_backend=flashinfer, prefill_backend=triton.
+[2026-12-09 12:00:36] WARNING Warning: Attention backend specified by --attention-backend or default backend might be overridden.The feature of hybrid attention backend is experimental and unstable. Please raise an issue if you encounter any problem.
+[2026-12-09 12:00:36] INFO Capture cuda graph begin. This can take up to several minutes. avail mem=5.88 GB
+[2026-12-09 12:00:36] INFO Capture cuda graph bs [4]
+  0%|          | 0/1 [00:00<?, ?it/s]Capturing batches (bs=4 avail_mem=5.88 GB):   0%|          | 0/1 [00:00<?, ?it/s][2026-12-09 12:00:36] WARNING IS_TBO_ENABLED is not initialized, using False
+Capturing batches (bs=4 avail_mem=5.88 GB): 100%|██████████| 1/1 [00:01<00:00,  1.28s/it]Capturing batches (bs=4 avail_mem=5.88 GB): 100%|██████████| 1/1 [00:01<00:00,  1.28s/it]
+[2026-12-09 12:00:38] INFO Capture cuda graph end. Time elapsed: 1.59 s. mem usage=0.03 GB. avail mem=5.85 GB.
+[2026-12-09 12:00:38] INFO max_total_num_tokens=12288, chunked_prefill_size=256, max_prefill_tokens=16384, max_running_requests=8, context_len=2048, available_gpu_mem=5.85 GB
+[2026-12-09 12:00:38] WARNING device size: 12288, host size: 91552
+[2026-12-09 12:00:38] INFO Allocating 12.00 GB host memory for hierarchical KV cache.
+[2026-12-09 12:00:48] INFO HiRadixCache initialized with write_policy = write_through, write_through_threshold = 1, io_backend = kernel, storage_backend = None, layout = layer_first
+[2026-12-09 12:00:48] WARNING tree cache: <sglang.srt.mem_cache.hiradix_cache.HiRadixCache object at 0x77094becc7d0>
+[2026-12-09 12:00:48] CRITICAL [91m   Using normal event loop[0m
+[2026-12-09 12:00:48] INFO:     Started server process [151743]
+[2026-12-09 12:00:48] INFO:     Waiting for application startup.
+[2026-12-09 12:00:48] CRITICAL The server is fired up and ready to roll!
+[2026-12-09 12:00:48] INFO:     Application startup complete.
+[2026-12-09 12:00:48] INFO:     Uvicorn running on http://127.0.0.1:41781 (Press CTRL+C to quit)
+[2026-12-09 12:00:49] INFO:     127.0.0.1:33978 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO [95m   [BD] New Timestep, Start to Count   [0m
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:49] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:49] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:50] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:51] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:52] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:53] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:54] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1, token usage: 0.00, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.02, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 0, token usage: 0.04, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 255, #cached-token: 0, token usage: 0.06, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 1, #cached-token: 1023, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:00:55] INFO:     127.0.0.1:33986 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:55] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.08, #running-req: 0, #queue-req: 1, 
+[2026-12-09 12:00:56] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.19, #running-req: 1, #queue-req: 2, 
+[2026-12-09 12:00:56] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.29, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:00:56] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:00:56] INFO:     127.0.0.1:48702 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:56] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.30, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:00:56] INFO:     127.0.0.1:48710 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:56] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:00:56] INFO:     127.0.0.1:48698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:56] INFO:     127.0.0.1:48714 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:56] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.29, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:00:56] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:00:57] INFO:     127.0.0.1:48702 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:57] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.29, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:00:57] INFO:     127.0.0.1:48698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:57] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 4, #queue-req: 0, 
+[2026-12-09 12:00:57] INFO:     127.0.0.1:48714 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:57] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.29, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:00:57] INFO:     127.0.0.1:48702 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:57] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:00:57] INFO:     127.0.0.1:48710 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:57] INFO Decode batch. #running-req: 3, #token: 3593, token usage: 0.29, cuda graph: False, gen throughput (token/s): 291.36, #queue-req: 0, 
+[2026-12-09 12:00:57] INFO:     127.0.0.1:48698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:57] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.30, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:00:57] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:00:57] INFO:     127.0.0.1:48714 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:57] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.29, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:00:57] INFO:     127.0.0.1:48702 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:57] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:00:58] INFO:     127.0.0.1:48698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:58] INFO:     127.0.0.1:48710 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:58] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:00:58] INFO:     127.0.0.1:48714 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:58] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.19, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:00:58] INFO:     127.0.0.1:48702 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:58] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.29, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:00:58] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:00:58] INFO:     127.0.0.1:48714 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:58] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.19, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:00:58] INFO:     127.0.0.1:48710 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:58] INFO:     127.0.0.1:48702 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:58] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.38, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:00:58] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:00:58] INFO Decode batch. #running-req: 4, #token: 5164, token usage: 0.42, cuda graph: True, gen throughput (token/s): 1687.79, #queue-req: 0, 
+[2026-12-09 12:00:59] INFO:     127.0.0.1:48714 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:59] INFO:     127.0.0.1:48710 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:59] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.19, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:00:59] INFO:     127.0.0.1:48698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:59] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.29, #running-req: 3, #queue-req: 1, 
+[2026-12-09 12:00:59] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 4, #queue-req: 0, 
+[2026-12-09 12:00:59] INFO:     127.0.0.1:48698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:59] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.30, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:00:59] INFO:     127.0.0.1:48714 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:59] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:00:59] INFO:     127.0.0.1:48698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:59] INFO:     127.0.0.1:48714 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:00:59] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.38, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:00:59] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:00] INFO Decode batch. #running-req: 4, #token: 5297, token usage: 0.43, cuda graph: False, gen throughput (token/s): 1532.64, #queue-req: 0, 
+[2026-12-09 12:01:00] INFO:     127.0.0.1:48714 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:00] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.30, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:00] INFO:     127.0.0.1:48710 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:00] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:00] INFO:     127.0.0.1:48698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:00] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.30, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:00] INFO:     127.0.0.1:48710 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:00] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:01] INFO:     127.0.0.1:48710 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:01] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.42, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:01] INFO:     127.0.0.1:48714 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:01] INFO Decode batch. #running-req: 3, #token: 4277, token usage: 0.35, cuda graph: False, gen throughput (token/s): 1184.30, #queue-req: 0, 
+[2026-12-09 12:01:01] INFO:     127.0.0.1:48698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:01] INFO:     127.0.0.1:48710 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:01] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.19, #running-req: 1, #queue-req: 1, 
+[2026-12-09 12:01:01] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.30, #running-req: 2, #queue-req: 0, 
+[2026-12-09 12:01:02] INFO:     127.0.0.1:48710 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:02] INFO:     127.0.0.1:48698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:02] INFO Decode batch. #running-req: 1, #token: 1407, token usage: 0.11, cuda graph: True, gen throughput (token/s): 793.25, #queue-req: 0, 
+[2026-12-09 12:01:03] INFO Decode batch. #running-req: 1, #token: 1447, token usage: 0.12, cuda graph: False, gen throughput (token/s): 52.70, #queue-req: 0, 
+[2026-12-09 12:01:04] INFO Decode batch. #running-req: 1, #token: 1487, token usage: 0.12, cuda graph: True, gen throughput (token/s): 53.29, #queue-req: 0, 
+[2026-12-09 12:01:04] INFO Decode batch. #running-req: 1, #token: 1527, token usage: 0.12, cuda graph: True, gen throughput (token/s): 53.66, #queue-req: 0, 
+[2026-12-09 12:01:05] INFO:     127.0.0.1:48702 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:05] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:01:05] INFO:     127.0.0.1:48702 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:05] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:01:05] INFO:     127.0.0.1:48702 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:05] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:01:05] INFO:     127.0.0.1:48702 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:05] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.33, #running-req: 0, #queue-req: 3, 
+[2026-12-09 12:01:05] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.27, #running-req: 1, #queue-req: 2, 
+[2026-12-09 12:01:05] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.38, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:01:05] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:05] INFO Decode batch. #running-req: 4, #token: 5128, token usage: 0.42, cuda graph: True, gen throughput (token/s): 697.12, #queue-req: 0, 
+[2026-12-09 12:01:06] INFO:     127.0.0.1:35712 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:06] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:06] INFO:     127.0.0.1:35698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:06] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.30, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:06] INFO:     127.0.0.1:35692 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:06] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 4, #queue-req: 0, 
+[2026-12-09 12:01:06] INFO:     127.0.0.1:35706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:06] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:06] INFO:     127.0.0.1:35692 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:06] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.31, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:06] INFO:     127.0.0.1:35712 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:06] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 4, #queue-req: 0, 
+[2026-12-09 12:01:06] INFO:     127.0.0.1:35698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:06] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:06] INFO:     127.0.0.1:35706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:06] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:07] INFO:     127.0.0.1:35692 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:07] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.31, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:07] INFO:     127.0.0.1:35698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:07] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 4, #queue-req: 0, 
+[2026-12-09 12:01:07] INFO:     127.0.0.1:35712 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:07] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:07] INFO Decode batch. #running-req: 4, #token: 5465, token usage: 0.44, cuda graph: False, gen throughput (token/s): 2107.69, #queue-req: 0, 
+[2026-12-09 12:01:07] INFO:     127.0.0.1:35706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:07] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.19, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:07] INFO:     127.0.0.1:35692 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:07] INFO:     127.0.0.1:35698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:07] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.29, #running-req: 4, #queue-req: 1, 
+[2026-12-09 12:01:07] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:07] INFO:     127.0.0.1:35712 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:07] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:07] INFO:     127.0.0.1:35692 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:07] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:08] INFO:     127.0.0.1:35706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:08] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.29, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:08] INFO:     127.0.0.1:35698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:08] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 4, #queue-req: 0, 
+[2026-12-09 12:01:08] INFO:     127.0.0.1:35712 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:08] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:08] INFO:     127.0.0.1:35692 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:08] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:08] INFO:     127.0.0.1:35706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:08] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.50, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:08] INFO:     127.0.0.1:35698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:08] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:08] INFO:     127.0.0.1:35712 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:08] INFO:     127.0.0.1:35692 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:08] INFO Decode batch. #running-req: 2, #token: 3785, token usage: 0.31, cuda graph: False, gen throughput (token/s): 2136.52, #queue-req: 0, 
+[2026-12-09 12:01:08] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.19, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:01:08] INFO:     127.0.0.1:35706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:09] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.29, #running-req: 3, #queue-req: 1, 
+[2026-12-09 12:01:09] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 4, #queue-req: 0, 
+[2026-12-09 12:01:09] INFO:     127.0.0.1:35698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:09] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.42, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:09] INFO:     127.0.0.1:35692 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:09] INFO:     127.0.0.1:35712 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:09] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.30, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:01:09] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:09] INFO:     127.0.0.1:35706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:09] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:09] INFO:     127.0.0.1:35698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:09] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:09] INFO:     127.0.0.1:35712 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:09] INFO:     127.0.0.1:35706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:09] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.31, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:01:10] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:10] INFO:     127.0.0.1:35692 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:10] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:10] INFO:     127.0.0.1:35698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:10] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:10] INFO:     127.0.0.1:35712 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:10] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:10] INFO Decode batch. #running-req: 4, #token: 5147, token usage: 0.42, cuda graph: True, gen throughput (token/s): 1758.17, #queue-req: 0, 
+[2026-12-09 12:01:10] INFO:     127.0.0.1:35692 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:10] INFO:     127.0.0.1:35712 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:10] INFO:     127.0.0.1:35698 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:10] INFO:     127.0.0.1:35706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:10] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.08, #running-req: 0, #queue-req: 0, 
+[2026-12-09 12:01:11] INFO:     127.0.0.1:35706 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:11] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.33, #running-req: 0, #queue-req: 3, 
+[2026-12-09 12:01:11] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.27, #running-req: 1, #queue-req: 2, 
+[2026-12-09 12:01:11] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.38, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:01:11] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:11] INFO:     127.0.0.1:49224 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:11] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:11] INFO:     127.0.0.1:49238 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:11] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.31, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:11] INFO:     127.0.0.1:49240 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:11] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 4, #queue-req: 0, 
+[2026-12-09 12:01:11] INFO:     127.0.0.1:49210 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:11] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:11] INFO Decode batch. #running-req: 4, #token: 5135, token usage: 0.42, cuda graph: True, gen throughput (token/s): 1674.12, #queue-req: 0, 
+[2026-12-09 12:01:11] INFO:     127.0.0.1:49238 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:12] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.31, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:12] INFO:     127.0.0.1:49240 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:12] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 4, #queue-req: 0, 
+[2026-12-09 12:01:12] INFO:     127.0.0.1:49224 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:12] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:12] INFO:     127.0.0.1:49210 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:12] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:12] INFO:     127.0.0.1:49238 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:12] INFO:     127.0.0.1:49224 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:12] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.39, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:01:12] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:12] INFO:     127.0.0.1:49240 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:12] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:12] INFO:     127.0.0.1:49210 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:12] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:12] INFO:     127.0.0.1:49224 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:12] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:13] INFO:     127.0.0.1:49238 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:13] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:13] INFO:     127.0.0.1:49240 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:13] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.42, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:13] INFO:     127.0.0.1:49210 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:13] INFO Decode batch. #running-req: 3, #token: 4618, token usage: 0.38, cuda graph: False, gen throughput (token/s): 2180.99, #queue-req: 1, 
+[2026-12-09 12:01:13] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.29, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:13] INFO:     127.0.0.1:49224 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:13] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 4, #queue-req: 0, 
+[2026-12-09 12:01:13] INFO:     127.0.0.1:49238 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:13] INFO:     127.0.0.1:49210 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:13] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.20, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:01:13] INFO:     127.0.0.1:49240 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:13] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.31, #running-req: 3, #queue-req: 1, 
+[2026-12-09 12:01:13] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 4, #queue-req: 0, 
+[2026-12-09 12:01:13] INFO:     127.0.0.1:49224 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:13] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:14] INFO:     127.0.0.1:49238 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:14] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.30, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:14] INFO:     127.0.0.1:49240 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:14] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 4, #queue-req: 0, 
+[2026-12-09 12:01:14] INFO:     127.0.0.1:49210 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:14] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.29, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:14] INFO:     127.0.0.1:49224 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:14] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 4, #queue-req: 0, 
+[2026-12-09 12:01:14] INFO:     127.0.0.1:49240 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:14] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.51, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:14] INFO:     127.0.0.1:49238 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:14] INFO:     127.0.0.1:49224 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:14] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.29, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:01:14] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:14] INFO Decode batch. #running-req: 4, #token: 4048, token usage: 0.33, cuda graph: False, gen throughput (token/s): 2094.20, #queue-req: 0, 
+[2026-12-09 12:01:14] INFO:     127.0.0.1:49210 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:14] INFO:     127.0.0.1:49240 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:14] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.30, #running-req: 2, #queue-req: 1, 
+[2026-12-09 12:01:15] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:15] INFO:     127.0.0.1:49224 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:15] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.40, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:15] INFO:     127.0.0.1:49238 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:15] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.41, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:15] INFO:     127.0.0.1:49210 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:15] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.42, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:15] INFO:     127.0.0.1:49240 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:15] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.29, #running-req: 3, #queue-req: 0, 
+[2026-12-09 12:01:15] INFO:     127.0.0.1:49224 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:15] INFO:     127.0.0.1:49238 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:15] INFO:     127.0.0.1:49210 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:15] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.19, #running-req: 1, #queue-req: 1, 
+[2026-12-09 12:01:15] INFO Prefill batch. #new-seq: 1, #new-token: 256, #cached-token: 1024, token usage: 0.30, #running-req: 2, #queue-req: 0, 
+[2026-12-09 12:01:15] INFO:     127.0.0.1:49240 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:16] INFO:     127.0.0.1:49238 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:16] INFO:     127.0.0.1:49210 - "POST /generate HTTP/1.1" 200 OK
+[2026-12-09 12:01:16] INFO:     127.0.0.1:49244 - "GET /get_server_info HTTP/1.1" 200 OK
+[2026-12-09 12:01:16] WARNING SIGTERM received. signum=None frame=None. Draining requests and shutting down...
+[2026-12-09 12:01:19] INFO Gracefully exiting... remaining number of requests 0

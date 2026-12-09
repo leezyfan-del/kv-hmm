@@ -1,0 +1,57 @@
+{
+  "commit": "02d2ca5672f12cd76b221feab97f50c291542cb4",
+  "rounds": {
+    "1": {
+      "inclusive_round_s": 5.334282855008496,
+      "cached_tokens": 40960,
+      "output_tok_s": 1919.658233043529,
+      "log_prefills": {
+        "(1, 256, 1024)": 40
+      },
+      "sampled_decode": {
+        "(4, 'True')": 2,
+        "(4, 'False')": 1,
+        "(2, 'False')": 1
+      }
+    },
+    "2": {
+      "inclusive_round_s": 5.040276708983583,
+      "cached_tokens": 40960,
+      "output_tok_s": 2031.6344897788333,
+      "log_prefills": {
+        "(1, 256, 1024)": 40
+      },
+      "sampled_decode": {
+        "(4, 'True')": 1,
+        "(3, 'False')": 1,
+        "(4, 'False')": 1
+      }
+    }
+  },
+  "mean_makespan_s": 5.18727978199604,
+  "output_tokens_per_s": 1974.0597057326447,
+  "kvflow_opt_b4_s": 51.95700690949889,
+  "kvflow_three_arm_b4_s": 47.486,
+  "hmm_pure_b4_s": 47.4532636520089,
+  "speedup_vs_kvflow_opt": 10.016233766651794,
+  "speedup_vs_kvflow_three_arm": 9.154316326798863,
+  "speedup_vs_hmm_pure": 9.14800543759163,
+  "exact_requests_vs_kvflow_opt": "67/80",
+  "identical_token_positions": "18253/20480",
+  "verified_decode_stats": {
+    "reference_proposals": 96,
+    "verified_batches": 353,
+    "batched_verified_batches": 314,
+    "proposed_tokens": 31613,
+    "extra_tokens": 28879,
+    "lag_proposals": 427,
+    "serial_rechecks": 11
+  },
+  "hmm_cache_stats": {
+    "observations": 120,
+    "confident": 108,
+    "bounded_admissions": 120,
+    "prefetches": 34,
+    "prefetch_tokens": 28674
+  }
+}

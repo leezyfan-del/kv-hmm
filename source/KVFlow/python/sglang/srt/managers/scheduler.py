@@ -609,7 +609,7 @@ class Scheduler(
                     or self.page_size != 1 or self.is_hybrid or not self.spec_algorithm.is_none()
                     or server_args.enable_lora or server_args.enable_dp_attention
                     or self.model_config.is_encoder_decoder or self.model_config.is_multimodal
-                    or self.model_config.hf_config.model_type not in ("llama", "qwen2")
+                    or self.model_config.hf_config.model_type not in ("llama", "qwen2", "qwen3")
                     or server_args.disaggregation_mode != "null"
                     or server_args.decode_attention_backend != "flashinfer"):
                 raise ValueError("Verified suffix decode requires 1–64 draft tokens, one GPU or guarded non-graph PP3 at one real request, page size 1, FlashInfer decode and non-overlap, dense text generation.")
@@ -623,6 +623,8 @@ class Scheduler(
             self.verified_decode = VerifiedDecode(
                 server_args.verified_repeat_tokens, server_args.verified_repeat_gate,
                 self.pp_size == 1 if refresh is None else refresh,
+                max_rows=server_args.verified_repeat_max_rows,
+                role_spec_model=server_args.role_spec_model,
             )
         self.hmm_cache = None
         self.hmm_pp_guard = self.pp_size > 1 and bool(server_args.hmm_cache_model or self.verified_decode)
@@ -640,7 +642,10 @@ class Scheduler(
             if not isinstance(self.tree_cache, HiRadixCache):
                 raise ValueError("--hmm-cache-model requires the Python hierarchical radix cache")
             self.hmm_cache = HMMCachePolicy(server_args)
-            if server_args.hmm_cache_host_lookahead:
+            self.tree_cache.device_retention_score = self.hmm_cache.device_retention_score
+            self.tree_cache.should_write_backup = self.hmm_cache.should_write_backup
+            self.tree_cache.should_backup_on_evict = self.hmm_cache.should_backup_on_evict
+            if server_args.hmm_cache_host_lookahead or server_args.hmm_cache_prefix_lookahead:
                 self.tree_cache.host_retention_scores = self.hmm_cache.host_retention_scores
 
     def init_tokenizer(self):
@@ -730,7 +735,7 @@ class Scheduler(
                         storage_backend_extra_config=server_args.hicache_storage_backend_extra_config,
                         agent_manager=self.agent_manager,
                         enable_interrupt=self.server_args.enable_interrupt,
-                        enable_holding=self.server_args.enable_holding
+                        enable_holding=self.server_args.enable_holding,
                     )
                 else:
                     self.tree_cache = HiRadixCache(
@@ -754,7 +759,8 @@ class Scheduler(
                         storage_backend_extra_config=server_args.hicache_storage_backend_extra_config,
                         agent_manager=self.agent_manager,
                         enable_interrupt=self.server_args.enable_interrupt,
-                        enable_holding=self.server_args.enable_holding
+                        enable_holding=self.server_args.enable_holding,
+                        hicache_fast_async_io=bool(server_args.hmm_cache_model),
                     )
                 self.tp_worker.register_hicache_layer_transfer_counter(
                     self.tree_cache.cache_controller.layer_done_counter
@@ -922,6 +928,8 @@ class Scheduler(
             recv_reqs = self.recv_requests()
 
             self.process_input_requests(recv_reqs)
+            if self.enable_hierarchical_cache and self.hmm_cache is not None:
+                self.tree_cache.check_hicache_events()
 
             batch = self.get_next_batch_to_run()
             
@@ -953,6 +961,8 @@ class Scheduler(
         while True:
             recv_reqs = self.recv_requests()
             self.process_input_requests(recv_reqs)
+            if self.enable_hierarchical_cache and self.hmm_cache is not None:
+                self.tree_cache.check_hicache_events()
 
             tic = time.perf_counter()
             batch = self.get_next_batch_to_run()
@@ -1841,6 +1851,63 @@ class Scheduler(
             res = min(res, self.req_to_token_pool.available_size())
         return res
 
+    def _fetch_waiting_req(self, req):
+        if not req.is_fetched:
+            self.req_nums += 1
+            req.init_next_round_input(self.tree_cache)
+            req._hmm_last_match_ver = getattr(self.tree_cache, "_mut_version", 0)
+            req._hmm_last_match_len = len(req.origin_input_ids) + len(req.output_ids)
+            if self.hmm_cache is not None and self.hmm_cache.branch_trace:
+                self.hmm_cache.branch_event(
+                    req,
+                    "initial_match",
+                    device=len(req.prefix_indices),
+                    host=req.host_hit_length,
+                    state=self.hmm_cache.branch_snapshot(self.tree_cache, req.agent_id),
+                )
+            self.tree_cache._update_agent_to_last_nodes(req, req.last_host_node)
+            req.is_fetched = True
+            return True
+        return False
+
+    def _maybe_stage_waiting_queue_prefetch(self):
+        """Update waiting-queue retention scores and stage head prefetches when finishing soon."""
+        if (
+            self.hmm_cache is not None
+            and self.enable_hierarchical_cache
+            and self.waiting_queue
+            and self.pp_size == 1
+            and (getattr(self.tree_cache, "_eviction_count", 0) > 0 or self.tree_cache.ongoing_load_back)
+        ):
+            self.hmm_cache.update_waiting_queue_scores(self.waiting_queue)
+            running_reqs = (
+                getattr(self.running_batch, "reqs", None)
+                if self.running_batch is not None
+                else None
+            )
+            finishing_soon = (
+                sum(
+                    1
+                    for r in running_reqs
+                    if getattr(r, "sampling_params", None) is not None
+                    and max(
+                        1,
+                        r.sampling_params.max_new_tokens - len(getattr(r, "output_ids", ())),
+                    )
+                    <= 24
+                )
+                if running_reqs
+                else 0
+            )
+            if finishing_soon > 0 and len(getattr(self.tree_cache, "ongoing_load_back", ())) < 2:
+                for req in self.waiting_queue[: min(4, finishing_soon + 1)]:
+                    self._fetch_waiting_req(req)
+                self.hmm_cache.stage_waiting_queue_prefetch(
+                    self, self.waiting_queue, max_stage=min(2, finishing_soon)
+                )
+        if self.hmm_cache is not None and not self.waiting_queue and self.hmm_cache.queued_agents:
+            self.hmm_cache.queued_agents.clear()
+
     def get_new_batch_prefill(self) -> Optional[ScheduleBatch]:
         # Check if the grammar is ready in the grammar queue
         if self.grammar_queue:
@@ -1850,6 +1917,7 @@ class Scheduler(
         if (
             self.running_batch.batch_is_full or len(self.waiting_queue) == 0
         ) and self.chunked_req is None:
+            self._maybe_stage_waiting_queue_prefetch()
             return None
 
         running_bs = len(self.running_batch.reqs)
@@ -1860,6 +1928,7 @@ class Scheduler(
         # Instead, we should always allow chunked request to be added, otherwise, there will be a memory leak.
         if self.get_num_allocatable_reqs(running_bs) <= 0 and not self.chunked_req:
             self.running_batch.batch_is_full = True
+            self._maybe_stage_waiting_queue_prefetch()
             return None
 
         if self.enable_hierarchical_cache:
@@ -1887,23 +1956,43 @@ class Scheduler(
         if self.enable_lora:
             lora_set = set([req.lora_id for req in self.running_batch.reqs])
 
+        just_fetched_rids = set()
         if self.enable_hierarchical_cache:
             for req in self.waiting_queue:
-                if not req.is_fetched:
-                    self.req_nums += 1
-                    req.init_next_round_input(self.tree_cache)
-                    if self.hmm_cache is not None and self.hmm_cache.branch_trace:
-                        self.hmm_cache.branch_event(req,"initial_match",
-                            device=len(req.prefix_indices),host=req.host_hit_length,
-                            state=self.hmm_cache.branch_snapshot(self.tree_cache,req.agent_id))
-                    self.tree_cache._update_agent_to_last_nodes(req, req.last_host_node)
-                    req.is_fetched = True
+                if self._fetch_waiting_req(req):
+                    just_fetched_rids.add(req.rid)
+
+        if self.hmm_cache is not None:
+            self.hmm_cache.update_waiting_queue_scores(self.waiting_queue)
+
+        has_hicache_activity = bool(
+            self.enable_hierarchical_cache
+            and (getattr(self.tree_cache, "_eviction_count", 0) > 0 or self.tree_cache.ongoing_load_back)
+        )
 
         if self.hmm_batch_wait is not None and not adder.can_run_list:
             if self.hmm_batch_wait.defer(self):
                 return None
 
         # Get requests from the waiting queue to a new prefill batch
+        max_admit = self.get_num_allocatable_reqs(running_bs)
+        running_reqs = (
+            getattr(self.running_batch, "reqs", None)
+            if self.running_batch is not None
+            else None
+        )
+        running_decode_reserve = (
+            sum(
+                max(
+                    1,
+                    r.sampling_params.max_new_tokens - len(getattr(r, "output_ids", ())),
+                )
+                for r in running_reqs
+                if getattr(r, "sampling_params", None) is not None
+            )
+            if running_reqs
+            else 0
+        )
         waiting_queue_iter = self.waiting_queue
         if self.enable_lora:
             # Prioritize requests whose LoRA weights are already in GPU slots.
@@ -1930,7 +2019,26 @@ class Scheduler(
                 else:
                     waiting_not_in_slot.append(req)
             waiting_queue_iter = waiting_in_slot + waiting_not_in_slot
+        elif (
+            self.hmm_cache is not None
+            and has_hicache_activity
+            and self.pp_size == 1
+            and len(self.waiting_queue) > 1
+        ):
+            now_perf = time.perf_counter()
+            aged_reqs, ready_reqs, not_ready_reqs = [], [], []
+            for req in self.waiting_queue:
+                if getattr(req, "queue_time_start", 0.0) and (now_perf - req.queue_time_start) >= 0.25:
+                    aged_reqs.append(req)
+                elif self.tree_cache.get_node_chain_status(req.last_host_node) == self.tree_cache.REQ_IS_READY:
+                    ready_reqs.append(req)
+                else:
+                    not_ready_reqs.append(req)
+            waiting_queue_iter = aged_reqs + ready_reqs + not_ready_reqs
 
+        tree_dirty = False
+        fetch_mut_version = getattr(self.tree_cache, "_mut_version", 0)
+        demand_loading_seen = 0
         for req in waiting_queue_iter:
             
             if self.enable_lora and not self.tp_worker.can_run_lora_batch(
@@ -1959,20 +2067,75 @@ class Scheduler(
                     continue
 
             # A queued request's device indices can change during host-to-device
-            # transfers. Match again immediately before admitting the request.
-            req.init_next_round_input(self.tree_cache)
+            # transfers. Match again when the request came from an earlier tick or tree changed.
+            if (
+                self.enable_hierarchical_cache
+                and self.hmm_cache is not None
+                and self.pp_size == 1
+            ):
+                cur_mut_ver = getattr(self.tree_cache, "_mut_version", 0)
+                cur_seq_len = len(req.origin_input_ids) + len(req.output_ids)
+                needs_rematch = (
+                    getattr(req, "_hmm_last_match_ver", -1) != cur_mut_ver
+                    or getattr(req, "_hmm_last_match_len", -1) != cur_seq_len
+                )
+            elif self.enable_hierarchical_cache:
+                needs_rematch = (
+                    req.rid not in just_fetched_rids
+                    or getattr(self.tree_cache, "_mut_version", 0) != fetch_mut_version
+                )
+            else:
+                needs_rematch = req.rid not in just_fetched_rids or tree_dirty
+            if needs_rematch:
+                req.init_next_round_input(self.tree_cache)
+                if (
+                    self.enable_hierarchical_cache
+                    and self.hmm_cache is not None
+                    and self.pp_size == 1
+                ):
+                    req._hmm_last_match_ver = getattr(self.tree_cache, "_mut_version", 0)
+                    req._hmm_last_match_len = len(req.origin_input_ids) + len(req.output_ids)
             
             if self.tree_cache is not None and self.enable_hierarchical_cache:
-                self.tree_cache.ready_to_load_host_cache() # TODO whether or not to do this? -> MUST DO IT!  enable layer?
+                if self.tree_cache.ongoing_load_back:
+                    self.tree_cache.ready_to_load_host_cache()
                 loading_status = self.tree_cache.get_node_chain_status(req.last_host_node)
                 logger.debug(f"[aid: {req.agent_id}] Request {req.rid} Node {req.last_host_node.id} evicted {req.last_host_node.evicted} loading {req.last_host_node.loading} loading status: {loading_status}")
                 if (self.hicache_wait_metrics is not None
                         and loading_status != self.tree_cache.REQ_IS_READY
                         and req.hicache_wait_start_ns is None):
                     req.hicache_wait_start_ns = time.perf_counter_ns()
-                if loading_status == self.tree_cache.REQ_IS_EVICTED:
-                    self.tree_cache.load_back(req.last_host_node, priority=0, check_reserve=True)
-                    loading_status = self.tree_cache.get_node_chain_status(req.last_host_node)
+                if loading_status == self.tree_cache.REQ_IS_LOADING and self.hmm_cache is not None and self.pp_size == 1:
+                    demand_loading_seen += 1
+                elif loading_status == self.tree_cache.REQ_IS_EVICTED:
+                    if self.hmm_cache is not None and self.pp_size == 1:
+                        missing = 0
+                        cur = req.last_host_node
+                        while cur is not None and cur is not self.tree_cache.root_node and cur.evicted:
+                            missing += len(cur.key)
+                            cur = cur.parent
+                        headroom_ok = (
+                            self.token_to_kv_pool_allocator.available_size()
+                            + self.tree_cache.evictable_size()
+                            >= missing + running_decode_reserve + (256 if running_reqs else 0)
+                        )
+                        if (
+                            len(adder.can_run_list) + demand_loading_seen < max_admit
+                            and len(getattr(self.tree_cache, "ongoing_load_back", ()))
+                            < max(2, min(4, max_admit))
+                            and headroom_ok
+                        ):
+                            self.tree_cache.load_back(
+                                req.last_host_node, priority=0, check_reserve=True
+                            )
+                            loading_status = self.tree_cache.get_node_chain_status(
+                                req.last_host_node
+                            )
+                            if loading_status == self.tree_cache.REQ_IS_LOADING:
+                                demand_loading_seen += 1
+                    else:
+                        self.tree_cache.load_back(req.last_host_node, priority=0, check_reserve=True)
+                        loading_status = self.tree_cache.get_node_chain_status(req.last_host_node)
                 if self.pp_size > 1 and loading_status == self.tree_cache.REQ_IS_LOADING:
                     # A pipeline stage must keep this microbatch slot. Deferring it
                     # to another slot independently can strand a peer in a send.
@@ -1985,6 +2148,9 @@ class Scheduler(
                         self.tree_cache.loading_check()
                         loading_status = self.tree_cache.get_node_chain_status(req.last_host_node)
                     req.init_next_round_input(self.tree_cache)
+                    if self.hmm_cache is not None:
+                        req._hmm_last_match_ver = getattr(self.tree_cache, "_mut_version", 0)
+                        req._hmm_last_match_len = len(req.origin_input_ids) + len(req.output_ids)
                 if loading_status != self.tree_cache.REQ_IS_READY:
                     continue
                 if req.hicache_wait_start_ns is not None:
@@ -1995,6 +2161,7 @@ class Scheduler(
                     req.hicache_wait_start_ns = None
 
             res = adder.add_one_req(req, has_chunked_req=(self.chunked_req is not None))
+            tree_dirty = True
             if (
                 self.pp_size > 1
                 and self.tp_size == 1
@@ -2014,6 +2181,7 @@ class Scheduler(
                     self.tree_cache.check_hicache_events()
                 req.init_next_round_input(self.tree_cache)
                 res = adder.add_one_req(req, has_chunked_req=(self.chunked_req is not None))
+            tree_dirty = True
 
             if res != AddReqResult.CONTINUE:
                 if res == AddReqResult.NO_TOKEN:
@@ -2030,8 +2198,13 @@ class Scheduler(
         # Update waiting queue
         can_run_list: List[Req] = adder.can_run_list
         if len(can_run_list) == 0:
-            logger.warning(f"can run list is 0, batch is full = {self.running_batch.batch_is_full}")
-            logger.warning(f"available size: {self.token_to_kv_pool_allocator.available_size()}")
+            log_fn = (
+                logger.debug
+                if (self.enable_hierarchical_cache and self.tree_cache.ongoing_load_back)
+                else logger.warning
+            )
+            log_fn(f"can run list is 0, batch is full = {self.running_batch.batch_is_full}")
+            log_fn(f"available size: {self.token_to_kv_pool_allocator.available_size()}")
             return None
 
         if self.enable_metrics:

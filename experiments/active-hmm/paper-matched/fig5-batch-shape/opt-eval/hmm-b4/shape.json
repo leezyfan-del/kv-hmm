@@ -1,0 +1,36 @@
+{
+  "label": "hmm-b4",
+  "captured_only_4": true,
+  "rounds": {
+    "1": {
+      "log_prefills": {
+        "(1, 256, 1024)": 40
+      },
+      "sampled_decode": {
+        "(4, 'True')": 63,
+        "(1, 'True')": 1
+      },
+      "measured_peak_client_inflight": 4,
+      "real_decode_peak": 4,
+      "expected_prefill_and_decode_verified": true,
+      "inclusive_round_s": 47.3950789070077,
+      "cached_tokens": 40960
+    },
+    "2": {
+      "log_prefills": {
+        "(1, 256, 1024)": 40
+      },
+      "sampled_decode": {
+        "(1, 'True')": 1,
+        "(4, 'True')": 63,
+        "(3, 'True')": 1
+      },
+      "measured_peak_client_inflight": 4,
+      "real_decode_peak": 4,
+      "expected_prefill_and_decode_verified": true,
+      "inclusive_round_s": 47.5114483970101,
+      "cached_tokens": 40960
+    }
+  },
+  "launch_matches": true
+}

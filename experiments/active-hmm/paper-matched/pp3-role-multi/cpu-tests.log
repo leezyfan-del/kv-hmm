@@ -1,0 +1,37 @@
+/root/autodl-tmp/KVFlow-NeurIPS2025/environment/venv/lib/python3.12/site-packages/torch/cuda/__init__.py:63: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+test_3_stage_16_real_requests_in_two_interleaved_windows (test_hmm_pp_roles.TestConcurrentRoles.test_3_stage_16_real_requests_in_two_interleaved_windows) ... /root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-hmm-pp3-multi/python/sglang/srt/layers/quantization/awq.py:59: UserWarning: Only CUDA and HIP support AWQ currently.
+  warnings.warn(f"Only CUDA and HIP support AWQ currently.")
+W1208 20:40:28.165000 316228 torch/utils/cpp_extension.py:118] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+W1208 20:40:28.166000 316228 torch/utils/cpp_extension.py:2425] TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+W1208 20:40:28.166000 316228 torch/utils/cpp_extension.py:2425] If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'] to specific architectures.
+ok
+test_dma_acknowledged_before_later_decision (test_hmm_pp_roles.TestConcurrentRoles.test_dma_acknowledged_before_later_decision) ... ok
+test_explicit_scope (test_hmm_pp_roles.TestConcurrentRoles.test_explicit_scope) ... ok
+test_host_cap_uses_smallest_rank_and_preserves_physical_stride (test_hmm_pp_roles.TestConcurrentRoles.test_host_cap_uses_smallest_rank_and_preserves_physical_stride) ... ok
+test_order_individual_lengths_intervals_epoch_and_cache_state (test_hmm_pp_roles.TestConcurrentRoles.test_order_individual_lengths_intervals_epoch_and_cache_state) ... ok
+test_compact_decode_preserves_every_field (test_hmm_pipeline.TestPipeline.test_compact_decode_preserves_every_field) ... ok
+test_compact_transport_has_one_send_and_no_pickle (test_hmm_pipeline.TestPipeline.test_compact_transport_has_one_send_and_no_pickle) ... /root/autodl-tmp/KVFlow-NeurIPS2025/runtime/kvflow-hmm-pp3-multi/python/sglang/srt/utils.py:1090: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  tensor_data = torch.ByteTensor(
+ok
+test_pipeline_packet_and_local_kv (test_hmm_pipeline.TestPipeline.test_pipeline_packet_and_local_kv) ... ok
+test_replicated_workflow_clock (test_hmm_pipeline.TestPipeline.test_replicated_workflow_clock) ... ok
+test_single_request_guard (test_hmm_pipeline.TestPipeline.test_single_request_guard) ... ok
+test_accept_mismatch_eos_and_low_margin (test_hmm_pp_verified.TestPPVerified.test_accept_mismatch_eos_and_low_margin) ... ok
+test_context_limit_and_signature (test_hmm_pp_verified.TestPPVerified.test_context_limit_and_signature) ... ok
+test_each_stage_can_cancel (test_hmm_pp_verified.TestPPVerified.test_each_stage_can_cancel) ... ok
+test_scheduler_ring_rechecks_same_prepared_slot (test_hmm_pp_verified.TestPPVerified.test_scheduler_ring_rechecks_same_prepared_slot) ... ok
+test_chunked_then_retracted_then_rescheduled (test_hmm_cache_retention.TestHMMCacheRetention.test_chunked_then_retracted_then_rescheduled) ... ok
+test_immediately_finished_request_with_a_longer_shared_prefix (test_hmm_cache_retention.TestHMMCacheRetention.test_immediately_finished_request_with_a_longer_shared_prefix) ... ok
+test_predicted_prefetch_is_consumed_once (test_hmm_cache_retention.TestHMMCacheRetention.test_predicted_prefetch_is_consumed_once) ... ok
+test_recomputed_host_only_prefix_is_owned_by_hiradix (test_hmm_cache_retention.TestHMMCacheRetention.test_recomputed_host_only_prefix_is_owned_by_hiradix) ... ok
+test_same_batch_peer_inserts_longer_prefix_during_prefill (test_hmm_cache_retention.TestHMMCacheRetention.test_same_batch_peer_inserts_longer_prefix_during_prefill) ... ok
+test_template_lookup_stops_at_last_proven_edge (test_hmm_cache_retention.TestHMMCacheRetention.test_template_lookup_stops_at_last_proven_edge) ... ok
+test_unfinished_private_tail_survives_decode_then_is_freed_once (test_hmm_cache_retention.TestHMMCacheRetention.test_unfinished_private_tail_survives_decode_then_is_freed_once) ... ok
+test_unstable_natural_language_boundaries_keep_the_tail (test_hmm_cache_retention.TestHMMCacheRetention.test_unstable_natural_language_boundaries_keep_the_tail) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.614s
+
+OK
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

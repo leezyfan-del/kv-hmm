@@ -36,6 +36,7 @@ class SchedulerOutputProcessorMixin:
         launch_done: Optional[threading.Event] = None,
     ):
         skip_stream_req = None
+        after_prefill_reqs = []
 
         if self.is_generation:
             (
@@ -97,7 +98,7 @@ class SchedulerOutputProcessorMixin:
                         self.tree_cache.cache_unfinished_req(req)
                         self.tree_cache._update_leaf_node_priority(req, req.last_node)
                     if req.hmm_next_agent is not None:
-                        self.hmm_cache.after_prefill(self, req)
+                        after_prefill_reqs.append(req)
 
                     if batch.return_logprob:
                         assert extend_logprob_start_len_per_req is not None
@@ -200,6 +201,8 @@ class SchedulerOutputProcessorMixin:
                     req.is_chunked -= 1
 
         self.stream_output(batch.reqs, batch.return_logprob, skip_stream_req)
+        for req in after_prefill_reqs:
+            self.hmm_cache.after_prefill(self, req)
 
     def process_batch_result_decode(
         self: Scheduler,
@@ -260,6 +263,8 @@ class SchedulerOutputProcessorMixin:
 
 
             req.check_finished()
+            if self.hmm_cache is not None and getattr(req, "hmm_jit_prefetch", None) is not None:
+                self.hmm_cache.fire_jit_prefetch(self, req, force=req.finished())
             if req.finished():
                 self.tree_cache.cache_finished_req(req)
                 self.tree_cache._update_leaf_node_priority(req, req.last_node)

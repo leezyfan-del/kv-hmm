@@ -12,3 +12,5 @@ __pycache__/
 /experiments/active-hmm/paper-matched/peer-parity/bf16-cpu/worktrees/
 /experiments/active-hmm/paper-matched/pp3-verified/graph-source/
 /experiments/active-hmm/paper-matched/pp3-verified/source/
+/experiments/active-hmm/paper-matched/fig5-c128/opt-eval/model.json
+/experiments/active-hmm/paper-matched/fig5-c128/opt-eval/kvflow-64gb/server.log
