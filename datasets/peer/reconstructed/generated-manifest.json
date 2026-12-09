@@ -1,0 +1,8 @@
+{
+  "agents": 512,
+  "instances": 128,
+  "distinct_texts": 446,
+  "generated_sha256": "d4e788853495925dccb49e468a07b775a15543de87d703fc9389a82981e5774b",
+  "generation_config_sha256": "a28c95f80735c25a947cbb5658253b67b0bf81163827c406ef3ab2aeabcb82ee",
+  "selection_sha256": "06d7ac4032ad17dc0da928b26c5774bf318a47918aa832ed6aee02bd4b89968f"
+}

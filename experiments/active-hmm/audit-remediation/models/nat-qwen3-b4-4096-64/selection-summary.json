@@ -1,0 +1,27 @@
+{
+  "suite": "nat-qwen3-b4-4096-64",
+  "test_files_read": false,
+  "trainval_sha256": "e1161142277c21bde21613b1b21624937817b7170a25ab1953f7cca6fa663829",
+  "train_outputs_sha256": "c2b2517c9c3aef89f92dd1d6f56aa9affc13ec51af2324c18bab972f1ba3f392",
+  "val_outputs_sha256": "5d3a7dbcb80efa9da312df8ef15a3bb3104014a51d5ea78e5c8dec3ba516f1f5",
+  "train_non_degeneracy": {
+    "count": 300,
+    "collapsed_count": 0,
+    "total_tokens": 19200,
+    "periodic_collapse_rate": 0.0,
+    "mean_unique_token_ratio": 0.8170833333333334,
+    "corpus_distinct_4": 0.6070491803278688
+  },
+  "val_non_degeneracy": {
+    "count": 150,
+    "collapsed_count": 0,
+    "total_tokens": 9600,
+    "periodic_collapse_rate": 0.0,
+    "mean_unique_token_ratio": 0.8284375,
+    "corpus_distinct_4": 0.6290710382513661
+  },
+  "agent_hmm_path": "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/audit-remediation/models/nat-qwen3-b4-4096-64/agent_hmm.json",
+  "agent_hmm_sha256": "f3f74491923374dd87ba4d61c4026ebcb7d76b330641746b265103029e987e53",
+  "rolespec_path": "/root/autodl-tmp/KVFlow-NeurIPS2025/experiments/active-hmm/audit-remediation/models/nat-qwen3-b4-4096-64/rolespec.json",
+  "rolespec_sha256": "d8774c5646d29be65fec6860d89f9dd44482cf9026f1e0bb5b2bf2dc7ac48b0d"
+}

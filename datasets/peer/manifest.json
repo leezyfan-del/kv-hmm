@@ -1,0 +1,63 @@
+{
+  "repository": "https://github.com/agentuniverse-ai/agentUniverse",
+  "revision": "f3d87c7eec2adf10a799a815e76f18965224e54d",
+  "files": [
+    {
+      "upstream_path": "dataset/peer_financial_training_dataset/v20240704/FinQA.jsonl",
+      "path": "v20240704/FinQA.jsonl",
+      "sha256": "e59b552851b17527ba2003654f3b0918962a5d46058342852f2978d654e366c8",
+      "bytes": 12723,
+      "rows": 100
+    },
+    {
+      "upstream_path": "dataset/peer_financial_training_dataset/v20240704/planning_agent_data.jsonl",
+      "path": "v20240704/planning_agent_data.jsonl",
+      "sha256": "881f25aa15d769ca76296d08be37843802277a8a95125d22a5274c9d8ca6623f",
+      "bytes": 22802,
+      "rows": 10
+    },
+    {
+      "upstream_path": "dataset/peer_financial_training_dataset/v20240704/expressing_agent_data.jsonl",
+      "path": "v20240704/expressing_agent_data.jsonl",
+      "sha256": "bd5d306c244a1d3fa3dcd3155a4d200e63f4d966bc2ceaedf92bfe101f6a880b",
+      "bytes": 95323,
+      "rows": 10
+    },
+    {
+      "upstream_path": "dataset/README.md",
+      "path": "README.upstream.md",
+      "sha256": "2fb8124951ddbf83a8eed7223ce5c59d46889a98871db0acba39c189e67bb8dd",
+      "bytes": 1572
+    },
+    {
+      "upstream_path": "LICENSE",
+      "path": "LICENSE",
+      "sha256": "735ada74b12d398cdca9d3fe8e1a9e142e41c156334454d00d023df3f18178f7",
+      "bytes": 11335
+    },
+    {
+      "upstream_path": "examples/sample_apps/peer_agent_app/intelligence/agentic/prompt/peer_agent_case/demo_planning_agent/cn.yaml",
+      "path": "templates/planning.yaml",
+      "sha256": "661e825427c538a25a6c0397ad2170ccf8d7bb6a843d1e541a69f68b9c1d19ac",
+      "bytes": 1495
+    },
+    {
+      "upstream_path": "examples/sample_apps/peer_agent_app/intelligence/agentic/prompt/peer_agent_case/demo_executing_agent/cn.yaml",
+      "path": "templates/executing.yaml",
+      "sha256": "3e1b771f184804ecded8f28787b55b056ce5e79da53179ca2815dbe1dcc5933f",
+      "bytes": 1268
+    },
+    {
+      "upstream_path": "examples/sample_apps/peer_agent_app/intelligence/agentic/prompt/peer_agent_case/demo_expressing_agent/cn.yaml",
+      "path": "templates/expressing.yaml",
+      "sha256": "72cfb527304eed1bf4c0f3931b6cf961e46d3c6f223a8ae10ea9a7ef58abea72",
+      "bytes": 1566
+    },
+    {
+      "upstream_path": "agentuniverse/agent/default/reviewing_agent/default_cn_prompt.yaml",
+      "path": "templates/reviewing.yaml",
+      "sha256": "a6718abf1cf3ec3111dd0457812238013f997cb25326f0aa44add14410e8abd4",
+      "bytes": 1201
+    }
+  ]
+}

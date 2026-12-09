@@ -1,0 +1,4 @@
+suite,model,concurrency_lanes,requests_evaluated,total_output_tokens,host_pool_gb,gpu_only_s,orig_kvflow_s,orig_kvflow_three_arm_s,codex_hmm_s,our_hsmm_pure_s,our_hsmm_verified_s,our_pure_tok_s,our_verified_tok_s,our_pure_vs_orig_kvflow,our_verified_vs_orig_kvflow,our_verified_vs_gpu,our_verified_vs_codex,retractions,parity,paper_h100_kvflow_vs_gpu
+fig5-batch-shape (4-lane),Llama-3.1-8B,4,80,20480,12,56.696,51.957,47.486,,47.453,5.187,215.8,1974.1,1.0949,10.016,10.93,,0,18253/20480,1.25005646
+fig5-llama-1024-c64 (64-lane),Llama-3.1-8B,64,640,163840,96,303.985,Crashed (0/640),,262.616,241.022,63.309,679.8,2588.0,inf (KVFlow Crashed),inf (KVFlow Crashed),4.802,4.148,0,336/640 reqs (105487/163840 tok),1.25005646
+fig5-llama-512-c128 (128-lane),Llama-3.1-8B,128,1280,327680,90,507.022,Crashed (0/1280),,,452.772,120.396,723.7,2721.7,inf (KVFlow Crashed),inf (KVFlow Crashed),4.211,,0,917/1280 reqs (269263/327680 tok),1.01857269

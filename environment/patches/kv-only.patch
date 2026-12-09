@@ -1,0 +1,287 @@
+diff --git a/python/sglang/srt/entrypoints/http_server.py b/python/sglang/srt/entrypoints/http_server.py
+index fca4cb5..959a527 100644
+--- a/python/sglang/srt/entrypoints/http_server.py
++++ b/python/sglang/srt/entrypoints/http_server.py
+@@ -1429,12 +1429,13 @@ def _wait_and_warmup(
+     else:
+         _global_state.tokenizer_manager.server_status = ServerStatus.Up
+ 
+-    try:
+-        url = server_args.url()
+-        res = requests.post(url + "/v1/init")
+-        logger.info(f"v1/initialize response: {res.status_code}, {res.text}")
+-    except Exception as e:
+-        logger.error(f"Failed to call v1/initialize: {e}")
++    if not server_args.skip_server_warmup or server_args.enable_lora:
++        try:
++            url = server_args.url()
++            res = requests.post(url + "/v1/init")
++            logger.info(f"v1/initialize response: {res.status_code}, {res.text}")
++        except Exception as e:
++            logger.error(f"Failed to call v1/initialize: {e}")
+     logger.critical("The server is fired up and ready to roll!")
+ 
+     if pipe_finish_writer is not None:
+diff --git a/python/sglang/srt/layers/attention/triton_backend.py b/python/sglang/srt/layers/attention/triton_backend.py
+index 26241d8..f27d58d 100644
+--- a/python/sglang/srt/layers/attention/triton_backend.py
++++ b/python/sglang/srt/layers/attention/triton_backend.py
+@@ -80,7 +80,9 @@ class TritonAttnBackend(AttentionBackend):
+         self.num_kv_head = model_runner.model_config.get_num_kv_heads(
+             get_attention_tp_size()
+         )
+-        self.v_head_dim = model_runner.token_to_kv_pool.get_value_buffer(0).shape[-1]
++        self.v_head_dim = model_runner.token_to_kv_pool.get_value_buffer(
++            model_runner.start_layer
++        ).shape[-1]
+         self.max_context_len = model_runner.model_config.context_len
+         self.device = model_runner.device
+         self.device_core_count = get_device_core_count(model_runner.gpu_id)
+diff --git a/python/sglang/srt/managers/detokenizer_manager.py b/python/sglang/srt/managers/detokenizer_manager.py
+index 624d90e..251935e 100644
+--- a/python/sglang/srt/managers/detokenizer_manager.py
++++ b/python/sglang/srt/managers/detokenizer_manager.py
+@@ -228,7 +228,7 @@ class DetokenizerManager(MultiTokenizerMixin):
+             rids=recv_obj.rids,
+             finished_reasons=recv_obj.finished_reasons,
+             output_strs=output_strs,
+-            output_ids=recv_obj.decode_ids,
++            output_ids=recv_obj.output_ids,
+             prompt_tokens=recv_obj.prompt_tokens,
+             completion_tokens=recv_obj.completion_tokens,
+             cached_tokens=recv_obj.cached_tokens,
+diff --git a/python/sglang/srt/managers/io_struct.py b/python/sglang/srt/managers/io_struct.py
+index 00e0055..9ecc66b 100644
+--- a/python/sglang/srt/managers/io_struct.py
++++ b/python/sglang/srt/managers/io_struct.py
+@@ -715,8 +715,8 @@ class BatchTokenIDOut:
+     decoded_texts: List[str]
+     decode_ids: List[int]
+     read_offsets: List[int]
+-    # Only used when `--skip-tokenizer-init` is on
+-    output_ids: Optional[List[int]]
++    # Generated token deltas, excluding the prompt context used by the detokenizer.
++    output_ids: List[List[int]]
+     # Detokenization configs
+     skip_special_tokens: List[bool]
+     spaces_between_special_tokens: List[bool]
+diff --git a/python/sglang/srt/managers/scheduler.py b/python/sglang/srt/managers/scheduler.py
+index c9a9558..fe44987 100644
+--- a/python/sglang/srt/managers/scheduler.py
++++ b/python/sglang/srt/managers/scheduler.py
+@@ -143,7 +143,7 @@ from sglang.srt.managers.utils import DPBalanceMeta, validate_input_length
+ from sglang.srt.mem_cache.chunk_cache import ChunkCache, SWAChunkCache
+ from sglang.srt.mem_cache.hiradix_cache import HiRadixCache
+ from sglang.srt.mem_cache.lora_hiradix_cache import LoRAHiRadixCache
+-from sglang.srt.mem_cache.lora_radix_cache import LoRARadixCache, LoRAKey
++from sglang.srt.mem_cache.lora_radix_cache import LoRARadixCache
+ from sglang.srt.mem_cache.radix_cache import RadixCache
+ from sglang.srt.mem_cache.swa_radix_cache import SWARadixCache
+ from sglang.srt.model_executor.forward_batch_info import ForwardMode, PPProxyTensors
+@@ -1771,35 +1771,13 @@ class Scheduler(
+         if self.enable_lora:
+             lora_set = set([req.lora_id for req in self.running_batch.reqs])
+ 
+-        prefix_computed = False
+         if self.enable_hierarchical_cache:
+             for req in self.waiting_queue:
+                 if not req.is_fetched:
+                     self.req_nums += 1
+-                    if isinstance(self.tree_cache, LoRAHiRadixCache):
+-                        # LoRA-aware prefix matching
+-                        (
+-                            req.prefix_indices,
+-                            req.last_node,
+-                            req.last_host_node,
+-                            req.host_hit_length,
+-                        ) = self.tree_cache.match_prefix_with_lora_id(
+-                            key=LoRAKey(
+-                                lora_id=req.lora_id, token_ids=req.adjust_max_prefix_ids()
+-                            )
+-                        )
+-                    else:
+-                        (
+-                            req.prefix_indices,
+-                            req.last_node,
+-                            req.last_host_node,
+-                            req.host_hit_length,
+-                        ) = self.tree_cache.match_prefix(
+-                            key=req.adjust_max_prefix_ids()
+-                        )
++                    req.init_next_round_input(self.tree_cache)
+                     self.tree_cache._update_agent_to_last_nodes(req, req.last_host_node)
+                     req.is_fetched = True
+-            prefix_computed = True
+ 
+         # Get requests from the waiting queue to a new prefill batch
+         waiting_queue_iter = self.waiting_queue
+@@ -1856,11 +1834,9 @@ class Scheduler(
+                     # skip staging requests that are ongoing prefetch
+                     continue
+ 
+-            req.init_next_round_input(
+-                None if prefix_computed else self.tree_cache,
+-                self.enable_hierarchical_cache,
+-            )   # TODO: Check if this is needed
+-            # req.init_next_round_input(self.tree_cache)
++            # A queued request's device indices can change during host-to-device
++            # transfers. Match again immediately before admitting the request.
++            req.init_next_round_input(self.tree_cache)
+             
+             if self.tree_cache is not None and self.enable_hierarchical_cache:
+                 self.tree_cache.ready_to_load_host_cache() # TODO whether or not to do this? -> MUST DO IT!  enable layer?
+@@ -1868,11 +1844,34 @@ class Scheduler(
+                 logger.debug(f"[aid: {req.agent_id}] Request {req.rid} Node {req.last_host_node.id} evicted {req.last_host_node.evicted} loading {req.last_host_node.loading} loading status: {loading_status}")
+                 if loading_status == self.tree_cache.REQ_IS_EVICTED:
+                     self.tree_cache.load_back(req.last_host_node, priority=0, check_reserve=True)
+-                    continue
+-                elif loading_status == self.tree_cache.REQ_IS_LOADING:
++                    loading_status = self.tree_cache.get_node_chain_status(req.last_host_node)
++                if self.pp_size > 1 and loading_status == self.tree_cache.REQ_IS_LOADING:
++                    # A pipeline stage must keep this microbatch slot. Deferring it
++                    # to another slot independently can strand a peer in a send.
++                    while loading_status == self.tree_cache.REQ_IS_LOADING:
++                        time.sleep(0.001)
++                        self.tree_cache.loading_check()
++                        loading_status = self.tree_cache.get_node_chain_status(req.last_host_node)
++                    req.init_next_round_input(self.tree_cache)
++                if loading_status != self.tree_cache.REQ_IS_READY:
+                     continue
+ 
+             res = adder.add_one_req(req, has_chunked_req=(self.chunked_req is not None))
++            if (
++                self.pp_size > 1
++                and self.tp_size == 1
++                and self.enable_hierarchical_cache
++                and res == AddReqResult.NO_TOKEN
++                and req not in adder.can_run_list
++                and (self.tree_cache.ongoing_load_back or self.tree_cache.ongoing_write_through)
++            ):
++                # In-flight copies temporarily pin otherwise evictable tokens.
++                # Resolve that transient capacity difference in this pipeline slot.
++                while self.tree_cache.ongoing_load_back or self.tree_cache.ongoing_write_through:
++                    time.sleep(0.001)
++                    self.tree_cache.check_hicache_events()
++                req.init_next_round_input(self.tree_cache)
++                res = adder.add_one_req(req, has_chunked_req=(self.chunked_req is not None))
+ 
+             if res != AddReqResult.CONTINUE:
+                 if res == AddReqResult.NO_TOKEN:
+@@ -2833,26 +2832,27 @@ class Scheduler(
+                 self.agent_manager.update_agent_timestep(recv_req.agent_data, recv_req.timestep_data)
+                 self.tree_cache._update_leaf_node_timestep()
+                 activate_agent_list = sorted(self.activate_agent)
+-                last_agent_pool_list = sorted(self.last_agent_pool)
+-                missing_activate_agent_ids = [
+-                    agent_id
+-                    for agent_id in activate_agent_list
+-                    if f"lora{agent_id}" not in last_agent_pool_list
+-                ]
+                 ts = recv_req.timestep_cnt
+                 logger.info(f"\033[94m [{ts} Ts][Statistic] \033[0m: [Activate Agent ({len(activate_agent_list)})] {activate_agent_list}")
+-                logger.info(f"\033[94m [{ts} Ts][Statistic] \033[0m: [Initial Agent Pool] {last_agent_pool_list}")
+-                logger.info(f"\033[94m [{ts} Ts][Statistic] \033[0m: [Prefetch Agent Pool] {self.lora_manager.memory_pool.list_loaded_lora_names()}")
+-                if missing_activate_agent_ids:
+-                    logger.info(f"\033[94m [{ts} Ts][Statistic] \033[0m: [Cache-Miss Agent] {len(missing_activate_agent_ids)} {missing_activate_agent_ids}")
++                if self.enable_lora:
++                    last_agent_pool_list = sorted(self.last_agent_pool)
++                    missing_activate_agent_ids = [
++                        agent_id
++                        for agent_id in activate_agent_list
++                        if f"lora{agent_id}" not in last_agent_pool_list
++                    ]
++                    logger.info(f"\033[94m [{ts} Ts][Statistic] \033[0m: [Initial Agent Pool] {last_agent_pool_list}")
++                    logger.info(f"\033[94m [{ts} Ts][Statistic] \033[0m: [Prefetch Agent Pool] {self.lora_manager.memory_pool.list_loaded_lora_names()}")
++                    if missing_activate_agent_ids:
++                        logger.info(f"\033[94m [{ts} Ts][Statistic] \033[0m: [Cache-Miss Agent] {len(missing_activate_agent_ids)} {missing_activate_agent_ids}")
+                 if not self.server_args.disable_prefetch:
+                     self.DispatchLoadTasks(self.server_args.load_ahead_step)
+-                end_time = time.time()                
+-                lasting_time = end_time - self.timestep_start
++                lasting_time = time.perf_counter() - self.timestep_start if self.timestep_start else 0.0
+                 rate = self.decode_token_count / self.prefill_token_count if self.prefill_token_count > 0 else -1
+                 logger.info(f"\033[94m [{ts} Ts][Statistic] \033[0m:  [Prefill Token: {self.prefill_token_count}][Decode Token: {self.decode_token_count}][rate: {rate:.4f}]")
+                 logger.info(f"\033[94m [{ts} Ts][Statistic] \033[0m:  [{lasting_time:.4f}s][{self.req_nums} req][{self.batch_per_timestep} bs] Updated timestep data: {recv_req.timestep_data}, Updated agent data: {recv_req.agent_data} evict: {self.tree_cache.evictable_size()}")
+-                self.last_agent_pool = self.lora_manager.memory_pool.list_loaded_lora_names()
++                if self.enable_lora:
++                    self.last_agent_pool = self.lora_manager.memory_pool.list_loaded_lora_names()
+                 self.batch_per_timestep = 0
+                 self.activate_agent = set()
+                 self.new_timestep = True
+diff --git a/python/sglang/srt/managers/scheduler_output_processor_mixin.py b/python/sglang/srt/managers/scheduler_output_processor_mixin.py
+index 0bc0821..1951370 100644
+--- a/python/sglang/srt/managers/scheduler_output_processor_mixin.py
++++ b/python/sglang/srt/managers/scheduler_output_processor_mixin.py
+@@ -746,7 +746,8 @@ class SchedulerOutputProcessorMixin:
+ 
+     def DispatchLoadTasks(self, prefetch_step: Optional[int] = None):
+         self.tree_cache.cache_controller._clear_outdated_operations(0)
+-        self.lora_manager.memory_pool.update_lora_priority()
++        if self.enable_lora:
++            self.lora_manager.memory_pool.update_lora_priority()
+         self.prefetch_agent = set()
+         self.tree_cache.check_hicache_events()
+         if self.agent_manager.update_dict_timestep is None:
+@@ -762,13 +763,14 @@ class SchedulerOutputProcessorMixin:
+                 if agent_ids is None or len(agent_ids) == 0:
+                     logger.info("\033[95m [Prefetch] step: %s, no agent_ids found\033[0m", step)
+                     continue
+-                for agent_id in agent_ids:
+-                    lora_names.append(f"lora{agent_id}" if int(agent_id) > 0 else "lora0")
++                if self.enable_lora:
++                    for agent_id in agent_ids:
++                        lora_names.append(f"lora{agent_id}" if int(agent_id) > 0 else "lora0")
+ 
+                 for agent_id in agent_ids:
+                     to_break = False
+                     
+-                    if self.server_args.disable_lr_pf is not True:
++                    if self.enable_lora and not self.server_args.disable_lr_pf:
+                         if int(agent_id) >= 0:
+                             lora_name = f"lora{agent_id}"
+                         else:
+diff --git a/python/sglang/srt/managers/tokenizer_manager.py b/python/sglang/srt/managers/tokenizer_manager.py
+index fa2651e..22a3384 100644
+--- a/python/sglang/srt/managers/tokenizer_manager.py
++++ b/python/sglang/srt/managers/tokenizer_manager.py
+@@ -1368,6 +1368,7 @@ class TokenizerManager:
+         await self.send_to_scheduler.send_pyobj(obj)
+ 
+     async def get_internal_state(self) -> List[Dict[Any, Any]]:
++        self.auto_create_handle_loop()
+         req = GetInternalStateReq()
+         responses: List[GetInternalStateReqOutput] = (
+             await self.get_internal_state_communicator(req)
+diff --git a/python/sglang/srt/mem_cache/hiradix_cache.py b/python/sglang/srt/mem_cache/hiradix_cache.py
+index 3c9f6f2..f94361b 100644
+--- a/python/sglang/srt/mem_cache/hiradix_cache.py
++++ b/python/sglang/srt/mem_cache/hiradix_cache.py
+@@ -454,7 +454,7 @@ class HiRadixCache(RadixCache):
+             node.loading = True
+         self.evictable_size_ += len(device_indices)
+         self.inc_lock_ref(last_hit_node)
+-        logger.debug(f"\033[94m [Load][submit] back priority={priority} total_len={total_len} \033[0m")
++        logger.debug(f"\033[94m [Load][submit] back priority={priority} total_len={total_len} node={last_hit_node.id} \033[0m")
+ 
+         return device_indices
+ 
+diff --git a/python/sglang/srt/utils.py b/python/sglang/srt/utils.py
+index 127a487..f0723f4 100644
+--- a/python/sglang/srt/utils.py
++++ b/python/sglang/srt/utils.py
+@@ -973,14 +973,7 @@ def configure_logger(server_args, prefix: str = ""):
+         logging.config.dictConfig(custom_config)
+         return
+     format = f"[%(asctime)s{prefix}] %(levelname)s %(message)s"
+-    log_dir = "/home/yipeng/PF_back/python/logs/"
+-    log_filename = datetime.datetime.now().strftime("log_%Y%m%d_%H%M%S.log")
+-    log_path = os.path.join(log_dir, log_filename)
+-    # Write to both file and stdout
+-    handlers = [
+-        logging.FileHandler(log_path, encoding="utf-8"),
+-        logging.StreamHandler(sys.stdout)
+-    ]
++    handlers = [logging.StreamHandler(sys.stdout)]
+     logging.basicConfig(
+         level=getattr(logging, server_args.log_level.upper()),
+         format=format,

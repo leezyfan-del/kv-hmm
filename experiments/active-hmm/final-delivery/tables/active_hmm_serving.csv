@@ -1,0 +1,5 @@
+suite,label,requests_per_run,tokens_per_run,kvflow_req_s,hmm_req_s,throughput_speedup,throughput_gain_pct,kvflow_ttft_p50_ms,hmm_ttft_p50_ms,ttft_p50_reduction_pct,kvflow_ttft_p95_ms,hmm_ttft_p95_ms,ttft_p95_reduction_pct,kvflow_e2e_p95_ms,hmm_e2e_p95_ms,kvflow_cached_tokens,hmm_cached_tokens,exact_parity
+branch,Branching 50/50,80,640,5.3098,5.8928,1.1098,10.98,60.08,44.48,25.96,79.9,48.71,39.03,208.92,176.73,40960,40960,True
+shared-executor,Shared Executor,120,960,5.4054,5.8759,1.087,8.7,53.58,45.32,15.43,79.33,48.99,38.24,202.74,177.48,61440,61440,True
+long-abba-solo,Long ABBA 4096/32 (12GB),20,640,1.4456,1.5628,1.081,8.1,134.61,64.09,52.39,162.42,112.88,30.5,744.55,684.16,81920,81920,True
+threshold-8gb,8GB Host Pressure,80,2560,1.4068,1.5439,1.0974,9.74,83.85,65.64,21.72,310.67,183.89,40.81,888.22,755.99,297983,322560,True

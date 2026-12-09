@@ -1,0 +1,4 @@
+suite,requests,gpu_only_s,orig_kvflow_s,codex_hmm_s,our_best_s,our_best_arm,our_best_mean_wf_s,orig_kvflow_mean_wf_s,speedup_vs_orig_kvflow,speedup_vs_codex,verified_ablation_s,ablation_note,paper_h100_kvflow_vs_gpu
+fig7-128 (128-lane PEER FinQA),512,11.227,12.136,12.216,11.825,HSMM Pure-Cache,11.227,11.502,1.0263,1.033,15.211,B=128 saturate compute + 42.3% natural draft acceptance -> Pure-Cache optimal,1.06698622
+peer-natural-27-32 (FinQA),24,,26.016,,16.022,HSMM + Adaptive Verified Decode,,,1.6237,,17.735,Same-decoder KVFlow-refresh vs Our HSMM-adaptive; 24/24 exact parity,
+peer-natural-33-38 (FinQA),24,,27.239,,17.103,HSMM + Adaptive Verified Decode,,,1.5926,,17.74,Same-decoder KVFlow-refresh vs Our HSMM-adaptive; 24/24 exact parity,
