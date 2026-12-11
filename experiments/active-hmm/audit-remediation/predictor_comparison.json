@@ -1,0 +1,256 @@
+{
+  "nat-qwen3-b4-4096-64": {
+    "suite": "nat-qwen3-b4-4096-64",
+    "train_workflows": 30,
+    "test_workflows": 10,
+    "num_agents": 25,
+    "clones": 4,
+    "results": [
+      {
+        "method": "Role-based",
+        "steps": 90,
+        "top1_acc": 0.1111111111111111,
+        "top2_acc": 0.2222222222222222,
+        "brier": 0.9306962962962956,
+        "return_time_mae": 6.777777777777778
+      },
+      {
+        "method": "Markov-1",
+        "steps": 90,
+        "top1_acc": 0.6111111111111112,
+        "top2_acc": 0.8,
+        "brier": 0.34765432098765414,
+        "return_time_mae": 0.19777777777777777
+      },
+      {
+        "method": "HMM (1-clone)",
+        "steps": 90,
+        "top1_acc": 0.6555555555555556,
+        "top2_acc": 0.7888888888888889,
+        "brier": 0.3452779750404724,
+        "return_time_mae": 1.7066666666666668
+      },
+      {
+        "method": "Cloned HSMM (Ours, c=4)",
+        "steps": 90,
+        "top1_acc": 0.9444444444444444,
+        "top2_acc": 0.9555555555555556,
+        "brier": 0.13400671698974384,
+        "return_time_mae": 1.191111111111111
+      },
+      {
+        "method": "Oracle",
+        "steps": 90,
+        "top1_acc": 1.0,
+        "top2_acc": 1.0,
+        "brier": 0.0,
+        "return_time_mae": 0.0
+      }
+    ],
+    "conditional_divergence": [
+      {
+        "role": "s1_SharedNormalizer",
+        "num_histories": 2,
+        "mean_pairwise_tv": 1.0,
+        "examples": {
+          "s0_Macro": {
+            "top_next": "s2_Macro",
+            "prob": 0.75,
+            "n": 4
+          },
+          "s0_Valuation": {
+            "top_next": "s2_Valuation",
+            "prob": 1.0,
+            "n": 3
+          }
+        }
+      },
+      {
+        "role": "s3_SharedQuantAuditor",
+        "num_histories": 2,
+        "mean_pairwise_tv": 1.0,
+        "examples": {
+          "s2_Macro": {
+            "top_next": "s4_Macro",
+            "prob": 0.667,
+            "n": 3
+          },
+          "s2_Valuation": {
+            "top_next": "s4_Valuation",
+            "prob": 1.0,
+            "n": 4
+          }
+        }
+      },
+      {
+        "role": "s5_SharedRiskGate",
+        "num_histories": 2,
+        "mean_pairwise_tv": 1.0,
+        "examples": {
+          "s4_Accounting": {
+            "top_next": "s6_Accounting",
+            "prob": 0.667,
+            "n": 3
+          },
+          "s4_Valuation": {
+            "top_next": "s6_Valuation",
+            "prob": 1.0,
+            "n": 4
+          }
+        }
+      }
+    ]
+  },
+  "nat-qwen3-b4-8192-32": {
+    "suite": "nat-qwen3-b4-8192-32",
+    "train_workflows": 30,
+    "test_workflows": 10,
+    "num_agents": 25,
+    "clones": 4,
+    "results": [
+      {
+        "method": "Role-based",
+        "steps": 90,
+        "top1_acc": 0.1111111111111111,
+        "top2_acc": 0.2222222222222222,
+        "brier": 0.931511111111111,
+        "return_time_mae": 6.777777777777778
+      },
+      {
+        "method": "Markov-1",
+        "steps": 90,
+        "top1_acc": 0.6444444444444445,
+        "top2_acc": 0.7333333333333333,
+        "brier": 0.35432098765432096,
+        "return_time_mae": 0.20666666666666667
+      },
+      {
+        "method": "HMM (1-clone)",
+        "steps": 90,
+        "top1_acc": 0.6333333333333333,
+        "top2_acc": 0.7444444444444445,
+        "brier": 0.35474881695608457,
+        "return_time_mae": 1.8111111111111111
+      },
+      {
+        "method": "Cloned HSMM (Ours, c=4)",
+        "steps": 90,
+        "top1_acc": 0.9666666666666667,
+        "top2_acc": 0.9666666666666667,
+        "brier": 0.10481366832026738,
+        "return_time_mae": 1.14
+      },
+      {
+        "method": "Oracle",
+        "steps": 90,
+        "top1_acc": 1.0,
+        "top2_acc": 1.0,
+        "brier": 0.0,
+        "return_time_mae": 0.0
+      }
+    ],
+    "conditional_divergence": [
+      {
+        "role": "s1_SharedNormalizer",
+        "num_histories": 2,
+        "mean_pairwise_tv": 1.0,
+        "examples": {
+          "s0_Credit": {
+            "top_next": "s2_Credit",
+            "prob": 1.0,
+            "n": 3
+          },
+          "s0_Macro": {
+            "top_next": "s2_Macro",
+            "prob": 1.0,
+            "n": 3
+          }
+        }
+      },
+      {
+        "role": "s3_SharedQuantAuditor",
+        "num_histories": 2,
+        "mean_pairwise_tv": 0.6666666666666666,
+        "examples": {
+          "s2_Credit": {
+            "top_next": "s4_Credit",
+            "prob": 0.667,
+            "n": 3
+          },
+          "s2_Macro": {
+            "top_next": "s4_Macro",
+            "prob": 0.667,
+            "n": 3
+          }
+        }
+      },
+      {
+        "role": "s7_SharedCompliance",
+        "num_histories": 2,
+        "mean_pairwise_tv": 1.0,
+        "examples": {
+          "s6_Macro": {
+            "top_next": "s8_Macro",
+            "prob": 1.0,
+            "n": 3
+          },
+          "s6_Valuation": {
+            "top_next": "s8_Valuation",
+            "prob": 1.0,
+            "n": 4
+          }
+        }
+      }
+    ]
+  },
+  "nat-peer-qwen3-c32": {
+    "suite": "nat-peer-qwen3-c32",
+    "train_workflows": 24,
+    "test_workflows": 32,
+    "num_agents": 48,
+    "clones": 1,
+    "results": [
+      {
+        "method": "Role-based",
+        "steps": 96,
+        "top1_acc": 0.03125,
+        "top2_acc": 0.0625,
+        "brier": 0.9791666666666675,
+        "return_time_mae": 9.333333333333334
+      },
+      {
+        "method": "Markov-1",
+        "steps": 96,
+        "top1_acc": 1.0,
+        "top2_acc": 1.0,
+        "brier": 0.0,
+        "return_time_mae": 0.0
+      },
+      {
+        "method": "HMM (1-clone)",
+        "steps": 96,
+        "top1_acc": 1.0,
+        "top2_acc": 1.0,
+        "brier": 0.0022203325774754266,
+        "return_time_mae": 0.3125
+      },
+      {
+        "method": "Cloned HSMM (Ours, c=1)",
+        "steps": 96,
+        "top1_acc": 1.0,
+        "top2_acc": 1.0,
+        "brier": 0.0022203325774754266,
+        "return_time_mae": 0.3125
+      },
+      {
+        "method": "Oracle",
+        "steps": 96,
+        "top1_acc": 1.0,
+        "top2_acc": 1.0,
+        "brier": 0.0,
+        "return_time_mae": 0.0
+      }
+    ],
+    "conditional_divergence": []
+  }
+}
