@@ -1,0 +1,61 @@
+{
+  "profile": "fig5-qwen-512-c20",
+  "commit": "02d2ca5672f12cd76b221feab97f50c291542cb4",
+  "arms": {
+    "gpu": {
+      "inclusive_group_s": 174.39891728397924,
+      "last_completion_s": 174.39696425298462,
+      "mean_workflow_s": 174.3939218292362,
+      "cached_tokens": 0,
+      "generated_tokens": 51200
+    },
+    "kvflow-repaired": {
+      "inclusive_group_s": 171.33118014701176,
+      "last_completion_s": 171.31957197200973,
+      "mean_workflow_s": 171.26362800757926,
+      "cached_tokens": 27621,
+      "generated_tokens": 51200
+    },
+    "hmm-pure": {
+      "inclusive_group_s": 144.48731797997607,
+      "last_completion_s": 144.48566088202642,
+      "mean_workflow_s": 144.40952201635227,
+      "cached_tokens": 102400,
+      "generated_tokens": 51200
+    },
+    "hmm-verified": {
+      "inclusive_group_s": 49.05419096205151,
+      "last_completion_s": 49.052237850031815,
+      "mean_workflow_s": 40.61854292647331,
+      "cached_tokens": 102400,
+      "generated_tokens": 51200
+    }
+  },
+  "failures": {
+    "kvflow": {
+      "arm": "kvflow",
+      "source_commit": "1224da8efbd4c75ee84d20815ac171ccb25939d8",
+      "gpu_slots": 28000,
+      "host_decimal_gb": 36,
+      "completed_requests": 20,
+      "planned_requests": 200,
+      "error": "AttributeError: 'str' object has no attribute 'hit_cnt'",
+      "prefill_allocation_failed": true,
+      "server_log": "/home/rootlab338/Program/HMM/kv-hmm/experiments/active-hmm/final-delivery/large_vram/results/a800/fig5-qwen-512-c20/kvflow/server.log",
+      "request_file": "/home/rootlab338/Program/HMM/kv-hmm/experiments/active-hmm/final-delivery/large_vram/results/a800/fig5-qwen-512-c20/kvflow/heldout-1-requests.jsonl"
+    }
+  },
+  "speedups_vs_gpu": {
+    "gpu": 1.0,
+    "kvflow-repaired": 1.0179053055861471,
+    "hmm-pure": 1.2070188562026496,
+    "hmm-verified": 3.55522971358135
+  },
+  "speedups_vs_kvflow": {},
+  "speedups_vs_repaired_kvflow": {
+    "gpu": 0.9824096549179133,
+    "kvflow-repaired": 1.0,
+    "hmm-pure": 1.1857869780014594,
+    "hmm-verified": 3.4926919960733662
+  }
+}

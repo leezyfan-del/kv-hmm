@@ -1,0 +1,54 @@
+{
+  "ablation-nat-qwen3-b4-4096-64": {
+    "hicache-lru": {
+      "n": 5,
+      "mean_s": 185.33105795039737,
+      "sd_s": 14.623896887710263,
+      "speedup_vs_base": 1.0
+    },
+    "ablation-evict-only": {
+      "n": 5,
+      "mean_s": 175.2003570764049,
+      "sd_s": 26.69176239588282,
+      "speedup_vs_base": 1.057823517274993
+    },
+    "ablation-evict-prefetch": {
+      "n": 5,
+      "mean_s": 174.55710971440277,
+      "sd_s": 39.49343799929705,
+      "speedup_vs_base": 1.061721623677329
+    },
+    "hmm-full": {
+      "n": 5,
+      "mean_s": 172.93293013140357,
+      "sd_s": 38.37128015240933,
+      "speedup_vs_base": 1.0716932732798377
+    }
+  },
+  "nat-peer-qwen3-c32": {
+    "hicache-lru": {
+      "n": 10,
+      "mean_s": 8.831756173699977,
+      "sd_s": 2.948648903710177,
+      "speedup_vs_base": 1.0
+    },
+    "ablation-evict-only": {
+      "n": 10,
+      "mean_s": 8.622919566900237,
+      "sd_s": 3.104046096124953,
+      "speedup_vs_base": 1.024218781722304
+    },
+    "ablation-evict-prefetch": {
+      "n": 10,
+      "mean_s": 7.945170796997263,
+      "sd_s": 0.7625822668165873,
+      "speedup_vs_base": 1.1115879569307414
+    },
+    "hmm-full": {
+      "n": 10,
+      "mean_s": 8.436065634799888,
+      "sd_s": 2.6382333356650065,
+      "speedup_vs_base": 1.0469046301948877
+    }
+  }
+}

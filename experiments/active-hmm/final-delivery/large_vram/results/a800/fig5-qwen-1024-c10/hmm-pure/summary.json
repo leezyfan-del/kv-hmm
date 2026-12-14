@@ -1,0 +1,7 @@
+{
+  "inclusive_group_s": 133.66363684198586,
+  "last_completion_s": 133.6626838889788,
+  "mean_workflow_s": 133.63874148137984,
+  "cached_tokens": 102400,
+  "generated_tokens": 25600
+}

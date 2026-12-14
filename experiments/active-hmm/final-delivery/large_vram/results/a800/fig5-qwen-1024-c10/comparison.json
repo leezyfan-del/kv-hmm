@@ -1,0 +1,48 @@
+{
+  "profile": "fig5-qwen-1024-c10",
+  "commit": "02d2ca5672f12cd76b221feab97f50c291542cb4",
+  "arms": {
+    "gpu": {
+      "inclusive_group_s": 164.47244584496366,
+      "last_completion_s": 164.47152487997664,
+      "mean_workflow_s": 164.47055863197892,
+      "cached_tokens": 1,
+      "generated_tokens": 25600
+    },
+    "kvflow-repaired": {
+      "inclusive_group_s": 162.26727325702086,
+      "last_completion_s": 162.25199945102213,
+      "mean_workflow_s": 157.72050901299227,
+      "cached_tokens": 51189,
+      "generated_tokens": 25600
+    },
+    "hmm-pure": {
+      "inclusive_group_s": 133.66363684198586,
+      "last_completion_s": 133.6626838889788,
+      "mean_workflow_s": 133.63874148137984,
+      "cached_tokens": 102400,
+      "generated_tokens": 25600
+    },
+    "hmm-verified": {
+      "inclusive_group_s": 25.610738470044453,
+      "last_completion_s": 25.6096787690185,
+      "mean_workflow_s": 24.963359000417405,
+      "cached_tokens": 102400,
+      "generated_tokens": 25600
+    }
+  },
+  "failures": {},
+  "speedups_vs_gpu": {
+    "gpu": 1.0,
+    "kvflow-repaired": 1.0135897556154156,
+    "hmm-pure": 1.23049506755079,
+    "hmm-verified": 6.4220110652935105
+  },
+  "speedups_vs_kvflow": {},
+  "speedups_vs_repaired_kvflow": {
+    "gpu": 0.9865924497163406,
+    "kvflow-repaired": 1.0,
+    "hmm-pure": 1.213997143058808,
+    "hmm-verified": 6.33590762901337
+  }
+}

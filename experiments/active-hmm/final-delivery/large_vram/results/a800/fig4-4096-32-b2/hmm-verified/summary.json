@@ -1,0 +1,39 @@
+{
+  "arm": "hmm-verified",
+  "rounds": 10,
+  "round_latency_s": [
+    6.14449938602047,
+    5.876289981009904,
+    5.454422412032727,
+    5.4190607649507,
+    5.359209679998457,
+    5.181250280002132,
+    5.879896254045889,
+    5.575913830951322,
+    5.291498930018861,
+    5.7109638809924945
+  ],
+  "first_round_s": 6.14449938602047,
+  "warm_round_mean_s": 5.5276117793336095,
+  "ten_round_series_s": 55.89300540002296,
+  "mean_round_s": 5.589300540002296,
+  "within_series_round_sd_s": 0.3064749486367011,
+  "requests": 100,
+  "generated_tokens": 3200,
+  "graph_updates": 0,
+  "prompt_count_by_round": [
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10
+  ],
+  "cached_tokens": 409600,
+  "source_commit": "02d2ca5672f12cd76b221feab97f50c291542cb4",
+  "source_jsonl_sha256": "e234762775dfea6f84576fcfcf3c0a9f31811ee0f60472f28e639a8de0a8b99b"
+}
