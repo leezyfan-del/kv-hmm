@@ -1,0 +1,9 @@
+{
+  "suite": "fig5-qwen-512-c20",
+  "rep": 1,
+  "arm": "hicache-lru",
+  "total_s": 169.79824432099122,
+  "requests": 200,
+  "cached_tokens": 26112,
+  "generated_tokens": 51200
+}

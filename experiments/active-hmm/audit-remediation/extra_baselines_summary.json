@@ -1,0 +1,62 @@
+{
+  "fig5-llama-1024-c64": {
+    "hicache-lru": {
+      "n": 3,
+      "mean_s": 258.03457642000285,
+      "sd_s": 1.9989729261501563,
+      "mean_cached_tokens": 1373
+    }
+  },
+  "fig5-qwen-1024-c10": {
+    "hicache-lru": {
+      "n": 1,
+      "mean_s": 156.78088831499917,
+      "sd_s": 0.0,
+      "mean_cached_tokens": 30979
+    }
+  },
+  "fig5-qwen-512-c20": {
+    "hicache-lru": {
+      "n": 1,
+      "mean_s": 169.79824432099122,
+      "sd_s": 0.0,
+      "mean_cached_tokens": 26112
+    }
+  },
+  "nat-peer-qwen3-c32": {
+    "hicache-lru": {
+      "n": 3,
+      "mean_s": 12.121540399670872,
+      "sd_s": 0.2503223416265589,
+      "mean_cached_tokens": 147261.33333333334
+    },
+    "markov1-std": {
+      "n": 3,
+      "mean_s": 10.31392676732988,
+      "sd_s": 0.5476635266414485,
+      "mean_cached_tokens": 164512.33333333334
+    }
+  },
+  "nat-qwen3-b4-4096-64": {
+    "hicache-lru": {
+      "n": 3,
+      "mean_s": 115.58089250332462,
+      "sd_s": 0.6450739735981569,
+      "mean_cached_tokens": 276984
+    },
+    "markov1-std": {
+      "n": 3,
+      "mean_s": 111.31608990334401,
+      "sd_s": 0.36260114370041674,
+      "mean_cached_tokens": 306774.3333333333
+    }
+  },
+  "nat-qwen3-b4-8192-32": {
+    "hicache-lru": {
+      "n": 3,
+      "mean_s": 98.7544717493535,
+      "sd_s": 0.22239573154546402,
+      "mean_cached_tokens": 533003
+    }
+  }
+}

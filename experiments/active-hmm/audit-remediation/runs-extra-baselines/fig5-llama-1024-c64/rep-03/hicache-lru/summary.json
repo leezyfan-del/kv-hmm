@@ -1,0 +1,29 @@
+{
+  "suite": "fig5-llama-1024-c64",
+  "rep": 3,
+  "arm": "hicache-lru",
+  "total_s": 260.3242160319933,
+  "requests": 640,
+  "cached_tokens": 1288,
+  "telemetry": {
+    "capture_cuda_graph_seen": true,
+    "cuda_graph_decode_samples": 10240,
+    "eager_decode_samples": 0,
+    "prefill_batches": 3195,
+    "retraction_log_entries": 0,
+    "cached_tokens_total": 1288,
+    "hicache_wait_intervals": 59,
+    "hicache_wait_ms": 6475.318769,
+    "h2d_prefetch_tokens": 0,
+    "hmm_prefetches": 0,
+    "hmm_queued_prefetches": 0,
+    "hmm_bounded_admissions": 0,
+    "verified_batches": 0,
+    "proposed_tokens": 0,
+    "extra_tokens": 0,
+    "no_free_slots": 0,
+    "serial_rechecks": 0,
+    "serial_refreshes": 0,
+    "accepted_draft_tokens_per_verify": 0.0
+  }
+}

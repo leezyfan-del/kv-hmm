@@ -1,0 +1,29 @@
+{
+  "suite": "nat-qwen3-b4-4096-64",
+  "rep": 3,
+  "arm": "markov1-std",
+  "total_s": 110.90592009900138,
+  "requests": 100,
+  "cached_tokens": 308475,
+  "telemetry": {
+    "capture_cuda_graph_seen": true,
+    "cuda_graph_decode_samples": 6300,
+    "eager_decode_samples": 0,
+    "prefill_batches": 197,
+    "retraction_log_entries": 0,
+    "cached_tokens_total": 308475,
+    "hicache_wait_intervals": 59,
+    "hicache_wait_ms": 3469.743441,
+    "h2d_prefetch_tokens": 24542,
+    "hmm_prefetches": 16,
+    "hmm_queued_prefetches": 0,
+    "hmm_bounded_admissions": 100,
+    "verified_batches": 0,
+    "proposed_tokens": 0,
+    "extra_tokens": 0,
+    "no_free_slots": 0,
+    "serial_rechecks": 0,
+    "serial_refreshes": 0,
+    "accepted_draft_tokens_per_verify": 0.0
+  }
+}
