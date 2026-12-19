@@ -1,0 +1,90 @@
+{
+  "git_branch_audited": "origin/a800-results",
+  "git_commit": "5b834b5a3d73f28e7042bf1b7e0bb93b0203978d",
+  "categories": {
+    "8B_suites_Audit_Remediation": {
+      "verification_status": "VERIFIED",
+      "model_version": "Model A (Original Runtime: AgentDistanceHMM.fit with predecessor_det, R=1, iterations=25, smoothing=0.1, AgentReusePlanner post-hoc dwell adaptation)",
+      "evidence": {
+        "trainer": "train_and_select.py L190-191: AgentDistanceHMM.fit(train_seqs, clones=clones, iterations=25) over clones in (1, 2, 4)",
+        "nat-peer-qwen3-c32": {
+          "clones": 1,
+          "n_agents": 48
+        },
+        "nat-qwen3-b4-4096-64": {
+          "clones": 4,
+          "n_agents": 25
+        },
+        "nat-qwen3-b4-8192-32": {
+          "clones": 4,
+          "n_agents": 25
+        },
+        "fig5-llama-1024-c64": {
+          "clones": 2,
+          "n_agents": 640,
+          "iterations": 20
+        },
+        "uses_dirichlet_multirestart_or_c6_c8": false
+      }
+    },
+    "32B_Qwen2.5_A800_suites": {
+      "verification_status": "VERIFIED_PARTIAL",
+      "model_version": "Model A (Original Runtime: run_qwen_fig5_h100.py loads fig4/training/b{1,2}.model.json or fits AgentDistanceHMM.fit with predecessor_det, R=1)",
+      "evidence": {
+        "fig4_4096_32_b1_summary_present": true,
+        "fig5_qwen_1024_c10_summary_present": true,
+        "fig5_qwen_512_c20_summary_present": true,
+        "fig5_qwen_model_json_archived_in_git": false,
+        "note": "Model A runtime flags (--hmm-cache-model, --hmm-cache-prefix-lookahead, --hmm-cache-host-lookahead) verified in run_qwen_fig5_h100.py; individual fig5-qwen model.json files were not committed to git (only summary.json), so exact fig5-qwen clone count is unverified from model JSON alone unless checked in script.",
+        "uses_dirichlet_multirestart_or_c6_c8": false
+      }
+    },
+    "HiCache_LRU_6_suites": {
+      "verification_status": "VERIFIED",
+      "model_version": "No HMM model (SGLang --enable-hierarchical-cache with default LRU eviction, no --hmm-cache-model)",
+      "suites_verified": [
+        "fig5-llama-1024-c64",
+        "fig5-qwen-1024-c10",
+        "fig5-qwen-512-c20",
+        "nat-peer-qwen3-c32",
+        "nat-qwen3-b4-4096-64",
+        "nat-qwen3-b4-8192-32"
+      ],
+      "evidence_file": "experiments/active-hmm/audit-remediation/extra_baselines_summary.json & EXTRA_BASELINES_REPORT.md"
+    },
+    "Patched_KVFlow_high_concurrency_4_suites": {
+      "verification_status": "VERIFIED_KVFLOW_REPAIRED_ONLY",
+      "model_version": "No HMM model (Repaired KVFlow baseline: runtime/kvflow-repaired-baseline, fixes server-side eviction/OOM/radix-tree crash bugs without altering KVFlow graph step-distance policy)",
+      "evidence_paths_count": 27,
+      "sample_paths": [
+        "experiments/active-hmm/audit-remediation/runs/nat-qwen3-b4-4096-64-val-check/rep-01/kvflow-repaired-std/internal-after.json",
+        "experiments/active-hmm/audit-remediation/runs/nat-qwen3-b4-4096-64-val-check/rep-01/kvflow-repaired-std/launch-spec.json",
+        "experiments/active-hmm/audit-remediation/runs/nat-qwen3-b4-4096-64-val-check/rep-01/kvflow-repaired-std/requests.jsonl",
+        "experiments/active-hmm/audit-remediation/runs/nat-qwen3-b4-4096-64-val-check/rep-01/kvflow-repaired-std/server-config.json",
+        "experiments/active-hmm/audit-remediation/runs/nat-qwen3-b4-4096-64-val-check/rep-01/kvflow-repaired-std/server.log",
+        "experiments/active-hmm/audit-remediation/runs/nat-qwen3-b4-4096-64-val-check/rep-01/kvflow-repaired-std/summary.json",
+        "experiments/active-hmm/final-delivery/large_vram/results/a800/fig4-4096-256-b2/kvflow-repaired/server-config.json",
+        "experiments/active-hmm/final-delivery/large_vram/results/a800/fig4-4096-256-b2/kvflow-repaired/server-final.json"
+      ],
+      "note": "Four high-concurrency suites with kvflow-repaired-std verified across PAPER_STATS_SUMMARY.md (fig5-llama-1024-c64, nat-peer-qwen3-c32, nat-qwen3-b4-4096-64, nat-qwen3-b4-8192-32) plus 32B fig4/fig5 summaries."
+    },
+    "Online_Markov1_control": {
+      "verification_status": "VERIFIED",
+      "model_version": "Model A runtime with c=1 Cloned HMM (equivalent to 1-step Markov transition matrix + AgentReusePlanner online dwell/transition adaptation)",
+      "suites_verified": [
+        "nat-peer-qwen3-c32",
+        "nat-qwen3-b4-4096-64"
+      ],
+      "note": "In nat-peer-qwen3-c32, hmm-std already selected c=1 via validation LL, so markov1-std (10.314s) matches hmm-std (10.360s) within noise; in nat-qwen3-b4-4096-64 (Role Aliasing), hmm-std (c=4, 108.19s) beats markov1-std (c=1, 111.32s)."
+    },
+    "Admission_ablation": {
+      "verification_status": "VERIFIED",
+      "model_version": "Model A runtime (run_ablation_and_raw_check.py uses the exact same models/*/agent_hmm.json: c=4 for nat-qwen3-b4-4096-64, c=1 for nat-peer-qwen3-c32; toggles --disable-prefetch and --hmm-cache-keep-tails)",
+      "suites_verified": [
+        "ablation-nat-qwen3-b4-4096-64",
+        "nat-peer-qwen3-c32"
+      ],
+      "uses_dirichlet_multirestart_or_c6_c8": false
+    }
+  }
+}

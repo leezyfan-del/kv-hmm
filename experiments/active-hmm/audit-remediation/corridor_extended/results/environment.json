@@ -1,0 +1,7 @@
+{
+  "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "cpu_count": 96,
+  "numpy": "2.3.2",
+  "matplotlib": "3.10.5"
+}

@@ -1,0 +1,217 @@
+t,pos_label,observed_prefix,current_role_Ot,target_role,true_first_future_pos,true_delta,h,true_indicator_I(Delta<=h),analytical_pop_CDF,explicit_HMM_CDF,learned_HMM_c6_CDF,learned_brier_this_target_h
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_1,1,1,1,1,1.000000,1.000000,0.998530,0.000002
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_1,1,1,2,1,1.000000,1.000000,0.998858,0.000001
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_1,1,1,3,1,1.000000,1.000000,0.999007,0.000001
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_1,1,1,4,1,1.000000,1.000000,0.999126,0.000001
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_1,1,1,5,1,1.000000,1.000000,0.999225,0.000001
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_1,1,1,6,1,1.000000,1.000000,0.999320,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_2,2,2,1,0,0.000000,0.000000,0.000098,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_2,2,2,2,1,1.000000,1.000000,0.998267,0.000003
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_2,2,2,3,1,1.000000,1.000000,0.998664,0.000002
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_2,2,2,4,1,1.000000,1.000000,0.998937,0.000001
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_2,2,2,5,1,1.000000,1.000000,0.999128,0.000001
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_2,2,2,6,1,1.000000,1.000000,0.999284,0.000001
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_4,4,4,1,0,0.000000,0.000000,0.000098,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_4,4,4,2,0,0.000000,0.000000,0.000262,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_4,4,4,3,0,0.000000,0.000000,0.000500,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_4,4,4,4,1,1.000000,1.000000,0.997853,0.000005
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_4,4,4,5,1,1.000000,1.000000,0.998390,0.000003
+0,post_Bi,Planner_Macro,Planner_Macro,SharedTool_4,4,4,6,1,1.000000,1.000000,0.998795,0.000001
+0,post_Bi,Planner_Macro,Planner_Macro,Analyst_Macro,5,5,1,0,0.000000,0.000000,0.000098,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,Analyst_Macro,5,5,2,0,0.000000,0.000000,0.000196,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,Analyst_Macro,5,5,3,0,0.000000,0.000000,0.000304,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,Analyst_Macro,5,5,4,0,0.000000,0.000000,0.000431,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,Analyst_Macro,5,5,5,1,0.900000,0.900000,0.865835,0.018000
+0,post_Bi,Planner_Macro,Planner_Macro,Analyst_Macro,5,5,6,1,0.900000,0.900000,0.866027,0.017949
+0,post_Bi,Planner_Macro,Planner_Macro,Analyst_Valuation,INF,INF,1,0,0.000000,0.000000,0.000098,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,Analyst_Valuation,INF,INF,2,0,0.000000,0.000000,0.000185,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,Analyst_Valuation,INF,INF,3,0,0.000000,0.000000,0.000297,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,Analyst_Valuation,INF,INF,4,0,0.000000,0.000000,0.000420,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,Analyst_Valuation,INF,INF,5,0,0.033333,0.033333,0.053199,0.002830
+0,post_Bi,Planner_Macro,Planner_Macro,Analyst_Valuation,INF,INF,6,0,0.033333,0.033333,0.053475,0.002860
+0,post_Bi,Planner_Macro,Planner_Macro,Summary_Macro,6,6,1,0,0.000000,0.000000,0.000098,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,Summary_Macro,6,6,2,0,0.000000,0.000000,0.000254,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,Summary_Macro,6,6,3,0,0.000000,0.000000,0.000404,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,Summary_Macro,6,6,4,0,0.000000,0.000000,0.000564,0.000000
+0,post_Bi,Planner_Macro,Planner_Macro,Summary_Macro,6,6,5,0,0.000000,0.000000,0.000750,0.000001
+0,post_Bi,Planner_Macro,Planner_Macro,Summary_Macro,6,6,6,1,0.900000,0.900000,0.864785,0.018283
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_1,INF,INF,1,0,0.000000,0.000000,0.000027,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_1,INF,INF,2,0,0.000000,0.000000,0.000147,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_1,INF,INF,3,0,0.000000,0.000000,0.000318,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_1,INF,INF,4,0,0.000000,0.000000,0.000533,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_1,INF,INF,5,0,0.000000,0.000000,0.000871,0.000001
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_1,INF,INF,6,0,0.000000,0.000000,0.063643,0.004050
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_2,2,1,1,1,1.000000,1.000000,0.999599,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_2,2,1,2,1,1.000000,1.000000,0.999636,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_2,2,1,3,1,1.000000,1.000000,0.999735,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_2,2,1,4,1,1.000000,1.000000,0.999782,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_2,2,1,5,1,1.000000,1.000000,0.999821,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_2,2,1,6,1,1.000000,1.000000,0.999853,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_4,4,3,1,0,0.000000,0.000000,0.000027,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_4,4,3,2,0,0.000000,0.000000,0.000095,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_4,4,3,3,1,1.000000,1.000000,0.998825,0.000001
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_4,4,3,4,1,1.000000,1.000000,0.998971,0.000001
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_4,4,3,5,1,1.000000,1.000000,0.999187,0.000001
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,SharedTool_4,4,3,6,1,1.000000,1.000000,0.999417,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Analyst_Macro,5,4,1,0,0.000000,0.000000,0.000027,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Analyst_Macro,5,4,2,0,0.000000,0.000000,0.000076,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Analyst_Macro,5,4,3,0,0.000000,0.000000,0.000144,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Analyst_Macro,5,4,4,1,0.900000,0.900000,0.866785,0.017746
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Analyst_Macro,5,4,5,1,0.900000,0.900000,0.866875,0.017722
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Analyst_Macro,5,4,6,1,0.900000,0.900000,0.875175,0.015581
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Analyst_Valuation,INF,INF,1,0,0.000000,0.000000,0.000027,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Analyst_Valuation,INF,INF,2,0,0.000000,0.000000,0.000073,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Analyst_Valuation,INF,INF,3,0,0.000000,0.000000,0.000140,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Analyst_Valuation,INF,INF,4,0,0.033333,0.033333,0.052959,0.002805
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Analyst_Valuation,INF,INF,5,0,0.033333,0.033333,0.053136,0.002823
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Analyst_Valuation,INF,INF,6,0,0.033333,0.033333,0.112264,0.012603
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Summary_Macro,6,5,1,0,0.000000,0.000000,0.000027,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Summary_Macro,6,5,2,0,0.000000,0.000000,0.000092,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Summary_Macro,6,5,3,0,0.000000,0.000000,0.000185,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Summary_Macro,6,5,4,0,0.000000,0.000000,0.000306,0.000000
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Summary_Macro,6,5,5,1,0.900000,0.900000,0.865569,0.018072
+1,post_S1,Planner_Macro -> SharedTool_1,SharedTool_1,Summary_Macro,6,5,6,1,0.900000,0.900000,0.874004,0.015875
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_1,INF,INF,1,0,0.000000,0.000000,0.000030,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_1,INF,INF,2,0,0.000000,0.000000,0.000161,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_1,INF,INF,3,0,0.000000,0.000000,0.000344,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_1,INF,INF,4,0,0.000000,0.000000,0.000654,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_1,INF,INF,5,0,0.000000,0.000000,0.063428,0.004023
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_1,INF,INF,6,0,0.000000,0.000000,0.272027,0.073998
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_2,INF,INF,1,0,0.000000,0.000000,0.000030,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_2,INF,INF,2,0,0.000000,0.000000,0.000103,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_2,INF,INF,3,0,0.000000,0.000000,0.000292,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_2,INF,INF,4,0,0.000000,0.000000,0.000613,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_2,INF,INF,5,0,0.000000,0.000000,0.063291,0.004006
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_2,INF,INF,6,0,0.000000,0.000000,0.151435,0.022932
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_4,4,2,1,0,0.000000,0.000000,0.000030,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_4,4,2,2,1,1.000000,1.000000,0.999142,0.000001
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_4,4,2,3,1,1.000000,1.000000,0.999236,0.000001
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_4,4,2,4,1,1.000000,1.000000,0.999346,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_4,4,2,5,1,1.000000,1.000000,0.999524,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,SharedTool_4,4,2,6,1,1.000000,1.000000,0.999702,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Analyst_Macro,5,3,1,0,0.000000,0.000000,0.000030,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Analyst_Macro,5,3,2,0,0.000000,0.000000,0.000082,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Analyst_Macro,5,3,3,1,0.900000,0.900000,0.867061,0.017673
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Analyst_Macro,5,3,4,1,0.900000,0.900000,0.867136,0.017653
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Analyst_Macro,5,3,5,1,0.900000,0.900000,0.875412,0.015522
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Analyst_Macro,5,3,6,1,0.900000,0.900000,0.881434,0.014058
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Analyst_Valuation,INF,INF,1,0,0.000000,0.000000,0.000030,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Analyst_Valuation,INF,INF,2,0,0.000000,0.000000,0.000079,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Analyst_Valuation,INF,INF,3,0,0.033333,0.033333,0.052909,0.002799
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Analyst_Valuation,INF,INF,4,0,0.033333,0.033333,0.053070,0.002816
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Analyst_Valuation,INF,INF,5,0,0.033333,0.033333,0.112197,0.012588
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Analyst_Valuation,INF,INF,6,0,0.033333,0.033333,0.148548,0.022066
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Summary_Macro,6,4,1,0,0.000000,0.000000,0.000030,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Summary_Macro,6,4,2,0,0.000000,0.000000,0.000100,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Summary_Macro,6,4,3,0,0.000000,0.000000,0.000202,0.000000
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Summary_Macro,6,4,4,1,0.900000,0.900000,0.865802,0.018009
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Summary_Macro,6,4,5,1,0.900000,0.900000,0.874224,0.015820
+2,midpoint_S2,Planner_Macro -> SharedTool_1 -> SharedTool_2,SharedTool_2,Summary_Macro,6,4,6,1,0.900000,0.900000,0.885190,0.013181
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_1,INF,INF,1,0,0.000000,0.000000,0.000030,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_1,INF,INF,2,0,0.000000,0.000000,0.000166,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_1,INF,INF,3,0,0.000000,0.000000,0.000440,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_1,INF,INF,4,0,0.000000,0.000000,0.063213,0.003996
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_1,INF,INF,5,0,0.000000,0.000000,0.271883,0.073921
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_1,INF,INF,6,0,0.000000,0.000000,0.367053,0.134728
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_2,INF,INF,1,0,0.000000,0.000000,0.000030,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_2,INF,INF,2,0,0.000000,0.000000,0.000108,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_2,INF,INF,3,0,0.000000,0.000000,0.000375,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_2,INF,INF,4,0,0.000000,0.000000,0.063039,0.003974
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_2,INF,INF,5,0,0.000000,0.000000,0.151189,0.022858
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_2,INF,INF,6,0,0.000000,0.000000,0.380086,0.144466
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_4,4,1,1,1,1.000000,1.000000,0.999554,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_4,4,1,2,1,1.000000,1.000000,0.999596,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_4,4,1,3,1,1.000000,1.000000,0.999647,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_4,4,1,4,1,1.000000,1.000000,0.999705,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_4,4,1,5,1,1.000000,1.000000,0.999823,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,SharedTool_4,4,1,6,1,1.000000,1.000000,0.999881,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Analyst_Macro,5,2,1,0,0.000000,0.000000,0.000030,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Analyst_Macro,5,2,2,1,0.900000,0.900000,0.867392,0.017585
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Analyst_Macro,5,2,3,1,0.900000,0.900000,0.867448,0.017570
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Analyst_Macro,5,2,4,1,0.900000,0.900000,0.875712,0.015448
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Analyst_Macro,5,2,5,1,0.900000,0.900000,0.881706,0.013994
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Analyst_Macro,5,2,6,1,0.900000,0.900000,0.886722,0.012832
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Analyst_Valuation,INF,INF,1,0,0.000000,0.000000,0.000030,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Analyst_Valuation,INF,INF,2,0,0.033333,0.033333,0.052873,0.002796
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Analyst_Valuation,INF,INF,3,0,0.033333,0.033333,0.053017,0.002811
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Analyst_Valuation,INF,INF,4,0,0.033333,0.033333,0.112154,0.012579
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Analyst_Valuation,INF,INF,5,0,0.033333,0.033333,0.148491,0.022050
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Analyst_Valuation,INF,INF,6,0,0.033333,0.033333,0.188238,0.035434
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Summary_Macro,6,3,1,0,0.000000,0.000000,0.000030,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Summary_Macro,6,3,2,0,0.000000,0.000000,0.000106,0.000000
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Summary_Macro,6,3,3,1,0.900000,0.900000,0.866085,0.017933
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Summary_Macro,6,3,4,1,0.900000,0.900000,0.874492,0.015752
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Summary_Macro,6,3,5,1,0.900000,0.900000,0.885445,0.013123
+3,S3,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3,SharedTool_3,Summary_Macro,6,3,6,1,0.900000,0.900000,0.892715,0.011510
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_1,INF,INF,1,0,0.000000,0.000000,0.000037,0.000000
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_1,INF,INF,2,0,0.000000,0.000000,0.000266,0.000000
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_1,INF,INF,3,0,0.000000,0.000000,0.063033,0.003973
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_1,INF,INF,4,0,0.000000,0.000000,0.271772,0.073860
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_1,INF,INF,5,0,0.000000,0.000000,0.366958,0.134658
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_1,INF,INF,6,0,0.000000,0.000000,0.443075,0.196316
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_2,INF,INF,1,0,0.000000,0.000000,0.000037,0.000000
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_2,INF,INF,2,0,0.000000,0.000000,0.000194,0.000000
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_2,INF,INF,3,0,0.000000,0.000000,0.062835,0.003948
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_2,INF,INF,4,0,0.000000,0.000000,0.150984,0.022796
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_2,INF,INF,5,0,0.000000,0.000000,0.379955,0.144365
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_2,INF,INF,6,0,0.000000,0.000000,0.491301,0.241377
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_4,INF,INF,1,0,0.000000,0.000000,0.000037,0.000000
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_4,INF,INF,2,0,0.000000,0.000000,0.000194,0.000000
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_4,INF,INF,3,0,0.000000,0.000000,0.062764,0.003939
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_4,INF,INF,4,0,0.000000,0.000000,0.150667,0.022701
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_4,INF,INF,5,0,0.000000,0.000000,0.258885,0.067021
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,SharedTool_4,INF,INF,6,0,0.000000,0.000000,0.379500,0.144020
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Analyst_Macro,5,1,1,1,0.900000,0.900000,0.867737,0.017494
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Analyst_Macro,5,1,2,1,0.900000,0.900000,0.867775,0.017483
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Analyst_Macro,5,1,3,1,0.900000,0.900000,0.876026,0.015370
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Analyst_Macro,5,1,4,1,0.900000,0.900000,0.882006,0.013923
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Analyst_Macro,5,1,5,1,0.900000,0.900000,0.886994,0.012770
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Analyst_Macro,5,1,6,1,0.900000,0.900000,0.891956,0.011673
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Analyst_Valuation,INF,INF,1,0,0.033333,0.033333,0.052856,0.002794
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Analyst_Valuation,INF,INF,2,0,0.033333,0.033333,0.052979,0.002807
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Analyst_Valuation,INF,INF,3,0,0.033333,0.033333,0.112127,0.012572
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Analyst_Valuation,INF,INF,4,0,0.033333,0.033333,0.148464,0.022042
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Analyst_Valuation,INF,INF,5,0,0.033333,0.033333,0.188199,0.035419
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Analyst_Valuation,INF,INF,6,0,0.033333,0.033333,0.222590,0.049546
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Summary_Macro,6,2,1,0,0.000000,0.000000,0.000037,0.000000
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Summary_Macro,6,2,2,1,0.900000,0.900000,0.866386,0.017853
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Summary_Macro,6,2,3,1,0.900000,0.900000,0.874777,0.015681
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Summary_Macro,6,2,4,1,0.900000,0.900000,0.885718,0.013060
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Summary_Macro,6,2,5,1,0.900000,0.900000,0.892972,0.011455
+4,pre_exit_S4,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4,SharedTool_4,Summary_Macro,6,2,6,1,0.900000,0.900000,0.898682,0.010265
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_1,INF,INF,1,0,0.000000,0.000000,0.000108,0.000000
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_1,INF,INF,2,0,0.000000,0.000000,0.062863,0.003952
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_1,INF,INF,3,0,0.000000,0.000000,0.271676,0.073808
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_1,INF,INF,4,0,0.000000,0.000000,0.366879,0.134601
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_1,INF,INF,5,0,0.000000,0.000000,0.443005,0.196254
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_1,INF,INF,6,0,0.000000,0.000000,0.506044,0.256080
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_2,INF,INF,1,0,0.000000,0.000000,0.000108,0.000000
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_2,INF,INF,2,0,0.000000,0.000000,0.062653,0.003925
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_2,INF,INF,3,0,0.000000,0.000000,0.150794,0.022739
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_2,INF,INF,4,0,0.000000,0.000000,0.379840,0.144279
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_2,INF,INF,5,0,0.000000,0.000000,0.491208,0.241285
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_2,INF,INF,6,0,0.000000,0.000000,0.582630,0.339457
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_4,INF,INF,1,0,0.000000,0.000000,0.000108,0.000000
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_4,INF,INF,2,0,0.000000,0.000000,0.062652,0.003925
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_4,INF,INF,3,0,0.000000,0.000000,0.150538,0.022662
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_4,INF,INF,4,0,0.000000,0.000000,0.258672,0.066911
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_4,INF,INF,5,0,0.000000,0.000000,0.379293,0.143863
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,SharedTool_4,INF,INF,6,0,0.000000,0.000000,0.628575,0.395107
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Analyst_Macro,INF,INF,1,0,0.000000,0.000000,0.000108,0.000000
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Analyst_Macro,INF,INF,2,0,0.000000,0.000000,0.062579,0.003916
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Analyst_Macro,INF,INF,3,0,0.000000,0.000000,0.107810,0.011623
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Analyst_Macro,INF,INF,4,0,0.000000,0.000000,0.145519,0.021176
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Analyst_Macro,INF,INF,5,0,0.000000,0.000000,0.182901,0.033453
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Analyst_Macro,INF,INF,6,0,0.000000,0.000000,0.219891,0.048352
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Analyst_Valuation,INF,INF,1,0,0.000000,0.000000,0.000108,0.000000
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Analyst_Valuation,INF,INF,2,0,0.000000,0.000000,0.062567,0.003915
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Analyst_Valuation,INF,INF,3,0,0.000000,0.000000,0.100932,0.010187
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Analyst_Valuation,INF,INF,4,0,0.000000,0.000000,0.142886,0.020416
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Analyst_Valuation,INF,INF,5,0,0.000000,0.000000,0.179178,0.032105
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Analyst_Valuation,INF,INF,6,0,0.000000,0.000000,0.215613,0.046489
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Summary_Macro,6,1,1,1,1.000000,1.000000,0.998373,0.000003
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Summary_Macro,6,1,2,1,1.000000,1.000000,0.998515,0.000002
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Summary_Macro,6,1,3,1,1.000000,1.000000,0.998610,0.000002
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Summary_Macro,6,1,4,1,1.000000,1.000000,0.998684,0.000002
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Summary_Macro,6,1,5,1,1.000000,1.000000,0.998756,0.000002
+5,post_Analyst,Planner_Macro -> SharedTool_1 -> SharedTool_2 -> SharedTool_3 -> SharedTool_4 -> Analyst_Macro,Analyst_Macro,Summary_Macro,6,1,6,1,1.000000,1.000000,0.998827,0.000001

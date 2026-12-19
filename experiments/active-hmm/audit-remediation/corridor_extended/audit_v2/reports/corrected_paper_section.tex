@@ -1,0 +1,215 @@
+% ==============================================================================
+% Audit v2 — Corrected ICML / NeurIPS Paper Section (Theory & Corridor Analysis)
+% Preserves Round-1 reports/paper_ready_section.tex untouched; supersedes it
+% with all Round-2 theoretical and empirical repairs.
+%
+% KEY CHANGELOG VS ROUND-1 paper_ready_section.tex:
+%   1. Renamed deployed model from "Cloned HSMM" -> "Cloned HMM with Online
+%      Dwell-Time Adaptation" (and distinguished Model A runtime vs Model C).
+%   2. Repaired Proposition 1 with explicit sufficient Conditions A & B
+%      (O_{1:L} \perp B alone does not imply I(Y; W_k)=0).
+%   3. Repaired Proposition 2 with exact combinatorial bipartite 8-cycle proof
+%      of rank(Q_ns)=3 < rank_+(Q_ns)=4 (removed NMF-residual proof claim).
+%   4. Repaired Proposition 3 with all six explicit assumptions, proof that ANY
+%      non-empty partition achieves equality, and corrected N=5000 numerical gap
+%      (1.61e-4 on 25 seeds / 1.79e-4 on 10 seeds; removed "< 1e-4" claim).
+%   5. Added Proposition 4 (exact finite-sample empirical-frequency Brier risk
+%      R_freq(N) + 2nd-order asymptotic expansion), explicitly scoped to Q_emp
+%      rather than an information-theoretic lower bound.
+%   6. Added exact algebraic cross-term identity for R(Q_EM) - R(Q_emp), showing
+%      it can be negative (60%-88% of c=6,8 seeds) and replacing it with training
+%      KL and count-scaled full-trajectory MAP-EM optimization gaps.
+%   7. Reconciled B=4, L=4, N=600 onto a single 30-seed paired reference table
+%      and separated equal-max-iter, equal-actual-iter (tol=0), and wall-clock.
+%   8. Relabeled first-hitting positions (post-B_i t=0 vs post-S_1 t=1), fixed
+%      all-target dense precomputation complexity to O(H S^2 |A|), and replaced
+%      single-stream replay claims with multi-workflow concurrency (W>=4) gains.
+%   9. Documented Markov-9 suffix-backoff failure (eff_order=4.0, retain=0%),
+%      RLE/Last-NonShared parity on single-symbol corridors, and spectral +/-lambda
+%      bipartite parity collapse on odd-to-even interpolation.
+%  10. Fixed fixed-lambda=0.98 online shrinkage analysis (stationary mean/SD +
+%      34.3-obs drift half-life; removed invalid deterministic point-limit claim).
+% ==============================================================================
+
+\section{History-Aware Latent State Modeling for Role-Aliased Workflows}
+\label{sec:corridor-theory}
+
+\paragraph{Problem Setup and Model Naming.}
+In multi-agent serving, a shared tool role can be invoked along distinct execution
+histories that induce sharply different downstream KV-cache reuse distributions
+(\emph{role aliasing}). To isolate history-dependent prediction from workflow-specific
+confounders, we analyze a controlled $B$-branch shared-corridor family
+$B_i \to O_1 \to \dots \to O_L \to Y_j \to \mathrm{Summary}_j$ ($i,j \in \{1,\dots,B\}$)
+with uniform entry $P(B=i)=1/B$ and symmetric conditional exit matrix
+$Q_{ij} = P(Y=j \mid B=i) = \rho\,\mathbb{I}[i=j] + (1-\rho)/B$
+($\rho \in (0,1]$; for our primary benchmark $B=4$, $Q_{ii}=0.9$, $\rho=13/15$,
+Bayes-optimal multiclass Brier $R^* = 1 - 0.9^2 - 3(0.1/3)^2 = 0.186667$).
+Our deployed SGLang predictor fits a discrete \emph{Cloned HMM} offline via
+Baum--Welch EM with deterministic hard emissions $E_{s,a}=\mathbb{I}[s\in\mathcal{S}_a]$
+($|\mathcal{S}_a|=c$, total states $S = c|\mathcal{A}|$) and applies post-hoc online
+sojourn-hazard adaptation at serving time; accordingly, we refer to the deployed
+system as \emph{Cloned HMM with Online Dwell-Time Adaptation} rather than a strict
+joint hidden semi-Markov model.
+
+\subsection{Representation Capacity and Finite-Sample Risk}
+\label{sec:propositions}
+
+\begin{proposition}[Fixed-Window Memory Limit]
+\label{prop:markov-limit}
+Consider a fixed-length corridor $B \to O_1 \to \dots \to O_L \to Y$ with $L \ge k$,
+and let $W_k = (O_{L-k+1},\dots,O_L)$ be the $k$-step observable suffix. Suppose either:
+(A) all branches traverse an identical deterministic shared sequence $O_{1:L}=(s_1,\dots,s_L)$, or
+(B) $O_{1:L} \perp B$ and $Y \perp O_{1:L} \mid B$.
+Then $I(Y; W_k) = 0$ and $I(B; W_k) = 0$. Any predictor depending only on $W_k$
+has Bayes-optimal Top-1 accuracy and multiclass Brier risk bounded by
+\begin{equation}
+  A_k^* = \max_y P(Y=y), \qquad
+  \mathrm{BS}_k^* = 1 - \sum_{y=1}^B P(Y=y)^2.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Under (A), $W_k$ is deterministic, hence independent of $(B,Y)$. Under (B),
+$P(Y=y, O_{1:L}=w) = \sum_b P(B=b)P(O_{1:L}=w\mid B=b)P(Y=y\mid B=b,O_{1:L}=w)
+= P(O_{1:L}=w)\sum_b P(B=b)P(Y=y\mid B=b) = P(O_{1:L}=w)P(Y=y)$, so $Y \perp O_{1:L}$
+and thus $Y \perp W_k$. Because multiclass Brier is strictly proper,
+$\mathbb{E}[\mathrm{BS}(\hat{p}(W_k))] = \mathrm{BS}_k^* + \mathbb{E}[\|\hat{p}(W_k)-P(Y)\|_2^2] \ge \mathrm{BS}_k^*$.
+\end{proof}
+
+\begin{proposition}[Nonnegative Rank Lower Bound and Strict Rank Separation]
+\label{prop:nonneg-rank}
+Under deterministic hard emissions ($c$ clones per role) and standard linear
+probabilistic readout from the final shared role's clone posterior $M \in \mathbb{R}_{\ge 0}^{B\times c}$
+via row-stochastic exit readout $D \in \mathbb{R}_{\ge 0}^{c\times B}$, the induced
+exit matrix $\widehat{Q}=MD$ satisfies $\mathrm{rank}(\widehat{Q}) \le \mathrm{rank}_+(\widehat{Q}) \le c$.
+In particular:
+\begin{enumerate}
+  \item Exact realization of any full-rank $Q$ ($\mathrm{rank}(Q)=B$) requires $c \ge B$,
+        and for any fixed corridor length $L$, $c=B$ suffices via 1-to-1 branch-to-clone routing
+        (this fixed-$L$ sufficiency does not automatically extend to arbitrary mixed-length supports).
+  \item Ordinary rank is strictly weaker than nonnegative rank: for $Q_{\mathrm{ns}} = \frac{1}{2}(I_4 + C_4)$
+        (with $C_4$ the $4$-cycle permutation), $\mathrm{rank}(Q_{\mathrm{ns}})=3 < \mathrm{rank}_+(Q_{\mathrm{ns}})=4$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Because $M,D \ge 0$ have inner dimension $c$, $\widehat{Q}=MD$ is a sum of $c$
+nonnegative rank-1 matrices, proving $\mathrm{rank}(\widehat{Q}) \le \mathrm{rank}_+(\widehat{Q}) \le c$.
+For $Q_{\mathrm{ns}}$, $(1,-1,1,-1)^\top \in \ker(Q_{\mathrm{ns}})$ while its first three
+rows are linearly independent, so $\mathrm{rank}(Q_{\mathrm{ns}})=3$. Its positive support
+$\mathrm{supp}(Q_{\mathrm{ns}})$ consists of $8$ entries forming a bipartite $8$-cycle,
+which contains no $K_{2,2}$ ($2\times 2$ all-positive submatrix). Hence any nonnegative
+rank-1 term supported inside $\mathrm{supp}(Q_{\mathrm{ns}})$ covers at most $2$ positive
+entries, requiring at least $\lceil 8/2 \rceil = 4$ terms; thus $\mathrm{rank}_+(Q_{\mathrm{ns}})=4$.
+\end{proof}
+
+\begin{proposition}[Tight Brier Risk Lower Bound for $c < B$]
+\label{prop:brier-bound}
+Assume (i) uniform entry $P(B=i)=1/B$, (ii) symmetric $Q = \rho I_B + (1-\rho)U_B$
+($U_B = \frac{1}{B}\mathbf{1}\mathbf{1}^\top$, $\rho\in(0,1]$), (iii) deterministic hard emissions,
+(iv) linear probabilistic readout $\widehat{Q}=MD$ normalized over the $B$ exits, and
+(v) population multiclass Brier $R(\widehat{Q}) = R^* + \frac{1}{B}\|\widehat{Q}-Q\|_F^2$.
+Then for every $1 \le c \le B$,
+\begin{equation}
+  R(\widehat{Q}) \ge R_c^* := R^* + \frac{\max(B-c,0)}{B}\,\rho^2,
+\end{equation}
+and equality is achieved by a valid row-stochastic Cloned HMM for every non-empty
+partition of $\{1,\dots,B\}$ into $c$ groups.
+\end{proposition}
+\begin{proof}
+The singular values of $Q$ are $\sigma_1=1$ (along $\mathbf{1}$) and
+$\sigma_2=\dots=\sigma_B=\rho$. Since $\mathrm{rank}(\widehat{Q}) \le c$, the
+Eckart--Young--Mirsky theorem gives $\|\widehat{Q}-Q\|_F^2 \ge \sum_{k=c+1}^B \sigma_k^2 = (B-c)\rho^2$.
+Conversely, partitioning $\{1,\dots,B\}$ into $c$ non-empty groups $G_1,\dots,G_c$ of sizes
+$m_r=|G_r|$ and setting $M_{i,r}=\mathbb{I}[i\in G_r]$ and
+$D_{r,:}=\frac{1}{m_r}\sum_{i\in G_r}Q_{i,:}$ yields a valid row-stochastic model with
+$\|\widehat{Q}_{i,:}-Q_{i,:}\|_2^2 = \rho^2(1 - 1/m_r)$ for $i\in G_r$, so
+$\frac{1}{B}\|\widehat{Q}-Q\|_F^2 = \frac{\rho^2}{B}\sum_{r=1}^c m_r(1-1/m_r) = \frac{B-c}{B}\rho^2$.
+\end{proof}
+
+\begin{proposition}[Finite-Sample Population Brier Risk of the Empirical Exit Estimator]
+\label{prop:finite-sample}
+Under i.i.d.\ uniform entry sampling over $N$ training trajectories and a symmetric exit
+matrix $Q$ with constant row squared norm $\|q_i\|_2^2 = 1 - R^*$, let $\widehat{Q}_{\mathrm{emp}}$
+be the unsmoothed empirical exit frequency estimator with uniform fallback when entry count $K_i=0$.
+Then its exact expected population multiclass Brier risk is
+\begin{equation}
+  R_{\mathrm{freq}}(N)
+  = R^* + R^*\sum_{k=1}^{N}\binom{N}{k}\!\left(\frac{1}{B}\right)^k\!\left(1-\frac{1}{B}\right)^{N-k}\frac{1}{k}
+    + \left(1 - \frac{1}{B} - R^*\right)\!\left(1 - \frac{1}{B}\right)^N,
+\end{equation}
+with large-sample expansion ($N/B \to \infty$)
+\begin{equation}
+  R_{\mathrm{freq}}(N) = R^*\!\left(1 + \frac{B}{N} + \frac{B(B-1)}{N^2} + O\!\left(\frac{B^3}{N^3}\right)\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For each branch $i$, $K_i \sim \mathrm{Binomial}(N, 1/B)$. Conditional on $K_i=k>0$,
+$\hat{q}_i$ is unbiased with covariance $(\mathrm{diag}(q_i)-q_i q_i^\top)/k$, so
+$\mathbb{E}[\|\hat{q}_i-q_i\|_2^2 \mid K_i=k] = (1-\|q_i\|_2^2)/k = R^*/k$.
+Conditional on $K_i=0$, the uniform fallback incurs risk $1 - 1/B$. Taking the expectation
+over $K_i$ and averaging by symmetry yields the exact formula; expanding $\mathbb{E}[\mathbf{1}_{K>0}/K]$
+around $\mu=N/B$ via inverse factorial moments gives the asymptotic series.
+\end{proof}
+
+\paragraph{Remark (Scope of Proposition~\ref{prop:finite-sample} and Exact Risk Decomposition).}
+Proposition~\ref{prop:finite-sample} characterizes the specific unsmoothed estimator
+$\widehat{Q}_{\mathrm{emp}}$ and is \emph{not} an information-theoretic lower bound for
+regularized estimators. For any trained model $\widehat{Q}_{\mathrm{EM}}$ with $c \ge B$,
+expanding $\widehat{Q}_{\mathrm{EM}} - Q = (\widehat{Q}_{\mathrm{EM}} - \widehat{Q}_{\mathrm{emp}}) + (\widehat{Q}_{\mathrm{emp}} - Q)$ gives the exact identity
+\begin{equation}
+  R(\widehat{Q}_{\mathrm{EM}}) - R(\widehat{Q}_{\mathrm{emp}})
+  = \frac{1}{B}\|\widehat{Q}_{\mathrm{EM}}-\widehat{Q}_{\mathrm{emp}}\|_F^2
+    + \frac{2}{B}\langle \widehat{Q}_{\mathrm{EM}}-\widehat{Q}_{\mathrm{emp}},\, \widehat{Q}_{\mathrm{emp}}-Q \rangle_F.
+  \label{eq:cross-term}
+\end{equation}
+Because the cross-term has indefinite sign (and is systematically negative under mild Dirichlet
+pseudocount shrinkage), $R(\widehat{Q}_{\mathrm{EM}}) - R(\widehat{Q}_{\mathrm{emp}})$ can be
+negative (observed on $60\%$--$88\%$ of datasets at $c\in\{6,8\}$) and must \emph{not} be
+treated as a non-negative optimization gap. Instead, we quantify optimization directly on the
+training objective via the strictly non-negative conditional KL gap
+$\ell_{\mathrm{emp}}-\ell_{\mathrm{EM}} = \sum_{i=1}^B n_i\,\mathrm{KL}(\widehat{Q}_{\mathrm{emp}}[i,:] \,\|\, \widehat{Q}_{\mathrm{EM}}[i,:])$
+and the count-scaled full-trajectory MAP-EM gap.
+
+\subsection{First-Hitting Recursion, Cross-Workflow Utility, and Dwell Adaptation}
+\label{sec:fh-utility}
+Given a fitted Cloned HMM $(T, E)$ with $S = c|\mathcal{A}|$ states, exact online Bayesian
+filtering requires $O(c^2)$ operations per request, while the cumulative first-hitting
+probabilities $F_h(s,a) = P(\Delta_a \le h \mid Z_t=s)$ ($\Delta_a = \inf\{h\ge 1: O_{t+h}=a\}$)
+satisfy $F_0=0$, $F_h = T(E + (1-E)\odot F_{h-1})$, and PMF $p_h = F_h - F_{h-1}$.
+Precomputing all $|\mathcal{A}|$ targets simultaneously via dense matrix multiplication takes
+$O(H S^2 |\mathcal{A}|)$ time once at model load ($0.14\,$ms at $|\mathcal{A}|=16,c=4$;
+$6.49\,$ms at $|\mathcal{A}|=128,c=4$). Across $W$ concurrent workflows, the discounted
+reuse score $V(a)=\sum_{w=1}^W \sum_{h=1}^H \gamma^{h-1} P_w(\Delta_{w,a}=h) = \sum_{w=1}^W P_w(\Delta_{w,a}\le L_w)$
+(with truncated geometric horizon $L_w \sim \mathrm{Geom}(1-\gamma)\wedge H$) satisfies
+$0 \le V_\infty(a)-V_H(a) \le W\gamma^H$ and is optimal for \emph{static equal-size Top-$K$
+expected discounted first-reuse selection} (though not generally optimal under dynamic
+Belady MIN). Finally, under the runtime's fixed exponential sojourn decay ($\lambda=0.98$,
+effective sample cap $N_\infty = 50$), the shrunk stay estimator $\hat{p}_t$ converges in
+distribution to a stationary random variable with mean $0.30693 p_0 + 0.69307 p_{\mathrm{true}}$,
+standard deviation $0.06965\sqrt{p_{\mathrm{true}}(1-p_{\mathrm{true}})}$, and drift
+half-life $34.3$ observations---deliberately trading asymptotic point consistency for
+bounded-window responsiveness to non-stationary retries.
+
+\subsection{Key Empirical Findings from Controlled Corridor Audits}
+\label{sec:corridor-findings}
+On our unified 30-seed paired Protocol~B benchmark ($B=4, L=4$, Table~\ref{tab:reconciled}),
+Baum--Welch EM at the exact boundary capacity $c=B=4$ suffers frequent clone-collision local
+optima ($32\%$--$40\%$ near-MLE recovery at $R=10$, persisting even at $N=5000$ with
+full-trajectory MAP gap $+836.9\,$nats; Figure~\ref{fig:opt-diag}). Mild over-parameterization
+($c\in\{6,8\}$) eliminates this bottleneck ($100\%$ recovery at $N\ge 600$,
+$\|\widehat{Q}_{\mathrm{EM}}-\widehat{Q}_{\mathrm{emp}}\|_F \le 3\times 10^{-4}$), causing
+the excess Brier over $R^*$ ($1.61\times 10^{-4}$ at $N=5000$ across $25$ seeds) to match
+Proposition~\ref{prop:finite-sample} within $4\times 10^{-5}$ (Figure~\ref{fig:finite-sample}).
+On repeated-tool length extrapolation (Train $L\in\{1..4\}$, Test $L\in\{5,6,8\}$),
+\texttt{Sparse-Markov-9} and \texttt{VOM(max=9)} fail ($24.9\%$) because $100\%$ of test
+contexts are unseen and suffix backoff strips the leftmost entry token down to the branch-free
+4-gram ($m=4.0$, branch retention $0\%$), whereas \texttt{Cloned-HMM($c=4$)} maintains $90.2\%$
+conditional exit accuracy; we transparently note that run-length compression
+(\texttt{RLE-Markov}) also attains $90.2\%$ on single-symbol corridors and outperforms
+\texttt{Cloned-HMM} on odd-to-even interpolation ($89.9\%$ vs.\ $24.0\%$, where EM learns
+bipartite period-2 clones with eigenvalues $\pm 0.78$). In synthetic equal-slot cache replay,
+\texttt{Markov-1} already solves single-stream ($W=1$) eviction ($60.1\%$ at $K=6$ vs.\ $0\%$
+for LRU), whereas under multi-workflow concurrency ($W=16, K/\mathrm{WS}=0.50$), history-aware
+prediction yields an additional $+2.9\,$pp hit rate ($10.8\%$ relative miss reduction vs.\
+\texttt{Markov-1}; Figure~\ref{fig:cache-replay}), consistent with our verified real
+1$\times$A800 80GB SGLang speedups (which ran Model~A, \emph{without} Dirichlet multi-restart
+or $c>4$).

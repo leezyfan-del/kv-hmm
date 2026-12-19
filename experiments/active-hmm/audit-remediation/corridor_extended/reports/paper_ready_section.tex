@@ -1,0 +1,80 @@
+% Paper-ready LaTeX section (ICML / NeurIPS academic English)
+% All numerical values are directly traceable to corridor_extended/results/*.csv and *.json.
+
+\section{Controlled Shared-Corridor Study: Expressivity, Optimization, and Generalization}
+\label{sec:corridor-study}
+
+To rigorously separate historical memory capacity, optimization stability, structural generalization, and serving efficiency from end-to-end LLM runtime noise, we conduct a controlled theoretical and empirical study on shared-corridor multi-agent workflows.
+
+\subsection{Experimental Setup}
+\label{sec:corridor-setup}
+
+We evaluate under two protocols. \textbf{Protocol~A} preserves our original diagnostic generator ($B=4$ branches, asymmetric 5\% neighbor-shift exit noise, $N_{\mathrm{train}}=60$) across 30 paired data seeds. \textbf{Protocol~B} provides a strictly controlled theoretical testbed with $B$ uniform entry branches ($P(B=i)=1/B$, default $B=4$) traversing an identical $L$-step shared tool corridor:
+\begin{equation}
+  B_i \;\longrightarrow\; \mathrm{SharedTool}_1 \;\longrightarrow\; \cdots \;\longrightarrow\; \mathrm{SharedTool}_L \;\longrightarrow\; Y_j \;\longrightarrow\; \mathrm{Summary}_j,
+\end{equation}
+where $P(Y=i \mid B=i) = 0.9$ and $P(Y=j \mid B=i) = 0.1/(B-1)$ for $j \neq i$, defining the symmetric conditional exit matrix $Q = \rho I_B + (1-\rho) U_B$ with $\rho = 0.9 - 0.1/(B-1)$ ($13/15$ for $B=4$) and $U_B = \frac{1}{B}\mathbf{1}\mathbf{1}^\top$. No branch identity is encoded in shared-role names or metadata. Entry-exit pairs are sampled \emph{before} choosing $L \in \{1,2,3,4,6,8\}$, ensuring identical training/test events across all corridor lengths. We sweep $N_{\mathrm{train}} \in \{60, 120, 300, 600, 1200\}$, evaluate on $N_{\mathrm{test}}=1000$ independent trajectories as well as exact population expectations under $Q$ (eliminating finite-test variance), separate data seeds from EM initialization seeds, and report 95\% paired bootstrap confidence intervals strictly over independent data seeds (20--30 seeds). All test vocabularies are constructed solely from training trajectories, and all models perform strictly online forward prediction without access to true $L$ or future exits.
+
+\subsection{Fixed-Order Memory Limitation}
+\label{sec:corridor-markov}
+
+\begin{proposition}[Fixed-Window Memory Limit]
+\label{prop:fixed-window}
+Suppose $(O_1, \dots, O_L)$ is identically distributed and independent of entry branch $B$ across all branches ($O_{1:L} \perp B$). Then for any predictor conditioning solely on the most recent $k \le L$ observable roles $W_k = O_{L-k+1:L}$, $I(B; W_k) = I(Y; W_k) = 0$. Consequently, the Bayes-optimal Top-1 accuracy is $A_k^* = \max_j P(Y=j)$ and the Bayes-optimal multiclass Brier score is $\mathrm{BS}_k^* = 1 - \sum_j P(Y=j)^2$. Under Protocol~B ($B=4$), $A_k^* = 0.25$ and $\mathrm{BS}_k^* = 0.75$.
+\end{proposition}
+\begin{proof}
+Because $W_k = (s_{L-k+1},\dots,s_L)$ is constant for $k \le L$, $H(W_k)=0 \implies I(Y; W_k)=0$ and $P(Y=j \mid W_k)=P(Y=j)$. Any classifier achieves at most $\max_j P(Y=j)$, and for any simplex vector $p$, $\mathbb{E}_Y[\|p - e_Y\|_2^2] = (1 - \sum_j P(Y=j)^2) + \sum_j (p_j - P(Y=j))^2 \ge 1 - \sum_j P(Y=j)^2$. Substituting $P(Y=j)=1/4$ yields $A_k^*=0.25$ and $\mathrm{BS}_k^*=0.75$.
+\end{proof}
+
+Figure~\ref{fig:markov-heatmap} and Table~\ref{tab:corridor-exp1} verify Proposition~\ref{prop:fixed-window} across sparse \texttt{Markov-1} through \texttt{Markov-9}, \texttt{Oracle-Markov($L+1$)}, variable-order backoff \texttt{VOM($\max=9$)}, and a domain-aware \texttt{Last-NonShared-Rule} heuristic. Every fixed-order \texttt{Markov-$k$} drops discontinuously from Bayes-optimal $90.00\%$ (Brier $0.188$) to exactly $25.00\%$ (Brier $0.751$) whenever $L \ge k$. Conversely, whenever all test lengths are bounded and seen during training, sparse \texttt{VOM(9)}, \texttt{Oracle-Markov($L+1$)}, and \texttt{Last-NonShared-Rule} all achieve $90.00\%$ across $L \in \{1..8\}$.
+
+\subsection{Clone Capacity and Rank Bound}
+\label{sec:corridor-rank}
+
+\begin{proposition}[Clone-Count Rank Lower Bound]
+\label{prop:rank-bound}
+In a deterministic-emission Cloned HMM where each observable role $a$ emits from $c$ disjoint clones $\mathcal{S}_a$ ($E_{s,a} = \mathbb{I}[s \in \mathcal{S}_a]$) with standard HMM exit readout, the induced entry-to-exit matrix factors as $\widehat{Q} = M D$ with $M \in \mathbb{R}_{\ge 0}^{B \times c}$ and $D \in \mathbb{R}_{\ge 0}^{c \times B}$. Hence $\operatorname{rank}(\widehat{Q}) \le \operatorname{rank}_+(\widehat{Q}) \le c$, so exact representation of $Q$ requires $c \ge \operatorname{rank}_+(Q) \ge \operatorname{rank}(Q)$. Moreover, $c = B$ clones are sufficient for arbitrary $L \ge 1$ via deterministic clone-lane propagation ($M = I_B, D = Q$).
+\end{proposition}
+\begin{proof}
+By forward filtering, $M_{ik} = P_\theta(Z_L=(s_L,k) \mid B=i, O_{1:L}) \ge 0$ and $D_{kj} = P_\theta(Y=j \mid Z_L=(s_L,k)) \ge 0$, so $\widehat{Q}_{ij} = \sum_{k=1}^c M_{ik} D_{kj} = (MD)_{ij}$. Thus $\operatorname{rank}_+(\widehat{Q}) \le c$ and $\operatorname{rank}(\widehat{Q}) \le \operatorname{rank}_+(\widehat{Q}) \le c$. Setting $T_{(P_i,0),(s_1,i)}=1$, $T_{(s_\ell,i),(s_{\ell+1},i)}=1$, and $T_{(s_L,i),(Y_j,0)}=Q_{ij}$ yields $\widehat{Q}=Q$ for any $L$.
+\end{proof}
+We emphasize that ordinary rank is a \emph{necessary} lower bound rather than universally sufficient: for $B=4$, the cyclic row-stochastic matrix $Q_{\mathrm{ns}} = \frac{1}{2}(I_4 + C_4)$ has $\operatorname{rank}(Q_{\mathrm{ns}})=3$ but $\operatorname{rank}_+(Q_{\mathrm{ns}})=4$ (numerical best $c=3$ row-stochastic NMF Frobenius error $0.4106 > 0$).
+
+\begin{proposition}[Tight Clone-Count Brier Lower Bound]
+\label{prop:brier-bound}
+Under Protocol~B with symmetric $Q = \rho I_B + (1-\rho) U_B$ and $c$ clones per shared role,
+\begin{equation}
+  \mathrm{BS}(\widehat{Q}) \;\ge\; \mathrm{BS}_{\mathrm{Bayes}} + \frac{\max(0, B-c)}{B}\,\rho^2,
+\end{equation}
+and this lower bound is strictly tight (achievable by valid row-stochastic Cloned HMM parameters) for every $c \in \{1,\dots,B\}$ and every $L \ge 1$.
+\end{proposition}
+\begin{proof}
+By orthogonal Brier decomposition, $\mathrm{BS}(\widehat{Q}) = \mathrm{BS}_{\mathrm{Bayes}} + \frac{1}{B}\|Q - \widehat{Q}\|_F^2$. Since $Q$ has singular values $(1, \rho, \dots, \rho)$, Eckart--Young--Mirsky yields $\|Q - \widehat{Q}\|_F^2 \ge (B-c)\rho^2$ for $\operatorname{rank}(\widehat{Q}) \le c \le B$. Achievability follows by partitioning the $B$ branches into $c$ non-empty groups $G_1,\dots,G_c$ of sizes $g_m$, assigning $M_{im}=\mathbb{I}[i \in G_m]$ and $D_{m,\cdot}=\frac{1}{g_m}\sum_{i\in G_m} Q_{i,\cdot}$: each group contributes $(g_m-1)\rho^2$, summing to $\sum_{m=1}^c (g_m-1)\rho^2 = (B-c)\rho^2$.
+\end{proof}
+
+Table~\ref{tab:brier-theory} and Figure~\ref{fig:clone-brier} confirm Proposition~\ref{prop:brier-bound} to four decimal places for $c \in \{1,2,3\}$ ($0.7500, 0.5622, 0.3744$) and reveal a crucial optimization phenomenon at the exact rank boundary $c = B = 4$: although explicit construction achieves exact $0.1867$ Brier (zero representation gap), Baum--Welch EM at $c=4$ suffers a substantial \emph{optimization gap} ($0.2255$ at $N=600$, $0.2750$ at $N=5000$) due to clone-collision local optima. Adding just 1--2 slack clones ($c \in \{5,6,8\}$) eliminates this optimization gap, reaching $90.00\%$ Top-1 and $0.1879$ Brier at $N=600$ ($0.1868$ at $N=5000$, within $10^{-4}$ of Bayes optimality) with zero overfitting even at $N=60$ ($0.1999 \pm 0.0096$ at $c=8$). Branch-count ablations ($B \in \{2,3,4,6,8\}$, Figure~\ref{fig:clone-brier}b) confirm $\operatorname{rank}(\widehat{Q}) = \min(c, B)$ and reproduce the same mild over-parameterization benefit at $B=8$ ($c=8$: $85.0\% \to c=10$: $90.0\%$).
+
+\subsection{Optimization Stability}
+\label{sec:corridor-em}
+
+Experiment~3 (Table~\ref{tab:em-restarts}, Figure~\ref{fig:em-restarts}) isolates why $L=4, c=4$ degraded to 70\% in our initial diagnostic run. Deterministic 1-step predecessor initialization (\texttt{predecessor\_det}, used in the original runtime), exact \texttt{symmetric} initialization, and small-perturbation \texttt{predecessor\_jitter} all suffer complete symmetry-induced degeneracy at $L=4$ ($25.0\%$ Top-1, $0.000$ bits MI at $\ell \ge 2$ despite $1.999$ bits at $\ell=1$; Figure~\ref{fig:mi-retention}). Among random initializations, row-wise \texttt{Dirichlet(1.0)} performs best, improving from $60.4\%$ ($R=1$) to $79.2\%$ ($R=20$) at $N=600$. Within-seed training log-likelihood correlates strongly with population Brier ($r = -0.985$), and selecting restarts strictly by training log-likelihood matches independent validation-set selection to four decimal places ($79.17\% / 0.2819$ vs.\ $79.17\% / 0.2820$). Under a fixed 1,500-iteration cap, allocating iterations across restarts ($10\times 150$: $79.2\%$, 50\% success $\ge 85\%$) outperforms a single long run ($1\times 1500$: $66.9\%$, early-stopping at 433 iterations in poor local optima) by $+12.3$\,pp. Increasing $N_{\mathrm{train}}$ 20$\times$ at $c=4$ ($60 \to 1200$) improves $R=10$ accuracy by only $+8.0$\,pp ($71.2\% \to 79.2\%$), confirming that EM local optima at exact capacity---not sample scarcity or representation limits---drove the $L=4$ drop.
+
+\subsection{Mixed-Length Generalization}
+\label{sec:corridor-mixed}
+
+To disentangle out-of-vocabulary (OOV) structural failures from historical memory limits, Experiment~4 evaluates four mixed-length regimes under two topologies (Table~\ref{tab:mixed-length}, Figure~\ref{fig:mixed-length}): \texttt{repeated\_tool} ($B_i \to \mathrm{SharedTool}^{\times L} \to Y_j$, 0\% OOV and 100\% seen exit transitions) and \texttt{distinct\_tools} ($\mathrm{SharedTool}_{1..L}$). On \texttt{distinct\_tools}, extrapolation introduces $24.9\%$ OOV roles and odd-to-even interpolation has $0\%$ seen exit edges, causing all statistical models to fall to $\sim 25\%$. On \texttt{repeated\_tool} (pure historical memory), Cloned HMM ($c=4$) matches Bayes-optimal $89.9\%$ on mixed IID and rare long-tailed corridors ($L \in \{6,8\}$), and critically \textbf{extrapolates to unseen longer corridors ($L \in \{5,6,8\}$ after training only on $L \in \{1..4\}$) at $86.3\%$ conditional exit accuracy (Brier $0.232$)}, whereas \texttt{Markov-1..9} and \texttt{VOM(9)} all collapse to random chance ($25.4\%$). Conversely, on odd-to-even interpolation (\texttt{B\_interpolation}), Cloned HMM ($c=4$) drops to $19.9\%$ because EM learns odd-parity clone cycles from odd-only training lengths, while \texttt{Last-NonShared-Rule} retains $89.8\%$ by hard-coding shared-role invariance.
+
+\subsection{Runtime and Memory Analysis}
+\label{sec:corridor-runtime}
+
+Table~\ref{tab:runtime-memory} and Figure~\ref{fig:runtime-memory} separate Python container overhead from NumPy data buffers. On low-branching synthetic graphs, sparse \texttt{VOM(9)} stores only observed contexts ($66$ contexts / $25.5$\,KB at $|\mathcal{A}|=16$; $688$ contexts / $234.3$\,KB at $|\mathcal{A}|=192$), which is smaller than a \emph{dense} $(c|\mathcal{A}|)^2$ Cloned HMM matrix ($32.5$\,KB at $|\mathcal{A}|=16$; $4.61$\,MB at $|\mathcal{A}|=192$). Thus, nominal $|\mathcal{A}|^k$ bounds must not be misconstrued as actual sparse memory overhead. Nonetheless, Cloned HMM maintains constant $O(c)$ per-workflow state, achieves $8.4$--$12.3\,\mu\mathrm{s}$ total p50 online update+prediction latency (less than $0.002\%$ of a typical LLM request), and supports compact block-sparse storage ($O(c^2|E_{\mathrm{obs}}|)$) alongside exact $O(Hc^2|\mathcal{A}|^2)$ first-hitting matrix recursion without the exponential $k$-gram expansion encountered by smoothed high-order Markov DP.
+
+\subsection{Implications for First-Reuse Prediction}
+\label{sec:corridor-fh}
+
+Using exact first-hitting recursion $F_h = T(E + (1-E)\odot F_{h-1})$ (verified against brute-force path enumeration to $< 10^{-12}$), Experiment~6 evaluates multi-step first-reuse prediction across $H \in \{1,2,4,8,16\}$ with explicit residual probability mass $p_{>H} = 1 - F_H$ (Table~\ref{tab:first-hitting-replay}, Figure~\ref{fig:first-hitting}). At $L=4, H=4$, Cloned HMM ($c=4$) reduces first-hitting CDF Brier by $53.0\%$--$56.7\%$ relative to \texttt{Markov-1} and \texttt{Markov-2} across entry ($0.0939 \to 0.0407$), midpoint ($0.1879 \to 0.0813$), and pre-exit ($0.1925 \to 0.0905$) positions, with low calibration error ($\mathrm{ECE}=0.0061$--$0.0123$). In a controlled \emph{synthetic} equal-size KV-cache replay (distinct from our end-to-end A800 SGLang benchmarks), LRU suffers complete Belady cyclic thrashing ($0.00\%$ hit at $L=4, K=6$ and $L=6, K=8$), whereas Cloned HMM eviction achieves $61.39\%$ ($K=6$) and $69.85\%$ ($K=8$), consistently outperforming LRU and Markov-1/2 eviction while approaching clairvoyant Belady MIN ($66.37\%$ / $77.78\%$).
+
+\subsection{Limitations}
+\label{sec:corridor-limitations}
+
+Four limitations warrant transparent note. First, while $c \ge 6$ resolves EM local optima at $L=4$, very deep distinct-tool corridors ($L \ge 8$) still experience EM credit-assignment decay under short iteration budgets ($35.1\%$ at $c=4, L=8$); spectral initialization is promising future work. Second, on fixed-length seen topologies, sparse VOM and simple in-degree heuristics match Bayes optimality with lower dense-matrix memory. Third, Cloned HMM can overfit parity artefacts when trained strictly on odd lengths and tested on even lengths. Fourth, auditing our serving runtime reveals that \texttt{AgentReusePlanner} is a \emph{Cloned HMM with post-hoc online dwell-time adaptation} rather than a strict augmented-state HSMM, introducing a measured $0.080$--$0.138$ $h=2$ CDF discrepancy under deterministic 3-step self-loops, and its production initializer should be upgraded from deterministic predecessor assignment to multi-restart \texttt{Dirichlet(1.0)} EM.

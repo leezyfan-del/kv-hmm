@@ -1,0 +1,100 @@
+% ==============================================================================
+% Audit v2 — Publication-Ready LaTeX Tables (Strictly Synchronized with CSVs)
+% Requires: \usepackage{booktabs, multirow}
+% Every number verified programmatically against audit_v2/results/*.csv
+% ==============================================================================
+
+% ------------------------------------------------------------------------------
+% Table 1: Unified 30-Seed Reconciled Benchmark & 3-Way Compute Control (Issue 1)
+% Source: audit_v2/results/reconciled_results.csv
+% ------------------------------------------------------------------------------
+\begin{table}[t]
+\centering
+\caption{Unified strictly paired corridor benchmark ($B=4, L=4$, Protocol~B, $30$ independent datasets, Dirichlet(1.0), $\mathrm{smoothing}=0.05$, restart selection by training LL). All $\pm$ intervals denote 95\% paired bootstrap CIs.}
+\label{tab:reconciled}
+\small
+\begin{tabular}{@{}r l r r r c r@{}}
+\toprule
+$N_{\mathrm{train}}$ & Model / Budget & $R$ & Actual Iters & Wall (s) & Pop.\ Top-1 (\%) & Pop.\ Brier (95\% CI) \\
+\midrule
+\multirow{5}{*}{60}
+ & Empirical Freq.\ ($\widehat{Q}_{\mathrm{emp}}$) & -- & 0 & 0.00 & 90.00 & 0.1989 [0.1973, 0.2005] \\
+ & Cloned HMM ($c=4$) & 10 & 1491.9 & 1.45 & 69.78 & 0.3807 [0.3671, 0.3892] \\
+ & Cloned HMM ($c=5$) & 10 & 1498.4 & 1.45 & 85.67 & 0.2360 [0.2111, 0.2621] \\
+ & Cloned HMM ($c=6$) & 10 & 1500.0 & 1.45 & 87.83 & 0.2246 [0.2045, 0.2505] \\
+ & Cloned HMM ($c=8$) & 10 & 1498.7 & 1.48 & \textbf{90.00} & \textbf{0.1988} [0.1972, 0.2004] \\
+\midrule
+\multirow{6}{*}{600}
+ & Empirical Freq.\ ($\widehat{Q}_{\mathrm{emp}}$) & -- & 0 & 0.00 & 90.00 & 0.1880 [0.1878, 0.1882] \\
+ & Cloned HMM ($c=4$) & 1 & 123.5 & 0.21 & 65.44 & 0.4006 [0.3818, 0.4257] \\
+ & Cloned HMM ($c=4$) & 10 & 1210.2 & 2.09 & 77.00 & 0.3006 [0.2691, 0.3320] \\
+ & Cloned HMM ($c=4$) & 20 & 2376.0 & 4.10 & 84.22 & 0.2380 [0.2129, 0.2693] \\
+ & Cloned HMM ($c=6$) & 10 & 1409.0 & 2.47 & \textbf{90.00} & \textbf{0.1880} [0.1878, 0.1882] \\
+ & Cloned HMM ($c=8$) & 10 & 1499.2 & 2.68 & \textbf{90.00} & \textbf{0.1880} [0.1878, 0.1881] \\
+\midrule
+\multirow{4}{*}{5000}
+ & Empirical Freq.\ ($\widehat{Q}_{\mathrm{emp}}$) & -- & 0 & 0.00 & 90.00 & 0.1868 [0.1868, 0.1868] \\
+ & Cloned HMM ($c=4$) & 10 & 891.7 & 1.58 & 75.56 & 0.3120 [0.2807, 0.3433] \\
+ & Cloned HMM ($c=6$) & 10 & 882.3 & 1.60 & \textbf{90.00} & \textbf{0.1868} [0.1868, 0.1868] \\
+ & Cloned HMM ($c=8$) & 10 & 813.5 & 1.49 & \textbf{90.00} & \textbf{0.1868} [0.1868, 0.1868] \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Equal Actual EM Iterations Control ($N=600, c=4, \mathrm{tol}=0$, exact $1500$ iterations each):}} \\
+ 600 & $1\times 1500$ (no early stop) & 1 & 1500.0 & 2.57 & 67.61 & 0.3822 [0.3508, 0.4137] \\
+ 600 & $3\times 500$ (no early stop) & 3 & 1500.0 & 2.59 & 74.83 & 0.3195 [0.2881, 0.3506] \\
+ 600 & $5\times 300$ (no early stop) & 5 & 1500.0 & 2.62 & \textbf{77.00} & \textbf{0.3008} [0.2694, 0.3321] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------
+% Table 2: Finite-Sample Risk (Prop. 4) & EM Optimization Gap (Sections VII-IX)
+% Sources: finite_sample_theory.csv, finite_sample_monte_carlo.csv,
+%          empirical_optimization_gap.csv
+% ------------------------------------------------------------------------------
+\begin{table}[t]
+\centering
+\caption{Exact Proposition~\ref{prop:finite-sample} finite-sample Brier risk vs.\ 100k Monte Carlo and paired EM optimization diagnostics ($B=4, L=4$, $25$ independent datasets, $R=10$).}
+\label{tab:opt-diag}
+\small
+\begin{tabular}{@{}r r r r r r r r@{}}
+\toprule
+$N$ & $c$ & Exact $R_{\mathrm{freq}}(N)$ & MC ($10^5$, $z$) & Cond.\ KL$/N$ & Full MAP Gap & $\|Q_{\mathrm{EM}}-Q_{\mathrm{emp}}\|_F$ & Near-MLE (\%) \\
+\midrule
+  60 & 4 & \multirow{3}{*}{0.199823} & \multirow{3}{*}{0.199873 ($+1.87$)} & 0.17183 & $+10.57$ & 0.7476 & 12.0 \\
+  60 & 6 & & & 0.00931 & $+1.60$ & 0.0414 & 96.0 \\
+  60 & 8 & & & \textbf{0.00385} & $+1.50$ & \textbf{0.0274} & \textbf{96.0} \\
+\midrule
+ 600 & 4 & \multirow{3}{*}{0.187917} & \multirow{3}{*}{0.187913 ($-2.09$)} & 0.15820 & $+99.71$ & 0.5765 & 32.0 \\
+ 600 & 6 & & & \textbf{0.00000} & $+9.17$ & \textbf{0.0003} & \textbf{100.0} \\
+ 600 & 8 & & & \textbf{0.00000} & $+13.54$ & \textbf{0.0003} & \textbf{100.0} \\
+\midrule
+5000 & 4 & \multirow{3}{*}{0.186816} & \multirow{3}{*}{0.186816 ($-0.89$)} & 0.16575 & $+836.87$ & 0.5855 & 32.0 \\
+5000 & 6 & & & \textbf{0.00000} & $+16.62$ & \textbf{0.0001} & \textbf{100.0} \\
+5000 & 8 & & & \textbf{0.00000} & $+24.84$ & \textbf{0.0001} & \textbf{100.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------
+% Table 3: First-Hitting Audit (Correct Indexing) & Synthetic Concurrent Replay
+% Sources: first_hitting_by_horizon.csv, replay_strong_baselines.csv,
+%          replay_concurrency.csv
+% ------------------------------------------------------------------------------
+\begin{table}[t]
+\centering
+\caption{Left: Metric~B (branch exits only) first-hitting CDF Brier at $L=4$ ($20$ seeds) distinguishing $\text{post-}B_i$ ($t=0, \Delta_Y=5$) vs.\ $\text{post-}S_1$ ($t=1, \Delta_Y=4$). Right: Synthetic equal-slot cache replay hit rates ($L=4$, $K=8$, $20$ seeds; \emph{distinct from real A800 SGLang latency}).}
+\label{tab:fh-replay}
+\small
+\begin{tabular}{@{}l r r r r | l r r@{}}
+\toprule
+Position & $H$ & Mk-1 & HMM($c=6$) & Oracle & Replay Policy ($L=4, K=8$) & $W=1$ (\%) & $W=16$ (\%) \\
+\midrule
+$\text{post-}B_i$ ($t=0$) & 4 & 0.0000 & 0.0000 & 0.0000 & LRU & 67.05 & 64.03 \\
+$\text{post-}B_i$ ($t=0$) & 5 & 0.1879 & \textbf{0.0470} & 0.0467 & Markov-1 + $V(a)$ & 70.39 & 73.17 \\
+$\text{post-}S_1$ ($t=1$) & 4 & 0.1879 & \textbf{0.0470} & 0.0467 & Sparse-Markov-5 + $V(a)$ & 70.39 & 75.51 \\
+Midpoint ($t=2$) & 4 & 0.1879 & \textbf{0.0470} & 0.0467 & Cloned-HMM($c=6$) + $V(a)$ & 70.11 & \textbf{76.08} \\
+Pre-exit ($t=4$) & 4 & 0.1879 & \textbf{0.0544} & 0.0467 & Oracle-A (Prob.) + $V(a)$ & 70.39 & 75.46 \\
+Pre-exit ($t=4$) & 5 & 0.1879 & \textbf{0.0613} & 0.0467 & Oracle-B (Belady MIN) & 78.08 & 81.27 \\
+\bottomrule
+\end{tabular}
+\end{table}

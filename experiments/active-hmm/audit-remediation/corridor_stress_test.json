@@ -1,0 +1,126 @@
+{
+  "L=1": {
+    "num_agents": 13,
+    "markov1": {
+      "top1": 0.7666666666666667,
+      "brier": 0.2507407407407406,
+      "exit_top1": 0.3,
+      "exit_brier": 0.7522222222222219,
+      "dense_states": 13
+    },
+    "markov2": {
+      "top1": 0.975,
+      "brier": 0.047290841153725685,
+      "exit_top1": 0.925,
+      "exit_brier": 0.14187252346117704,
+      "dense_states": 169
+    },
+    "markov3": {
+      "top1": 0.975,
+      "brier": 0.047290841153725685,
+      "exit_top1": 0.925,
+      "exit_brier": 0.14187252346117704,
+      "dense_states": 2197
+    },
+    "cloned_hmm_c4": {
+      "top1": 0.975,
+      "brier": 0.04813458653186309,
+      "exit_top1": 0.925,
+      "exit_brier": 0.14181916511019083,
+      "dense_states": 52
+    }
+  },
+  "L=2": {
+    "num_agents": 14,
+    "markov1": {
+      "top1": 0.79375,
+      "brier": 0.19124999999999998,
+      "exit_top1": 0.175,
+      "exit_brier": 0.7649999999999999,
+      "dense_states": 14
+    },
+    "markov2": {
+      "top1": 0.79375,
+      "brier": 0.19124999999999998,
+      "exit_top1": 0.175,
+      "exit_brier": 0.7649999999999999,
+      "dense_states": 196
+    },
+    "markov3": {
+      "top1": 0.975,
+      "brier": 0.04503864149672443,
+      "exit_top1": 0.9,
+      "exit_brier": 0.18015456598689772,
+      "dense_states": 2744
+    },
+    "cloned_hmm_c4": {
+      "top1": 0.975,
+      "brier": 0.04503730557947162,
+      "exit_top1": 0.9,
+      "exit_brier": 0.18004390919982194,
+      "dense_states": 56
+    }
+  },
+  "L=3": {
+    "num_agents": 15,
+    "markov1": {
+      "top1": 0.865,
+      "brier": 0.1527222222222223,
+      "exit_top1": 0.325,
+      "exit_brier": 0.7636111111111114,
+      "dense_states": 15
+    },
+    "markov2": {
+      "top1": 0.865,
+      "brier": 0.1527222222222223,
+      "exit_top1": 0.325,
+      "exit_brier": 0.7636111111111114,
+      "dense_states": 225
+    },
+    "markov3": {
+      "top1": 0.865,
+      "brier": 0.1527222222222223,
+      "exit_top1": 0.325,
+      "exit_brier": 0.7636111111111114,
+      "dense_states": 3375
+    },
+    "cloned_hmm_c4": {
+      "top1": 0.98,
+      "brier": 0.03987414608815124,
+      "exit_top1": 0.9,
+      "exit_brier": 0.1964788986424904,
+      "dense_states": 60
+    }
+  },
+  "L=4": {
+    "num_agents": 16,
+    "markov1": {
+      "top1": 0.8833333333333333,
+      "brier": 0.12407407407407407,
+      "exit_top1": 0.3,
+      "exit_brier": 0.7444444444444445,
+      "dense_states": 16
+    },
+    "markov2": {
+      "top1": 0.8833333333333333,
+      "brier": 0.12407407407407407,
+      "exit_top1": 0.3,
+      "exit_brier": 0.7444444444444445,
+      "dense_states": 256
+    },
+    "markov3": {
+      "top1": 0.8833333333333333,
+      "brier": 0.12407407407407407,
+      "exit_top1": 0.3,
+      "exit_brier": 0.7444444444444445,
+      "dense_states": 4096
+    },
+    "cloned_hmm_c4": {
+      "top1": 0.95,
+      "brier": 0.046363319734615716,
+      "exit_top1": 0.7,
+      "exit_brier": 0.27690459781255916,
+      "dense_states": 64
+    }
+  }
+}

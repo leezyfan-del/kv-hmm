@@ -1,0 +1,47 @@
+{
+  "lambda": 0.98,
+  "N_inf": 49.99999999999996,
+  "alpha_inf": 0.7,
+  "p0": 0.7,
+  "p_true": 0.2,
+  "exact_steady_state_weights": {
+    "w_p0": 0.306930693069307,
+    "w_p_true": 0.693069306930693
+  },
+  "naive_unforgot_limit_0.3p0_plus_0.7ptrue": 0.35,
+  "theoretical_steady_state_mean": 0.35346534653465345,
+  "theoretical_steady_state_bias": 0.15346534653465344,
+  "theoretical_steady_state_sd": 0.0278624344824336,
+  "mc_50k_mean": 0.3534299469480815,
+  "mc_50k_sd": 0.028032968703431613,
+  "abs_err_mean": 3.539958657194919e-05,
+  "abs_err_sd": 0.000170534220998015,
+  "drift_half_life_obs": 34.309618491520645,
+  "drift_response_0.9_to_0.2": {
+    "after_0_obs": {
+      "mean_p_hat": 0.8388872271829423,
+      "sd_p_hat": 0.021304033707082098
+    },
+    "after_10_obs": {
+      "mean_p_hat": 0.7495899785215558,
+      "sd_p_hat": 0.02359836272178457
+    },
+    "after_34_obs": {
+      "mean_p_hat": 0.5968647201946672,
+      "sd_p_hat": 0.02655835650481157
+    },
+    "after_50_obs": {
+      "mean_p_hat": 0.5294992230208829,
+      "sd_p_hat": 0.027291940815550888
+    },
+    "after_100_obs": {
+      "mean_p_hat": 0.41763371236430286,
+      "sd_p_hat": 0.027849737718809324
+    },
+    "after_150_obs": {
+      "mean_p_hat": 0.3771314295680195,
+      "sd_p_hat": 0.027897040943603166
+    }
+  },
+  "conclusion": "Under fixed lambda=0.98, effective sample size saturates at N_inf=50, so p_hat_t does NOT converge to a deterministic point limit (neither p_true nor 0.3*p0+0.7*p_true). Instead it converges in distribution to a stationary random variable with mean 0.30693*p0 + 0.69307*p_true, persistent bias 0.30693*(p0 - p_true), and persistent SD 0.06965*sqrt(p_true*(1-p_true)), trading asymptotic consistency for O(34-obs) half-life adaptability to non-stationary drift."
+}

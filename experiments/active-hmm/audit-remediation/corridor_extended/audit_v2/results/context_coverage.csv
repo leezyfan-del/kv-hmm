@@ -1,0 +1,4 @@
+model,L,n_seeds,full_context_coverage_mean,unseen_context_rate_mean,eff_backoff_order_mean,frac_retaining_branch_mean,total_exit_mass_mean
+Sparse-Markov-9,5,20,0.0,1.0,4.0,0.0,0.9997691539977793
+Sparse-Markov-9,6,20,0.0,1.0,4.0,0.0,0.9997691539977793
+Sparse-Markov-9,8,20,0.0,1.0,4.0,0.0,0.9997691539977793

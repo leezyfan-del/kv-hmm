@@ -1,0 +1,132 @@
+% Paper-ready LaTeX tables generated strictly from corridor_extended/results/
+% Requires \usepackage{booktabs,multirow,amsmath,amssymb}
+
+\begin{table*}[t]
+\centering
+\caption{Exact population exit Top-1 accuracy (\%) and multiclass Brier score ($\downarrow$) under Protocol~B ($B=4$, $N_{\mathrm{train}}=600$, 30 paired data seeds; 95\% paired bootstrap CIs in text). Fixed-order \texttt{Markov-$k$} suffers a sharp cliff to chance (25.00\%, Brier 0.751) whenever $L \ge k$.}
+\label{tab:corridor-exp1}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model} & $L=1$ & $L=2$ & $L=3$ & $L=4$ & $L=6$ & $L=8$ \\
+\midrule
+Markov-1 & 25.00 (0.751) & 25.00 (0.751) & 25.00 (0.751) & 25.00 (0.751) & 25.00 (0.751) & 25.00 (0.751) \\
+Markov-2 & 90.00 (0.188) & 25.00 (0.751) & 25.00 (0.751) & 25.00 (0.751) & 25.00 (0.751) & 25.00 (0.751) \\
+Markov-3 & 90.00 (0.188) & 90.00 (0.188) & 25.00 (0.751) & 25.00 (0.751) & 25.00 (0.751) & 25.00 (0.751) \\
+Markov-4 & 90.00 (0.188) & 90.00 (0.188) & 90.00 (0.188) & 25.00 (0.751) & 25.00 (0.751) & 25.00 (0.751) \\
+Markov-5 & 90.00 (0.188) & 90.00 (0.188) & 90.00 (0.188) & 90.00 (0.188) & 25.00 (0.751) & 25.00 (0.751) \\
+Markov-7 & 90.00 (0.188) & 90.00 (0.188) & 90.00 (0.188) & 90.00 (0.188) & 90.00 (0.188) & 25.00 (0.751) \\
+Markov-9 / VOM(9) / Oracle & 90.00 (0.188) & 90.00 (0.188) & 90.00 (0.188) & 90.00 (0.188) & 90.00 (0.188) & 90.00 (0.188) \\
+Last-NonShared-Rule & 90.00 (0.188) & 90.00 (0.188) & 90.00 (0.188) & 90.00 (0.188) & 90.00 (0.188) & 90.00 (0.188) \\
+\midrule
+Cloned HMM ($c=4, R=1$) & 88.56 (0.200) & 82.78 (0.250) & 76.28 (0.310) & 63.28 (0.425) & 47.39 (0.562) & 26.44 (0.740) \\
+Cloned HMM ($c=4, R=10$) & 90.00 (0.188) & 90.00 (0.188) & 89.28 (0.194) & 77.00 (0.301) & 61.11 (0.450) & 35.11 (0.670) \\
+Cloned HMM ($c=6, R=10$)$^\dagger$ & 90.00 (0.188) & 90.00 (0.188) & 90.00 (0.188) & \textbf{90.00 (0.188)} & --- & --- \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\par\noindent{\footnotesize $^\dagger$From Exp.~2 clone ablation ($N_{\mathrm{train}}=600$, 20 paired seeds, \texttt{exp2\_clone\_summary.csv}): adding $+2$ slack clones ($c=6$) eliminates the EM optimization gap at $L=4$.}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Three-curve Brier decomposition at $B=4, L=4$ (\texttt{theory\_brier\_curves.csv}). Mild clone over-parameterization ($c \in \{5,6,8\}$) eliminates the EM optimization gap at the exact rank boundary $c=4$ without overfitting.}
+\label{tab:brier-theory}
+\small
+\begin{tabular}{cccccc}
+\toprule
+$c$ & Theory & Explicit & EM ($N=60$) & EM ($N=600$) & EM ($N=5000$) \\
+\midrule
+1 & 0.7500 & 0.7500 & $0.7655 \pm 0.0122$ & $0.7512 \pm 0.0012$ & $0.7501 \pm 0.0001$ \\
+2 & 0.5622 & 0.5622 & $0.5855 \pm 0.0183$ & $0.5640 \pm 0.0014$ & $0.5625 \pm 0.0002$ \\
+3 & 0.3744 & 0.3744 & $0.4116 \pm 0.0604$ & $0.3758 \pm 0.0009$ & $0.3746 \pm 0.0001$ \\
+4 & \textbf{0.1867} & \textbf{0.1867} & $0.3468 \pm 0.0876$ & $0.2255 \pm 0.0771$ & $0.2750 \pm 0.0945$ \\
+5 & 0.1867 & 0.1867 & $0.2368 \pm 0.0798$ & $0.1879 \pm 0.0007$ & $0.1868 \pm 0.0001$ \\
+6 & 0.1867 & 0.1867 & $0.2088 \pm 0.0442$ & $\mathbf{0.1879 \pm 0.0007}$ & $\mathbf{0.1868 \pm 0.0001}$ \\
+8 & 0.1867 & 0.1867 & $\mathbf{0.1999 \pm 0.0096}$ & $\mathbf{0.1879 \pm 0.0007}$ & $\mathbf{0.1868 \pm 0.0001}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{EM initialization and equal-iteration budget comparison at $L=4, c=4, N_{\mathrm{train}}=600$ (30 data seeds, \texttt{exp3\_*\_summary.csv}). Multiple restarts ($10\times 150$) outperform a single $10\times$-longer run ($1\times 1500$) by $+12.3$\,pp under the same iteration cap.}
+\label{tab:em-restarts}
+\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Init / Budget} & \textbf{Pop. Top-1 (\%)} & \textbf{Pop. Brier ($\downarrow$)} & \textbf{Succ. ($\ge 85\%$)} \\
+\midrule
+Pred-Det / Symmetric / Pred+Jitter & 25.0 & 0.751 & 0\% \\
+Dirichlet(0.01) ($R=1 \to 20$) & $42.3 \to 67.6$ & $0.601 \to 0.383$ & --- \\
+Dirichlet(0.1) ($R=1 \to 20$) & $57.5 \to 74.8$ & $0.470 \to 0.319$ & --- \\
+Uniform Rand ($R=1 \to 20$) & $56.1 \to 75.6$ & $0.483 \to 0.313$ & --- \\
+\textbf{Dirichlet(1.0)} ($R=1 \to 20$) & $\mathbf{60.4 \to 79.2}$ & $\mathbf{0.449 \to 0.282}$ & --- \\
+\midrule
+Budget $1 \times 150$ (0.26s) & 66.2 & 0.395 & 10\% \\
+Budget $1 \times 1500$ (0.76s, 433 eff. iters) & 66.9 & 0.389 & 7\% \\
+Budget $3 \times 500$ (2.04s) & 74.1 & 0.326 & 30\% \\
+Budget $5 \times 300$ (2.52s) & 72.7 & 0.338 & 20\% \\
+\textbf{Budget $10 \times 150$} (2.60s) & \textbf{79.2} & \textbf{0.282} & \textbf{50\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Mixed-length conditional exit Top-1 accuracy (\%) on \texttt{repeated\_tool} (0\% OOV, 100\% seen exit edges, 20 seeds, \texttt{exp4\_mixed\_summary.csv}). Only Cloned HMM extrapolates to unseen longer corridors ($L \in \{5,6,8\}$) among learned sequence models.}
+\label{tab:mixed-length}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Model} & \textbf{A: IID} & \textbf{B: Interp.} & \textbf{C: Extrap.} & \textbf{D: Rare $L_{6,8}$} \\
+\midrule
+Markov-2 & 35.7 & 24.7 & 25.3 & 25.4 \\
+Markov-5 & 68.4 & 24.9 & 25.4 & 24.5 \\
+Markov-9 & 89.9 & 25.1 & 25.4 & 89.9 \\
+VOM($\max=9$) & 89.9 & 25.1 & 25.4 & 89.9 \\
+Last-NonShared-Rule & 89.9 & 89.8 & 89.6 & 89.9 \\
+\textbf{Cloned HMM ($c=4$)} & \textbf{89.9} & 19.9 & \textbf{86.3} & \textbf{89.9} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Measured storage (Python container vs.\ NumPy buffer separated) and online inference p50 latency (\texttt{runtime\_benchmark.csv}, $L=4$).}
+\label{tab:runtime-memory}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Model} & \textbf{Ctx / States} & \textbf{Py (KB)} & \textbf{NumPy (KB)} & \textbf{Upd+Pred ($\mu$s)} \\
+\midrule
+\multicolumn{5}{l}{\emph{4-Branch Corridor ($|\mathcal{A}|=16, L=4$)}} \\
+Markov-5 (Oracle) & 90 & 30.9 & 0.0 & 6.04 \\
+VOM(9) & 66 & 25.5 & 0.0 & 6.05 \\
+Cloned HMM ($c=4$) & 64 & 3.0 & 32.5 & 8.44 \\
+\midrule
+\multicolumn{5}{l}{\emph{Multi-Tenant ($12 \times 4, |\mathcal{A}|=192, L=4$)}} \\
+Markov-5 (Oracle) & 1,080 & 346.2 & 0.0 & 6.07 \\
+VOM(9) & 688 & 234.3 & 0.0 & 6.18 \\
+Cloned HMM ($c=4$, dense) & 768 & 33.4 & 4,614.0 & 12.32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Multi-step first-hitting CDF Brier ($L=4, H=4$, 20 seeds) and synthetic equal-size KV-cache replay hit rate (\texttt{first\_hitting\_summary.csv}, \texttt{synthetic\_replay\_summary.csv}). Note: replay is synthetic, distinct from A800 SGLang E2E benchmarks.}
+\label{tab:first-hitting-replay}
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Model / Policy} & \textbf{Entry} & \textbf{Midpoint} & \textbf{Pre-Exit} & \textbf{Hit ($K=6$)} & \textbf{Hit ($K=8$)} \\
+\midrule
+LRU & --- & --- & --- & 0.00\% & 66.58\% \\
+Markov-1 & 0.0939 & 0.1879 & 0.1925 & 59.97\% & 67.81\% \\
+Markov-2 & 0.0939 & 0.1879 & 0.1925 & 59.97\% & 67.81\% \\
+\textbf{Cloned HMM ($c=4$)} & \textbf{0.0407} & \textbf{0.0813} & \textbf{0.0905} & \textbf{61.39\%} & \textbf{69.85\%} \\
+Oracle / Belady MIN & 0.0245 & 0.0489 & 0.0544 & 66.37\% & 77.78\% \\
+\bottomrule
+\end{tabular}
+\end{table}

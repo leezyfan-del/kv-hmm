@@ -1,0 +1,23 @@
+{
+  "experiment": "exp1_high_order_markov_and_memory_limit",
+  "seeds": 30,
+  "n_test": 1000,
+  "restarts": 10,
+  "iters": 150,
+  "L_list": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+  ],
+  "n_train_list": [
+    60,
+    120,
+    300,
+    600,
+    1200
+  ],
+  "elapsed_s": 265.59788091700466
+}

@@ -1,0 +1,20 @@
+{
+  "sojourn_1": {
+    "static_step1_P_Tool": 0.499001996007984,
+    "online_step1_P_Tool": 0.7782638504283672,
+    "static_step1_P_End": 0.499001996007984,
+    "online_step1_P_End": 0.22132458841227523,
+    "planner_clamped_h2_End": 0.748008964139458,
+    "recomputed_exact_h2_End": 0.6096798031968896,
+    "h2_cdf_discrepancy": 0.13832916094256842
+  },
+  "sojourn_3": {
+    "static_step1_P_Tool": 0.499001996007984,
+    "online_step1_P_Tool": 0.3395838766024455,
+    "static_step1_P_End": 0.499001996007984,
+    "online_step1_P_End": 0.6582364034367553,
+    "planner_clamped_h2_End": 0.748008964139458,
+    "recomputed_exact_h2_End": 0.8276894356735045,
+    "h2_cdf_discrepancy": 0.07968047153404645
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "experiment": "exp4_mixed_length_generalization",
+  "seeds": 20,
+  "n_train": 600,
+  "n_test": 1000,
+  "restarts": 10,
+  "iters": 150,
+  "elapsed_s": 212.88258624900482
+}

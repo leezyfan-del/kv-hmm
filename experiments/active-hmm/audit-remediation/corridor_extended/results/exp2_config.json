@@ -1,0 +1,34 @@
+{
+  "experiment": "exp2_clone_and_branch_ablation",
+  "seeds": 20,
+  "n_test": 1000,
+  "restarts": 10,
+  "iters": 150,
+  "c_list": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    12,
+    16
+  ],
+  "L_list": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    8
+  ],
+  "B_list": [
+    2,
+    3,
+    4,
+    6,
+    8
+  ],
+  "elapsed_s": 702.2732095859974
+}

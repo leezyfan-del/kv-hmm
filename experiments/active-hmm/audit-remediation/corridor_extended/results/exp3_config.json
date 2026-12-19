@@ -1,0 +1,50 @@
+{
+  "experiment": "exp3_em_symmetry_breaking_and_restarts",
+  "seeds": 30,
+  "n_test": 1000,
+  "iters": 150,
+  "init_modes": [
+    "predecessor_det",
+    "symmetric",
+    "uniform_rand",
+    "dirichlet_1.0",
+    "dirichlet_0.1",
+    "dirichlet_0.01",
+    "predecessor_jitter"
+  ],
+  "R_grid": [
+    1,
+    3,
+    5,
+    10,
+    20
+  ],
+  "budgets": [
+    [
+      "1x150",
+      1,
+      150
+    ],
+    [
+      "1x1500",
+      1,
+      1500
+    ],
+    [
+      "10x150",
+      10,
+      150
+    ],
+    [
+      "5x300",
+      5,
+      300
+    ],
+    [
+      "3x500",
+      3,
+      500
+    ]
+  ],
+  "elapsed_s": 249.71068891401228
+}
